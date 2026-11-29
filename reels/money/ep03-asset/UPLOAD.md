@@ -30,10 +30,10 @@ The question goes first: comments are a signal the Shorts test can use.
 Your turn: which of the four would you call an asset? Car, index fund, side hustle or house?
 
 Sources (US, checked November 2026):
-• A new car loses about half its value in five years: Kelley Blue Book https://www.kbb.com/car-depreciation
+• A new car loses about half its value in five years (KBB: about 55%): Kelley Blue Book https://www.kbb.com/car-depreciation
   and Carfax via Experian https://www.experian.com/blogs/ask-experian/how-much-do-cars-depreciate-per-year/
-• $787 average new-car payment: Edmunds Q3 2026 financing report
-  https://www.edmunds.com/press/new-car-financing-records-pile-up-in-q3-as-buyers-borrow-more-and-stretch-loans-longer-according-to-edmunds.html
+• $787 average new-car payment: Edmunds Q3 2026, reported by Fortune
+  https://fortune.com/2026/10/14/car-payments-record-787-seven-year-auto-loans-edmunds/
 • About 7% a year after inflation, long run (S&P 500, 1928 to 2025): https://www.fool.com/research/average-stock-market-return/
 • Sneaker resale ($200 in, $260 out): illustrative. Home prices over the long run: the main data series disagree, so no figure is shown.
 Past returns are not a promise. Education, not financial advice.
