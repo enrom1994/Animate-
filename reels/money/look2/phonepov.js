@@ -81,13 +81,14 @@ function savings(o) {
   shape(rr(5, 56, 54, 20, 4), { fill: k > 0 ? '#fbeeec' : cream, lw: 2.5, line: '#9a958a', boil: .2 });
   text('REPAIR', 10, 63, { font: F(4.2), fill: ink, align: 'left' }); if (k > 0) text('−$600', 55, 63, { font: F(4.6), fill: red, align: 'right' }); text('INTEREST $0', 10, 71, { font: F(4), fill: teal, align: 'left' });
   shape(rr(5, 82, 54, 20, 4), { fill: cream, lw: 2.5, line: '#9a958a', boil: .2 }); text('DEPOSIT', 10, 89, { font: F(4.2), fill: ink, align: 'left' }); text('+$50', 55, 89, { font: F(4.6), fill: teal, align: 'right' }); text('EVERY PAYDAY', 10, 97, { font: F(4), fill: '#6b5a4a', align: 'left' }); }
-// a credit card account: o.hl lights a row ('apr' or 'min'); o.month and o.paid run the payoff (month n of 33, interest paid so far)
+// a credit card account: o.balance, o.apr, o.min (o.payLabel names that row); o.hl lights 'apr' or 'min'; o.month, o.of and o.paid
+// run the payoff (month n of o.of, interest paid so far). The defaults are ep. 4's $600 card.
 function card(o) {
   statusBar(); text('CREDIT CARD', 32, 13, { font: F(5.2), fill: ink });
   shape(rr(6, 19, 52, 30, 5), { fill: '#2d2a33', lw: 3, boil: .2 }); fillOnly(rr(11, 25, 9, 7, 1.5), '#d9a83a', { boil: 0 }); text('•••• 4417', 52, 42, { font: F(4.2), fill: '#e8e2d0', align: 'right' });
   const row = (y, a, b, on, col = ink) => { shape(rr(5, y, 54, 14, 4), { fill: on ? '#fbeeec' : cream, lw: on ? 4 : 2.5, line: on ? red : '#9a958a', boil: .2 }); text(a, 10, y + 7.3, { font: F(4.2), fill: '#4a4048', align: 'left' }); text(b, 54, y + 7.3, { font: F(5), fill: col, align: 'right' }); };
-  row(55, 'BALANCE', '$600', false); row(72, 'APR', '22.4%', o.hl === 'apr', red); row(89, 'MINIMUM', '$25', o.hl === 'min');
-  if (o.month != null) { text(`MONTH ${o.month} OF 33`, 34, 113, { font: F(4.8), fill: ink }); text(`INTEREST $${Math.round(o.paid || 0)}`, 34, 122, { font: F(4.8), fill: red }); } }
+  row(55, 'BALANCE', o.balance || '$600', false); row(72, 'APR', o.apr || '22.4%', o.hl === 'apr', red); row(89, o.payLabel || 'MINIMUM', o.min || '$25', o.hl === 'min');
+  if (o.month != null) { text(`MONTH ${o.month} OF ${o.of || 33}`, 34, 113, { font: F(4.8), fill: ink }); text(`INTEREST $${Math.round(o.paid || 0).toLocaleString('en-US')}`, 34, 122, { font: F(4.8), fill: red }); } }
 export const SCREENS = { checkout, payments, lock, fund, invoice, savings, card };
 // ---- a two-handed grip on a sheet of paper (the letter in ep. 1) ----
 // side: -1 left hand, +1 right hand; at: the screen point on the page's side edge where the thumb's base sits; mm: pixels per mm

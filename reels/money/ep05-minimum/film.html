@@ -1,0 +1,66 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ten Years On, ep. 5: the minimum payment</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; width: 720px; height: 1280px; }
+  #cap { position: absolute; left: 0; right: 0; top: 938px; text-align: center; font: 800 54px/1.1 'Cap', sans-serif; color: #fff; -webkit-text-stroke: 9px #1d1a26; paint-order: stroke fill; letter-spacing: -0.5px; }
+  #cap b { color: #ffd23f; }
+</style></head>
+<body><div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="cap"></div></div>
+<script type="module">
+// Ten Years On, episode 5: the minimum payment. Every frame is window.renderAt(t); t is seconds of audio/vo.wav.
+// Shots: Max's card app, $2,000 and the $57 minimum on screen from frame 0 (the hook) -> Max by his coupe, $2,000 of gifts at 22.4%
+// -> the card app, the minimum lit -> Max as the years pass: 12 years, $2,651 in interest, more than the gifts -> split: our rule,
+// the minimum is the bank's number -> through Theo's eyes, $100 a month, done in 26 months -> the rule, alone.
+import { setupWide } from '/money/look2/wide.js';
+import { AUDIT } from '/money/look2/toon.js';
+import { auditFrame } from '/money/look2/check.js';
+import { clamp, pr, ss, money, push_, pop_, card, stamp, banner, split, blurPan, veil, setupEdit } from '/money/look2/edit.js';
+import { STREET, MCAR, FRAME_THEO, FRAME_MAX, pin, maxShot, theoShot } from '/money/look2/street.js';
+import { card as cardScreen } from '/money/look2/phonepov.js';
+import { maxPov, theoPov } from '/money/look2/povshot.js';
+import { CAPTIONS, DURATION } from './src/captions.js';
+await document.fonts.load("800 54px Cap");
+const cv = document.getElementById('c'); setupWide(cv); setupEdit(cv); const capEl = document.getElementById('cap');
+const TEAL = '#2f6f73', RED = '#b8302a';
+const MAXCARD = { balance: '$2,000', apr: '22.4%', min: '$57' };
+window.renderAt = t => {
+  AUDIT.subjects = 0; STREET.focus = true;
+  if (t < 4.9) {   // the hook: the card app, $2,000 and the $57 minimum, on screen from frame 0
+    maxPov(t, () => cardScreen({ ...MAXCARD, hl: 'min' }), { t0: 0, t1: 4.9 });
+    if (t < 3.5) card(540, 160, 'MINIMUM DUE', '$57', { col: RED, w: 440 });
+    else card(540, 160, 'OR CLEAR IT', '~10 YEARS SOONER', { col: TEAL, w: 600, bigPx: 80, s: pop_(t, 3.5) }); }
+  else if (t < 10.2) {   // $2,000 of holiday gifts on the card, at about 22%
+    const st = push_(FRAME_MAX, ss(pr(t, 4.9, 10.2)), 7.6); maxShot(t, st, { act: { smile: .5 } })();
+    card(540, 260, 'HOLIDAY GIFTS, ON THE CARD', '$2,000', { col: RED, w: 600, s: pop_(t, 5.5) });
+    card(540, 520, 'AT ABOUT', '22% APR', { col: RED, w: 420, bigPx: 84, s: pop_(t, 9.0) }); }
+  else if (t < 13.7) {   // he pays only the minimum: $57
+    maxPov(t, () => cardScreen({ ...MAXCARD, hl: 'min' }), { t0: 10.2, t1: 13.7 });
+    card(540, 160, 'HE PAYS ONLY THE MINIMUM', '$57', { col: RED, w: 600, s: pop_(t, 11.8) }); }
+  else if (t < 19.8) {   // almost 12 years, $2,651 in interest: more than the gifts
+    const st = push_(FRAME_MAX, ss(pr(t, 13.7, 19.8)), 7.4); maxShot(t, st, { old: t > 15.2, act: { lid: .5 } })();
+    const yr = Math.max(1, Math.round(12 * ss(pr(t, 14.0, 15.2))));
+    card(540, 200, 'PAYING THE MINIMUM', `YEAR ${yr}`, { col: '#2e1d1c', w: 460, bigPx: 96, s: pop_(t, 13.8) });
+    card(540, 430, 'INTEREST PAID', money(2651 * ss(pr(t, 15.6, 17.6))), { col: RED, w: 480, s: pop_(t, 15.6) });
+    stamp(540, 640, 'MORE THAN THE GIFTS', pop_(t, 18.95), { px: 60 }); }   // above Max's head, clear of his face
+  else if (t < 22.9) {   // our rule: the minimum is the bank's number; choose your own
+    split(t, () => maxShot(t, push_(FRAME_MAX, ss(pr(t, 19.8, 22.9)), 8.6), { old: true, act: { lid: .5 } })(), () => theoShot(t, push_(FRAME_THEO, ss(pr(t, 19.8, 22.9)), 8.6), { act: { smile: .5 } })(), { reveal: pr(t, 19.8, 20.1) });
+    card(540, 960, "OUR RULE: THE MINIMUM IS", "THE BANK'S NUMBER", { w: 720, bigPx: 72, s: pop_(t, 20.3) }); }
+  else if (t < 28.4) {   // Theo: the same $2,000 at $100 a month, done in 26 months
+    const m = Math.max(1, Math.round(26 * ss(pr(t, 25.6, 27.4)))), run = t > 25.6;
+    theoPov(t, () => cardScreen({ balance: '$2,000', apr: '22.4%', payLabel: 'HE PAYS', min: '$100', hl: 'min', month: run ? m : null, of: 26, paid: 526 * ss(pr(t, 25.6, 27.4)) }), { t0: 22.9, t1: 28.4 });
+    card(540, 160, t > 27.3 ? 'THEO · $100 A MONTH' : 'THEO · SAME $2,000', t > 27.3 ? 'DONE IN 26 MONTHS' : '$100 A MONTH', { col: TEAL, w: 600, bigPx: 80, s: pop_(t, t > 27.3 ? 27.35 : 23.1) }); }
+  else {   // the rule, alone over the two men
+    split(t, () => maxShot(t, FRAME_MAX, { old: true })(), () => theoShot(t, FRAME_THEO, { act: { smile: .6 } })());
+    const k = ss(pr(t, 28.4, 28.7)); blurPan(10 * k); veil(.6 * k); if (k >= 1) AUDIT.log = AUDIT.log.filter(e => e.k !== 'subject' && e.k !== 'text');
+    card(540, 820, 'OUR RULE OF THUMB', 'CHOOSE YOUR OWN NUMBER', { w: 760, bigPx: 64, s: pop_(t, 28.9) });
+    banner(540, 1060, "NOT THE BANK'S", pop_(t, 29.9), { px: 56, w: 480, fill: '#ffd23f' }); }
+  const c = CAPTIONS.find(([a, , b]) => t >= a && t < b); capEl.innerHTML = c ? c[1] : '';
+};
+const MOVES = [];
+window.audit = t => { AUDIT.on = true; AUDIT.log = []; window.renderAt(t); AUDIT.on = false;
+  return auditFrame(AUDIT.log, 1080, 1920, { moving: MOVES.some(([a, b]) => t >= a && t <= b), capBox: capEl.innerHTML ? [60, 1395, 1020, 1500] : null }); };
+window.DURATION = DURATION; window.done = true; window.renderAt(0);
+</script></body></html>

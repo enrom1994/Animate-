@@ -15,9 +15,11 @@ and repeated at the end, one moving number, a viewer question first in the pinne
 | Fri 5 Dec | 8 | Same Street | Max Asks for More | negotiating an offer: what asking is worth | an email on Max's phone: "OFFER" | to source: share who negotiated and got more | **Max wins** |
 | Sat 6 Dec | 9 | Money Traps | The Subscriptions You Forgot | small monthly charges adding up to a yearly bill | Max's bank app, a list of subscriptions | to source: typical subscription spending | trap |
 | Sun 7 Dec | 10 | What It Really Costs | The Raise That Disappeared | the same raise: one spends it, one banks half | a paycheck notification: "+$400" | arithmetic; raise illustrative | saver wins, but Max's life got nicer (both sides said) |
-| Mon 8 Dec | 11 | Asset or Liability? | Asset or Liability, Round 2 | four more things: phone upgrade, tools, a course, streaming | Max's phone: "UPGRADE AVAILABLE" | light sourcing per item | mixed |
+| Mon 8 Dec | 11 | What It Really Costs | $1 vs $10 vs $100 a Day | the same habit at three sizes, invested for 10 years: one question, three answers (a remix of the viral "10 s vs 10 min vs 10 h" format) | Theo's investing app, three balances | have: 7% long run; arithmetic | reveal |
 
 Rotation: no series twice in a row except Same Street on Thursday and Friday, which differ in outcome (Theo, then Max).
+Ideas are judged by how far into the audience they reach (Galloway's "the idea is the ceiling"): broad money questions, not
+narrow product how-tos; every title and first frame must work for a viewer who has never met Max and Theo.
 Outcomes this week: three traps or costs, two saver wins, one Max win, one mixed, one Max-keeps-his-coffee take.
 
 ## Measure, one line per Short (in the upload log in CONCEPT.md)
@@ -31,6 +33,6 @@ held best; do more of those in week 2.
   everything else reuses the town, the two men, the cards and the point-of-view shots.
 
 ## If the week goes wrong
-1. Drop episode 11 first (it needs the most new sourcing for the least new learning).
+1. Drop episode 9 first if its source can't be confirmed; episode 11 is pure arithmetic and stays.
 2. If a source can't be confirmed (episodes 8 and 9), swap in "Lease or buy the car" or "Pay off debt or invest?".
 3. Never ship an unsourced number to keep the schedule.

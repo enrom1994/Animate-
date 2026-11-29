@@ -1,0 +1,13 @@
+hook gate · ep05-minimum · line 1: Before you pay the minimum, see how to clear 2,000 dollars almost 10 years sooner.
+
+ 72 STRONG    The Warning              SPEC 78  ADDR 76  STAK 62  CURI 75  BREV 100  |  Before you pay the minimum, see how to clear 2,000 dollars almost 10 years sooner.
+ 71 WORKABLE  The Warning              SPEC 84  ADDR 96  STAK 62  CURI 58  BREV 100  |  Before you pay your card's minimum, see how Theo clears 2,000 dollars 10 years sooner.
+ 68 WORKABLE  The Warning              SPEC 78  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before you pay the minimum, see how to clear 2,000 dollars 10 years sooner.
+ 65 WORKABLE  The Warning              SPEC 56  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before you pay the minimum, see what it does to 2,000 dollars.
+ 57 WORKABLE  Someone Else's Result    SPEC 100  ADDR 76  STAK 36  CURI 41  BREV 100  |  Here's how you clear a 2,000 dollar card in 2 years instead of 12.
+ 55 WORKABLE  Unclassified             SPEC 84  ADDR 76  STAK 36  CURI 41  BREV 100  |  You can clear 2,000 dollars of card debt 10 years sooner. Here's how.
+ 50 WEAK      The Direct Address       SPEC 78  ADDR 96  STAK 36  CURI 24  BREV 100  |  If you only pay the minimum on 2,000 dollars, you'll pay for 12 years.
+ 47 WEAK      Unclassified             SPEC 78  ADDR 76  STAK 36  CURI 24  BREV 100  |  Your card's minimum payment turns 2,000 dollars into 12 years of bills.
+ 45 WEAK      The Mistake              SPEC 84  ADDR 26  STAK 62  CURI 24  BREV 100  |  Stop paying the minimum. On 2,000 dollars, it takes 12 years.
+ 43 WEAK      Unclassified             SPEC 56  ADDR 66  STAK 36  CURI 24  BREV 100  |  Paying the minimum on 2,000 dollars costs you more than you spent.
+ 36 WEAK      Unclassified             SPEC 18  ADDR 76  STAK 22  CURI 24  BREV 100  |  The minimum payment on your card is the bank's best friend.

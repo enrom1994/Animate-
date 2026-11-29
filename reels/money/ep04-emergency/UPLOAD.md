@@ -1,7 +1,7 @@
 # Upload sheet: Ten Years On, ep. 4 (the $600 repair)
 
 - **File:** `ep04-emergency.mp4` (36.6 s, 1080 x 1920)
-- **Title:** How Theo Paid a $600 Repair With Zero Interest  (yt-package 94/100; pairs with the desire hook)
+- **Title:** How to Pay a $600 Repair With Zero Interest  (the desire hook's promise, without a name a new viewer doesn't know yet)
 - **Hook:** "Before your next car repair, see how Theo pays 600 dollars with zero interest." (hook gate 66, 4.9 s; the 72-point candidate ran 5.8 s)
 - **Cover:** upload `cover_ep04.png` (Max by his coupe, "MONTH 33 OF 33 · INTEREST PAID $203"); if refused, pick the frame at 25.6 s
 - **Runner-up title:** $600 Car Repair: Credit Card vs Emergency Fund (94/100; the search words, but search brings under 2% of our views)
