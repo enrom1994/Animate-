@@ -1,0 +1,20 @@
+hook gate · ep04-emergency · line 1: Before your next car repair, see how Theo pays 600 dollars with zero interest.
+
+ 72 STRONG    The Impossible Claim     SPEC 62  ADDR 100  STAK 88  CURI 58  BREV 100  |  Your next 600 dollar repair can cost you zero interest, if you do what Theo did before it hit.
+ 66 WORKABLE  The Impossible Claim     SPEC 62  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before your car breaks down, see how Theo pays a 600 dollar repair with zero interest.
+ 66 WORKABLE  Unclassified             SPEC 62  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before your car breaks down, see how Theo pays a 600 dollar repair, interest free.
+ 66 WORKABLE  The Impossible Claim     SPEC 62  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before your next car repair, see how Theo pays 600 dollars with zero interest.
+ 65 WORKABLE  Unclassified             SPEC 56  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before your car breaks down, see what a 600 dollar repair costs on a card.
+ 60 WORKABLE  The Impossible Claim     SPEC 68  ADDR 96  STAK 62  CURI 41  BREV 100  |  Your next 600 dollar repair can cost you zero interest. Do what Theo did.
+ 60 WORKABLE  Unclassified             SPEC 68  ADDR 96  STAK 62  CURI 41  BREV 100  |  Your next 600 dollar repair can cost you nothing extra. Here's what Theo did.
+ 59 WORKABLE  The Question             SPEC 51  ADDR 96  STAK 62  CURI 42  BREV 100  |  If your car broke down today, could you pay 600 dollars without a card?
+ 57 WORKABLE  The Impossible Claim     SPEC 57  ADDR 76  STAK 62  CURI 41  BREV 100  |  Here's how you pay a 600 dollar car repair and lose zero to interest, like Theo.
+ 55 WORKABLE  The Impossible Claim     SPEC 40  ADDR 100  STAK 48  CURI 41  BREV 100  |  Your next car repair can cost you zero interest, if you do what Theo did.
+ 51 WEAK      The Warning              SPEC 84  ADDR 46  STAK 88  CURI 24  BREV 100  |  Stop. Putting a 600 dollar repair on a card can cost you 203 dollars more.
+ 51 WEAK      The Warning              SPEC 29  ADDR 96  STAK 48  CURI 58  BREV 100  |  Before you put a repair on your card, see what the minimum payment really costs.
+ 45 WEAK      The Impossible Claim     SPEC 62  ADDR 76  STAK 36  CURI 24  BREV 100  |  You can pay a 600 dollar repair without losing a cent to interest. Theo did.
+ 44 WEAK      The Statistic            SPEC 100  ADDR 26  STAK 36  CURI 24  BREV 100  |  More than 1 in 3 Americans couldn't cover a 400 dollar emergency with cash.
+ 43 WEAK      The Impossible Claim     SPEC 68  ADDR 26  STAK 36  CURI 41  BREV 100  |  Same paycheck, same 600 dollar repair. Theo pays zero interest. Here's how.
+ 42 WEAK      The Impossible Claim     SPEC 62  ADDR 26  STAK 36  CURI 41  BREV 100  |  Here's how Theo paid a 600 dollar car repair without paying a cent of interest.
+ 41 WEAK      The Impossible Claim     SPEC 56  ADDR 26  STAK 36  CURI 41  BREV 100  |  Here's how one neighbor turned a 600 dollar repair into zero interest.
+# why: the 72-point hook takes 5.8 s to say, over the 5.5 s limit; this desire hook (66) keeps the outcome and Theo in 4.9 s

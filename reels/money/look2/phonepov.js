@@ -65,7 +65,30 @@ function fund(o) {
   if (pts.length > 1) stroke(pts, 4, { line: teal, boil: .1 });
   text('LONG RUN, AFTER', 34, 94, { font: F(4.2), fill: '#6b5a4a' }); text('INFLATION', 34, 99.5, { font: F(4.2), fill: '#6b5a4a' }); text('~7% A YEAR', 34, 109, { font: F(7.6), fill: teal });
   text('NOT A PROMISE', 34, 121, { font: F(3.8), fill: '#6b5a4a' }); text('NOT ADVICE', 34, 127, { font: F(3.8), fill: '#6b5a4a' }); }   // set right of centre: his left thumb lies along the left edge
-export const SCREENS = { checkout, payments, lock, fund };
+// a repair shop's invoice: o.paid (0..1) stamps it PAID
+function invoice(o) {
+  statusBar(); text('AUTO REPAIR', 32, 14, { font: F(5.6), fill: ink });
+  shape(rr(6, 21, 52, 58, 4), { fill: '#ffffff', lw: 2.5, line: '#9a958a', boil: .2 });
+  for (const [i, [a, b]] of [['BRAKES', '$420'], ['LABOR', '$180']].entries()) { text(a, 10, 32 + i * 10, { font: F(4.2), fill: '#4a4048', align: 'left' }); text(b, 54, 32 + i * 10, { font: F(4.2), fill: ink, align: 'right' }); }
+  stroke([[10, 55], [54, 55]], 1.5, { line: '#9a958a', boil: 0 }); text('TOTAL', 10, 66, { font: F(5), fill: ink, align: 'left' }); text('$600', 54, 66, { font: F(7), fill: red, align: 'right' });
+  shape(rr(6, 112, 52, 16, 5), { fill: teal, lw: 3, boil: .2 }); text('PAY NOW', 32, 120.5, { font: F(6), fill: '#ffffff' });
+  if ((o.paid || 0) > 0) { push(); translate(32, 94); rotate(-.12); scale(Math.min(1, o.paid * 1.3)); shape(rr(-20, -8, 40, 16, 3), { fill: '#e3f1ef', lw: 3, line: teal }); text('PAID', 0, .5, { font: F(7), fill: teal }); pop(); } }
+// a savings account: the emergency fund, a $600 withdrawal (o.k 0..1) moving the balance from $1,500 to $900
+function savings(o) {
+  const k = o.k || 0, bal = Math.round(1500 - 600 * Math.min(1, k));
+  statusBar(); text('SAVINGS', 32, 13, { font: F(5.2), fill: ink }); text('EMERGENCY FUND', 34, 25, { font: F(5), fill: teal });
+  text('$' + bal.toLocaleString('en-US'), 34, 42, { font: F(11), fill: ink });
+  shape(rr(5, 56, 54, 20, 4), { fill: k > 0 ? '#fbeeec' : cream, lw: 2.5, line: '#9a958a', boil: .2 });
+  text('REPAIR', 10, 63, { font: F(4.2), fill: ink, align: 'left' }); if (k > 0) text('−$600', 55, 63, { font: F(4.6), fill: red, align: 'right' }); text('INTEREST $0', 10, 71, { font: F(4), fill: teal, align: 'left' });
+  shape(rr(5, 82, 54, 20, 4), { fill: cream, lw: 2.5, line: '#9a958a', boil: .2 }); text('DEPOSIT', 10, 89, { font: F(4.2), fill: ink, align: 'left' }); text('+$50', 55, 89, { font: F(4.6), fill: teal, align: 'right' }); text('EVERY PAYDAY', 10, 97, { font: F(4), fill: '#6b5a4a', align: 'left' }); }
+// a credit card account: o.hl lights a row ('apr' or 'min'); o.month and o.paid run the payoff (month n of 33, interest paid so far)
+function card(o) {
+  statusBar(); text('CREDIT CARD', 32, 13, { font: F(5.2), fill: ink });
+  shape(rr(6, 19, 52, 30, 5), { fill: '#2d2a33', lw: 3, boil: .2 }); fillOnly(rr(11, 25, 9, 7, 1.5), '#d9a83a', { boil: 0 }); text('•••• 4417', 52, 42, { font: F(4.2), fill: '#e8e2d0', align: 'right' });
+  const row = (y, a, b, on, col = ink) => { shape(rr(5, y, 54, 14, 4), { fill: on ? '#fbeeec' : cream, lw: on ? 4 : 2.5, line: on ? red : '#9a958a', boil: .2 }); text(a, 10, y + 7.3, { font: F(4.2), fill: '#4a4048', align: 'left' }); text(b, 54, y + 7.3, { font: F(5), fill: col, align: 'right' }); };
+  row(55, 'BALANCE', '$600', false); row(72, 'APR', '22.4%', o.hl === 'apr', red); row(89, 'MINIMUM', '$25', o.hl === 'min');
+  if (o.month != null) { text(`MONTH ${o.month} OF 33`, 34, 113, { font: F(4.8), fill: ink }); text(`INTEREST $${Math.round(o.paid || 0)}`, 34, 122, { font: F(4.8), fill: red }); } }
+export const SCREENS = { checkout, payments, lock, fund, invoice, savings, card };
 // ---- a two-handed grip on a sheet of paper (the letter in ep. 1) ----
 // side: -1 left hand, +1 right hand; at: the screen point on the page's side edge where the thumb's base sits; mm: pixels per mm
 // there. Call with layer 'back' before drawing the page (the hand beside and behind the paper) and 'front' after it (the thumb).
@@ -154,4 +177,4 @@ export function drawPovPhone({ at = [540, 760], k = 5800, rot = 0, screen, glass
   rightHand([rest[0] + (tgt[0] - rest[0]) * q, rest[1] + (tgt[1] - rest[1]) * q], lw);
   pop();
 }
-export { checkout, payments, alert, lock, fund };
+export { checkout, payments, alert, lock, fund, invoice, savings, card };

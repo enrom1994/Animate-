@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ten Years On, ep. 4: the $600 repair</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  canvas { display: block; width: 720px; height: 1280px; }
+  #cap { position: absolute; left: 0; right: 0; top: 938px; text-align: center; font: 800 54px/1.1 'Cap', sans-serif; color: #fff; -webkit-text-stroke: 9px #1d1a26; paint-order: stroke fill; letter-spacing: -0.5px; }
+  #cap b { color: #ffd23f; }
+</style></head>
+<body><div id="stage"><canvas id="c" width="1080" height="1920"></canvas><div id="cap"></div></div>
+<script type="module">
+// Ten Years On, episode 4: the $600 repair. Every frame is window.renderAt(t); t is seconds of audio/vo.wav.
+// Shots: through Theo's eyes, the $600 repair invoice, paid, zero interest (the hook, on screen at frame 0) -> split: our rule, an
+// emergency fund is the cheapest loan -> the same bill for both -> Theo's fund pays it -> Max's card: 22.4% APR, $25 minimum ->
+// Max by his coupe: 33 months, $203 in interest -> the town: more than 1 in 3 couldn't cover $400 in cash -> the rule, alone.
+import { setupWide, drawWide } from '/money/look2/wide.js';
+import { AUDIT } from '/money/look2/toon.js';
+import { auditFrame } from '/money/look2/check.js';
+import { clamp, io, pr, mix, ss, lmix, money, camOf, push_, pop_, card, stamp, banner, split, blurPan, veil, setupEdit } from '/money/look2/edit.js';
+import { STREET, MCAR, TCAR, FRAME_THEO, FRAME_MAX, theoEx, maxEx, carsEx, pin, maxShot, theoShot } from '/money/look2/street.js';
+import { invoice, savings, card as cardScreen } from '/money/look2/phonepov.js';
+import { maxPov, theoPov } from '/money/look2/povshot.js';
+import { CAPTIONS, DURATION } from './src/captions.js';
+await document.fonts.load("800 54px Cap");
+const cv = document.getElementById('c'); setupWide(cv); setupEdit(cv); const capEl = document.getElementById('cap');
+const TEAL = '#2f6f73', RED = '#b8302a';
+const bothMen = (t, top = () => {}, bottom = () => {}, o = {}) => split(t,
+  () => { maxShot(t, push_(FRAME_MAX, ss(pr(t, 5.2, 13.2)), 8.6), { act: { lid: .45 } })(); top(); },
+  () => { theoShot(t, push_(FRAME_THEO, ss(pr(t, 5.2, 13.2)), 8.6), { act: { smile: .5 } })(); bottom(); }, o);
+window.renderAt = t => {
+  AUDIT.subjects = 0; STREET.focus = true;
+  if (t < 5.2) {   // the hook: Theo's phone, the $600 repair invoice, on screen from frame 0; PAID and ZERO INTEREST on the word
+    theoPov(t, () => invoice({ paid: pr(t, 2.7, 3.0) }), { t0: 0, t1: 5.2 });
+    if (t < 3.9) card(540, 160, 'THE REPAIR BILL', '$600', { col: RED, w: 480 });   // on screen from frame 0
+    else card(540, 160, 'THEO PAYS IT WITH', 'ZERO INTEREST', { col: TEAL, w: 560, bigPx: 84, s: pop_(t, 3.9) }); }
+  else if (t < 9.1) {   // our rule, stated early: an emergency fund is the cheapest loan you'll ever take
+    bothMen(t, () => {}, () => {}, { reveal: pr(t, 5.2, 5.5) });
+    card(540, 960, 'OUR RULE: AN EMERGENCY FUND IS', 'THE CHEAPEST LOAN', { w: 760, bigPx: 72, s: pop_(t, 5.85) }); }
+  else if (t < 13.2) {   // same week, the same $600 bill for both
+    bothMen(t, () => { const [a, b] = pin(MCAR[0], MCAR[1], 2.6); card(clamp(a, 300, 780), Math.max(b - 60, 640), 'MAX · REPAIR', '$600', { col: RED, w: 400, bigPx: 80, s: pop_(t, 11.3) }); },
+      () => { const [a, b] = pin(TCAR[0], TCAR[1], 2.6); card(clamp(a, 300, 780), Math.max(b - 60, 640), 'THEO · REPAIR', '$600', { col: RED, w: 400, bigPx: 80, s: pop_(t, 11.5) }); }); }
+  else if (t < 16.5) {   // Theo pays it from his emergency fund: no interest
+    theoPov(t, () => savings({ k: ss(pr(t, 14.3, 15.0)) }), { t0: 13.2, t1: 16.5 });
+    card(540, 160, "THEO'S EMERGENCY FUND", 'INTEREST $0', { col: TEAL, w: 600, s: pop_(t, 15.6) }); }
+  else if (t < 21.7) {   // Max puts it on his card: about 22%, the $25 minimum
+    const hl = t > 20.1 ? 'min' : t > 18.2 ? 'apr' : null;
+    maxPov(t, () => cardScreen({ hl }), { t0: 16.5, t1: 21.7 });
+    card(540, 160, t > 20.1 ? 'HE PAYS THE MINIMUM' : "MAX'S CARD", t > 20.1 ? '$25 A MONTH' : '22.4% APR', { col: RED, w: 560, s: pop_(t, t > 20.1 ? 20.15 : 18.25) }); }
+  else if (t < 26.2) {   // 33 months, $203 in interest
+    const st = push_(FRAME_MAX, ss(pr(t, 21.7, 26.2)), 7.8); maxShot(t, st, { act: { lid: .5 } })();
+    const m = Math.max(1, Math.round(33 * ss(pr(t, 22.2, 23.4))));
+    card(540, 260, 'PAYING THE MINIMUM', `MONTH ${m} OF 33`, { col: '#2e1d1c', w: 600, bigPx: 84, s: pop_(t, 21.8) });
+    card(540, 520, 'INTEREST PAID', money(203 * ss(pr(t, 23.9, 25.0))), { col: RED, w: 480, s: pop_(t, 23.9) }); }
+  else if (t < 31.4) {   // more than 1 in 3 Americans couldn't cover $400 in cash
+    STREET.focus = false; const u = io(pr(t, 26.2, 31.4));
+    drawWide(t, { ...camOf({ look: [mix(4, 14, u), 0, mix(4, 0, u)], L: lmix(90, 64, u), down: .9, F: 2600 }) }, { tilt: true });
+    card(540, 330, "COULDN'T COVER $400 IN CASH", 'MORE THAN 1 IN 3', { col: '#2e1d1c', w: 680, bigPx: 96, s: pop_(t, 26.3) });
+    banner(540, 560, 'FEDERAL RESERVE, 2026 · US ADULTS', pop_(t, 26.9) * .6, { px: 44, w: 520, fill: '#fbf6ea', col: '#6b5a4a' }); }
+  else {   // the rule, alone over the two men
+    split(t, () => maxShot(t, FRAME_MAX)(), () => theoShot(t, FRAME_THEO, { act: { smile: .6 } })());
+    const k = ss(pr(t, 31.4, 31.7)); blurPan(10 * k); veil(.6 * k); if (k >= 1) AUDIT.log = AUDIT.log.filter(e => e.k !== 'subject' && e.k !== 'text');
+    card(540, 820, 'OUR RULE OF THUMB', 'KEEP ONE REPAIR BILL IN CASH', { w: 800, bigPx: 56, s: pop_(t, 31.7) });
+    banner(540, 1060, "THE CHEAPEST LOAN YOU'LL EVER TAKE", pop_(t, 34.0), { px: 44, w: 760, fill: '#ffd23f' }); }
+  const c = CAPTIONS.find(([a, , b]) => t >= a && t < b); capEl.innerHTML = c ? c[1] : '';
+};
+const MOVES = [[26.2, 31.4]];   // the camera travels over the town (after the first ten seconds)
+window.audit = t => { AUDIT.on = true; AUDIT.log = []; window.renderAt(t); AUDIT.on = false;
+  return auditFrame(AUDIT.log, 1080, 1920, { moving: MOVES.some(([a, b]) => t >= a && t <= b), capBox: capEl.innerHTML ? [60, 1395, 1020, 1500] : null }); };
+window.DURATION = DURATION; window.done = true; window.renderAt(0);
+</script></body></html>

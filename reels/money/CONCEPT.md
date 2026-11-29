@@ -50,7 +50,9 @@ are mortgages, school costs, retirement. Viewers come back to see what happens t
 2. **The choice, to about 12 s:** each neighbor picks a side; the price lands on the thing.
 3. **The time jump or the test, to about 35 s:** numbers move on the objects (a car's value falls, a fund rises, payments stack).
 4. **The reason:** why, in one line (depreciation, compound growth, stacked due dates).
-5. **The rule:** one practical takeaway, alone on screen at the end, never "you will earn X".
+5. **The rule:** a stance of ours the viewer can act on, stated by the middle of the film and repeated alone on screen at the end;
+   sourced, labelled a rule of thumb, never "you will earn X". `hooks.txt` always includes at least one desire hook (the outcome
+   plus a character) beside the warning hooks.
 
 ## Four series (rotated, so no viewer sees the same shape twice in a row)
 
@@ -78,6 +80,7 @@ are mortgages, school costs, retirement. Viewers come back to see what happens t
 | 1 | `ep01-look2/` | New Car vs Used Car: The $24,000 Difference (94) | "Before you sign a 787 dollar car payment, see why your neighbor ends up 24,000 dollars ahead." (70) | Same Street | 39.0 s |
 | 2 | `ep02-bnpl/` | Buy Now, Pay Later: What 4 Payments Really Cost (94) | "Before you split 400 dollars into four payments, watch what happens to your next six weeks." (67) | Money Traps | 41.5 s |
 | 3 | `ep03-asset/` | Is Your Car an Asset? 4 Things, Tested (100) | "Stop. Before you call your car an asset, see which of these 4 things actually pays you." (73) | Asset or Liability? | 42.7 s |
+| 4 | `ep04-emergency/` | How Theo Paid a $600 Repair With Zero Interest (94) | "Before your next car repair, see how Theo pays 600 dollars with zero interest." (66, 4.9 s) | Same Street | 36.6 s |
 
 **Upload log** (times South Africa, GMT+2):
 - Ep. 1: 22 Nov 2026, about 22:15. After ~12 h: 106 engaged views, 38.1% stayed to watch / 61.9% swiped away, average view 0:21 of 0:39; views stopped after ~3 h. Opened without an on-screen question at frame 0.
@@ -95,7 +98,6 @@ not a search volume.
 
 | Episode | Series | Searches it answers | Demand | Note |
 |---|---|---|---|---|
-| **The $400 emergency**: an emergency fund vs a credit card | Same Street | emergency fund, emergency fund or pay off debt | 10 | opens on the Federal Reserve's household survey figure (to confirm) |
 | **The minimum payment**: $2,000 on a card, paying the minimum | Money Traps | minimum payment credit card, credit card interest explained | 10 | |
 | **The raise**: lifestyle creep vs keeping the old budget | What It Really Costs | lifestyle creep | 7 | the first of this series |
 | **$100 a month**: started at 22 vs started at 32 | Same Street | how compound interest works, invest 100 a month | 10 | another saver-wins: pair it with a Max win nearby |

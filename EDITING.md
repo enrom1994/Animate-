@@ -32,6 +32,11 @@ can measure, so a film can be audited before it is rendered in full.
   - **no travel or establishing shot in the first 10 s** (a drift over a town, a pull-out to show the place): the pretty move is
     where people leave;
   - **the stakes are on screen by about 3 s**: a moving number, or the people facing the choice, not scenery.
+- **At least one desire hook among the candidates:** the outcome the viewer wants, tied to a character ("Here's how Theo paid a
+  $600 repair without a cent of interest"), beside the warning and fact hooks; the scorer picks. Track which type holds viewers.
+- **A stated rule of our own by the middle of the film**, not only in the last line: a stance the viewer can use ("an emergency
+  fund is the cheapest loan you'll ever take"), sourced and labelled a rule of thumb, then repeated at the end. Facts alone are
+  what every channel says; the usable take is what makes ours worth following.
 - **Open on the impossible-sounding fact**, in the first sentence, then explain why it is true. No scene-setting first. The
   fact can live on screen (a card over the first shot) while the voice carries the hook.
 - State the stakes (who loses what) inside the first 15 s, and the question the video answers inside 30 s.
