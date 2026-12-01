@@ -1,7 +1,7 @@
 // The prop library: everyday objects as small 3D models in real metres, generic designs (no brands, no copied products).
 // Each export returns { faces, size: [length x, height y, depth z], name }. Front of a prop faces +z unless it says otherwise.
 import { box, extrude, cyl, panel, panelX, proj } from './mesh.js';
-import { getM, setM, shape, fillOnly, stroke, text } from '../toon.js';
+import { getM, setM, shape, fillOnly, stroke, text, ell } from '../toon.js';
 const poly = (pts, col, n, o = {}) => ({ pts, col, n, part: -3, bias: .015, ...o });
 const GLASS = '#9fbccc', TYRE = '#26242a', RIM = '#c9ccd4', TRIM = '#2d2b30', CHROME = '#d0d3d8';
 // ---- vehicles ----
@@ -172,4 +172,47 @@ function billInk(m) {   // print in millimetres on the sheet: u across from the 
   fillOnly([[20, 226], [100, 226], [100, 230], [20, 230]], '#b9b4a8', { boil: 0 }); fillOnly([[20, 238], [80, 238], [80, 242], [20, 242]], '#b9b4a8', { boil: 0 });
   setM(m0);
 }
-export const ALL = [house, houseBig, coupe, bill, parcelShoes, parcelConsole, kitchen24, car, counter, shelf, pylon, tv, sofa, table, fridge, door, phone];
+
+// ---- coffee (ep. 6) ----
+// round things (cups) are lathes: a profile of [radius, height] turned about the vertical, drawn as one toon outline from wherever the
+// camera is, so the size and the ellipse of the rim are true to the view. ink(at) draws it standing at `at` (its base centre).
+export function lathe(prof, bands, at = [0, 0, 0], { lw = 3, lid = null } = {}) {   // bands: [h0, h1, r0, r1, colour], bottom to top
+  const [x, y, z] = at, ring = (r, h, n = 28) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, p = proj(x + Math.cos(a) * r, y + h, z + Math.sin(a) * r); return [p[0], p[1]]; });
+  // a band is a frustum, so what the camera sees of it is the convex hull of its two rims (true from any view above it)
+  const hull = P => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = []; for (const p of P) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  for (const [h0, h1, r0, r1, col] of bands) shape(hull([...ring(r0, h0), ...ring(r1, h1)]), { fill: col, lw, boil: .2 });
+  const top = prof[prof.length - 1]; if (lid) shape(ring(top[0], top[1]), { fill: lid, lw, boil: .2 });
+}
+export function takeawayCup(sleeve = '#a8743f') {   // a 12 oz takeaway cup: 0.09 m across the top, 0.15 m with its lid
+  const bands = [[0, .04, .03, .034, '#f4efe2'], [.04, .1, .034, .041, sleeve], [.1, .125, .041, .044, '#f4efe2'], [.125, .145, .046, .046, '#efe9da']];
+  return { faces: [], size: [.092, .15, .092], name: 'takeaway cup (12 oz)', ink: (at = [0, 0, 0]) => { lathe([[.03, 0], [.046, .145]], bands, at, { lw: 2.5, lid: '#f7f3e8' });
+    const [a, b] = [proj(at[0], at[1] + .145, at[2]), proj(at[0], at[1] + .152, at[2])]; shape(ell((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.abs(proj(at[0] + .018, at[1] + .15, at[2])[0] - a[0]), Math.max(2, Math.abs(a[1] - b[1]) * 1.4), 12), { fill: '#e2dccb', lw: 2, boil: .2 }); } };
+}
+export function mug(col = '#2f6f73') {   // a mug, 0.085 across, 0.095 tall (handle not drawn)
+  return { faces: [], size: [.085, .095, .085], name: 'mug', ink: (at = [0, 0, 0]) => lathe([[.042, 0], [.042, .095]], [[0, .095, .042, .042, col]], at, { lw: 2.5, lid: '#5a3a28' }) };
+}
+export function espresso() {   // a two-group espresso machine 0.75 x 0.5 x 0.55, on a counter
+  const f = [...box(-.375, 0, -.27, .375, .38, .27, { all: '#c9ccd4', front: '#b9bcc4' }), ...box(-.38, .38, -.28, .38, .5, .28, '#3a3840'),
+    ...box(-.3, .04, -.02, .3, .07, .25, '#5a5d66')];   // body, the cup warmer on top, the drip tray
+  for (const x of [-.17, .17]) f.push(...box(x - .05, .2, .27, x + .05, .26, .37, '#3a3840'), ...box(x - .015, .2, .37, x + .015, .23, .45, '#2d2b30'));   // the two group heads and their handles
+  f.push(panel(-.12, .28, .12, .34, .271, '#26242a'), panel(-.09, .29, .09, .33, .272, '#9fd6b8', { glow: true }));
+  return { faces: f, size: [.76, .5, .56], name: 'espresso machine' };
+}
+export function menuBoard(rows = [['COFFEE', '$5.00'], ['LATTE', '$5.75'], ['TEA', '$3.50'], ['MUFFIN', '$4.25']]) {   // a 1.4 x 0.9 m chalk menu, hung on a wall (faces +z)
+  const f = [...box(-.72, 0, 0, .72, .92, .03, '#6b4a2e'), panel(-.67, .05, .67, .87, .031, '#26302c')];
+  return { faces: f, size: [1.44, .92, .03], name: 'menu board', ink: (at = [0, 0, 0]) => {   // chalk lettering on the board
+    // each word placed at its own projected point, with the board's local scale and slant there, so it stays on the board at any angle
+    const m0 = getM(), Z = at[2] + .032, pt = (u, v) => proj(at[0] - .67 + u / 1000, at[1] + .87 - v / 1000, Z);
+    const word = (str, u, v, px, fill, align) => { const o = pt(u, v), a = pt(u + 10, v), b = pt(u, v + 10); if (o[2] < -50) return;
+      const sx = (a[0] - o[0]) / 10, sy = (a[1] - o[1]) / 10, tx = (b[0] - o[0]) / 10, ty = (b[1] - o[1]) / 10; if (Math.hypot(sx, sy) * 1340 < 160) return;
+      setM([sx, sy, tx, ty, o[0], o[1]]); text(str, 0, 0, { font: `800 ${px}px Cap`, fill, align, scenery: true }); };
+    word('MENU', 670, 110, 120, '#f2c14e', 'center');
+    rows.forEach(([n, p], i) => { word(n, 90, 300 + i * 140, 92, '#f4efe2', 'left'); word(p, 1250, 300 + i * 140, 92, '#f4efe2', 'right'); });
+    setM(m0); } };
+}
+const cupAndMug = () => ({ ...takeawayCup(), size: [.25, .15, .1], name: 'takeaway cup + mug', ink: () => { takeawayCup().ink([-.07, 0, 0]); mug().ink([.07, 0, 0]); } });
+
+export const ALL = [house, houseBig, coupe, bill, parcelShoes, parcelConsole, kitchen24, cupAndMug, espresso, menuBoard, car, counter, shelf, pylon, tv, sofa, table, fridge, door, phone];

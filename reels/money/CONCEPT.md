@@ -68,6 +68,10 @@ are mortgages, school costs, retirement. Viewers come back to see what happens t
   ep. 3 Max wins one.
 - **The story moves on** (see the cast), **the world travels** (dealership, phone shop, supermarket, holiday, job interview),
   **viewers pick the next choice** in the comments.
+- **Every episode has its own world (from ep. 6, December 2026).** Each film gets at least one place, one time of day and one
+  number device that no earlier episode used, and is built on them first (props in the library, rooms in `look2/room.js`, devices
+  in `look2/devices.js`). The cast, the cards, the captions and the closing rule never change: they are the brand, and what lets
+  a viewer know the channel. `ASSETS.md` is the ledger: check it before planning an episode, add to it after.
 - **Retention decides.** Once live, YouTube Studio's retention export shows where people leave (`/yt-retention`). A series
   whose retention falls episode after episode is changed or retired. **None is uploaded yet: upload the pilot first.**
 

@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ten Years On: coffee shop test</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { display: block; width: 720px; height: 1280px; }</style></head>
+<body><div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script type="module">
+// The coffee shop: t = 0 the cup on the counter (the hook), t = 1 a month of cups along the counter with Max at its end. A test page.
+import { init, frame, g } from '/money/look2/toon.js';
+import { camOf } from '/money/look2/edit.js';
+import { person } from '/money/look2/street.js';
+import { maxStanding } from '/money/look2/cast.js';
+import { cafe, drawRoom, cupsAt, CAFE } from '/money/look2/room.js';
+await document.fonts.load("800 54px Cap");
+const cv = document.getElementById('c'); init(cv);
+const K = cafe(), top = CAFE.counterTop, zs = CAFE.counterZ + .35;
+const max = t => ({ x: -2.0, z: .85, fn: person(() => maxStanding(t, { outfit: 'flash' }), 'Max') });
+const SHOTS = [
+  { cam: { look: [-.5, 1.45, -1.0], L: 2.9, down: .1, F: 2300 }, yaw: 0, cups: [{ x: -.35, y: top, z: .3, zs }] },
+  { cam: { look: [-.6, 1.15, .45], L: 3.2, down: .05, F: 2000 }, yaw: 1.2, cups: Array.from({ length: 30 }, (_, i) => ({ x: -1.5 + i * .1, y: top, z: .25, zs })) },
+  { cam: { look: [-.9, 1.2, .5], L: 3.6, down: .07, F: 2200 }, yaw: 1.3, cups: Array.from({ length: 30 }, (_, i) => ({ x: -1.5 + i * .1, y: top, z: .25, zs })) },
+  { cam: { look: [-.4, 1.1, .5], L: 2.8, down: .04, F: 1800 }, yaw: 1.05, cups: Array.from({ length: 30 }, (_, i) => ({ x: -1.5 + i * .1, y: top, z: .25, zs })) },
+  { cam: { look: [-1.0, 1.25, .55], L: 3.4, down: .1, F: 2000 }, yaw: 1.15, cups: Array.from({ length: 30 }, (_, i) => ({ x: -1.5 + i * .1, y: top, z: .25, zs })) } ];
+window.renderAt = t => { const S = SHOTS[Math.min(SHOTS.length - 1, Math.round(t))]; frame(t); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2a2530'; g.fillRect(0, 0, 1080, 1920);
+  drawRoom(t, K, { ...camOf(S.cam), yaw: S.yaw }, { tod: 'morning', people: Math.round(t) ? [max(t)] : [], things: cupsAt(S.cups) }); };
+window.DURATION = 5; window.done = true; window.renderAt(0);
+</script></body></html>
