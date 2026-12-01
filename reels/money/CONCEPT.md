@@ -82,6 +82,7 @@ are mortgages, school costs, retirement. Viewers come back to see what happens t
 | 3 | `ep03-asset/` | Is Your Car an Asset? 4 Things, Tested (100) | "Stop. Before you call your car an asset, see which of these 4 things actually pays you." (73) | Asset or Liability? | 42.7 s |
 | 4 | `ep04-emergency/` | How to Pay a $600 Repair With Zero Interest | "Before your next car repair, see how Theo pays 600 dollars with zero interest." (66, 4.9 s) | Same Street | 36.6 s |
 | 5 | `ep05-minimum/` | 12 Years to Pay Off $2,000? Here's Why (100) | "Before you pay the minimum, see how to clear 2,000 dollars almost 10 years sooner." (72, 4.6 s) | Money Traps | 31.7 s |
+| 6 | `ep06-coffee/` | Keep Your Coffee, Save $205 a Month (100) | "Before you quit your coffee, see how to keep it and still save 205 dollars a month." (70, 4.8 s) | What It Really Costs | 31.2 s |
 
 **Upload log** (times South Africa, GMT+2):
 - Ep. 1: 22 Nov 2026, about 22:15. After ~12 h: 106 engaged views, 38.1% stayed to watch / 61.9% swiped away, average view 0:21 of 0:39; views stopped after ~3 h. Opened without an on-screen question at frame 0.

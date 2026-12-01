@@ -89,7 +89,24 @@ function card(o) {
   const row = (y, a, b, on, col = ink) => { shape(rr(5, y, 54, 14, 4), { fill: on ? '#fbeeec' : cream, lw: on ? 4 : 2.5, line: on ? red : '#9a958a', boil: .2 }); text(a, 10, y + 7.3, { font: F(4.2), fill: '#4a4048', align: 'left' }); text(b, 54, y + 7.3, { font: F(5), fill: col, align: 'right' }); };
   row(55, 'BALANCE', o.balance || '$600', false); row(72, 'APR', o.apr || '22.4%', o.hl === 'apr', red); row(89, o.payLabel || 'MINIMUM', o.min || '$25', o.hl === 'min');
   if (o.month != null) { text(`MONTH ${o.month} OF ${o.of || 33}`, 34, 113, { font: F(4.8), fill: ink }); text(`INTEREST $${Math.round(o.paid || 0).toLocaleString('en-US')}`, 34, 122, { font: F(4.8), fill: red }); } }
-export const SCREENS = { checkout, payments, lock, fund, invoice, savings, card };
+// a coffee shop receipt in a bank app: today's coffee, and o.k (0..1) adding it up over the year
+function receipt(o) {
+  const k = o.k || 0;
+  statusBar(); text('PURCHASES', 32, 13, { font: F(5.2), fill: ink });
+  shape(rr(6, 20, 52, 36, 4), { fill: '#efe3cf', lw: 2.5, boil: .2 });
+  shape([[24, 27], [40, 27], [38, 47], [26, 47]], { fill: '#ffffff', lw: 2.5 }); shape(rr(23, 25, 18, 4, 1.5), { fill: '#6b4a2e', lw: 2 }); stroke([[40, 33], [45, 34], [44, 40], [39, 41]], 2.5);   // the cup
+  text('COFFEE', 10, 62, { font: F(4.6), fill: ink, align: 'left' }); text('TODAY', 10, 68.5, { font: F(3.8), fill: '#6b5a4a', align: 'left' }); text('$5.00', 54, 64, { font: F(5.4), fill: ink, align: 'right' });
+  if (k > 0) { shape(rr(5, 74, 54, 30, 4), { fill: '#fbeeec', lw: 3, line: red, boil: .2 }); text('EVERY DAY, A YEAR', 32, 82, { font: F(4.2), fill: '#4a4048' });
+    text('$' + Math.round(1825 * Math.min(1, k)).toLocaleString('en-US'), 32, 95, { font: F(9), fill: red }); } }
+// a spending breakdown: bars for the average US household (BLS 2025), o.hl lights one bar ('coffee')
+function spending(o) {
+  statusBar(); text('SPENDING', 34, 13, { font: F(5.2), fill: ink });   // labels and bars start at 10 mm: his left thumb lies along the edge
+  const B = [['HOUSING', 33.9, '#3f6fb0'], ['TRANSPORT', 16.5, '#d0782a'], ['FOOD', 13.0, teal], ['COFFEE', 2.2, red]];
+  B.forEach(([name, pct, col], i) => { const y = 24 + i * 25, on = o.hl === 'coffee' && i === 3, k = Math.min(1, (o.k ?? 1) * 1.2);
+    text(name, 10, y + 2, { font: F(4.4), fill: on ? red : ink, align: 'left' }); text(pct.toFixed(pct < 10 ? 1 : 0) + '%', 57, y + 2, { font: F(4.6), fill: on ? red : ink, align: 'right' });
+    shape(rr(10, y + 6, Math.max(3, 47 * pct / 35 * k), 8, 2.5), { fill: col, lw: on ? 3.5 : 2, line: on ? red : '#1b1422', boil: .1 }); });
+  text('BLS, 2025', 32, 128, { font: F(3.8), fill: '#6b5a4a' }); }
+export const SCREENS = { checkout, payments, lock, fund, invoice, savings, card, receipt, spending };
 // ---- a two-handed grip on a sheet of paper (the letter in ep. 1) ----
 // side: -1 left hand, +1 right hand; at: the screen point on the page's side edge where the thumb's base sits; mm: pixels per mm
 // there. Call with layer 'back' before drawing the page (the hand beside and behind the paper) and 'front' after it (the thumb).
@@ -178,4 +195,4 @@ export function drawPovPhone({ at = [540, 760], k = 5800, rot = 0, screen, glass
   rightHand([rest[0] + (tgt[0] - rest[0]) * q, rest[1] + (tgt[1] - rest[1]) * q], lw);
   pop();
 }
-export { checkout, payments, alert, lock, fund, invoice, savings, card };
+export { checkout, payments, alert, lock, fund, invoice, savings, card, receipt, spending };

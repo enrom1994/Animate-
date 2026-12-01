@@ -1,0 +1,14 @@
+hook gate · ep06-coffee · line 1: Before you quit your coffee, see how to keep it and still save 205 dollars a month.
+
+ 70 WORKABLE  The Warning              SPEC 56  ADDR 96  STAK 88  CURI 58  BREV 100  |  Before you quit your coffee, see how to keep it and still save 205 dollars a month.
+ 69 WORKABLE  The Warning              SPEC 62  ADDR 96  STAK 62  CURI 58  BREV 100  |  Before you give up your coffee, see how Max saves 205 dollars a month without it.
+ 63 WORKABLE  The Warning              SPEC 84  ADDR 100  STAK 62  CURI 41  BREV 100  |  Keep your 5 dollar coffee. Before you cut it, see the bill that costs you 205 a month.
+ 62 WORKABLE  The Warning              SPEC 56  ADDR 96  STAK 88  CURI 41  BREV 100  |  Before you quit coffee, see the bill that costs you 205 dollars a month.
+ 62 WORKABLE  The Warning              SPEC 56  ADDR 96  STAK 88  CURI 41  BREV 100  |  Before you quit coffee, see the 205 dollar bill you should cut first.
+ 54 WEAK      The Warning              SPEC 34  ADDR 100  STAK 48  CURI 58  BREV 100  |  Before you give up your coffee, check what your car costs you.
+ 54 WEAK      Unclassified             SPEC 56  ADDR 96  STAK 36  CURI 41  BREV 100  |  Here's how you keep your 5 dollar coffee and still save more.
+ 52 WEAK      Unclassified             SPEC 62  ADDR 76  STAK 36  CURI 41  BREV 100  |  Your 5 dollar coffee isn't the problem. Here's what is.
+ 48 WEAK      Unclassified             SPEC 62  ADDR 100  STAK 36  CURI 24  BREV 100  |  Skipping your 5 dollar coffee won't fix your money. Your biggest bill will.
+ 48 WEAK      Unclassified             SPEC 62  ADDR 96  STAK 36  CURI 24  BREV 100  |  Keep your 5 dollar coffee. Fix the bill that costs you more.
+ 47 WEAK      Unclassified             SPEC 40  ADDR 96  STAK 48  CURI 24  BREV 100  |  You don't need to quit coffee. You need to fix one bill.
+ 47 WEAK      The Mistake              SPEC 40  ADDR 100  STAK 48  CURI 24  BREV 100  |  Stop blaming your coffee. Your car costs you more every month.

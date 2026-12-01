@@ -1,0 +1,22 @@
+{
+ "sfx": 0.32,
+ "bed": ["ambience/urban_park_and_traffic_mixkit2932.mp3", 0.35],
+ "cuts": [5.1, 9.6, 18.6, 24.5, 27.1],
+ "quiet_cuts": [],
+ "cues": [
+  [2.95, "uisfx/studio/select.mp3", 0.5, 0.6],
+  [5.3, "paper/paper_quick_movement_mixkit2380.mp3", 0.5, 0.6],
+  [6.0, "typing/data_short_input_on_typewriter_mixkit1379.mp3", 0.3, 1.6, "loop"],
+  [7.75, "uisfx/studio/success.mp3", 0.45, 1.0],
+  [10.0, "paper/paper_quick_movement_mixkit2380.mp3", 0.5, 0.6],
+  [12.25, "foley/coins_sound_mixkit2003.mp3", 0.45, 1.0],
+  [14.4, "uisfx/studio/warning.mp3", 0.5, 0.9],
+  [15.75, "impact/movie_logo_intro_impact_mixkit2900.mp3", 0.3, 1.4],
+  [19.0, "paper/paper_quick_movement_mixkit2380.mp3", 0.5, 0.6],
+  [22.45, "uisfx/studio/select.mp3", 0.5, 0.6],
+  [24.65, "uisfx/studio/success.mp3", 0.5, 1.0],
+  [25.6, "foley/clinking_coins_mixkit1993.mp3", 0.45, 0.7],
+  [27.55, "impact/movie_impact_intro_presentation_mixkit2902.mp3", 0.32, 1.4],
+  [28.95, "paper/paper_quick_movement_mixkit2380.mp3", 0.5, 0.6]
+ ]
+}
