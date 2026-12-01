@@ -4,7 +4,7 @@
 // Everything is laid out in metres (scale.js) and projected: screen x = x*P, screen y = z*P*cos - height*P*sin.
 import { AUDIT, INK, init, frame, push, pop, translate, scale, shape, fillOnly, stroke, ell, spline, rr, rect, dot, text } from './toon.js';
 import { M } from './scale.js';
-import { view as meshView, draw as meshDraw } from './props/mesh.js';
+import { view as meshView, draw as meshDraw, LIGHT as meshLight } from './props/mesh.js';
 import { car as carModel, house as houseModel } from './props/props.js';
 import { drawStore, eyeOf } from './store.js';
 const CAR_MODELS = new Map(), carOf = col => { if (!CAR_MODELS.has(col)) CAR_MODELS.set(col, carModel(col).faces); return CAR_MODELS.get(col); };
@@ -12,7 +12,22 @@ import { hash } from './lib.js';
 let cv, g; export function setupWide(canvas) { cv = canvas; g = init(canvas); }
 const buf = document.createElement('canvas'); buf.width = 1080; buf.height = 1920;
 const C = { ground: '#2c3a33', road: '#3a3d48', roadL: '#4a4e5a', mark: '#d9d4b8', walk: '#6b7078', lot: '#454955', grass: '#2f4a38', roof: '#5b6170', roofS: '#4a4f5c',
-  win: '#ffd98a', winOff: '#3a4258', store: '#c9543f', storeS: '#a9402e', glass: '#ffe7a8', sky: '#141b30' };
+  win: '#ffd98a', winOff: '#3a4258', store: '#c9543f', storeS: '#a9402e', glass: '#ffe7a8', sky: '#141b30', tree: '#24402e', drive: '#5a5d66', path: '#8a857a',
+  skyBands: ['#141b30'], lights: true, lit: .45 };   // night by default: films that never call setTimeOfDay keep their look
+// ---- time of day: the same town at night, in the morning, by day or at dusk. One call per film (or per shot) before drawing:
+// the palette, the sky (toon bands, top to bottom), whether lights are on (headlights, streetlight pools, lit windows), and how
+// many office windows are lit. Houses' lit windows (glow panels in the prop models) turn to daylight glass via the prop engine.
+const NIGHT = { ...C };
+const TOD = {
+  night: NIGHT,
+  dusk: { ...NIGHT, ground: '#34453a', grass: '#3a5541', road: '#4a4c58', walk: '#7d7f86', lot: '#55585f', roof: '#6c6670', roofS: '#58525d', tree: '#2c4a35', drive: '#64666d', path: '#958c80',
+    skyBands: ['#3b3a6b', '#7a4f7e', '#c96a6a', '#ec9a62'], lights: true, lit: .55 },
+  morning: { ...NIGHT, ground: '#6a8d58', grass: '#78a160', road: '#6f727c', roadL: '#80838d', mark: '#f4f1e4', walk: '#c5c0b4', lot: '#80838b', roof: '#7f8492', roofS: '#6b707d',
+    win: '#b9d6e2', winOff: '#b9d6e2', tree: '#3f7a46', drive: '#8a8c92', path: '#c2b8a6', skyBands: ['#9cc8e6', '#c8dbe6', '#f3dcc0', '#f7c9a0'], lights: false, lit: 0 },
+  day: { ...NIGHT, ground: '#6f935a', grass: '#7aa660', road: '#6c6f79', roadL: '#7e818b', mark: '#f4f1e4', walk: '#c8c3b7', lot: '#7e8189', roof: '#7d8290', roofS: '#696e7b',
+    win: '#a9cfe2', winOff: '#a9cfe2', tree: '#3c7745', drive: '#8a8c92', path: '#c2b8a6', skyBands: ['#6fb4e3', '#8cc5ea', '#aad5ef', '#c6e3f3'], lights: false, lit: 0 } };
+export let TIME = 'night';
+export function setTimeOfDay(name = 'night') { TIME = name; Object.assign(C, TOD[name]); meshLight.day = !TOD[name].lights; }
 // the view: P px per metre, pitch, and a camera centre in metres
 const view = { P: 9, pitch: .95, cx: 0, cy: 0, cz: 0, dist: 0 };   // dist > 0: a real camera that far from the look point (cx, cy, cz)
 const SIN = () => Math.sin(view.pitch), COS = () => Math.cos(view.pitch);
@@ -84,7 +99,7 @@ const acUnit = (x, z, h) => { if (view.dist && eyeOf(view)[1] < h + .3) return; 
   shape([pj(x, z, h + .9), pj(x + 1.4, z, h + .9), pj(x + 1.4, z + 1.2, h + .9), pj(x, z + 1.2, h + .9)], { fill: '#9aa3ad', lw: 3 }); shape([pj(x, z + 1.2, h), pj(x + 1.4, z + 1.2, h), pj(x + 1.4, z + 1.2, h + .9), pj(x, z + 1.2, h + .9)], { fill: '#7a838d', lw: 3 }); const [a, b] = pj(x + .7, z + .6, h + .9); dot(a, b, sc(x, z, h) * .35, '#4a525c'); };
 // a car, real size (4.3 x 1.8 x 1.5 m), drawn from above at an angle along x or z, headlights on
 // a car: the 3D model from the prop library (4.3 x 1.5 x 1.8 m), drawn from this scene's camera; headlight beams on the road when lit
-function car(x, z, dir, col, t, lights = true, model = null) {
+function car(x, z, dir, col, t, lights = true, model = null) { lights = lights && C.lights;   // no headlight beams by day
   if (z > (view.near ?? 1e9) - 2.5) return;   // behind the camera
   meshView({ yaw: 0, pitch: Math.PI / 2 - view.pitch, P: view.P, ox: 540, oy: 960, cx: view.cx, cy: view.cy, cz: view.cz, dist: view.dist });
   const rot = dir === 'x' ? 0 : dir === '-x' ? Math.PI : dir === 'z' ? -Math.PI / 2 : Math.PI / 2;
@@ -93,7 +108,7 @@ function car(x, z, dir, col, t, lights = true, model = null) {
     else fillOnly([pj(x - .6, z + s * hl, 0), pj(x - 2.2, z + s * (hl + 9), 0), pj(x + 2.2, z + s * (hl + 9), 0), pj(x + .6, z + s * hl, 0)], 'rgba(255,240,190,.22)', { boil: 0 }); }
   meshDraw(model || carOf(col), [x, 0, z], rot, { lw: Math.max(1.5, Math.min(4, sc(x, z) * .12)), boil: .2 });
 }
-const streetLight = (x, z) => { if (z > (view.near ?? 1e9) - 1) return; const k = sc(x, z), [a, b] = pj(x, z, 0), [c, d] = pj(x, z, M.streetlight); fillOnly(ell(a, b, k * 5, k * 5 * COS(), 24), 'rgba(255,225,150,.16)', { boil: 0 }); stroke([[a, b], [c, d]], 3); dot(c, d, k * .45, '#ffe9a8'); };
+const streetLight = (x, z) => { if (z > (view.near ?? 1e9) - 1) return; const k = sc(x, z), [a, b] = pj(x, z, 0), [c, d] = pj(x, z, M.streetlight); if (C.lights) fillOnly(ell(a, b, k * 5, k * 5 * COS(), 24), 'rgba(255,225,150,.16)', { boil: 0 }); stroke([[a, b], [c, d]], 3); dot(c, d, k * .45, '#ffe9a8'); };
 // ---- the town: a street grid; blocks filled with buildings, yards and trees; the store on its corner lot ----
 const ZS = [-90, -45, 0, 45, 90, 135], XS = [-100, -40, 34, 92];   // street centre lines (8 m roads, 1.5 m pavements)
 const RW = 4, PW = 5.5;
@@ -122,7 +137,7 @@ export function drawWide(t, cam = null, { tilt = true } = {}) { T_ = t;
   frame(t); const ts = Math.floor(t * 8) / 8;   // the time-lapse step
   view.pitch = .78; view.P = 12.5 - t * .25; view.cx = 2 + t * .7; view.cy = 0; view.cz = 14 - t * .4; view.dist = 0; view.near = undefined; if (cam) Object.assign(view, cam);
   if (view.dist) view.near = Math.min(view.near ?? 1e9, eyeOf(view)[2]);   // nothing behind the camera
-  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = C.sky; g.fillRect(0, 0, 1080, 1920);
+  g.setTransform(1, 0, 0, 1, 0, 0); { const B = C.skyBands, h = 1920 / B.length; B.forEach((c, i) => { g.fillStyle = c; g.fillRect(0, Math.floor(i * h), 1080, Math.ceil(h) + 1); }); }   // the sky: toon bands, top to bottom
   gfill([[-300, -300], [300, -300], [300, 300], [-300, 300]], C.grass);
   for (const z of ZS) { gfill([[-300, z - PW], [300, z - PW], [300, z + PW], [-300, z + PW]], C.walk); }
   for (const x of XS) { gfill([[x - PW, -300], [x + PW, -300], [x + PW, 300], [x - PW, 300]], C.walk); }
@@ -132,11 +147,11 @@ export function drawWide(t, cam = null, { tilt = true } = {}) { T_ = t;
   // the store's lot and its bays, and the light spilling from its windows
   gfill([[-14, 26.5], [22, 26.5], [22, 39], [-14, 39]], C.lot);
   for (let i = 0; i <= 12; i++) gline([-13 + i * M.parking.w, 33.5], [-13 + i * M.parking.w, 33.5 + M.parking.l], 2, { line: '#d9d4b8' });
-  gfill([[-7, 27.2, 0], [13, 27.2, 0], [15, 32, 0], [-9, 32, 0]], 'rgba(255,230,160,.2)');
-  for (const H of Object.values(HOMES)) { const dx = H === HOMES.max ? H.x + 4.1 : H.x + 2.5; gfill([[dx - 1.7, H.z + H.d / 2], [dx + 1.7, H.z + H.d / 2], [dx + 1.7, -5.5], [dx - 1.7, -5.5]], '#5a5d66');   // the driveway
-    const px = H.x - H.w / 2 + (H === HOMES.max ? 2.0 : 3.6); gfill([[px - .6, H.z + H.d / 2 + 1.3], [px + .6, H.z + H.d / 2 + 1.3], [px + .6, -5.5], [px - .6, -5.5]], '#8a857a'); }   // the path to the door
+  if (C.lights) gfill([[-7, 27.2, 0], [13, 27.2, 0], [15, 32, 0], [-9, 32, 0]], 'rgba(255,230,160,.2)');
+  for (const H of Object.values(HOMES)) { const dx = H === HOMES.max ? H.x + 4.1 : H.x + 2.5; gfill([[dx - 1.7, H.z + H.d / 2], [dx + 1.7, H.z + H.d / 2], [dx + 1.7, -5.5], [dx - 1.7, -5.5]], C.drive);   // the driveway
+    const px = H.x - H.w / 2 + (H === HOMES.max ? 2.0 : 3.6); gfill([[px - .6, H.z + H.d / 2 + 1.3], [px + .6, H.z + H.d / 2 + 1.3], [px + .6, -5.5], [px - .6, -5.5]], C.path); }   // the path to the door
   // trees and streetlights behind everything that stands
-  for (const [x, z] of TREES) { if (z > (view.near ?? 1e9)) continue; const [a, b] = pj(x, z, 4), k = sc(x, z, 4); shape(ell(a, b, k * 2.4, k * 2.0, 20), { fill: '#24402e', lw: 3 }); }
+  for (const [x, z] of TREES) { if (z > (view.near ?? 1e9)) continue; const [a, b] = pj(x, z, 4), k = sc(x, z, 4); shape(ell(a, b, k * 2.4, k * 2.0, 20), { fill: C.tree, lw: 3 }); }
   for (const x of XS) for (const z of ZS) { streetLight(x + PW, z + PW); }
   // buildings, far to near; the cars on a street drawn just after the row in front of it, so nearer buildings cover them
   let ci = 0; const streets = [...ZS].sort((a, b) => a - b);
@@ -153,7 +168,7 @@ export function drawWide(t, cam = null, { tilt = true } = {}) { T_ = t;
   for (const b of BLD) { if (b[1] > near) continue; while (si < streets.length && streets[si] + PW < b[1]) drawCarsOn(streets[si++]); while (xi < XC.length && XC[xi][1] < b[1]) car(...XC[xi++]); while (ei < EX.length && EX[ei].z < b[3]) drawEx(EX[ei++]);
     if (b[6] === 'mesh') { meshView({ yaw: 0, pitch: Math.PI / 2 - view.pitch, P: view.P, ox: 540, oy: 960, cx: view.cx, cy: view.cy, cz: view.cz, dist: view.dist }); meshDraw(b[7].faces, [(b[0] + b[2]) / 2, 0, (b[1] + b[3]) / 2], 0, { lw: Math.max(1.5, Math.min(4, sc((b[0] + b[2]) / 2, b[3]) * .1)), boil: .25 }); continue; }
     if (b[6] === 'store') { drawStore(t, view, view.act || {}); storeFront(b[0], b[2], b[3], b[4]); storeSign(b[0], b[2], b[3], b[4]); for (const [x, z] of [[-5, 16], [0, 18], [6, 16], [10, 20]]) acUnit(x, z, 4.5); }
-    else { building(b[0], b[1], b[2], b[3], b[4], b[5], '#5a4f46', b[7], { lit: .45, seed: Math.round(b[0] * 7 + b[1]) }); if (b[8]) { const zm = (b[1] + b[3]) / 2; stroke([pj(b[0] + .5, zm, b[4]), pj(b[2] - .5, zm, b[4])], 4); for (let x = b[0] + 2; x < b[2] - 1; x += 2.2) stroke([pj(x, b[1] + .5, b[4]), pj(x, zm - .4, b[4])], 2, { line: 'rgba(0,0,0,.25)' }); } else acUnit(b[0] + 1.5, b[1] + 2, b[4]); } }
+    else { building(b[0], b[1], b[2], b[3], b[4], b[5], '#5a4f46', b[7], { lit: C.lit, seed: Math.round(b[0] * 7 + b[1]) }); if (b[8]) { const zm = (b[1] + b[3]) / 2; stroke([pj(b[0] + .5, zm, b[4]), pj(b[2] - .5, zm, b[4])], 4); for (let x = b[0] + 2; x < b[2] - 1; x += 2.2) stroke([pj(x, b[1] + .5, b[4]), pj(x, zm - .4, b[4])], 2, { line: 'rgba(0,0,0,.25)' }); } else acUnit(b[0] + 1.5, b[1] + 2, b[4]); } }
   while (si < streets.length) drawCarsOn(streets[si++]);
   // parked cars in the store's bays (real size), and the cross-street traffic on top
   for (const [i, col] of [[1, '#c8433a'], [3, '#3f5f8a'], [4, '#e8e2d0'], [8, '#2d2a33'], [10, '#6f8a7a']]) car(-13 + (i + .5) * M.parking.w, 33.5 + M.parking.l / 2, 'z', col, t, false);   // parked: lights off

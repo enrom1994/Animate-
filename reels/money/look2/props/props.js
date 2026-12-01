@@ -64,6 +64,22 @@ export function fridge() {   // a fridge-freezer 0.7 x 1.8 x 0.7
   f.push(...box(.24, .7, .35, .27, 1.1, .38, CHROME), ...box(.24, 1.3, .35, .27, 1.55, .38, CHROME));
   return { faces: f, size: [.7, 1.8, .7], name: 'fridge' };
 }
+// a run of kitchen cupboards along a wall, front toward +z: base units 0.6 m deep and 0.9 m high (doors, a toe kick, a worktop with a
+// sink and a tap), wall units from 1.45 to 2.15 m, 0.35 m deep, a kettle on the worktop. len: the run's length in metres
+// open: unit numbers (0 = left) with no wall cupboard, so a window can sit there; sink: its x along the run (default: under the first unit)
+export function kitchenRun(len = 2.4, { unit = '#e8e2d0', unitS = '#d6cfbb', top = '#8a7a66', handle = '#5a5560', open = [], sink = null } = {}) {
+  const f = [...box(-len / 2, .1, -.3, len / 2, .86, .3, unit), ...box(-len / 2 + .03, 0, -.27, len / 2 - .03, .1, .26, '#4a4650'),   // carcass, toe kick
+    ...box(-len / 2 - .02, .86, -.31, len / 2 + .02, .9, .32, top)];                                                                   // worktop
+  const n = Math.max(2, Math.round(len / .6)), w = len / n;
+  for (let i = 0; i < n; i++) { const x0 = -len / 2 + i * w + .015, x1 = x0 + w - .03;
+    f.push(panel(x0, .13, x1, .83, .301, unitS, { lw: 1.5 }), ...box(x1 - .07, .7, .3, x1 - .04, .78, .33, handle));                 // base doors and handles
+    if (!open.includes(i)) f.push(...box(-len / 2 + i * w, 1.45, -.3, -len / 2 + (i + 1) * w, 2.15, .05, unit), panel(x0, 1.48, x1, 2.12, .051, unitS, { lw: 1.5 }), ...box(x0 + .04, 1.5, .05, x0 + .07, 1.58, .08, handle)); }   // wall units
+  const sx = sink ?? -len / 2 + w * .5;                                                                                                     // the sink, under the window
+  f.push(poly([[sx - .25, .901, -.2], [sx + .25, .901, -.2], [sx + .25, .901, .2], [sx - .25, .901, .2]], '#b9bcc4', [0, 1, 0], { lw: 1.5 }), ...box(sx - .02, .9, -.27, sx + .02, 1.18, -.23, CHROME), ...box(sx - .02, 1.14, -.27, sx + .02, 1.18, -.08, CHROME));
+  f.push(...box(len / 2 - .45, .9, -.12, len / 2 - .25, 1.12, .06, '#c8433a'), ...box(len / 2 - .28, .98, -.05, len / 2 - .22, 1.06, -.01, '#c8433a'));   // a kettle
+  return { faces: f, size: [len, 2.15, .62], name: 'kitchen run' };
+}
+const kitchen24 = () => kitchenRun(2.4);
 export function door() {   // a front door in its frame: 0.9 x 2.05 m opening
   const f = [...box(-.55, 0, -.05, -.45, 2.15, .05, '#efe6d2'), ...box(.45, 0, -.05, .55, 2.15, .05, '#efe6d2'), ...box(-.55, 2.05, -.05, .55, 2.15, .05, '#efe6d2'), ...box(-.45, 0, -.03, .45, 2.05, .02, '#2f6f73')];
   f.push(panel(-.35, 1.15, .35, 1.9, .021, '#2a6266'), panel(-.35, .15, .35, 1.0, .021, '#2a6266'), ...box(.3, .98, .02, .36, 1.04, .07, '#d9a83a'));
@@ -156,4 +172,4 @@ function billInk(m) {   // print in millimetres on the sheet: u across from the 
   fillOnly([[20, 226], [100, 226], [100, 230], [20, 230]], '#b9b4a8', { boil: 0 }); fillOnly([[20, 238], [80, 238], [80, 242], [20, 242]], '#b9b4a8', { boil: 0 });
   setM(m0);
 }
-export const ALL = [house, houseBig, coupe, bill, parcelShoes, parcelConsole, car, counter, shelf, pylon, tv, sofa, table, fridge, door, phone];
+export const ALL = [house, houseBig, coupe, bill, parcelShoes, parcelConsole, kitchen24, car, counter, shelf, pylon, tv, sofa, table, fridge, door, phone];

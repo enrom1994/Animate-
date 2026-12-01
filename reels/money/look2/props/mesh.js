@@ -6,6 +6,8 @@ import { shape, fillOnly, stroke, dot, text } from '../toon.js';
 // dist = 0: a parallel view (the prop sheet). dist > 0: a real camera that far from the look point (cx, cy, cz), P px per metre AT the
 // look point, nearer things bigger, farther smaller; what is behind the camera is not drawn.
 export const CAM = { yaw: 0, pitch: .5, P: 100, ox: 540, oy: 960, cx: 0, cy: 0, cz: 0, dist: 0 };
+// LIGHT.day: daylight, so a lit window (a glow panel) shows as glass, shaded like any face (set by wide.js setTimeOfDay)
+export const LIGHT = { day: false, glass: '#a9cfe2' };
 export function view(o) { Object.assign(CAM, o); }
 // world -> [screen x, screen y, depth]; depth grows away from the viewer
 export function proj(x, y, z) {
@@ -36,7 +38,7 @@ export function draw(model, at = [0, 0, 0], rot = 0, { lw = 4, boil = .35 } = {}
     const P = w.map(p => proj(...p));
     if (eye && P.every(p => p[2] < .05 - CAM.dist)) continue;   // wholly behind the camera
     const lit = n[0] * L[0] + n[1] * L[1] + n[2] * L[2];
-    F.push({ P, d: P.reduce((m, p) => m + p[2], 0) / P.length - (f.bias || 0), col: f.glow ? f.col : shadeCol(f.col, lit > .15 ? 1 : lit > -.3 ? .84 : .7), f }); }
+    F.push({ P, d: P.reduce((m, p) => m + p[2], 0) / P.length - (f.bias || 0), col: f.glow && !LIGHT.day ? f.col : shadeCol(f.glow ? LIGHT.glass : f.col, lit > .15 ? 1 : lit > -.3 ? .84 : .7), f }); }
   // order: parts first. A part that rests on top of another (its bottom at or above the other's top, footprints overlapping)
   // always draws after it; otherwise the farther part draws first. Panels belong to the part they sit on and draw just after its faces.
   const B = new Map(); for (const f of model) { if ((f.part ?? 0) < 0) continue; const w = W(f), k = f.part ?? 0, b = B.get(k) || [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const p of w) for (let a = 0; a < 3; a++) { b[a] = Math.min(b[a], p[a]); b[a + 3] = Math.max(b[a + 3], p[a]); } B.set(k, b); }

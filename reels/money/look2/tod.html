@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ten Years On: time of day test</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { display: block; width: 720px; height: 1280px; }</style></head>
+<body><div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script type="module">
+// The town at four times of day, two framings each: renderAt(t) with t = 0..7 picks (time, framing). A test page, not a film.
+import { setupWide, drawWide, setTimeOfDay } from '/money/look2/wide.js';
+import { setupEdit, camOf } from '/money/look2/edit.js';
+import { STREET, FRAME_THEO, theoEx, maxEx, carsEx } from '/money/look2/street.js';
+await document.fonts.load("800 54px Cap");
+const cv = document.getElementById('c'); setupWide(cv); setupEdit(cv);
+const TIMES = ['morning', 'day', 'dusk', 'night'];
+window.renderAt = t => { const i = Math.round(t); setTimeOfDay(TIMES[i % 4]); STREET.focus = false;
+  if (i < 4) drawWide(5, { ...camOf({ ...FRAME_THEO, look: [16, 1.6, -7.2], L: 18 }), extras: [theoEx(5), maxEx(5), ...carsEx()] }, { tilt: false });
+  else drawWide(5, { ...camOf({ look: [10, 0, 0], L: 80, down: .85, F: 2600 }), extras: [theoEx(5), maxEx(5), ...carsEx()] }, { tilt: true }); };
+window.DURATION = 8; window.done = true; window.renderAt(0);
+</script></body></html>
