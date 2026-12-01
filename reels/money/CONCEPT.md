@@ -88,6 +88,10 @@ are mortgages, school costs, retirement. Viewers come back to see what happens t
 - Ep. 2: 23 Nov 2026, 19:40. The first episode with the hook on screen at frame 0. After 31 h: 31 views, 14 engaged, 70.0% stayed
   (ep. 1: 38.1%), average view 0:42 of 0:43 (98.7%), retention above about 80% throughout. The video holds; the reach (about 20
   feed impressions) is the limit.
+- Ep. 3: 29 Nov 2026, about 10:45 (US night). After 44 h: 52 views, 23 engaged, 45.1% stayed, average 0:33 of 0:43 (77.9%),
+  retention a gentle slope to about 50% at the end with no 3-8 s cliff (the first-ten-seconds rules hold); the first
+  subscriber. The loss is the first-second swipe (54.9%): its opening frame is a wide shot.
+- Ep. 4: 1 Dec 2026, 19:40. Opens on a close-up of a phone (like ep. 2): the test of close-up openings against ep. 3's wide one.
 
 Each folder has `SOURCES.md`, `hooks.txt` and `hooks_report.txt`, and `UPLOAD.md` (title, cover frame, description).
 Before uploading ep. 2: confirm the late-fee figures on the lenders' own pages.
