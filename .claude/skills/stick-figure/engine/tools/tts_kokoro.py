@@ -5,6 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 KIT = os.path.realpath(os.path.join(ROOT, "..", "..", "..", "kit"))  # the voice models live in kit/models
 from kokoro_onnx import Kokoro, EspeakConfig
 import espeakng_loader
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__))); from saynum import say   # numbers as words: 205 -> two hundred and five
 
 # espeak-ng fails on a long data path (deep install folders), so use a copy at a short path when needed
 data = espeakng_loader.get_data_path()
@@ -23,7 +24,7 @@ lines = json.load(open("script.json"))
 GAP = 0.12  # seconds of air between lines (playbook: near-gapless VO)
 out, t, meta = [], 0.0, []
 for i, line in enumerate(lines):
-    samples, sr = k.create(line, voice=voice, speed=speed, lang="en-us")
+    samples, sr = k.create(say(line), voice=voice, speed=speed, lang="en-us")   # the voice reads the numbers as words; the script keeps digits
     # trim leading/trailing silence
     a = np.abs(samples); thr = 0.01
     idx = np.where(a > thr)[0]

@@ -18,13 +18,13 @@
 import { setupWide, setTimeOfDay } from '/money/look2/wide.js';
 import { AUDIT, frame, g, stroke, spline } from '/money/look2/toon.js';
 import { auditFrame } from '/money/look2/check.js';
-import { clamp, pr, ss, push_, pop_, card, banner, split, blurPan, veil, setupEdit, camOf, lmix } from '/money/look2/edit.js';
+import { clamp, pr, ss, push_, pop_, card, banner, split, blurPan, veil, setupEdit, camOf, lmix, takeWarp } from '/money/look2/edit.js';
 import { STREET, MCAR, TCAR, FRAME_THEO, FRAME_MAX, pin, maxShot, theoShot, person } from '/money/look2/street.js';
 import { maxStanding, theoStanding, THEO } from '/money/look2/cast.js';
 import { cafe, kitchen, drawRoom, cupsAt, CAFE } from '/money/look2/room.js';
 import { proj } from '/money/look2/props/mesh.js';
 import { grid100 } from '/money/look2/devices.js';
-import { CAPTIONS, DURATION } from './src/captions.js';
+import { CAPTIONS, DURATION, WARP } from './src/captions.js';
 await document.fonts.load("800 54px Cap");
 const cv = document.getElementById('c'); setupWide(cv); setupEdit(cv); const capEl = document.getElementById('cap');
 setTimeOfDay('morning');
@@ -41,7 +41,7 @@ const both = (t, a, b, top = () => {}, bottom = () => {}, o = {}) => split(t,
   () => { maxShot(t, push_(FRAME_MAX, ss(pr(t, a, b)), 8.6), { act: { lid: .45 } })(); top(); },
   () => { theoShot(t, push_(FRAME_THEO, ss(pr(t, a, b)), 8.6), { act: { smile: .55 } })(); bottom(); }, o);
 const CUP1 = [-.4, TOP, .02], back_ = (t, t0) => t < t0 ? 0 : Math.min(1, (t - t0) / .12);
-window.renderAt = t => {
+const renderShot = t => {   // t in the first take's seconds: the shots were timed to it (see TW below)
   AUDIT.subjects = 0; STREET.focus = true;
   if (t < 5.1) {   // the hook: today's $5 coffee on the counter, the menu behind it, on screen from frame 0
     const u = ss(pr(t, 0, 5.1)); STREET.focus = false;
@@ -82,8 +82,10 @@ window.renderAt = t => {
     const k = ss(pr(t, 27.1, 27.4)); blurPan(10 * k); veil(.6 * k); if (k >= 1) AUDIT.log = AUDIT.log.filter(e => e.k !== 'subject' && e.k !== 'text');
     card(540, 820, 'OUR RULE OF THUMB', 'FIX THE BIG BILL FIRST', { w: 760, bigPx: 68, s: pop_(t, 27.55) });
     banner(540, 1060, 'THEN ENJOY THE COFFEE', pop_(t, 28.95), { px: 56, w: 640, fill: '#ffd23f' }); }
-  const c = CAPTIONS.find(([a, , b]) => t >= a && t < b); capEl.innerHTML = c ? c[1] : '';
 };
+// the voice was re-read with numbers as words ("two hundred and five"): the new take maps onto the first word by word
+const TW = takeWarp(WARP);
+window.renderAt = t => { renderShot(TW(t)); const c = CAPTIONS.find(([a, , b]) => t >= a && t < b); capEl.innerHTML = c ? c[1] : ''; };
 const MOVES = [];
 window.audit = t => { AUDIT.on = true; AUDIT.log = []; window.renderAt(t); AUDIT.on = false;
   return auditFrame(AUDIT.log, 1080, 1920, { moving: MOVES.some(([a, b]) => t >= a && t <= b), capBox: capEl.innerHTML ? [60, 1395, 1020, 1500] : null }); };

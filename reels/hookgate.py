@@ -35,7 +35,8 @@ def spoken_seconds(line):   # the hook voiced by the channel voice (Kokoro Fenri
         from kokoro_onnx import Kokoro, EspeakConfig
         kit = os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '.claude', 'kit', 'models')
         k = Kokoro(os.path.join(kit, 'kokoro-v1.0.onnx'), os.path.join(kit, 'voices-v1.0.bin'), espeak_config=EspeakConfig(lib_path=espeakng_loader.get_library_path(), data_path=espeakng_loader.get_data_path()))
-        a, sr = k.create(line, voice=os.environ.get('HOOK_VOICE', 'am_fenrir'), speed=float(os.environ.get('HOOK_SPEED', 1.08)), lang='en-us')
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '.claude', 'skills', 'stick-figure', 'engine', 'tools')); from saynum import say   # as the film's voice reads it
+        a, sr = k.create(say(line), voice=os.environ.get('HOOK_VOICE', 'am_fenrir'), speed=float(os.environ.get('HOOK_SPEED', 1.08)), lang='en-us')
         i = np.where(np.abs(a) > .01)[0]; return (i[-1] - i[0]) / sr
     except Exception as e:
         print('(no voice to time the hook with:', e, '- estimating from the words, numbers counted as three)')
