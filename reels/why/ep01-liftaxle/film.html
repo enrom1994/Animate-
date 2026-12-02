@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Why pilot 1: 4 tires in the air</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; display: block; width: 720px !important; height: 1280px !important; }
+  #cap { position: absolute; left: 0; right: 0; top: 938px; text-align: center; font: 800 54px/1.1 'Cap', sans-serif; color: #fff; -webkit-text-stroke: 9px #1d1a26; paint-order: stroke fill; letter-spacing: -0.5px; }
+  #cap b { color: #ffd23f; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"><canvas id="ui" width="1080" height="1920" style="z-index:2"></canvas><div id="cap" style="z-index:3"></div></div>
+<script type="module">
+// Why pilot 1: why some trucks drive with 4 tires in the air (lift axles). Every frame is window.renderAt(t); t is seconds of
+// audio/vo.wav. Shots: the hook (low, beside the trailer: the tandem's tires on the road, the lift axle's 4 tires in the air) ->
+// the axle rising on purpose -> the pair's 34,000 lb limit -> the whole truck's 80,000 -> coils loaded: 38,000 on the pair, over;
+// the axle comes down, three axles, limit 43,500 -> our rule as two trucks pass: wheels down heavy, wheels up empty -> empty with
+// the axle down: drag; lifted: up to 5% less fuel -> lifted tires idle while the road runs under -> a tight turn from above: the
+// pair scrubs, the lifted axle leaves no mark -> the hook angle again, the rule repeated.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { flatbedRig } from '/why/look/rig.js';
+import { setupUI, clear, card, tag, ring, source, pop, LABELS } from '/why/look/ui.js';
+import { CAPTIONS, DURATION } from './src/captions.js';
+await document.fonts.load("800 54px Cap");
+const ST = await makeStage(); setupUI(document.getElementById('ui')); document.getElementById('stage').prepend(ST.R.domElement);
+const capEl = document.getElementById('cap');
+const RIG = await flatbedRig(), RIG2 = await flatbedRig(); ST.S.add(RIG.group, RIG2.group);
+const A = RIG.axles, PAIR = (A.a1 + A.a2) / 2, LANE = 1.9, V = 8;   // a laden-truck pace through town, 8 m/s
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), pr = (t, a, b) => clamp((t - a) / (b - a)), ss = u => u * u * (3 - 2 * u), mix = (a, b, u) => a + (b - a) * u;
+const GREEN = '#1f8a4c', RED = '#d23a2a', INK = '#1d1f24';
+// scrub marks for the turn: small dark patches stamped where the pair's tires slide
+const MARKS = new THREE.InstancedMesh(new THREE.PlaneGeometry(.16, .16), new THREE.MeshStandardMaterial({ color: '#1b1a1a', roughness: 1, transparent: true, opacity: .75 }), 600);
+MARKS.count = 0; ST.S.add(MARKS);
+// place the main rig: x along the road, its yaw, load and lift; the wheels roll by the distance driven
+const place = (R, { x = 0, z = LANE, yaw = 0, lift = 1, load = 0, roll = x, liftRoll = null } = {}) => {
+  R.group.position.set(x, 0, z); R.group.rotation.y = yaw; R.setLift(lift); R.setLoad(load); R.setRoll(roll, liftRoll ?? (lift > .5 ? 0 : roll)); };
+const W = (R, lx, y, lz = 0) => { const v = new THREE.Vector3(lx, y, lz).applyMatrix4(R.group.matrixWorld); return [v.x, v.y, v.z]; };   // a rig point in the world
+const P = (R, lx, y, lz = 0) => { R.group.updateMatrixWorld(true); const s = ST.toScreen(W(R, lx, y, lz)); return s[2] < 1 ? s : null; };   // ... on screen
+const cam = (C, R = RIG) => { const o = R.group.position; ST.aim({ ...C, look: [C.look[0] + o.x, C.look[1], C.look[2] + o.z] }); ST.follow([o.x + (C.look[0] || 0), 0, o.z]); };
+const CUTS = [4.32, 7.36, 10.7, 13.2, 16.7, 21.5, 23.8, 27.76, 29.9, 32.3];
+window.renderAt = t => {
+  clear(); MARKS.count = 0; RIG2.group.visible = false; RIG.group.rotation.y = 0;
+  if (t < 4.32) {   // the hook: low beside the trailer, the pair on the road, the lift axle's 4 tires in the air
+    const x = V * t; place(RIG, { x, lift: 1 }); const u = ss(pr(t, 0, 4.32));
+    cam({ look: [A.lift + .3, 1.05, 0], L: 5.6 - .7 * u, down: -.1, F: 1900, yaw: -.78 - .08 * u });
+    ST.render(); const p = P(RIG, A.lift, RIG.wheelR + .3, 1.0);
+    ring(p, 250, { s: pop(t, 1.3, .45) });
+    card(540, 270, 'BEFORE YOU PASS ONE', '4 TIRES\nIN THE AIR?', { col: RED, bigPx: 110 }); }
+  else if (t < 7.36) {   // "It's a lift axle, and the driver raises it on purpose": side close, the axle rises on cue
+    const x = V * t; const lift = ss(pr(t, 5.95, 6.75)); place(RIG, { x, lift, liftRoll: V * Math.min(t, 6.2) });
+    const u = pr(t, 4.32, 7.36); cam({ look: [A.lift, .75, 0], L: 5.2 - .6 * u, down: .03, F: 2000, yaw: .18 + .1 * u });
+    ST.render(); tag(P(RIG, A.lift, RIG.wheelR + .3 * lift, 1.25), [540, 520], 'LIFT AXLE', { s: pop(t, 4.56) }); }
+  else if (t < 10.7) {   // "US law caps a pair of axles at 34,000 pounds": the tandem pair
+    const x = V * t; place(RIG, { x, lift: 1 }); const u = ss(pr(t, 7.36, 10.7));
+    cam({ look: [PAIR, .9, 0], L: 7.5 + 1.5 * u, down: .06, F: 2100, yaw: -.35 + .2 * u });
+    ST.render(); tag(P(RIG, PAIR, RIG.wheelR, 1.2), [540, 560], 'PAIR: 34,000 LB MAX', { s: pop(t, 9.6), col: INK }); }
+  else if (t < 13.2) {   // "and the whole truck at 80,000": crane out to the whole rig
+    const x = V * t; place(RIG, { x, lift: 1 }); const u = ss(pr(t, 10.7, 13.2));
+    cam({ look: [-2, 1.6 + 1.2 * u, 0], L: 15 + 9 * u, down: .1 + .18 * u, F: 2300, yaw: .55 - .2 * u });
+    ST.render(); card(540, 300, 'WHOLE TRUCK', '80,000 LB MAX', { col: INK, s: pop(t, 12.2) }); }
+  else if (t < 16.7) {   // "Load it heavier, and the extra axle comes down to take its share": parked, coils lowered on
+    const x = 140; const load = ss(pr(t, 13.3, 14.4)), lift = 1 - ss(pr(t, 15.2, 15.95)); place(RIG, { x, lift, load });
+    const u = ss(pr(t, 13.2, 16.7)); cam({ look: [A.a2 + 1, 1.4, 0], L: 13 - 1.5 * u, down: .1, F: 2200, yaw: .3 - .12 * u });
+    ST.render(); const p = P(RIG, PAIR, RIG.wheelR, 1.2), q = P(RIG, (A.a1 + A.lift) / 2, RIG.wheelR, 1.2);
+    if (t < 15.9) tag(p, [540, 520], '38,000 LB: OVER 34,000', { s: pop(t, 14.3), col: '#ffffff', fill: RED, line: RED });
+    else tag(q, [540, 520], '3 AXLES: LIMIT 43,500', { s: pop(t, 15.9), col: '#ffffff', fill: GREEN, line: GREEN }); }
+  else if (t < 21.5) {   // our rule, as two trucks pass: loaded with wheels down (near lane), empty with wheels up (far lane)
+    RIG2.group.visible = true;   // timed so each truck's lift axle crosses the middle of the frame as its tag lands
+    const x1 = -A.lift + 10 * (t - 18.4), x2 = A.lift - 10 * (t - 20.2); place(RIG, { x: x1, lift: 0, load: 1, roll: 10 * t }); place(RIG2, { x: x2, z: -LANE, yaw: Math.PI, lift: 1, roll: 10 * t });
+    const u = ss(pr(t, 16.7, 21.5)); ST.aim({ look: [-.5 + 1 * u, 1.1, 0], L: 13, down: .06, F: 2100, yaw: .04 }); ST.follow([0, 0, 0]);
+    ST.render(); card(540, 230, 'OUR RULE OF THUMB', 'WHEELS DOWN, HEAVY', { col: GREEN, bigPx: 64, s: pop(t, 17.0) });
+    if (t < 19.3) tag(P(RIG, A.lift, RIG.wheelR, 1.2), [540, 700], 'HEAVY', { s: pop(t, 18.2), fill: GREEN, col: '#fff', line: GREEN });
+    tag(P(RIG2, RIG2.axles.lift, RIG2.wheelR + .3, -1.2), [540, 700], 'EMPTY', { s: pop(t, 19.9), fill: RED, col: '#fff', line: RED });
+    if (t > 19.5) card(540, 410, null, 'WHEELS UP, EMPTY', { col: RED, bigPx: 64, s: pop(t, 19.5) }); }
+  else if (t < 23.8) {   // "Empty, those tires are just drag": empty, the axle down, all wheels rolling, low tracking
+    const x = V * t; place(RIG, { x, lift: 0 }); const u = ss(pr(t, 21.5, 23.8));
+    cam({ look: [A.lift, .6, 0], L: 6 - .8 * u, down: -.03, F: 1900, yaw: -.55 + .1 * u });
+    ST.render(); tag(P(RIG, A.lift, .15, 1.2), [540, 560], 'DRAG', { s: pop(t, 23.1), fill: RED, col: '#fff', line: RED }); }
+  else if (t < 27.76) {   // "One test measured up to 5 percent less fuel with axles lifted": the axle rises, the number lands
+    const x = V * t, lift = ss(pr(t, 23.9, 24.7)); place(RIG, { x, lift, liftRoll: V * Math.min(t, 24.2) }); const u = ss(pr(t, 23.8, 27.76));
+    cam({ look: [A.lift + .5, .9, 0], L: 7.5 + 2.5 * u, down: .02 + .04 * u, F: 2000, yaw: -.4 + .25 * u });
+    ST.render(); card(540, 260, 'ONE TEST, AXLES LIFTED', 'UP TO 5% LESS FUEL', { col: GREEN, bigPx: 72, s: pop(t, 25.2) });
+    if (t > 25.2) source('SAE 2015-01-2874 · track test, empty trailers · 1.3% to 4.8%'); }
+  else if (t < 29.9) {   // "Lifted tires don't wear out": the lifted tires still while the road runs under them
+    const x = V * t; place(RIG, { x, lift: 1 }); const u = ss(pr(t, 27.76, 29.9));
+    cam({ look: [A.lift, .55, 0], L: 3.6 - .4 * u, down: -.04, F: 1800, yaw: .35 + .1 * u });
+    ST.render(); tag(P(RIG, A.lift, RIG.wheelR + .3, 1.25), [540, 520], 'NO WEAR', { s: pop(t, 28.85), fill: GREEN, col: '#fff', line: GREEN }); }
+  else if (t < 32.3) {   // "and they don't scrape sideways in tight turns": from above, the trailer swings about its pair
+    const th = .55 * ss(pr(t, 29.9, 32.1)), c = new THREE.Vector3(PAIR, 0, LANE);
+    place(RIG, { x: 0, lift: 1 }); RIG.group.position.set(0, 0, LANE); RIG.group.rotation.y = 0;
+    // turn the whole rig about the pair's centre: the pair's tires slide sideways, the lifted axle is off the ground
+    RIG.group.position.sub(c).applyAxisAngle(new THREE.Vector3(0, 1, 0), th).add(c); RIG.group.rotation.y = th; RIG.group.updateMatrixWorld(true);
+    let n = 0; const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), big = new THREE.Vector3(2.2, 2.2, 1);
+    for (let k = 0; k <= 40; k++) { const a = .55 * ss(clamp(k / 40)); if (a > th) break;
+      for (const ax of [A.a1, A.a2]) for (const s of [1, -1]) { const v = new THREE.Vector3(ax - PAIR, .006, s * .9).applyAxisAngle(new THREE.Vector3(0, 1, 0), a).add(c); m.compose(v, q, big); MARKS.setMatrixAt(n++, m); } }
+    MARKS.count = n; MARKS.instanceMatrix.needsUpdate = true;
+    const u = ss(pr(t, 29.9, 32.3)); ST.aim({ look: [PAIR + 1.5, .4, LANE], L: 9.5 - 1 * u, down: .62, F: 2000, yaw: -.55 + .15 * u }); ST.follow([PAIR, 0, LANE]);
+    ST.render(); tag(P(RIG, PAIR, .3, 1.3), [540, 1180], 'PAIR SCRAPES', { s: pop(t, 30.4), fill: RED, col: '#fff', line: RED });
+    tag(P(RIG, A.lift, .6, 1.3), [540, 520], 'LIFTED: NO SCRAPE', { s: pop(t, 31.0), fill: GREEN, col: '#fff', line: GREEN }); }
+  else {   // the hook angle again, the rule repeated
+    const x = V * t; place(RIG, { x, lift: 1 }); const u = ss(pr(t, 32.3, DURATION));
+    cam({ look: [A.lift + .5, .9, 0], L: 6.8 + 1.5 * u, down: .0, F: 1950, yaw: -.7 + .15 * u });
+    ST.render(); ring(P(RIG, A.lift, RIG.wheelR + .3, 1.0), 220, { s: pop(t, 33.5, .45), col: GREEN });
+    card(540, 260, 'WHEELS IN THE AIR', 'RUNNING LIGHT', { col: GREEN, s: pop(t, 34.5) }); }
+  const c = CAPTIONS.find(([a, , b]) => t >= a && t < b); capEl.innerHTML = c ? c[1] : '';
+  window.LABELS = LABELS.slice();
+};
+window.CUTS = CUTS; window.DURATION = DURATION; window.done = true; window.renderAt(0);
+</script></body></html>

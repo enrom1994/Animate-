@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Lift axle rig: test stills</title>
+<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { display: block; width: 720px !important; height: 1280px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// The flatbed rig from four cameras: 0 the hook (empty, axle up, front three-quarter), 1 close on the raised axle,
+// 2 loaded with the axle down (side), 3 loaded from behind. A test page, not the film.
+import { makeStage } from '/why/look/stage.js';
+import { flatbedRig } from '/why/look/rig.js';
+const ST = await makeStage(), RIG = await flatbedRig(); RIG.group.position.z = 1.9; ST.S.add(RIG.group);
+const A = RIG.axles, CAMS = [
+  { look: [A.lift + 1, .9, 1.9], L: 8, down: .0, F: 2100, yaw: -.55, lift: 1, load: 0 },
+  { look: [A.lift + 1.5, 1.0, 1.9], L: 10, down: .03, F: 2300, yaw: -.4, lift: 1, load: 0 },
+  { look: [A.lift + .5, .8, 1.9], L: 6.5, down: -.02, F: 1900, yaw: -.75, lift: 1, load: 0 },
+  { look: [A.lift + 2, 1.2, 1.9], L: 12, down: .05, F: 2400, yaw: -.3, lift: 1, load: 0 } ];
+window.renderAt = t => { const C = CAMS[Math.min(CAMS.length - 1, Math.round(t))]; RIG.setLift(C.lift); RIG.setLoad(C.load); ST.follow([C.look[0], 0, 1.9]); ST.aim(C); ST.render(); };
+window.DURATION = CAMS.length; window.done = true; window.renderAt(0);
+</script></body></html>
