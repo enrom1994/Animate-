@@ -1,0 +1,19 @@
+hook gate · ep01-liftaxle · line 1: Before you pass a truck with 4 tires in the air, see what lifting them saves.
+
+ 65 WORKABLE  The Warning              SPEC 56  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before you pass a truck with 4 tires in the air, see what lifting them saves.
+ 52 WEAK      The Warning              SPEC 34  ADDR 76  STAK 48  CURI 58  BREV 100  |  Before you pass a truck with its wheels in the air, know why they're up.
+ 48 WEAK      The Impossible Claim     SPEC 56  ADDR 76  STAK 62  CURI 24  BREV 100  |  You've passed this truck a hundred times and missed the 4 tires that never touch the road.
+ 45 WEAK      The Direct Address       SPEC 62  ADDR 76  STAK 36  CURI 24  BREV 100  |  If you've seen a truck with 4 tires in the air, it isn't broken. It's saving money.
+ 44 WEAK      The Question             SPEC 56  ADDR 26  STAK 36  CURI 59  BREV 100  |  Why would a truck lift 4 of its tires off the road?
+ 44 WEAK      The Question             SPEC 56  ADDR 26  STAK 36  CURI 59  BREV 100  |  Why would a trucker pay for 4 tires that don't even touch the road?
+ 44 WEAK      Unclassified             SPEC 78  ADDR 26  STAK 36  CURI 41  BREV 100  |  Here's how a trucker saves up to 5 percent on fuel by lifting 4 tires off the road.
+ 42 WEAK      Unclassified             SPEC 56  ADDR 26  STAK 62  CURI 24  BREV 100  |  Those 4 tires in the air cost the trucker fuel every time they touch the road empty.
+ 41 WEAK      The Impossible Claim     SPEC 40  ADDR 26  STAK 48  CURI 41  BREV 100  |  Never seen a truck lift its own wheels? Here's why it does.
+ 40 WEAK      Unclassified             SPEC 34  ADDR 76  STAK 22  CURI 24  BREV 100  |  You can tell if a truck is empty from one set of wheels.
+ 39 WEAK      Unclassified             SPEC 56  ADDR 26  STAK 36  CURI 24  BREV 100  |  Lower those 4 tires under a heavy load, or the truck can be over the legal limit.
+ 38 WEAK      The Question             SPEC 34  ADDR 26  STAK 22  CURI 59  BREV 100  |  Why do some trucks drive with a set of wheels in the air?
+ 37 WEAK      The Impossible Claim     SPEC 34  ADDR 26  STAK 48  CURI 24  BREV 100  |  Most drivers never notice the truck wheels that don't touch the road.
+ 36 WEAK      Unclassified             SPEC 34  ADDR 26  STAK 22  CURI 41  BREV 100  |  Here's how one switch lets a trucker save fuel and tires on every empty run.
+ 36 WEAK      Unclassified             SPEC 40  ADDR 26  STAK 22  CURI 41  BREV 100  |  Wheels in the air means the truck is empty. Here's why.
+ 36 WEAK      The Question             SPEC 40  ADDR 26  STAK 22  CURI 41  BREV 100  |  Why do trucks drive with wheels off the ground? It's the law.
+ 34 WEAK      Unclassified             SPEC 40  ADDR 26  STAK 22  CURI 24  BREV 100  |  Those truck wheels in the air aren't broken. The driver lifts them on purpose.

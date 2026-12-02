@@ -10,7 +10,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-const FILES = ['car_pack', 'semi_cabover', 'semi_logistics', 'semi_white'];
+const FILES = ['car_pack', 'semi_cabover'];   // the models fetch_assets.py fetches
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.setPixelRatio(1);
 R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; R.autoClear = false; document.getElementById('stage').appendChild(R.domElement);
 const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.background = new THREE.Color('#d8d4cc');
