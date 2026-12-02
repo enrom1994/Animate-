@@ -97,6 +97,10 @@ are mortgages, school costs, retirement. Viewers come back to see what happens t
   retention a gentle slope to about 50% at the end with no 3-8 s cliff (the first-ten-seconds rules hold); the first
   subscriber. The loss is the first-second swipe (54.9%): its opening frame is a wide shot.
 - Ep. 4: 1 Dec 2026, 19:40. Opens on a close-up of a phone (like ep. 2): the test of close-up openings against ep. 3's wide one.
+  After 23 h: 3 engaged views, 2 unique viewers, 8.3% stayed / 91.7% swiped away (about 36 feed views): the worst first
+  second so far. Ep. 2 also opened on a close-up phone and kept 70%, so close-up against wide is not the cause. What differs:
+  ep. 2's frame 0 was a surprising claim about people like the viewer ("PAID LATE, PAST YEAR: NEARLY HALF"); ep. 4's is an
+  invoice with a PAY NOW button and a price, which reads as a payment ad, under a "zero interest" title. A guess on 36 views.
 
 Each folder has `SOURCES.md`, `hooks.txt` and `hooks_report.txt`, and `UPLOAD.md` (title, cover frame, description).
 Before uploading ep. 2: confirm the late-fee figures on the lenders' own pages.
