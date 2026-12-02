@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const loader = new GLTFLoader(), cache = new Map();
 export const load = async name => { if (!cache.has(name)) cache.set(name, loader.loadAsync(`/why/assets/models/${name}.glb`)); return (await cache.get(name)).scene; };
 // real lengths in metres (typical US examples of each kind)
-export const REAL = { tractor: 6.6, compact: 4.0, coupe: 4.5, hatchback: 4.2, minivan: 5.1, offroad: 4.6, pickup: 5.6, sedan: 4.8, sport: 4.5, suv: 4.8, wagon: 4.8 };
+export const REAL = { tractor: 6.2, compact: 4.0, coupe: 4.5, hatchback: 4.2, minivan: 5.1, offroad: 4.6, pickup: 5.6, sedan: 4.8, sport: 4.5, suv: 4.8, wagon: 4.8 };
 // bring an object to the common frame: turn it by `turn` about y (so its nose points +x), scale its length (x) to `length`
 export function normalise(obj, length, turn = 0) {
   const g = new THREE.Group(), inner = new THREE.Group(); inner.add(obj); inner.rotation.y = turn; g.add(inner); g.updateMatrixWorld(true);
@@ -16,7 +16,9 @@ export function normalise(obj, length, turn = 0) {
 }
 const shadows = o => o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 // the cab-over tractor unit: its front tyres sit toward +z in the file
-export async function tractor() { const o = (await load('semi_cabover')).clone(true); shadows(o); return normalise(o, REAL.tractor, Math.PI / 2); }
+export async function tractor() { const o = (await load('semi_cabover')).clone(true); shadows(o); const g = normalise(o, REAL.tractor, Math.PI / 2);
+  g.updateMatrixWorld(true); let roof = 0; g.traverse(m => { if (/main_body/i.test(m.name)) roof = Math.max(roof, new THREE.Box3().setFromObject(m).max.y); });
+  g.userData.roof = roof; return g; }   // userData.roof: the top of the cab itself (not its horns, lights or stacks)
 // the car pack: ten bodies laid out in a ring, each with four loose wheels. A car = its body + the four wheels nearest to it,
 // turned so its nose points +x. The ring is radial; which end is the nose is found from the body (the bonnet is lower than the
 // roofline at the far end), voted across all the cars, since the pack is laid out one way.
