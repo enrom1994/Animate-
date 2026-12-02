@@ -215,4 +215,40 @@ export function menuBoard(rows = [['COFFEE', '$5.00'], ['LATTE', '$5.75'], ['TEA
 }
 const cupAndMug = () => ({ ...takeawayCup(), size: [.25, .15, .1], name: 'takeaway cup + mug', ink: () => { takeawayCup().ink([-.07, 0, 0]); mug().ink([.07, 0, 0]); } });
 
-export const ALL = [house, houseBig, coupe, bill, parcelShoes, parcelConsole, kitchen24, cupAndMug, espresso, menuBoard, car, counter, shelf, pylon, tv, sofa, table, fridge, door, phone];
+
+// ---- trucks (the "Why" channel) ----
+// a model moved and turned (about the vertical) into a bigger model's frame: faces keep their parts, so depth order still works
+export const placeFaces = (faces, [x, y, z], rot = 0) => { const c = Math.cos(rot), s = Math.sin(rot), R = ([a, b, d]) => [a * c + d * s, b, -a * s + d * c];
+  return faces.map(f => ({ ...f, n: f.n && R(f.n), pts: f.pts.map(p => { const q = R(p); return [q[0] + x, q[1] + y, q[2] + z]; }) })); };
+// a US car carrier, nose toward +x: a long-nose tractor with a head rack over the cab, and a two-deck trailer. 21 m long, 2.6 m
+// wide, 4.1 m to the top of the highest car (the 13 ft 6 in limit). load: [{ at: 'head' | 'up' | 'low', x, back, kind, paint }]
+export function carCarrier({ cab = '#f2b705', cabS = '#d99a00', frame = '#3a3d48', load = [] } = {}) {
+  const f = [], W = 1.3, T = TYRE;
+  // the tractor: chassis, long hood, cab, stacks, tank, wheels
+  f.push(...box(2.6, .55, -.5, 9.3, .85, .5, '#2d2b30'));                                                                  // chassis rails
+  f.push(...box(8.0, .9, -1.05, 9.6, 2.05, 1.05, { all: cab, top: cabS }), panelX(-.8, .95, .8, 1.95, 9.601, CHROME));   // hood, and the grille on its face
+  for (let i = -6; i <= 6; i++) f.push(panelX(i * .12 - .03, 1.0, i * .12 + .03, 1.9, 9.603, '#5a5d66', { lw: 0, bias: .03 }));                // the grille's bars
+  f.push(...box(9.5, .5, -1.25, 9.95, .85, 1.25, CHROME));                                                                  // bumper
+  f.push(...box(5.9, .9, -1.25, 8.0, 2.75, 1.25, { all: cab, top: cabS }));                                                 // cab
+  f.push(poly([[8.0, 1.85, -1.1], [8.0, 1.85, 1.1], [7.8, 2.6, 1.1], [7.8, 2.6, -1.1]], GLASS, [1, .27, 0]));             // windscreen
+  for (const s of [1, -1]) { f.push(poly([[6.9, 1.8, s * 1.251], [7.75, 1.8, s * 1.251], [7.75, 2.55, s * 1.251], [6.9, 2.55, s * 1.251]], GLASS, [0, 0, s]));   // side windows
+    f.push(...box(5.75, .9, s * 1.0 - .1, 5.9, 3.6, s * 1.0 + .1, CHROME));                                                  // exhaust stacks
+    f.push(...cyl('x', [0, .75, s * 1.05], .32, 6.0, 7.2, '#c9ccd4', 12));                                                   // fuel tanks
+    f.push(...box(9.75, .55, s * .95 - .25, 9.8, .75, s * .95 + .25, CHROME));
+    f.push(panelX(s > 0 ? .82 : -1.0, 1.45, s > 0 ? 1.0 : -.82, 1.8, 9.602, '#fff4d0', { glow: true }));   // headlights, on the hood's face beside the grille
+    for (const x of [8.6, 4.6, 3.3]) f.push(...cyl('z', [x, .52, 0], .52, s * .78, s * 1.22, T, 14), ...cyl('z', [x, .52, 0], .26, s * 1.225, s * 1.235, RIM, 10)); }
+  // the head rack over the cab, and the trailer's frame: rails on both sides of both decks, posts between them
+  f.push(...box(4.2, 2.8, -W, 9.9, 2.88, -W + .1, frame), ...box(4.2, 2.8, W - .1, 9.9, 2.88, W, frame));
+  for (const x of [4.4, 9.6]) for (const s of [1, -1]) f.push(...box(x - .06, .9, s * W - .06, x + .06, 2.88, s * W + .06, frame));
+  for (const [y0, y1] of [[.72, .82], [2.2, 2.3]]) for (const s of [1, -1]) f.push(...box(-12, y0, s * W - .08, 4.2, y1, s * W + .08, frame));
+  for (let x = -12; x <= 4.2; x += 2.7) for (const s of [1, -1]) f.push(...box(x - .07, .72, s * W - .07, x + .07, 3.0, s * W + .07, frame));
+  f.push(...box(-12, .5, -.4, 3.4, .72, .4, '#2d2b30'));                                                                    // the trailer's spine
+  for (const s of [1, -1]) for (const x of [-9.4, -10.6]) f.push(...cyl('z', [x, .52, 0], .52, s * .78, s * 1.22, T, 14), ...cyl('z', [x, .52, 0], .26, s * 1.225, s * 1.235, RIM, 10));
+  const Y = { head: 2.9, up: 2.31, low: .83 }, K = { car, coupe };
+  for (const c of load) f.push(...placeFaces((K[c.kind || 'car'])(c.paint).faces, [c.x, Y[c.at], 0], c.back ? Math.PI : 0));
+  return { faces: f, size: [21.8, 4.15, 2.6], name: 'car carrier (US, 21 m)' };
+}
+const carrierLoaded = () => carCarrier({ load: [{ at: 'head', x: 7.3, back: true, paint: '#e8e6e1', kind: 'coupe' }, { at: 'up', x: 1.6, back: true, paint: '#3f6fa8' }, { at: 'up', x: -3.2, paint: '#c8302a', kind: 'coupe' }, { at: 'up', x: -8.6, back: true, paint: '#9aa0a8' },
+  { at: 'low', x: 1.2, paint: '#2d2b30' }, { at: 'low', x: -3.6, back: true, paint: '#e8e6e1' }, { at: 'low', x: -8.6, paint: '#7d8f86' }] });
+
+export const ALL = [carrierLoaded, house, houseBig, coupe, bill, parcelShoes, parcelConsole, kitchen24, cupAndMug, espresso, menuBoard, car, counter, shelf, pylon, tv, sofa, table, fridge, door, phone];
