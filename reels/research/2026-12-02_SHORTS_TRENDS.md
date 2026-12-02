@@ -65,3 +65,25 @@ Sources: TechCrunch, 20 July 2026; Tubefilter, 13 July 2026.
 Pilot a "Why [everyday thing]" channel on the engine we already have (the town, roads, cars, trucks, real-scale props,
 cutaways): Why trucks carry cars backwards, why potholes come back, why there's a bump before a bridge, why planes land
 sideways. Three pilots, our own scripts and sources, judged on the first-second swipe rate before anything else.
+
+## Topic gaps for the "Why" channel (checked 2 December 2026)
+Every Short (2,517) of ten "why/how" vehicle and engineering channels (Things Explained, Drawn to Infinity, Mevix lab,
+Engineering School, YourEngineeringShorts, Glore, CarGala, A.k invention, Tumblehead, Engineer Explain in hindi), searched
+for each topic, then YouTube searched for the topic's own demand. "Covered" was checked by hand where the keyword match was
+loose.
+
+| Topic | Covered by those channels? | Top Shorts on it elsewhere | Fits our assets |
+|---|---|---|---|
+| Why some trucks drive with wheels in the air (lift axles) | no | 1.1M, 540K, 404K | yes: the rig, a lifting axle |
+| Why highways have runaway truck ramps | no | 48M, 45M (real footage, not explainers) | yes, plus a mountain road |
+| Why highway signs are green | no | 5.9M, 18K | yes: road, one sign |
+| Why trucks make the "psst" sound (air brakes) | only inside a generic brakes list | 2.7M | yes: the tractor |
+| Why school buses are yellow | no | 2.8M, 1.1M | needs a bus model |
+| Why truckers leave engines running all night | no | 355K, 286K | yes |
+| Why trucks carry cars backwards | **yes: Things Explained's top Short, 4.9M** | | style test only |
+| Why train wheels are cone-shaped | covered widely elsewhere (69M, 52M) | | skip |
+
+## People models
+Sketchfab's rigged, animated, commercially licensed characters are a mixed set: a few usable (a cartoon man with an
+expressive face; a realistic worker in overalls with a talking animation), most fantasy. Vehicle-led channels (Mevix lab,
+Drawn to Infinity) use no people at all. Start without people; add one reacting character once a pilot shows the format works.
