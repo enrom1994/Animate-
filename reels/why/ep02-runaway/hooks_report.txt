@@ -1,0 +1,18 @@
+hook gate · ep02-runaway · line 1: Before you pass a gravel road to nowhere, see how it stops 80,000 pounds with no brakes.
+
+ 65 WORKABLE  The Statistic            SPEC 56  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before you drive down a 7% grade, see why this gravel road to nowhere is there.
+ 65 WORKABLE  The Statistic            SPEC 56  ADDR 76  STAK 62  CURI 58  BREV 100  |  Before you pass a gravel road to nowhere, see how it stops 80,000 pounds with no brakes.
+ 62 WORKABLE  Someone Else's Result    SPEC 100  ADDR 76  STAK 62  CURI 41  BREV 100  |  Before you drive I-70, see the gravel road that stopped 75 runaway trucks in 5 years.
+ 57 WORKABLE  The Statistic            SPEC 56  ADDR 76  STAK 62  CURI 41  BREV 100  |  Before your brakes fade on a mountain, see the gravel road that stops 80,000 pounds.
+ 52 WEAK      The Warning              SPEC 34  ADDR 76  STAK 48  CURI 58  BREV 100  |  Before you drive a mountain highway, see what the gravel road to nowhere is for.
+ 52 WEAK      The Warning              SPEC 34  ADDR 76  STAK 48  CURI 58  BREV 100  |  Before you pass a gravel road to nowhere, see what it saves on a mountain.
+ 50 WEAK      The Statistic            SPEC 56  ADDR 96  STAK 62  CURI 24  BREV 100  |  If your brakes quit on a 7% grade, this gravel road to nowhere is your only way out.
+ 46 WEAK      Unclassified             SPEC 34  ADDR 96  STAK 48  CURI 24  BREV 100  |  If your brakes ever quit on a mountain, this gravel road is your way out.
+ 45 WEAK      Someone Else's Result    SPEC 84  ADDR 26  STAK 36  CURI 41  BREV 100  |  This gravel road to nowhere stopped 75 runaway trucks in 5 years. Here's how.
+ 43 WEAK      The Impossible Claim     SPEC 34  ADDR 76  STAK 48  CURI 24  BREV 100  |  You've driven past these gravel roads to nowhere and never knew who they're for.
+ 42 WEAK      The Statistic            SPEC 62  ADDR 26  STAK 36  CURI 41  BREV 100  |  Hank is losing his brakes with 80,000 pounds behind him. Here's what saves him.
+ 42 WEAK      The Statistic            SPEC 62  ADDR 26  STAK 36  CURI 41  BREV 100  |  Here's how Hank stops an 80,000 pound truck with no brakes at all.
+ 40 WEAK      Unclassified             SPEC 34  ADDR 76  STAK 22  CURI 24  BREV 100  |  If your brakes ever give out on a mountain, look for the gravel road to nowhere.
+ 36 WEAK      The Question             SPEC 40  ADDR 26  STAK 22  CURI 41  BREV 100  |  Why would a highway build a road that goes nowhere? Hank's about to find out.
+ 34 WEAK      Unclassified             SPEC 34  ADDR 26  STAK 22  CURI 24  BREV 100  |  Hank's brakes are smoking, and his only way out is a gravel road to nowhere.
+ 34 WEAK      Unclassified             SPEC 40  ADDR 26  STAK 22  CURI 24  BREV 100  |  This gravel road to nowhere saved Hank's truck, and it's on a real highway.
