@@ -15,7 +15,7 @@ Real downloaded 3D models (Sketchfab, CC BY: credited in every description; `CRE
 built and timed in code (`look/stage.js`, `look/rig.js`, `look/models.js`). Clean flat type (`look/ui.js`), Montserrat 800,
 white cards, red for the problem, green for the answer. No AI image or video generators.
 
-## The formula (35–40 s)
+## The formula (35–55 s; story episodes run longer, like the reference Short's 55 s)
 1. **Frame 0:** the strange thing itself, big, with the question on a card ("4 TIRES IN THE AIR?"). Never an app screen,
    invoice or "pay" button.
 2. **Hook** through `reels/hookgate.py`: 5.5 s or less spoken, score 60+.
@@ -33,7 +33,7 @@ white cards, red for the problem, green for the answer. No AI image or video gen
 
 ## Next topics (from the gap research)
 1. ~~Why some trucks drive with wheels in the air (lift axles)~~: pilot, made.
-2. Why highways have runaway truck ramps (needs a mountain road).
+2. ~~Why highways have runaway truck ramps~~: ep. 2, made (the first story episode: Hank, Dot, the mountain set, motion blur).
 3. Why highway signs are green.
 4. Why trucks make the "psst" sound (air brakes).
 5. Why school buses are yellow (needs a bus model).
