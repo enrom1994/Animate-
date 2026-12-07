@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Road Reasons: Hank and Dot, poses</title>
+<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { position: absolute; left: 0; top: 0; width: 720px !important; height: 1280px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// Hank and Dot side by side in one pose per frame: renderAt(i), i = index into SHOW. Seated poses get a crate and a wheel.
+// renderAt(t) for t >= 100 runs the 5-second moving test (t - 100 = seconds): Hank walks in and stops, turns his head, shocked;
+// Dot waves, then points; both talk in turn.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { makePerson, POSES, blendPose, mirrorPose } from '/why/look/people.js';
+const ST = await makeStage(); ST.S.add(new THREE.HemisphereLight('#dbe9ff', '#6d5a40', .9));
+const H = makePerson('hank'), D = makePerson('dot'); ST.S.add(H, D);
+const crate = m => { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .5), new THREE.MeshStandardMaterial({ color: '#8a6a48', roughness: .8 })); b.position.y = .25; b.castShadow = b.receiveShadow = true; g.add(b);
+  const w = new THREE.Mesh(new THREE.TorusGeometry(.2, .025, 10, 32), new THREE.MeshStandardMaterial({ color: '#202124', roughness: .5 })); w.position.set(0, .92, .52); w.rotation.x = -1.0; w.userData.wheel = true; g.add(w); ST.S.add(g); return g; };
+const CH = crate(), CD = crate();
+const SHOW = [['stand', POSES.stand], ['walk', POSES.walk(.25)], ['sit', POSES.sit], ['steer', POSES.steer], ['point', POSES.point], ['wave', POSES.wave(.25)], ['shrug', POSES.shrug], ['ohno', POSES.ohno]];
+const place = (P, x, f) => { P.position.set(x, 0, 6); P.userData.facing = f; };
+const TEST = new URLSearchParams(location.search).has('test');   // ?test: the 5-second moving test is the whole page (t = seconds)
+window.renderAt = t => { if (TEST) t += 100;
+  if (t < 100) { const [name, p] = SHOW[Math.min(SHOW.length - 1, Math.round(t))], seated = name === 'sit' || name === 'steer';
+    place(H, -.75, .25); place(D, .75, -.25); H.userData.pose(p); D.userData.pose(p);
+    H.userData.face(name === 'ohno' ? 'shock' : name === 'shrug' ? 'worry' : name === 'wave' ? 'grin' : 'neutral'); D.userData.face(name === 'ohno' ? 'shock' : name === 'shrug' ? 'worry' : name === 'wave' ? 'grin' : 'neutral');
+    for (const [C, x, f] of [[CH, -.75, .25], [CD, .75, -.25]]) { C.visible = seated; C.position.set(x, 0, 6 - .32); C.rotation.y = f; C.children.find(o => o.userData.wheel).visible = name === 'steer'; }
+    ST.follow([0, 0, 6]); ST.aim({ look: [0, .95, 6], L: 5.2, down: .08, F: 2000, yaw: .25 }); ST.render(); return; }
+  // the 5-second moving test
+  const s = t - 100, ease = u => u * u * (3 - 2 * u), cl = u => Math.max(0, Math.min(1, u));
+  CH.visible = CD.visible = false;
+  const walkU = cl(s / 2.2), hx = -4 + 3.2 * ease(walkU);   // Hank walks in from the left, stops at x -0.8 (Dot stands at 0.55)
+  place(H, hx, Math.PI / 2 * (1 - cl((s - 2.0) / .5)) + .25 * cl((s - 2.0) / .5));
+  const wp = POSES.walk(s * .95), stopU = cl((s - 2.0) / .4);
+  let hp = blendPose(wp, POSES.stand, stopU);
+  if (s > 2.8) hp = blendPose(hp, { ...POSES.ohno, headYaw: .3 }, cl((s - 2.8) / .35));
+  H.userData.pose(hp); H.userData.face(s > 2.8 ? 'shock' : 'neutral', { blink: Math.abs(s - 1.3) < .07, talk: s > 3.3 && s < 4.4 ? .5 + .5 * Math.sin(s * 22) : 0 });
+  place(D, .55, -.3);
+  const dp = s < 2.6 ? POSES.wave(s * 1.6) : blendPose(POSES.wave(2.6 * 1.6), mirrorPose(POSES.point), cl((s - 2.6) / .35));   // she points at Hank
+  D.userData.pose(s > 2.6 ? dp : { ...dp, headYaw: 0 }); D.userData.face(s < 2.6 ? 'grin' : 'neutral', { talk: s > .3 && s < 1.6 ? .5 + .5 * Math.sin(s * 20) : 0, blink: Math.abs(s - 3.9) < .07 });
+  ST.follow([0, 0, 6]); ST.aim({ look: [-.15 + .15 * ease(cl(s / 5)), .95, 6], L: 6.2 - .6 * ease(cl(s / 5)), down: .07, F: 2000, yaw: .18 }); ST.render();
+};
+window.DURATION = TEST ? 5 : SHOW.length; window.done = true; window.renderAt(0);
+</script></body></html>
