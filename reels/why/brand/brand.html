@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Road Reasons: channel art</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; } canvas { position: absolute; left: 0; top: 0; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// Road Reasons channel art, in the films' look (real sky, real models). ?m=profile: an 800 × 800 picture, a yellow diamond
+// warning sign with a black "?" (reads as "roads + a question" at the 40 px YouTube shows beside comments).
+// ?m=banner: 2048 × 1152, the pilot's flatbed with its lift axle up, the name and the line inside the 1235 × 338 middle that
+// every device shows. renderAt(0) draws it.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { flatbedRig } from '/why/look/rig.js';
+await document.fonts.load("800 120px Cap");
+const MODE = new URLSearchParams(location.search).get('m') || 'profile', [W, H] = MODE === 'banner' ? [2048, 1152] : [800, 800];
+document.getElementById('stage').style.cssText = `width:${W}px;height:${H}px`;
+const ST = await makeStage({ W, H, sunPos: [30, 40, 35] });
+ST.R.domElement.style.cssText = `width:${W}px;height:${H}px`; ST.cam.aspect = W / H; ST.cam.updateProjectionMatrix();
+const ui = document.createElement('canvas'); ui.width = W; ui.height = H; ui.style.cssText = `width:${W}px;height:${H}px`; document.getElementById('stage').appendChild(ui); const g = ui.getContext('2d');
+// the sign: a 36 in (0.91 m) diamond, the US warning-sign size for conventional roads, on a 2.1 m post; its face drawn here
+const face = document.createElement('canvas'); face.width = face.height = 1024; { const x = face.getContext('2d');
+  x.fillStyle = '#1a1a1a'; x.fillRect(0, 0, 1024, 1024); x.fillStyle = '#f5c400'; x.fillRect(34, 34, 956, 956);
+  x.strokeStyle = '#1a1a1a'; x.lineWidth = 22; x.strokeRect(70, 70, 884, 884);
+  x.save(); x.translate(512, 512); x.rotate(Math.PI / 4);   // cancels the plate's 45° turn, so the ? stands upright
+  x.fillStyle = '#1a1a1a'; x.font = '800 640px Cap'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 0, 40); x.restore(); }
+const tex = new THREE.CanvasTexture(face); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+const SIGN = new THREE.Group(), S = .91;
+const plate = new THREE.Mesh(new THREE.BoxGeometry(S, S, .012), [0, 0, 0, 0, new THREE.MeshStandardMaterial({ map: tex, roughness: .45, metalness: .05 }), 0].map(m => m || new THREE.MeshStandardMaterial({ color: '#9aa0a6', metalness: .8, roughness: .4 })));
+plate.rotation.z = Math.PI / 4; plate.position.y = 2.1 + S * .7; plate.castShadow = true; SIGN.add(plate);
+const post = new THREE.Mesh(new THREE.BoxGeometry(.06, 2.1 + S * .7, .06), new THREE.MeshStandardMaterial({ color: '#8d9399', metalness: .85, roughness: .35 })); post.position.set(0, (2.1 + S * .7) / 2, -.04); post.castShadow = true; SIGN.add(post);
+ST.S.add(SIGN);
+let RIG = null; if (MODE === 'banner') { RIG = await flatbedRig(); RIG.setLift(1); RIG.setLoad(0); ST.S.add(RIG.group); }
+const text = (str, x, y, px, col, { stroke = 0, align = 'center' } = {}) => { g.font = `800 ${px}px Cap`; g.textAlign = align; g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = px * .25; g.shadowOffsetY = px * .06; g.fillStyle = col; g.fillText(str, x, y); g.shadowColor = 'transparent'; };
+window.renderAt = () => {
+  g.clearRect(0, 0, W, H);
+  if (MODE === 'profile') {   // the sign alone, close, against the sky; the circle crop keeps the diamond whole
+    SIGN.position.set(0, 0, 6); SIGN.rotation.y = -.18;
+    ST.follow([0, 0, 6]); ST.aim({ look: [0, 2.1 + S * .7, 6], L: 3.2, down: -.08, F: 1200 * 3.2 * .8, yaw: -.12 }); ST.render(); return; }   // F = 1200·L: the 1.29 m diamond spans ~600 of 800 px
+  // banner: the truck on the road, axle up, the sign at the roadside; the camera low and wide
+  RIG.group.position.set(1, 0, 1.9); RIG.setRoll(0, 0); SIGN.position.set(13.5, 0, 6.2); SIGN.rotation.y = -.55;
+  ST.follow([0, 0, 2]); // the truck below the text band, the sky behind the name
+  ST.aim({ look: [3.5, 4.9, 1.9], L: 16, down: -.04, F: 2050, yaw: .5 }); ST.render();
+  // the name and the line, inside the safe middle (1235 × 338 around the centre)
+  text('ROAD REASONS', W / 2, H / 2 - 62, 138, '#ffffff');   // 138 px: the name fits the 1235 px middle every device shows
+  { const line = 'THE REASON BEHIND EVERY TRUCK, ROAD AND SIGN'; g.font = '800 37px Cap'; const w = g.measureText(line).width + 56;   // the line on a dark pill, so it reads over sky or road
+    g.fillStyle = 'rgba(16,20,28,.82)'; g.beginPath(); g.roundRect(W / 2 - w / 2, H / 2 + 50 - 33, w, 66, 33); g.fill(); text(line, W / 2, H / 2 + 52, 37, '#f5c400'); }
+};
+window.done = true; window.renderAt(0);
+</script></body></html>

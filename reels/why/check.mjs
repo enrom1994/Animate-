@@ -11,7 +11,7 @@ const errors = [], warns = [];
 // 1. lint: code after a // on the same line
 const lintFiles = [path.join(WHY, page.replace(/^\/why\//, '')), ...fs.readdirSync(path.join(WHY, 'look')).filter(f => f.endsWith('.js')).map(f => path.join(WHY, 'look', f))];
 for (const f of lintFiles) fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => { const k = l.indexOf('//'); if (k < 0 || !l.slice(0, k).trim() || /https?:\/\/|'\/\/|"\/\//.test(l)) return;   // only a // after code can swallow code
-  const after = l.slice(k + 2); if (/(^|\s)(const|let|for|if|return|else)\s*[\(\{\w]/.test(after) && /[;{}]\s*$|\);/.test(after)) errors.push(`lint ${path.relative(REPO, f)}:${i + 1}: code after a // is commented out`); });
+  const after = l.slice(k + 2); if ((/(^|\s)(const|let|for|if|return|else)\s*[\(\{\w]/.test(after) || /[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*\s*\([^)]*\)\s*;/.test(after)) && /[;{}]\s*$|\);/.test(after)) errors.push(`lint ${path.relative(REPO, f)}:${i + 1}: code after a // is commented out`); });
 // 2. the film, frame by frame
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const server = http.createServer((req, res) => { const u = decodeURIComponent(req.url.split('?')[0]);
