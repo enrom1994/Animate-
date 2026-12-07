@@ -94,8 +94,8 @@ export async function buildMountain(S) {
   const cone = new THREE.ConeGeometry(1, 1, 7), trunk = new THREE.CylinderGeometry(.12, .18, 1, 6);
   const needles = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .95, flatShading: true, envMapIntensity: .25 }), bark = new THREE.MeshStandardMaterial({ color: '#4a3526', roughness: 1 });
   const trees = []; for (let k = 0; trees.length < 900 && k < 6000; k++) { const x = X0 + hash(k, 1) * (X1 - X0), z = -80 + hash(k, 2) * 210;
-    // clear of the road, and of the hook's camera before the gore
-    if (Math.abs(z) < 9 || (z > 0 && z < 34 && x > -140 && x < 60)) continue; const nearRamp = (() => { const s = x; if (s < -10 || s > RAMP.len + 15) return false; const r = rampAt(Math.max(0, Math.min(RAMP.len, s))); return Math.abs(z - r.p.z) < 12; })(); if (nearRamp) continue;
+    // clear of the road, and of the cameras' side of the route before the gore (a chase camera flew through a pine)
+    if (Math.abs(z) < 9 || (z > 0 && z < 42 && x > -700 && x < 60)) continue; const nearRamp = (() => { const s = x; if (s < -10 || s > RAMP.len + 15) return false; const r = rampAt(Math.max(0, Math.min(RAMP.len, s))); return Math.abs(z - r.p.z) < 12; })(); if (nearRamp) continue;
     if (z < -5.5 && z > -14) continue; trees.push([x, z, 7 + hash(k, 3) * 9]); }
   const IC = new THREE.InstancedMesh(cone, needles, trees.length * 3), IT = new THREE.InstancedMesh(trunk, bark, trees.length), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion();
   trees.forEach(([x, z, h], i) => { const y = ground(x, z); IT.setMatrixAt(i, M4.compose(new THREE.Vector3(x, y + h * .12, z), Q, new THREE.Vector3(1, h * .25, 1)));

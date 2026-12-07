@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Drive test</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { position: absolute; left: 0; top: 0; width: 720px !important; height: 1280px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// The run on the film's clock: renderAt(t), t in seconds of the voice. Down the grade with the brakes smoking, through the gore
+// at 25.4 s, slowing in the gravel, stopped at 32.5 s. A chase camera beside the rig. A test page.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { buildMountain } from '/why/look/mountain.js';
+import { flatbedRig } from '/why/look/rig.js';
+import { placeRig, profile, makeSmoke } from '/why/look/drive.js';
+const ST = await makeStage({ ground: false, sky: 'sky_golden_2k.hdr', sunPos: [-34, 30, 30], sunColor: '#ffc68a', sunPower: 3.8, skyTurn: 1.6,
+  skyGradient: [[0, '#2f5d9e'], [.32, '#6f97c8'], [.46, '#e9b483'], [.5, '#ffd39a'], [.54, '#d9a77a'], [1, '#6b5a4a']] }); ST.R.toneMappingExposure = 1.3;
+await buildMountain(ST.S); const R = await flatbedRig(); R.setLift(0); R._liftDown = true; R.setLoad(1); ST.S.add(R.group);
+const D = profile({ v: 20, tEnter: 25.4, tStop: 32.5 });
+const heat = t => Math.max(0, Math.min(1, (t - 12) / 6)) * (t > 33 ? Math.max(0, 1 - (t - 33) / 8) : 1);
+const smoke = makeSmoke(ST.S, { color: '#d8d2c8', size: 1.4, grow: 3.2, rise: 1.4, life: 2.6, rate: 46, opacity: .5 });
+const spray = makeSmoke(ST.S, { color: '#6f6252', size: .22, grow: .2, rise: 2.8, gravity: 9, life: .75, rate: 60, spread: 1.4, opacity: 1 });
+const hubsAt = tb => { placeRig(R, D(tb)); R.group.updateMatrixWorld(true); return R.hubs.map(h => new THREE.Vector3(...h).applyMatrix4(R.group.matrixWorld)); };
+window.renderAt = t => { const d = D(t), onRamp = d > 0, sink = onRamp ? Math.min(.28, d / 140) : 0;
+  smoke(t, hubsAt, tb => heat(tb)); spray(t, hubsAt, tb => { const dd = D(tb); return dd > 5 && tb < 32.3 ? 1 : 0; });
+  placeRig(R, d, { sink }); R.setHeat(heat(t)); R.group.updateMatrixWorld(true);
+  const p = R.group.position, yaw = R.group.rotation.y;
+  ST.follow([p.x, p.y, p.z]); ST.aim({ look: [p.x, p.y + 2.2, p.z], L: 24, down: .14, F: 2000, yaw: yaw - .9 }); ST.render(); };
+window.DURATION = 34; window.done = true; window.renderAt(0);
+</script></body></html>

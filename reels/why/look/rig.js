@@ -79,6 +79,10 @@ export async function flatbedRig() {
   TR.children.filter(c => c.isGroup && c !== LIFT && c !== LOAD).forEach(pair => [...pair.children].forEach(h => wrap(h, TR, spin)));
   LIFT.children.filter(c => c.isGroup).forEach(pair => [...pair.children].forEach(h => wrap(h, LIFT, spinLift)));
   const setRoll = (dist, liftDist = dist) => { spin.forEach(P => { P.rotation.z = -dist / WR; }); spinLift.forEach(P => { P.rotation.z = -liftDist / WR; }); };
+  // brake drums inside the wheels, glowing as they heat (setHeat 0..1), and the hubs' places (rig frame) for smoke to rise from
+  const hubs = [], drumMat = new THREE.MeshStandardMaterial({ color: '#3a2a22', emissive: '#ff4a10', emissiveIntensity: 0, roughness: .6 });
+  for (const x of [a1, a2, ...rearX]) for (const s of [1, -1]) { const d = cylZ(x < front ? TR : g, drumMat, .28, s * .6 - .06, s * .6 + .06, x, WR, 24); d.castShadow = false; hubs.push([x, WR, s * .95]); }
+  const setHeat = h => { drumMat.emissiveIntensity = 2.2 * Math.max(0, Math.min(1, h)) ** 1.5; drumMat.color.set(h > .3 ? '#5a2a18' : '#3a2a22'); };
   setLift(1); setLoad(0);
-  return { group: g, tractor: T, trailer: TR, setLift, setLoad, setRoll, axles: { lift: aL, a2, a1 }, deck: DECK, front, rear, wheelR: WR, wheels: spin.length + spinLift.length };
+  return { group: g, tractor: T, trailer: TR, setLift, setLoad, setRoll, setHeat, hubs, axles: { lift: aL, a2, a1 }, deck: DECK, front, rear, wheelR: WR, wheels: spin.length + spinLift.length };
 }
