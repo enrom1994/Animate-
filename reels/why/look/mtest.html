@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mountain set test</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { position: absolute; left: 0; top: 0; width: 720px !important; height: 1280px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// The mountain set from four cameras: 0 the ramp from the road (the hook's view), 1 high aerial of the grade, 2 the ramp from
+// above, 3 the warning sign with the truck. A test page.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { buildMountain, roadY } from '/why/look/mountain.js';
+import { flatbedRig } from '/why/look/rig.js';
+const ST = await makeStage({ ground: false, sky: 'sky_golden_2k.hdr', sunPos: [-34, 30, 30], sunColor: '#ffc68a', sunPower: 3.8, skyTurn: 1.6,
+  skyGradient: [[0, '#2f5d9e'], [.32, '#6f97c8'], [.46, '#e9b483'], [.5, '#ffd39a'], [.54, '#d9a77a'], [1, '#6b5a4a']] }); ST.R.toneMappingExposure = 1.3;
+const M = await buildMountain(ST.S), RIG = await flatbedRig(); RIG.setLift(0); RIG.setLoad(1); ST.S.add(RIG.group);
+const put = x => { RIG.group.position.set(x, roadY(x), 1.9); RIG.group.rotation.z = -Math.atan(.07); };
+const V = [{ x: -60, look: [70, roadY(40) + 6, 11], L: 75, down: .02, F: 2100, yaw: -1.42 },   // the hook: low at the gore, looking up the ramp
+  { x: -250, look: [-150, roadY(-150), 0], L: 140, down: .45, F: 2200, yaw: -.9 },
+  { x: -80, look: [90, roadY(40) + 8, 10], L: 150, down: .7, F: 2300, yaw: -.4 },
+  { x: -175, look: [-162, roadY(-160) + 3, 5], L: 22, down: .05, F: 2100, yaw: -1.3 }];
+window.renderAt = t => { const C = V[Math.min(V.length - 1, Math.round(t))]; put(C.x); ST.follow([C.x, roadY(C.x), 1.9]); ST.aim(C); ST.render(); };
+window.S = ST.S; window.CAM = ST.cam; window.DURATION = V.length; window.done = true; window.renderAt(0);
+</script></body></html>

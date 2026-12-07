@@ -12,6 +12,7 @@ await new Promise(r => server.listen(0, r));
 const [page, t, out, W = 1080, H = 1920] = process.argv.slice(2);
 const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage();
 pg.on('pageerror', e => console.log('[pageerror]', e.message));
+pg.on('console', m => { if (['error', 'warning'].includes(m.type())) console.log(`[console.${m.type()}]`, m.text().slice(0, 300)); });   // shader errors land here
 await pg.goto(`http://localhost:${server.address().port}${page}`); await pg.waitForFunction(() => window.done, null, { timeout: 180000 });
 const url = await pg.evaluate(([t, W, H]) => { window.renderAt(t); const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   for (const k of document.querySelectorAll('#stage canvas')) x.drawImage(k, 0, 0, W, H); return c.toDataURL('image/png'); }, [Number(t), Number(W), Number(H)]);

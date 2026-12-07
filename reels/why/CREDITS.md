@@ -15,6 +15,8 @@ Description line for a video (list only the models it shows):
 ## Sky and textures (Poly Haven, CC0: public domain, no credit required)
 - env/sky_partly_cloudy_2k.hdr: Kloofendal 48d Partly Cloudy (Pure Sky)
 - env/asphalt_02_*: Asphalt 02 · env/sparse_grass_*: Sparse Grass · env/weathered_planks_*: Weathered Planks
+- env/gravel_*: Gravel · env/cliff_side_*: Cliff Side · env/sky_golden_2k.hdr: Kloppenheim 06 (Pure Sky)
+- env/aerial_grass_rock_*: Aerial Grass Rock · env/gray_rocks_*: Gray Rocks
 
 ## Rules
 No real brand names or logos on screen: check each model's textures and remove or cover badges. Every model is scaled to
