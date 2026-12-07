@@ -25,8 +25,9 @@ const dur = await pg.evaluate(() => window.DURATION), CAP = [60, 1395, 1020, 150
 const area = b => Math.max(0, b[2] - b[0]) * Math.max(0, b[3] - b[1]), inter = (a, b) => area([Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])]);
 const seen = new Map(), note = (list, k, t) => { const key = k; if (!seen.has(key)) { seen.set(key, []); list.push(key); } seen.get(key).push(t); };
 for (let t = 0; t < dur; t += .25) {
-  const t0 = Date.now(); const { L, cap } = await pg.evaluate(t => { window.renderAt(t); return { L: window.LABELS || [], cap: document.getElementById('cap')?.innerHTML || '' }; }, t); const ms = Date.now() - t0;
-  if (ms > 5000) note(errors, `frame draws slowly (${(ms / 1000).toFixed(1)} s)`, t);
+  const t0 = Date.now(); const { L, cap, sub } = await pg.evaluate(t => { window.renderAt(t); return { L: window.LABELS || [], cap: document.getElementById('cap')?.innerHTML || '', sub: window.SUBFRAMES || 1 }; }, t); const ms = Date.now() - t0;
+  // a motion-blurred frame draws the scene `sub` times: the limit is 5 s for each of them
+  if (ms > 5000 * sub) note(errors, `frame draws slowly (${(ms / 1000).toFixed(1)} s for ${sub} sub-frame${sub > 1 ? 's' : ''})`, t);
   L.forEach((a, i) => { const b = a.box;
     if (b[0] < 0 || b[1] < 0 || b[2] > 1080 || b[3] > 1920) note(errors, `label "${a.text}" is cut off by the frame`, t);
     if (cap && inter(b, CAP) / (area(b) || 1) > .1) note(errors, `label "${a.text}" is under the caption`, t);

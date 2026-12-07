@@ -61,6 +61,8 @@ export const POSES = {
   point: { rSwing: .55, rRaise: 1.25, rElbow: .05, lRaise: .12, lElbow: .2, headYaw: -.45 },   // out to the side: an arm aimed at the camera foreshortens to nothing
   wave: ph => ({ rRaise: 2.5, rElbow: .7 + .35 * Math.sin(ph * Math.PI * 2), rSwing: .15, lRaise: .12, lElbow: .2, headTilt: .08 }),
   shrug: { lRaise: .55, rRaise: .55, lElbow: 1.5, rElbow: 1.5, lSwing: .3, rSwing: .3, headTilt: .15 },
+  // raking: both hands forward and low on a handle, the body leaning in; phase 0..1 pulls the rake back and pushes it out
+  rake: ph => { const k = Math.sin(ph * Math.PI * 2); return { lean: .28, lSwing: .7 + .25 * k, rSwing: .95 + .25 * k, lElbow: .5, rElbow: .2, lRaise: .05, rRaise: .1, lHip: .12, rHip: -.08, lKnee: .2, rKnee: .1, headPitch: .25 }; },
   ohno: { lRaise: 2.3, rRaise: 2.3, lTwist: 1.57, rTwist: 1.57, lElbow: 2.3, rElbow: 2.3, lSwing: .2, rSwing: .2, lean: -.05 },   // hands on the head, not above it
 };
 export function makePerson(kind = 'hank') {

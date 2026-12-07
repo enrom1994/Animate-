@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Road Reasons ep. 2: the gravel road to nowhere</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; display: block; width: 720px !important; height: 1280px !important; }
+  #cap { position: absolute; left: 0; right: 0; top: 938px; text-align: center; font: 800 54px/1.1 'Cap', sans-serif; color: #fff; -webkit-text-stroke: 9px #1d1a26; paint-order: stroke fill; letter-spacing: -0.5px; }
+  #cap b { color: #ffd23f; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"><canvas id="mb" width="1080" height="1920" style="z-index:1; display:none"></canvas><canvas id="ui" width="1080" height="1920" style="z-index:2"></canvas><div id="cap" style="z-index:3"></div></div>
+<script type="module">
+// Road Reasons ep. 2: the gravel road to nowhere (runaway truck ramps). Every frame is window.renderAt(t); t is seconds of
+// audio/vo.wav. Story in the reference study's manner: one man, his mistake, the reversal, the real facts last.
+//  0.0  the hook: low at the gore, the ramp climbing away like a road to nowhere; "80,000 LB · NO BRAKES?"
+//  5.0  Hank on I-70: an aerial pull-back down the 7% grade, the grade sign; "5.5 MILES · 7%"
+// 12.6  in the cab: he rides the brakes (a slow push), the gauge needle climbing
+// 16.5  the hubs smoking and glowing, low and close; "BRAKE FADE"
+// 19.8  our rule, over Hank's worried face: "PICK YOUR GEAR AT THE TOP"
+// 22.9  the sign rushes past; Hank's shock
+// 25.3  the turn into the ramp, a fast chase with motion blur
+// 28.5  side-on as it sinks and stops, gravel spraying; then a hold on the stop
+// 33.1  "NO TICKET · NO FINE", "TOW FROM ~$1,500"; then Dot raking the bed smooth
+// 40.6  the proof: a map card, I-70 Colorado, Lower Straight Creek, the count to 75
+// 48.8  the rule again over the ramp; "NEVER STOP IN A RAMP", the next truck's lights coming
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { buildMountain, roadY } from '/why/look/mountain.js';
+import { flatbedRig } from '/why/look/rig.js';
+import { placeRig, profile, makeSmoke, route } from '/why/look/drive.js';
+import { makeCab } from '/why/look/cab.js';
+import { makePerson, POSES, blendPose } from '/why/look/people.js';
+import { setupUI, clear, card, tag, source, pop, LABELS } from '/why/look/ui.js';
+import { CAPTIONS, DURATION } from './src/captions.js';
+await document.fonts.load("800 54px Cap");
+const ST = await makeStage({ ground: false, sky: 'sky_golden_2k.hdr', sunPos: [-34, 30, 30], sunColor: '#ffc68a', sunPower: 3.8, skyTurn: 1.6,
+  skyGradient: [[0, '#2f5d9e'], [.32, '#6f97c8'], [.46, '#e9b483'], [.5, '#ffd39a'], [.54, '#d9a77a'], [1, '#6b5a4a']] });
+ST.R.toneMappingExposure = 1.3; ST.S.add(new THREE.HemisphereLight('#ffe2c0', '#5a4a3a', .55));
+setupUI(document.getElementById('ui')); document.getElementById('stage').prepend(ST.R.domElement);
+const capEl = document.getElementById('cap'), uiG = document.getElementById('ui').getContext('2d');
+const MT = await buildMountain(ST.S);
+const R = await flatbedRig(); R.setLift(0); R._liftDown = true; R.setLoad(1); ST.S.add(R.group);
+const R2 = await flatbedRig(); R2.setLift(0); R2._liftDown = true; R2.setLoad(1); ST.S.add(R2.group);   // the next truck, at the end
+const CAB = makeCab(); ST.S.add(CAB.group);
+const HANK = makePerson('hank'); CAB.group.add(HANK); HANK.position.set(CAB.seat.x, CAB.seat.y - .52, CAB.seat.z); HANK.userData.facing = Math.PI / 2;
+const DOT = makePerson('dot'); ST.S.add(DOT);
+const RAKE = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: '#c9a66b', roughness: .8 }), h = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.6, 8), m); h.position.y = .8; RAKE.add(h);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.6, .05, .06), new THREE.MeshStandardMaterial({ color: '#3a3f47', metalness: .6 })); head.position.y = 0; RAKE.add(head); ST.S.add(RAKE); }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), pr = (t, a, b) => clamp((t - a) / (b - a)), ss = u => u * u * (3 - 2 * u);
+const RED = '#d23a2a', GREEN = '#1f8a4c', INK = '#1d1f24';
+// the run: 20 m/s (45 mph) down the grade, into the gore at 25.4 s, stopped at 32.5 s
+const D = profile({ v: 20, tEnter: 25.4, tStop: 32.5 });
+const heat = t => clamp((t - 11) / 6) * (t > 33 ? Math.max(0, 1 - (t - 33) / 10) : 1);
+const smoke = makeSmoke(ST.S, { color: '#d8d2c8', size: 1.4, grow: 3.2, rise: 1.4, life: 2.6, rate: 46, opacity: .5 });
+const spray = makeSmoke(ST.S, { color: '#6f6252', size: .22, grow: .2, rise: 2.8, gravity: 9, life: .75, rate: 60, spread: 1.4, opacity: 1 });
+// the hubs' world places at a past instant; remembered, since the smoke and the spray ask for the same instants again and again
+const HUBS = new Map(); const hubsAt = tb => { const k = Math.round(tb * 1000); if (!HUBS.has(k)) { if (HUBS.size > 4000) HUBS.clear(); placeRig(R, D(tb)); R.group.updateMatrixWorld(true); HUBS.set(k, R.hubs.map(h => new THREE.Vector3(...h).applyMatrix4(R.group.matrixWorld))); } return HUBS.get(k); };
+const sinkAt = d => d > 0 ? Math.min(.3, d / 120) : 0;
+const rig = t => { const d = D(t); smoke(t, hubsAt, tb => heat(tb)); spray(t, hubsAt, tb => D(tb) > 5 && tb < 32.3 ? 1 : 0);
+  placeRig(R, d, { sink: sinkAt(d) }); R.setHeat(heat(t)); R.group.updateMatrixWorld(true); return d; };
+// a camera relative to the rig: offsets in the rig's frame (x ahead, y up, z to its left)
+const rigCam = (C, at = [0, 2, 0]) => { const m = R.group.matrixWorld, look = new THREE.Vector3(...at).applyMatrix4(m), yaw = R.group.rotation.y;
+  ST.follow(look.toArray()); ST.aim({ ...C, look: look.toArray(), yaw: yaw + C.yaw }); };
+const P3 = p => { const s = ST.toScreen(p.toArray ? p.toArray() : p); return s[2] < 1 ? s : null; };
+// the cab set rides along the road at the truck's place, for interior shots
+const cabAt = (t, { gauge = 0, face = 'neutral', pose = POSES.steer, talk = 0 } = {}) => { const d = D(t), r = route(d);
+  CAB.group.position.copy(r.p).add(new THREE.Vector3(0, 1.25, 0)); CAB.group.rotation.set(0, r.yaw, r.pitch, 'YZX'); CAB.setGauge(gauge);
+  HANK.userData.pose({ ...pose, drop: .38 }); HANK.userData.face(face, { talk }); CAB.group.visible = true; CAB.group.updateMatrixWorld(true); };
+const cabCam = C => { const look = new THREE.Vector3(...C.look).applyMatrix4(CAB.group.matrixWorld); ST.follow(look.toArray()); ST.aim({ ...C, look: look.toArray(), yaw: CAB.group.rotation.y + C.yaw }); };
+// motion blur: draw several moments across the shutter and average them (180°: half a frame at 30 fps)
+// the average is built on the #mb canvas, which sits over the 3D picture and under the type, and is shown only on blurred frames
+const MB = document.getElementById('mb'), ag = MB.getContext('2d');
+const blurred = (t, n, draw) => { if (n <= 1) { draw(t); ST.render(); return; }
+  ag.clearRect(0, 0, 1080, 1920);
+  for (let i = 0; i < n; i++) { draw(t - (1 / 60) * (i / (n - 1) - .5)); ST.render(); ag.globalAlpha = 1 / (i + 1); ag.drawImage(ST.R.domElement, 0, 0); }
+  ag.globalAlpha = 1; MB.style.display = 'block'; window.SUBFRAMES = n; };
+window.renderAt = t => {
+  clear(); MB.style.display = 'none'; window.SUBFRAMES = 1; CAB.group.visible = false; DOT.visible = RAKE.visible = false; R2.group.visible = false; R.group.visible = true;
+  let blurN = 1, draw = null;
+  if (t < 5.04) {   // the hook: low at the gore, the ramp climbing away, the truck coming down behind with its brakes smoking
+    // the truck 60 m up the grade, coming down past the camera's side; the ramp climbing away behind
+    // the camera on the ramp's bank, low, looking back up the grade: the truck coming at us, the gravel lane beside it
+    draw = tt => { rig(19.5 + tt * .6); const p = R.group.position, u = ss(pr(tt, 0, 5)); ST.follow([p.x, p.y, p.z]);
+      ST.aim({ look: [p.x + 14, p.y + 3, p.z + 7], L: 30 - 6 * u, down: .03, F: 1900, yaw: 1.05 }); };   // close enough that the truck fills the lower third; the ramp's gravel in the foreground
+    draw(t); ST.render();
+    card(540, 300, t < 2.4 ? 'A GRAVEL ROAD TO NOWHERE?' : 'IT STOPS 80,000 LB', t < 2.4 ? '80,000 LB · NO BRAKES' : 'WITH NO BRAKES', { col: RED, bigPx: t < 2.4 ? 74 : 90, s: t < 2.4 ? 1 : pop(t, 2.4) }); }
+  else if (t < 12.64) {   // Hank on I-70: an aerial pull-back down the grade; the grade sign; the cards
+    draw = tt => { rig(tt); R.group.updateMatrixWorld(true); const u = ss(pr(tt, 5.04, 12.64)); rigCam({ L: 22 + 70 * u, down: .25 + .2 * u, F: 2100, yaw: -1.0 - .4 * u }, [0, 2, 0]); };
+    draw(t); ST.render();
+    card(540, 260, 'HANK, ON I-70 IN COLORADO', t < 9 ? '5.5 MILES' : '7% DOWNHILL', { col: INK, bigPx: 92, s: pop(t, t < 9 ? 7.9 : 9.4) });
+    if (t > 10.9) card(540, 470, null, '80,000 LB', { col: RED, bigPx: 80, s: pop(t, 10.9) }); }
+  else if (t < 16.48) {   // in the cab: he rides the brakes, the needle climbing
+    const u = ss(pr(t, 12.64, 16.48)); cabAt(t, { gauge: .25 + .6 * u, face: 'neutral' }); R.group.visible = false;
+    cabCam({ look: [.3, 1.2, .45], L: 3.3 - .9 * u, down: .05, F: 2100, yaw: .2 + .15 * u }); ST.render();
+    if (t > 14.8) card(540, 280, 'NOT A LOW GEAR', 'RIDING THE BRAKES', { col: RED, bigPx: 74, s: pop(t, 14.8) }); }
+  else if (t < 19.76) {   // the hubs smoking and glowing, low and close, tracking along with the truck
+    draw = tt => { rig(tt); rigCam({ L: 6.5, down: .06, F: 1900, yaw: 1.15 }, [R.axles.a2 + .6, .7, 1.3]); }; blurN = 3;
+    blurred(t, blurN, draw);
+    card(540, 280, t < 18.4 ? 'TOO HOT TO GRIP' : 'TRUCKERS CALL IT', 'BRAKE FADE', { col: RED, bigPx: 96, s: pop(t, t < 18.4 ? 17.0 : 18.4) }); }
+  else if (t < 22.88) {   // our rule, over Hank's worried face
+    const u = ss(pr(t, 19.76, 22.88)); cabAt(t, { gauge: .92, face: 'worry' }); R.group.visible = false;
+    cabCam({ look: [.15, 1.45, .5], L: 1.7 - .4 * u, down: .02, F: 2100, yaw: .45 }); ST.render();
+    card(540, 300, 'OUR RULE OF THUMB', 'PICK YOUR GEAR\nAT THE TOP', { col: GREEN, bigPx: 84, s: pop(t, 20.1) }); }
+  else if (t < 25.28) {   // the ramp sign rushes past (a whip), then Hank's shock
+    if (t < 24.1) { draw = tt => { rig(tt); const s = MT.signs.ramp.position, u = pr(tt, 22.88, 24.1);
+        ST.follow([s.x, s.y, s.z]); ST.aim({ look: [s.x, s.y + 3.2, s.z], L: 9 - 3 * u, down: -.12, F: 2000, yaw: -1.9 + 1.2 * u }); }; blurN = 5; blurred(t, blurN, draw); }
+    else { cabAt(t, { gauge: 1, face: 'shock', pose: blendPose(POSES.steer, { ...POSES.steer, headYaw: .5 }, pr(t, 24.1, 24.4)) }); R.group.visible = false;
+      cabCam({ look: [.15, 1.45, .5], L: 1.5, down: .02, F: 2100, yaw: .35 }); ST.render(); } }
+  else if (t < 28.48) {   // the turn into the ramp, a fast chase from behind and above
+    draw = tt => { rig(tt); const u = ss(pr(tt, 25.28, 28.48)); rigCam({ L: 26 - 6 * u, down: .28 - .08 * u, F: 2000, yaw: Math.PI + .5 - .3 * u }, [2, 2, 0]); }; blurN = 5;
+    blurred(t, blurN, draw); }
+  else if (t < 33.12) {   // side-on as it sinks and stops in the gravel, spray flying; a hold on the stop
+    draw = tt => { rig(tt); const s0 = route(D(32.5)).p; ST.follow(s0.toArray());
+      const u = ss(pr(tt, 28.48, 32.6)); ST.aim({ look: [s0.x - 8 + 4 * u, s0.y + 2.2, s0.z], L: 30 - 6 * u, down: .1, F: 2000, yaw: -.2 }); }; blurN = t < 32.4 ? 3 : 1;
+    blurred(t, blurN, draw);
+    if (t > 29.0) { const lab = t < 29.75 ? 'WHEELS SINK' : t < 31.0 ? 'STONES DRAG' : t < 32.4 ? 'THE HILL PULLS BACK' : 'STOPPED';
+      card(540, 300, null, lab, { col: t < 32.4 ? INK : GREEN, bigPx: 76, s: pop(t, t < 29.75 ? 29.0 : t < 31.0 ? 29.75 : t < 32.4 ? 31.0 : 32.4) }); } }
+  else if (t < 37.7) {   // no ticket, no fine; the tow
+    rig(t); const s0 = route(D(32.5)).p, u = ss(pr(t, 33.12, 37.7)); ST.follow(s0.toArray());
+    ST.aim({ look: [s0.x, s0.y + 2, s0.z], L: 34 + 6 * u, down: .32, F: 2100, yaw: -.6 + .3 * u }); ST.render();
+    card(540, 280, null, t < 34.6 ? 'NO TICKET · NO FINE' : 'TOW: FROM ~$1,500', { col: t < 34.6 ? GREEN : INK, bigPx: 80, s: pop(t, t < 34.6 ? 33.15 : 34.6) }); }
+  else if (t < 40.64) {   // Dot's crew rakes the gravel smooth for the next one (the bed is empty now)
+    R.group.visible = false; smoke(-99, () => [], () => 0); spray(-99, () => [], () => 0);
+    const r = MT.ramp.at(120), ph = (t - 37.7) * .9; DOT.visible = RAKE.visible = true;
+    DOT.position.copy(r.p).add(new THREE.Vector3(0, .02, 1.2)); DOT.userData.facing = -Math.PI / 2 + .3; DOT.userData.pose(POSES.rake(ph)); DOT.userData.face('grin', { talk: 0 });
+    DOT.updateMatrixWorld(true); const hand = new THREE.Vector3(.3, .75, .55).applyMatrix4(DOT.matrixWorld);
+    RAKE.position.set(hand.x - .3 * Math.sin(ph * Math.PI * 2), r.p.y + .05, hand.z); RAKE.rotation.set(0, DOT.rotation.y, -.9);
+    const u = ss(pr(t, 37.7, 40.64)); ST.follow(r.p.toArray()); ST.aim({ look: [r.p.x, r.p.y + 1, r.p.z + 1.2], L: 7 - 1.5 * u, down: .15, F: 2000, yaw: -.9 + .2 * u }); ST.render();
+    card(540, 280, "DOT'S CREW", 'READY FOR THE NEXT ONE', { col: INK, bigPx: 64, s: pop(t, 38.2) }); }
+  else if (t < 48.8) {   // the proof: a map card, I-70 Colorado, Lower Straight Creek, the count to 75
+    R.group.visible = false; const r = MT.ramp.at(110), u = ss(pr(t, 40.64, 48.8));
+    ST.follow(r.p.toArray()); ST.aim({ look: [r.p.x - 30, r.p.y + 6, r.p.z - 6], L: 230 + 30 * u, down: .55, F: 2300, yaw: -1.05 + .12 * u }); ST.render();
+    const s = pop(t, 41.0), n = Math.round(75 * ss(pr(t, 45.9, 47.4)));
+    card(540, 300, 'THIS RAMP IS REAL', 'LOWER STRAIGHT CREEK', { col: INK, bigPx: 62, s });
+    if (t > 43.4) card(540, 520, 'I-70, COLORADO', 'BUSIEST IN THE U.S.', { col: RED, bigPx: 66, s: pop(t, 44.3) });
+    if (t > 45.8) card(540, 760, 'TRUCKS STOPPED IN 5 YEARS', String(n), { col: GREEN, bigPx: 130, s: pop(t, 45.8) });
+    if (t > 41.5) source('THE COLORADO SUN, DEC 2023 · CDOT'); }
+  else {   // the rule again; never stop in a ramp: the next truck's lights coming
+    R.group.visible = false; R2.group.visible = true; const dd = -48 + 7 * (t - 48.8); placeRig(R2, dd); R2.setHeat(.8);
+    const r = MT.ramp.at(25), u = ss(pr(t, 48.8, DURATION)); ST.follow(r.p.toArray());
+    const q = R2.group.position; ST.follow([q.x, q.y, q.z]);
+    ST.aim({ look: [q.x + 14, q.y + 3, q.z + 7], L: 30 - 6 * u, down: .03, F: 1900, yaw: 1.05 }); ST.render();   // the same view as the hook: the film closes where it opened
+    card(540, 280, 'OUR RULE', 'PICK YOUR GEAR\nAT THE TOP', { col: GREEN, bigPx: 80, s: pop(t, 48.9) });
+    if (t > 50.4) card(540, 620, null, 'NEVER STOP IN A RAMP', { col: RED, bigPx: 68, s: pop(t, 50.4) }); }
+  const c = CAPTIONS.find(([a, , b]) => t >= a && t < b); capEl.innerHTML = c ? c[1] : '';
+  window.LABELS = LABELS.slice();
+};
+window.WHERE = t => { window.renderAt(t); const v = g => g.position.toArray().map(x => +x.toFixed(1)); return { rig: v(R.group), rigVis: R.group.visible, rig2: v(R2.group), rig2Vis: R2.group.visible, cam: v(ST.cam), on: P3(R.group.position), on2: P3(R2.group.position) }; };
+window.DURATION = DURATION; window.done = true; window.renderAt(0);
+</script></body></html>

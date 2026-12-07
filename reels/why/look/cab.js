@@ -21,7 +21,11 @@ export function makeCab() {
   box(g, wallM, X0 - .06, 0, -W / 2, X0, H, W / 2);                                                   // back wall
   box(g, wallM, X0, H, -W / 2, X1, H + .06, W / 2);                                                   // roof
   // the far side wall, with a window cut in it (the road and the hillside show through)
-  box(g, wallM, X0, 0, -W / 2 - .06, X1, 1.0, -W / 2); box(g, wallM, X0, H - .15, -W / 2 - .06, X1, H, -W / 2); box(g, wallM, X0, 1.0, -W / 2 - .06, X0 + .9, H - .15, -W / 2); box(g, wallM, X1 - .2, 1.0, -W / 2 - .06, X1, H - .15, -W / 2)
+  box(g, wallM, X0, 0, -W / 2 - .06, X1, 1.0, -W / 2); box(g, wallM, X0, H - .15, -W / 2 - .06, X1, H, -W / 2); box(g, wallM, X0, 1.0, -W / 2 - .06, X0 + .9, H - .15, -W / 2); box(g, wallM, X1 - .2, 1.0, -W / 2 - .06, X1, H - .15, -W / 2);
+  // beyond the far window: a painted backdrop (sky over pines), since the real one is the grey rock wall
+  { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#7a9cc8'); gr.addColorStop(.6, '#f2c08a'); gr.addColorStop(1, '#e8a878'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = '#2c4a2e'; for (let i = 0; i < 14; i++) { const px = i * 20 - 6, h = 60 + (i * 37 % 50); x.beginPath(); x.moveTo(px, 256); x.lineTo(px + 12, 256 - h); x.lineTo(px + 24, 256); x.fill(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.4), new THREE.MeshBasicMaterial({ map: t })); bd.position.set((X0 + X1) / 2 + .2, 1.45, -W / 2 - .35); g.add(bd); }
   const glass = new THREE.MeshBasicMaterial({ color: '#cfe3ef', transparent: true, opacity: .12, depthWrite: false });   // see-through: the road outside must show
   box(g, glass, X1 - .02, .95, -W / 2, X1 + .02, H - .05, W / 2);                                      // windscreen
   box(g, glass, X0 + .9, 1.0, -W / 2 - .07, X1 - .2, H - .15, -W / 2 - .05);                          // far side window
