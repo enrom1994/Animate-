@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Road Reasons: character designs</title>
+<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { position: absolute; left: 0; top: 0; width: 720px !important; height: 1280px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// One design option (?k=hank | dot | peg) in the films' set: renderAt(0) full body beside the cab (scale), 1-4 the face close in
+// four expressions (neutral, shock, grin, worry), 5 small at 18 m by the road (does it still read as a person?).
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { flatbedRig } from '/why/look/rig.js';
+import { makePerson } from '/why/look/people.js';
+const K = new URLSearchParams(location.search).get('k') || 'hank';
+const ST = await makeStage(), RIG = await flatbedRig(); RIG.group.position.z = 1.9; RIG.setLift(1); ST.S.add(RIG.group);
+ST.S.add(new THREE.HemisphereLight('#dbe9ff', '#6d5a40', .9));   // fill for the toon shading, which ignores the sky's light
+const P = makePerson(K), X = 11.2, Z = 4.6; P.position.set(X, 0, Z); P.rotation.y = .35; ST.S.add(P);
+const head = P.userData.height - .25, FACES = ['neutral', 'shock', 'grin', 'worry'];
+const V = [{ look: [X - .3, .95, Z], L: 4.6, down: .04, F: 2000, yaw: .55 },
+  ...FACES.map(() => ({ look: [X, head, Z], L: 1.15, down: .02, F: 2300, yaw: .3 })),
+  { look: [X - 2.5, 1.5, Z - .5], L: 18, down: .05, F: 2300, yaw: .3 }];
+window.renderAt = t => { const i = Math.min(V.length - 1, Math.round(t)); P.userData.setFace(i >= 1 && i <= 4 ? FACES[i - 1] : 'neutral');
+  ST.follow([X, 0, Z]); ST.aim(V[i]); ST.render(); };
+window.DURATION = V.length; window.done = true; window.renderAt(0);
+</script></body></html>
