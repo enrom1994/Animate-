@@ -53,7 +53,8 @@ const head = (k, dy = 0) => V3(0, 1.55 + dy, 0).applyMatrix4(ACT[k].p.matrixWorl
 // poses this film needs
 const SKI = { drop: .16, lean: .38, lHip: .6, rHip: .6, lKnee: .8, rKnee: .8, lSwing: .5, rSwing: .5, lElbow: .7, rElbow: .7, lRaise: .28, rRaise: .28, headPitch: -.25 };
 const HOLD = { ...POSES.stand, lean: .5, lSwing: 1.1, rSwing: 1.1, lElbow: .4, rElbow: .4, lHip: .5, rHip: .5, lKnee: .6, rKnee: .6, drop: .14, headPitch: .2 };
-const PULL = ph => ({ ...POSES.stand, lean: -.2 + .1 * Math.sin(ph), lSwing: 1.25, rSwing: 1.25, lElbow: .2, rElbow: .2, lHip: .45, rHip: .2, lKnee: .7, rKnee: .25, drop: .18 + .04 * Math.sin(ph), headPitch: -.1 });
+const ROPE_PULL = ph => ({ ...POSES.stand, lean: -.2 + .1 * Math.sin(ph), lSwing: 1.25, rSwing: 1.25, lElbow: .2, rElbow: .2, lHip: .45, rHip: .2, lKnee: .7, rKnee: .25, drop: .18 + .04 * Math.sin(ph), headPitch: -.1 });   // leaning back on a rope
+const PULL = ph => { const k = .5 + .5 * Math.sin(ph); return { ...HOLD, lean: .45 - .15 * k, lSwing: 1.1 - .1 * k, rSwing: 1.1 - .1 * k, lElbow: .3 - .15 * k, rElbow: .3 - .15 * k, lHip: .55 + .1 * k, rHip: .55 + .1 * k, lKnee: .7 + .15 * k, rKnee: .7 + .15 * k, drop: .16 + .05 * k, headPitch: .1 }; };   // a crouched heave: hands stay on the ski tips, the body rocks back
 const KNEEL = ph => ({ drop: .5 + .04 * Math.max(0, Math.sin(ph)), lHip: .05, rHip: .05, lKnee: 1.6, rKnee: 1.6, lean: .6 + .06 * Math.max(0, Math.sin(ph)), lSwing: 1.2, rSwing: 1.2, lElbow: .05, rElbow: .05, lRaise: .14, rRaise: .14, headPitch: .35 });
 const LIE = { ...POSES.stand, lRaise: .25, rRaise: .25, lSwing: .1, rSwing: .1, lElbow: .2, rElbow: .2 };
 const SIT = { ...POSES.sit };
@@ -210,7 +211,7 @@ const SHOTS = [
       lightOut(FALL.toArray()); cam(RUN(.55 + .4 * u).add(V3(0, 1, 0)), { L: 13, down: .1, F: 1400, yaw: .9 }); }],
   // 36 they tie a rope to her and pull: nothing
   [133.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(HOLD); const a = V3(FALL.x - .6, YI + .35, FALL.z);
-      ['rescuer1', 'rescuer2'].forEach((k, i) => put(k, [FALL.x - 3.2 - i * 1.1, YI, FALL.z + .1], Math.PI / 2, PULL(t * 5 + i), 'worry'));
+      ['rescuer1', 'rescuer2'].forEach((k, i) => put(k, [FALL.x - 3.2 - i * 1.1, YI, FALL.z + .1], Math.PI / 2, ROPE_PULL(t * 5 + i), 'worry'));
       stick(ROPE, a, V3(FALL.x - 3.6, YI + 1.05, FALL.z + .1)); cam(V3(FALL.x - 2.3, YI + 1, FALL.z), { L: 6.5 - .8 * u, down: .15, F: 1500, yaw: .2 }); }],
   // 37 they try to dig through the ice with a snow shovel: it won't break through
   [136.1, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(); const ph = (t * 1.4) % 1;
