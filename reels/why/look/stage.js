@@ -10,7 +10,7 @@ export async function makeStage({ W = 1080, H = 1920, sunPos = [40, 34, 30], sky
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById('stage').appendChild(R.domElement);
   const S = new THREE.Scene();
-  const sky = await new RGBELoader().loadAsync(ENV + skyName); sky.mapping = THREE.EquirectangularReflectionMapping;
+  const sky = await new RGBELoader().loadAsync(skyName.startsWith('/') ? skyName : ENV + skyName); sky.mapping = THREE.EquirectangularReflectionMapping;
   S.background = sky; S.environment = sky; S.backgroundRotation.y = S.environmentRotation.y = skyTurn;
   // skyGradient: [[stop, colour], ...] top to bottom: a painted sky for what the camera sees (golden hour), the HDRI still lights
   if (skyGradient) { const c = document.createElement('canvas'); c.width = 4; c.height = 512; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 512);

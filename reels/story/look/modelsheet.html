@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day: model sheet</title>
+<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 720px; height: 1280px; } canvas { display: block; width: 720px !important; height: 1280px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// Every downloaded model, as it comes: renderAt(i) shows model i from three angles (front three-quarter, side, top) beside a
+// 1.75 m person, so its size and condition can be judged before it is scaled and used. window.INFO lists each model's size
+// as delivered (bounding box) and its top-level parts (a pack holds several cars).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const FILES = ['seaking', 'or_table', 'heartlung', 'monitor', 'console', 'bed'];   // reels/story/fetch_assets.py
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.setPixelRatio(1);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; R.autoClear = false; document.getElementById('stage').appendChild(R.domElement);
+const S = new THREE.Scene(); S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture; S.background = new THREE.Color('#d8d4cc');
+S.add(new THREE.HemisphereLight('#ffffff', '#887766', 1)); const sun = new THREE.DirectionalLight('#ffffff', 2); sun.position.set(5, 10, 7); S.add(sun);
+const loader = new GLTFLoader(), MODELS = [];
+for (const f of FILES) { const g = await loader.loadAsync(`/story/assets/models/${f}.glb`); const root = g.scene; root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
+  // the parts: walk down while there is a single child, then list the children (a pack's cars)
+  let n = root; while (n.children.length === 1) n = n.children[0];
+  const parts = n.children.map(c => { const b = new THREE.Box3().setFromObject(c), s = b.getSize(new THREE.Vector3()); return { name: c.name, size: [s.x, s.y, s.z].map(v => +v.toFixed(2)), centre: b.getCenter(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)) }; });
+  MODELS.push({ f, root, box, size }); window.INFO = [...(window.INFO || []), { file: f, size: [size.x, size.y, size.z].map(v => +v.toFixed(3)), min: box.min.toArray().map(v => +v.toFixed(2)), parts }]; }
+const person = new THREE.Mesh(new THREE.CapsuleGeometry(.22, 1.31, 6, 12), new THREE.MeshStandardMaterial({ color: '#c0392b' }));
+window.renderAt = t => { const M = MODELS[Math.min(MODELS.length - 1, Math.round(t))]; S.children.filter(c => c.userData.model).forEach(c => S.remove(c));
+  const holder = new THREE.Group(); holder.userData.model = true; holder.add(M.root); S.add(holder);
+  const c = M.box.getCenter(new THREE.Vector3()), big = Math.max(M.size.x, M.size.y, M.size.z, 2);
+  person.position.set(M.box.max.x + .6, M.box.min.y + .875, c.z); person.userData.model = true; S.add(person);
+  R.setScissorTest(true); R.clear();
+  const views = [[1, .5, 1.2], [0, .15, 1], [0, 1, .001]];
+  views.forEach((v, i) => { const y0 = i * 640, cam = new THREE.PerspectiveCamera(30, 1080 / 640, .01, 1000); const d = new THREE.Vector3(...v).normalize().multiplyScalar(big * 2.6);
+    cam.position.copy(c).add(d); cam.lookAt(c); R.setViewport(0, 1920 - y0 - 640, 1080, 640); R.setScissor(0, 1920 - y0 - 640, 1080, 640); R.render(S, cam); });
+  R.setScissorTest(false); };
+window.DURATION = MODELS.length; window.done = true; window.renderAt(0);
+</script></body></html>

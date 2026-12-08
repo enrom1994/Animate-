@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day: the ravine</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px !important; height: 540px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// The ravine from four cameras: 0 the cold open (skis out of the ice, two friends holding them), 1 the slope from below,
+// 2 high wide with the fjord, 3 the waterfall. A test page.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { POSES } from '/why/look/people.js';
+import { buildRavine, FALL } from '/story/look/ravine.js';
+import { person } from '/story/look/cast.js';
+const ST = await makeStage({ W: 1920, H: 1080, ground: false, sky: '/story/assets/env/sky_snow_field.hdr', sunPos: [-40, 22, -30], sunColor: '#ffdcb0', sunPower: 3.2, skyTurn: 0,
+  skyGradient: [[0, '#1d4f96'], [.3, '#4d86c4'], [.45, '#a9cbe6'], [.5, '#f0e4d4'], [.56, '#c9d6e2'], [1, '#8b98a8']] });
+ST.R.domElement.style.cssText = 'width:960px;height:540px'; ST.S.add(new THREE.HemisphereLight('#cfe0ff', '#9aa6b8', .6));
+const RV = await buildRavine(ST.S), y = RV.iceY(FALL.x);
+// the skis and boots above the ice, at the hole
+const ski = new THREE.MeshStandardMaterial({ color: '#c0392b', roughness: .4 }), bootM = new THREE.MeshStandardMaterial({ color: '#e8e8e8', roughness: .5 });
+for (const s of [-1, 1]) { const g = new THREE.Group(); g.position.set(FALL.x - .5, y + .2, FALL.z + s * .14); g.rotation.z = .75; ST.S.add(g);
+  const k = new THREE.Mesh(new THREE.BoxGeometry(1.7, .02, .08), ski); k.position.x = .2; k.castShadow = true; g.add(k);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.3, .16, .12), bootM); b.position.set(0, .09, 0); b.castShadow = true; g.add(b); }
+const M = person('marie'), T = person('torvind'); for (const [p, dz, f] of [[M, -.9, .6], [T, 1.0, 2.6]]) { p.position.set(FALL.x - 1.4, y, FALL.z + dz); p.userData.facing = f; p.userData.pose({ ...POSES.stand, lean: .5, lSwing: 1.1, rSwing: 1.1, lElbow: .4, rElbow: .4, lKnee: .5, rKnee: .5, drop: .12 }); p.userData.face('worry'); ST.S.add(p); }
+const V = [{ look: [FALL.x - .9, y + .6, FALL.z], L: 7, down: .25, F: 1500, yaw: .9 },
+  { look: [FALL.x, y + 8, -18], L: 40, down: -.12, F: 1300, yaw: 1.2 },
+  { look: [FALL.x + 30, y + 4, 0], L: 120, down: .22, F: 1400, yaw: -1.9 },
+  { look: [-24, y + 6, 0], L: 22, down: .05, F: 1300, yaw: 1.3 }];
+window.renderAt = t => { const C = V[Math.min(V.length - 1, Math.round(t))]; ST.follow([FALL.x, y, FALL.z]); ST.aim(C); ST.render(); };
+window.DURATION = V.length; window.done = true; window.renderAt(0);
+</script></body></html>
