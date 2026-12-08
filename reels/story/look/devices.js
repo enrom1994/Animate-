@@ -106,16 +106,16 @@ export function map(x, y, w, h, u, { s = 1, heli = true } = {}) {
   });
 }
 
-export function survival(x, y, w, h, u, { s = 1 } = {}) {
+export function survival(x, y, w, h, u, { s = 1, zero = 1 } = {}) {
   panel(x, y, w, h, s, 'survival', () => {
     const lx = -w / 2 + w * .22, rx = w * .14;
-    txt('BEFORE 1999', lx, -h / 2 + 60, 30, C.dim); txt('0', lx, 0, 200, C.ink); txt('survived', lx, 120, 32, C.dim);
+    txt('BEFORE 1999', lx, -h / 2 + 60, 30, C.dim); g.save(); g.globalAlpha *= zero; g.translate(lx, 0); g.scale(1.6 - .6 * zero, 1.6 - .6 * zero); txt('0', 0, 0, 200, C.ink); g.restore(); txt('survived', lx, 120, 32, C.dim);
     g.strokeStyle = C.line; g.lineWidth = 2; g.beginPath(); g.moveTo(-w / 2 + w * .44, -h / 2 + 40); g.lineTo(-w / 2 + w * .44, h / 2 - 40); g.stroke();
     txt('1999 – 2013', rx, -h / 2 + 60, 30, C.dim);
     const n = 24, lit = Math.round(9 * clamp(u * 1.2)), cols = 8, gap = 62, ox = rx - (cols - 1) * gap / 2, oy = -70;
     for (let i = 0; i < n; i++) { const cx = ox + (i % cols) * gap, cy = oy + Math.floor(i / cols) * gap * 1.15, on = i < lit;
       g.fillStyle = on ? C.ice : 'rgba(244,241,234,.18)'; g.beginPath(); g.arc(cx, cy - 16, 11, 0, Math.PI * 2); g.fill(); rr(cx - 14, cy - 2, 28, 30, 12); g.fill(); }
-    txt(`${lit} of 24 survived`, rx, 150, 44, u > .05 ? C.ink : C.dim);
+    txt(u > .05 ? `${lit} of 24 survived` : '24 patients', rx, 150, 44, u > .05 ? C.ink : C.dim);
   });
 }
 

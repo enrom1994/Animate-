@@ -334,7 +334,7 @@ const SHOTS = [
     (t, u) => stamp(120, 900, 'WRITTEN UP IN', 'The Lancet, 2000', { s: pop(t, 295.0) })],
   // 75 before 1999, not one survived
   [301.5, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); cam(V3(FALL.x, YI + 2, 0), { L: 40 + 10 * u, down: .2, F: 1400, yaw: .9 }); },
-    (t, u) => survival(960, 540, 1400, 560, 0, { s: pop(t, 301.7) })],
+    (t, u) => survival(960, 540, 1400, 560, 0, { s: pop(t, 301.7), zero: ss(pr(t, 303.28, 303.6)) })],
   // 76 from 1999 to 2013, nine did; Anna was one of the nine
   [309.5, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); cam(V3(FALL.x, YI + 2, 0), { L: 50 + 6 * u, down: .2, F: 1400, yaw: .55 + .05 * u }); },
     (t, u) => survival(960, 540, 1400, 560, ss(pr(t, 310.6, 313.4)), { s: 1 })],
