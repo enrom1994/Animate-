@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day: helicopter</title>
+<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px !important; height: 540px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// The Sea King over the ravine: 0 coming over the ridge, 1 close on its side (markings check), 2 from below, 3 landed by the stream.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { buildRavine, FALL } from '/story/look/ravine.js';
+import { makeHeli } from '/story/look/heli.js';
+const ST = await makeStage({ W: 1920, H: 1080, ground: false, sky: '/story/assets/env/sky_snow_field.hdr', sunPos: [-40, 22, -30], sunColor: '#ffdcb0', sunPower: 3.2, skyTurn: 0,
+  skyGradient: [[0, '#1d4f96'], [.3, '#4d86c4'], [.45, '#a9cbe6'], [.5, '#f0e4d4'], [.56, '#c9d6e2'], [1, '#8b98a8']] });
+ST.R.domElement.style.cssText = 'width:960px;height:540px'; ST.S.add(new THREE.HemisphereLight('#cfe0ff', '#9aa6b8', .6));
+const RV = await buildRavine(ST.S), y = RV.iceY(FALL.x), HL = await makeHeli(ST.R); ST.S.add(HL.group);
+const V = [{ p: [FALL.x + 20, y + 40, 40], rot: [0, Math.PI, .08], cam: { look: [FALL.x + 20, y + 38, 40], L: 60, down: -.25, F: 1400, yaw: -.9 } },
+  { p: [FALL.x + 10, y + 12, 25], rot: [0, -Math.PI / 2, 0], cam: { look: [FALL.x + 10, y + 14, 25], L: 18, down: .05, F: 1500, yaw: -.4 } },
+  { p: [FALL.x, y + 25, 10], rot: [0, .6, 0], cam: { look: [FALL.x, y + 25, 10], L: 22, down: -1.0, F: 1500, yaw: .3 } },
+  { p: [FALL.x + 18, RV.ground(FALL.x + 18, 12), 12], rot: [0, -.4, 0], cam: { look: [FALL.x + 10, y + 3, 6], L: 32, down: .15, F: 1400, yaw: .8 } }];
+window.renderAt = t => { const C = V[Math.min(V.length - 1, Math.round(t))]; HL.group.position.set(...C.p); HL.group.rotation.set(...C.rot); HL.spin(t, 1);
+  ST.follow(C.p); ST.aim(C.cam); ST.render(); };
+window.DURATION = V.length; window.done = true; window.renderAt(0);
+</script></body></html>

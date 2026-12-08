@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head><body><script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const g = await new GLTFLoader().loadAsync('/story/assets/models/seaking.glb'); g.scene.updateMatrixWorld(true); const out = [];
+g.scene.traverse(o => { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()); if (o.children.length || o.isMesh) out.push([o.type, o.name, s.toArray().map(v => +v.toFixed(2)), b.getCenter(new THREE.Vector3()).toArray().map(v => +v.toFixed(2)), o.isMesh ? (o.material.name + (o.material.map ? '+tex' : '')) : '']); });
+window.INFO = out.filter(r => r[4]).map(r => [r[1], r[4], r[2]]); window.done = true;
+</script></body></html>

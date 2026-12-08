@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day: rooms</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px !important; height: 540px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// Each small set with its people: 0 under the ice, 1 the police desk, 2 the operating room, 3 intensive care, 4 the corridor.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { POSES } from '/why/look/people.js';
+import { person } from '/story/look/cast.js';
+import { underIce, policeDesk, operatingRoom, icu, corridor } from '/story/look/rooms.js';
+await document.fonts.load('800 30px Cap');
+const ST = await makeStage({ W: 1920, H: 1080, ground: false, sky: '/story/assets/env/sky_snow_field.hdr', sunPos: [-6, 14, 8], sunPower: 2.2 });
+ST.R.domElement.style.cssText = 'width:960px;height:540px'; ST.S.add(new THREE.HemisphereLight('#f0f4ff', '#7a7a80', .9));
+const UI = underIce(ST.S), PD = policeDesk(ST.S), OR = await operatingRoom(ST.S), IC = await icu(ST.S), CO = corridor(ST.S);
+const put = (name, at, pose, facing = 0, face = 'neutral') => { const p = person(name); p.position.copy(at); p.userData.facing = facing; p.userData.pose(pose); p.userData.face(face); ST.S.add(p); return p; };
+// under the ice: Anna on her back, her face up in the air pocket
+const a = put('anna', UI.at.clone().add(new THREE.Vector3(-.75, -.55, 0)), { ...POSES.stand, lSwing: .5, rSwing: -.3, lRaise: .6, rRaise: .4 }, 0, 'worry'); a.rotation.x = 0; a.rotation.z = -Math.PI / 2 + .25;
+// the police officer at his desk, the phone to his ear
+put('mikalsen', PD.at.clone().add(new THREE.Vector3(0, 0, -.05)), { ...POSES.sit, rRaise: 1.0, rTwist: 1.57, rElbow: 2.2, rSwing: .3, lSwing: .6, lElbow: .9 }, Math.PI, 'worry').position.y += 0;
+// the operating room: Anna on the table, the team round her
+const pat = put('anna', OR.at.clone().add(new THREE.Vector3(-.85, .98, 0)), POSES.stand, 0, 'neutral'); pat.rotation.z = -Math.PI / 2; pat.userData.face('neutral', { blink: true });
+[['gilbert', [.1, 0, .85], Math.PI], ['nurse1', [-.6, 0, -.85], 0], ['surgeon2', [.7, 0, -.85], 0], ['nurse2', [-1.6, 0, .6], Math.PI * .8]].forEach(([n, d, f]) => put(n, OR.at.clone().add(new THREE.Vector3(...d)), { ...POSES.stand, lSwing: .8, rSwing: .8, lElbow: 1, rElbow: 1, lean: .25 }, f));
+// intensive care: Anna in the bed
+const bedA = put('annaGown', IC.at.clone().add(new THREE.Vector3(-.75, .78, 0)), POSES.stand, 0, 'worry'); bedA.rotation.z = -Math.PI / 2 + .12;
+// the corridor: Anna, a doctor now, walking toward us
+put('annaDoctor', CO.at.clone().add(new THREE.Vector3(0, 0, 2)), POSES.walk(.25), 0, 'grin');
+const V = [[UI.at, { look: [0, -.4, 0], L: 4, down: -.15, F: 1500, yaw: .35 }], [PD.at, { look: [0, 1.0, -.4], L: 4.5, down: .1, F: 1500, yaw: .25 }],
+  [OR.at, { look: [0, 1.1, 0], L: 6, down: .3, F: 1400, yaw: .35 }], [IC.at, { look: [0, .9, 0], L: 4.5, down: .25, F: 1500, yaw: .45 }], [CO.at, { look: [0, 1.3, 1], L: 7, down: .05, F: 1500, yaw: 0 }]];
+window.renderAt = t => { const [at, C] = V[Math.min(V.length - 1, Math.round(t))], look = at.clone().add(new THREE.Vector3(...C.look));
+  UI.setBubbles(t); ST.S.fog = Math.round(t) === 0 ? new THREE.Fog('#0d2a36', 2, 14) : null; ST.follow(look.toArray()); ST.aim({ ...C, look: look.toArray() }); ST.render(); };
+window.DURATION = V.length; window.done = true; window.renderAt(0);
+</script></body></html>
