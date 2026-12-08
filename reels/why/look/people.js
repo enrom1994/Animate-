@@ -45,6 +45,7 @@ function face(style) {
 // the body plan of each character: lengths in metres, colours, and the parts that make it them
 const PLAN = {
   hank: { height: 1.85, hipY: .9, hipX: .12, thigh: .42, shin: .4, legR: .095, torso: [.56, .62, .36], torsoY: .3, shoulderY: .52, shoulderX: .34, upper: .3, fore: .28, armR: .075, handR: .082, neckY: .66, skin: '#d99c74' },
+  person: { height: 1.74, hipY: .84, hipX: .1, thigh: .4, shin: .37, legR: .075, torso: null, torsoY: .17, shoulderY: .4, shoulderX: .25, upper: .26, fore: .25, armR: .056, handR: .062, neckY: .6, skin: '#e8b896' },
   dot:  { height: 1.81, hipY: .86, hipX: .1, thigh: .4, shin: .38, legR: .08, torso: null, torsoY: .17, shoulderY: .42, shoulderX: .27, upper: .26, fore: .25, armR: .06, handR: .07, neckY: .64, skin: '#8a5a3c' },
 };
 export const POSE_KEYS = ['drop', 'lean', 'headYaw', 'headPitch', 'headTilt', 'lSwing', 'lRaise', 'lElbow', 'lTwist', 'rSwing', 'rRaise', 'rElbow', 'rTwist', 'lHip', 'lKnee', 'rHip', 'rKnee', 'turn'];
@@ -65,12 +66,15 @@ export const POSES = {
   rake: ph => { const k = Math.sin(ph * Math.PI * 2); return { lean: .28, lSwing: .7 + .25 * k, rSwing: .95 + .25 * k, lElbow: .5, rElbow: .2, lRaise: .05, rRaise: .1, lHip: .12, rHip: -.08, lKnee: .2, rKnee: .1, headPitch: .25 }; },
   ohno: { lRaise: 2.3, rRaise: 2.3, lTwist: 1.57, rTwist: 1.57, lElbow: 2.3, rElbow: 2.3, lSwing: .2, rSwing: .2, lean: -.05 },   // hands on the head, not above it
 };
-export function makePerson(kind = 'hank') {
-  const L = PLAN[kind], P = new THREE.Group(), sk = toon(L.skin), parts = {};
+// makePerson('person', spec): the One Bad Day cast. spec: { skin, hair: 'short' | 'long' | 'bun' | 'none', hairCol, top, topS (an
+// open jacket's front, or null), legs, boots, hat: 'none' | 'beanie' | 'helmet' | 'surgical', hatCol, glasses, mask, slim }
+export function makePerson(kind = 'hank', spec = {}) {
+  const L = kind === 'person' ? { ...PLAN.person, skin: spec.skin || PLAN.person.skin, ...(spec.slim ? { torsoScale: .92 } : {}) } : PLAN[kind], P = new THREE.Group(), sk = toon(L.skin), parts = {};
   const root = joint(P, [0, L.hipY, 0]);   // the hips: everything hangs from here; drop lowers it (sitting, the walk's bob)
   const torso = joint(root, [0, 0, 0]);
   let mats;
   if (kind === 'hank') mats = { leg: toon('#3b5578'), boot: toon('#4a3324'), sleeve: toon('#ffffff', { map: plaid('#b3262a', '#3a0d10') }), fore: sk };
+  else if (kind === 'person') mats = { leg: toon(spec.legs || '#3a3f4a'), boot: toon(spec.boots || '#2a2420'), sleeve: toon(spec.top || '#4a6a8a'), fore: toon(spec.top || '#4a6a8a') };
   else mats = { leg: toon('#2c3550'), boot: toon('#2a2420'), sleeve: toon('#2c3550'), fore: toon('#2c3550') };
   // legs: a hip joint, the thigh hanging from it, a knee joint, the shin, the boot
   for (const s of [-1, 1]) { const side = s < 0 ? 'l' : 'r', hip = joint(root, [s * L.hipX, 0, 0]);
@@ -80,6 +84,11 @@ export function makePerson(kind = 'hank') {
     parts[side + 'Hip'] = hip; parts[side + 'Knee'] = knee; }
   // the body
   if (kind === 'hank') { add(torso, new RoundedBoxGeometry(...L.torso, 4, .12), mats.sleeve, [0, L.torsoY, 0]); add(torso, new RoundedBoxGeometry(.5, .1, .3, 3, .04), toon('#2a2522'), [0, .02, 0], { ink: .008 }); }
+  else if (kind === 'person') { const k = L.torsoScale || 1;
+    add(torso, new THREE.CapsuleGeometry(.19, .3, 8, 20), mats.sleeve, [0, L.torsoY, 0], { scale: [1.02 * k, 1, .78 * k] });
+    // the front: a zip line (spec.topS), or reflective bands round the body (spec.bands)
+    if (spec.topS) add(torso, new THREE.BoxGeometry(.018, .42, .02), toon(spec.topS), [0, L.torsoY + .02, .152 * k], { ink: 0 });
+    if (spec.bands) for (const y of [.06, .2]) add(torso, new THREE.CylinderGeometry(.196, .196, .045, 28, 1, true), toon(spec.bands), [0, y, 0], { scale: [1.04 * k, 1, .8 * k], ink: 0 }); }
   else { add(torso, new THREE.CapsuleGeometry(.2, .32, 8, 20), mats.leg, [0, L.torsoY, 0], { scale: [1.05, 1, .8] });
     add(torso, new THREE.CapsuleGeometry(.205, .3, 8, 20), toon('#ff7a1a'), [0, L.torsoY + .01, 0], { scale: [1.07, .97, .83], ink: .008 });
     for (const y of [.09, .24]) add(torso, new THREE.CylinderGeometry(.222, .222, .04, 28, 1, true), toon('#e9ecef'), [0, y, 0], { scale: [1.07, 1, .83], ink: 0 }); }
@@ -101,6 +110,22 @@ export function makePerson(kind = 'hank') {
     add(head, new THREE.PlaneGeometry(.17, .07), toon('#f2efe6'), [0, .17, .17], { rot: [-.35, 0, 0], ink: 0 });       // the cap's blank panel (no brand)
     F = face({ eyeY: 92, eyeX: 52, mouthY: 200, brow: 13 });
     const fp = new THREE.Mesh(new THREE.PlaneGeometry(.3, .3), new THREE.MeshBasicMaterial({ map: F.tex, transparent: true, depthWrite: false })); fp.position.set(0, -.01, .176); head.add(fp);
+  } else if (kind === 'person') {
+    const R = .2; add(head, new THREE.SphereGeometry(R, 32, 24), sk, [0, 0, 0], { scale: [1, 1.04, .95] });
+    add(head, new THREE.SphereGeometry(.034, 12, 10), sk, [0, -.045, .19], { ink: 0 });
+    for (const sd of [-1, 1]) add(head, new THREE.SphereGeometry(.035, 12, 10), sk, [sd * .195, -.01, 0], { ink: .006 });
+    const hairM = toon(spec.hairCol || '#4a3020'), cap = (col, sc = 1.06, lift = .045, cover = .4) => add(head, new THREE.SphereGeometry(R * sc, 32, 16, 0, Math.PI * 2, 0, Math.PI * cover), toon(col), [0, lift, -.01]);
+    if (spec.hair && spec.hair !== 'none') { add(head, new THREE.SphereGeometry(R * 1.05, 32, 16, 0, Math.PI * 2, 0, Math.PI * .42), hairM, [0, .02, -.015], { scale: [1, 1.05, 1] });
+      if (spec.hair === 'long') add(head, new THREE.CapsuleGeometry(.15, .2, 6, 16), hairM, [0, -.12, -.09], { scale: [1.25, 1, .7] });
+      if (spec.hair === 'bun') add(head, new THREE.SphereGeometry(.075, 16, 12), hairM, [0, .1, -.2]); }
+    if (spec.hat === 'beanie') { cap(spec.hatCol || '#c0392b', 1.09, .05, .38); add(head, new THREE.TorusGeometry(R * .93, .032, 8, 32), toon(spec.hatCol || '#c0392b'), [0, .115, -.01], { rot: [Math.PI / 2, 0, 0] }); }
+    if (spec.hat === 'helmet') cap(spec.hatCol || '#d23a2a', 1.13, .06, .4);
+    if (spec.hat === 'surgical') cap(spec.hatCol || '#7fb6c9', 1.07, .05, .38);
+    if (spec.glasses) for (const sd of [-1, 1]) add(head, new THREE.TorusGeometry(.05, .009, 8, 24), toon('#1a1412'), [sd * .072, .0, .19], { ink: 0 });
+    F = face({ eyeY: 118, eyeX: 40, mouthY: 190, brow: 10 });
+    const fp = new THREE.Mesh(new THREE.SphereGeometry(R * 1.003, 32, 24, -Math.PI * .3 + Math.PI / 2, Math.PI * .6, Math.PI * .3, Math.PI * .45), new THREE.MeshBasicMaterial({ map: F.tex, transparent: true, depthWrite: false }));
+    fp.scale.set(1, 1.04, .95); head.add(fp);
+    if (spec.mask) add(head, new THREE.SphereGeometry(R * 1.02, 24, 12, Math.PI * .2, Math.PI * .6, Math.PI * .55, Math.PI * .3), toon('#bfe0ea'), [0, 0, 0], { scale: [1, 1.04, .97], ink: .004 });
   } else {
     add(head, new THREE.SphereGeometry(.23, 32, 24), sk, [0, 0, 0], { scale: [1, 1.02, .95] });
     add(head, new THREE.SphereGeometry(.245, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), toon('#ffd21f'), [0, .06, 0]);   // hard hat
