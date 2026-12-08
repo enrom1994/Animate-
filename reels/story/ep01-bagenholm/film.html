@@ -1,0 +1,359 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day 1: Anna Bågenholm</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; display: block; width: 960px !important; height: 540px !important; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"><canvas id="mb" width="1920" height="1080" style="z-index:1; display:none"></canvas><canvas id="ui" width="1920" height="1080" style="z-index:2"></canvas></div>
+<script type="module">
+// One Bad Day, film 1: Anna Bågenholm (20 May 1999). Landscape 1920 × 1080, no burned captions (subtitles.srt rides along).
+// Every frame is window.renderAt(t); t is seconds of audio/vo.wav (321.5 s), then a moving end for the end screen.
+// The shot list below is one entry per cut: [start, scene(t, u), overlay(t, u), blur]. Line numbers are script.json's.
+import * as THREE from 'three';
+import { makeStage } from '/why/look/stage.js';
+import { POSES, blendPose } from '/why/look/people.js';
+import { setupUI, clear, tag, pop, LABELS } from '/why/look/ui.js';
+import { buildRavine, FALL } from '/story/look/ravine.js';
+import { underIce, policeDesk, operatingRoom, icu, corridor } from '/story/look/rooms.js';
+import { makeHeli } from '/story/look/heli.js';
+import { person } from '/story/look/cast.js';
+import { setupDevices, stamp, clock, thermo, timer, ecg, map, survival, rule, loadMap } from '/story/look/devices.js';
+await document.fonts.load('800 54px Cap'); await loadMap();
+const ST = await makeStage({ W: 1920, H: 1080, ground: false, sky: '/story/assets/env/sky_snow_field.hdr', sunPos: [-40, 22, -30], sunColor: '#ffdcb0', sunPower: 3.2, skyTurn: 0,
+  skyGradient: [[0, '#1d4f96'], [.3, '#4d86c4'], [.45, '#a9cbe6'], [.5, '#f0e4d4'], [.56, '#c9d6e2'], [1, '#8b98a8']] });
+const S = ST.S, HEMI = new THREE.HemisphereLight('#cfe0ff', '#9aa6b8', .6); S.add(HEMI);
+const ui = document.getElementById('ui'); setupUI(ui); setupDevices(ui); document.getElementById('stage').prepend(ST.R.domElement);
+const RV = await buildRavine(S), YI = RV.iceY(FALL.x), RFOG = S.fog, GR = RV.ground;
+const UI = underIce(S), PD = policeDesk(S), OR = await operatingRoom(S), IC = await icu(S), CO = corridor(S);
+const HL = await makeHeli(); S.add(HL.group);
+// the operating table model carries a ceiling lamp and an equipment boom; close shots hide both (it would hang between the camera and the faces)
+const LAMP = []; OR.table.traverse(o => { if (o.isMesh && /LAmp|_I_0/.test(o.name)) LAMP.push(o); });
+const lamp = on => LAMP.forEach(o => { o.visible = on; });
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), pr = (t, a, b) => clamp((t - a) / (b - a)), ss = u => u * u * (3 - 2 * u), lerp = (a, b, u) => a + (b - a) * u;
+const V3 = (...a) => new THREE.Vector3(...a);
+
+// ---- light: outdoors (the evening sun), indoors (soft, from the open side), under the ice (cold, dim) ----
+const lightOut = p => { S.fog = RFOG; ST.follow(p); ST.sun.intensity = 3.2; ST.sun.color.set('#ffdcb0'); HEMI.intensity = .6; HEMI.color.set('#cfe0ff'); ST.R.toneMappingExposure = 1.0; };
+const lightIn = (p, k = 1) => { S.fog = null; ST.sun.position.set(p[0] - 5, p[1] + 12, p[2] + 9); ST.sun.target.position.set(...p); ST.sun.target.updateMatrixWorld();
+  ST.sun.intensity = 1.7 * k; ST.sun.color.set('#fff4e6'); HEMI.intensity = 1.0 * k; HEMI.color.set('#f0f4ff'); ST.R.toneMappingExposure = 1.0; };
+const lightIce = (p, dark = 0) => { S.fog = new THREE.Fog('#0d2a36', 2, 14 - 6 * dark); ST.follow(p); ST.sun.intensity = 1.2 * (1 - .6 * dark); ST.sun.color.set('#9fd6ea'); HEMI.intensity = .7 * (1 - .5 * dark); HEMI.color.set('#8fc8dc'); ST.R.toneMappingExposure = 1.0; };
+const cam = (look, C) => ST.aim({ ...C, look: look.toArray ? look.toArray() : look });
+
+// ---- the people: each in a holder group, so the holder places and turns them and the person only poses ----
+const ACT = {}, mk = (key, name = key) => { const g = new THREE.Group(), p = person(name); p.userData.facing = 0; g.add(p); S.add(g); ACT[key] = { g, p }; return ACT[key]; };
+['anna', 'marie', 'torvind', 'rescuer1', 'rescuer2', 'rescuer3', 'mikalsen', 'gilbert', 'nurse1', 'nurse2', 'surgeon2', 'annaDoctor', 'annaGown'].forEach(k => mk(k));
+mk('rescuer4', 'rescuer2'); mk('rescuer5', 'rescuer3'); mk('annaOR', 'anna'); mk('annaIce', 'anna');
+// put: pos (feet), yaw (0 = facing +z), pose, face; o.lie lays them on their back with the head toward the holder's -z
+const put = (k, pos, yaw, pose, face = 'neutral', o = {}) => { const { g, p } = ACT[k]; g.visible = true; g.position.copy(pos.isVector3 ? pos : V3(...pos));
+  g.rotation.set(o.pitch || 0, yaw, o.roll || 0, 'YXZ'); p.rotation.x = o.lie ? -Math.PI / 2 : 0; p.position.set(0, o.lie ? .13 : 0, 0);
+  p.userData.pose(pose); p.userData.face(face, o.fo || {}); g.updateMatrixWorld(true); return g; };
+const head = (k, dy = 0) => V3(0, 1.55 + dy, 0).applyMatrix4(ACT[k].p.matrixWorld);
+// poses this film needs
+const SKI = { drop: .16, lean: .38, lHip: .6, rHip: .6, lKnee: .8, rKnee: .8, lSwing: .5, rSwing: .5, lElbow: .7, rElbow: .7, lRaise: .28, rRaise: .28, headPitch: -.25 };
+const HOLD = { ...POSES.stand, lean: .5, lSwing: 1.1, rSwing: 1.1, lElbow: .4, rElbow: .4, lHip: .5, rHip: .5, lKnee: .6, rKnee: .6, drop: .14, headPitch: .2 };
+const PULL = ph => ({ ...POSES.stand, lean: -.2 + .1 * Math.sin(ph), lSwing: 1.25, rSwing: 1.25, lElbow: .2, rElbow: .2, lHip: .45, rHip: .2, lKnee: .7, rKnee: .25, drop: .18 + .04 * Math.sin(ph), headPitch: -.1 });
+const KNEEL = ph => ({ drop: .5 + .04 * Math.max(0, Math.sin(ph)), lHip: .05, rHip: .05, lKnee: 1.6, rKnee: 1.6, lean: .6 + .06 * Math.max(0, Math.sin(ph)), lSwing: 1.2, rSwing: 1.2, lElbow: .05, rElbow: .05, lRaise: .14, rRaise: .14, headPitch: .35 });
+const LIE = { ...POSES.stand, lRaise: .25, rRaise: .25, lSwing: .1, rSwing: .1, lElbow: .2, rElbow: .2 };
+const SIT = { ...POSES.sit };
+const PHONE = { ...POSES.sit, rRaise: 1.0, rTwist: 1.57, rElbow: 2.2, rSwing: .3, lSwing: .6, lElbow: .9 };
+
+// ---- props: skis on Anna's feet, the skis sticking out of the ice, a rope, two shovels, a phone ----
+const skiM = new THREE.MeshStandardMaterial({ color: '#c0392b', roughness: .4 }), bootM = new THREE.MeshStandardMaterial({ color: '#e8e8e8', roughness: .5 });
+const SKIS = new THREE.Group(); for (const sx of [-.12, .12]) { const k = new THREE.Mesh(new THREE.BoxGeometry(.08, .025, 1.7), skiM); k.position.set(sx, .015, .12); k.castShadow = true; SKIS.add(k); }
+S.add(SKIS);
+const OUT = new THREE.Group(); for (const s of [-1, 1]) { const g = new THREE.Group(); g.position.set(FALL.x - .5, YI + .2, FALL.z + s * .14); g.rotation.z = .75; OUT.add(g);
+  const k = new THREE.Mesh(new THREE.BoxGeometry(1.7, .02, .08), skiM); k.position.x = .2; k.castShadow = true; g.add(k);
+  const b = new THREE.Mesh(new THREE.BoxGeometry(.3, .16, .12), bootM); b.position.set(0, .09, 0); b.castShadow = true; g.add(b); }
+S.add(OUT);
+const ROPE = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, 1, 6), new THREE.MeshStandardMaterial({ color: '#f2c400', roughness: .7 })); S.add(ROPE);
+const stick = (m, a, b) => { m.visible = true; m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, a.distanceTo(b), 1); m.quaternion.setFromUnitVectors(V3(0, 1, 0), b.clone().sub(a).normalize()); };
+const shovel = (blade = 'flat') => { const g = new THREE.Group(), w = new THREE.MeshStandardMaterial({ color: '#8a6a48', roughness: .8 }), h = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1.3, 8), w); h.position.y = .65; g.add(h);
+  const sh = blade === 'flat' ? new THREE.BoxGeometry(.3, .32, .02) : new THREE.ConeGeometry(.15, .34, 4); const b = new THREE.Mesh(sh, new THREE.MeshStandardMaterial({ color: '#59606a', metalness: .6, roughness: .4 }));
+  if (blade !== 'flat') b.rotation.x = Math.PI; b.position.y = -.12; g.add(b); S.add(g); return g; };
+const SHOVEL = shovel('flat'), SPADE = shovel('point');
+const PHONE_M = new THREE.Mesh(new THREE.BoxGeometry(.06, .14, .025), new THREE.MeshStandardMaterial({ color: '#202226' })); S.add(PHONE_M);
+
+// ---- the ski run: from the top of the slope down to the stream, in easy turns; d(u) the place, 0 the top, 1 the stream's edge ----
+const RUN = u => { const x = lerp(-3, FALL.x - 1.2, u) + 3.2 * Math.sin(u * Math.PI * 3) * (1 - u), z = lerp(-37, -2.9, u); return V3(x, GR(x, z), z); };
+const skier = (k, u, o = {}) => { const p = RUN(u), q = RUN(Math.min(1, u + .01)), d = q.clone().sub(p), yaw = Math.atan2(d.x, d.z), pitch = Math.atan2(-d.y, Math.hypot(d.x, d.z));
+  const g = put(k, p, yaw, o.pose || SKI, o.face || 'neutral', { pitch, roll: o.roll || 0 }); SKIS.visible = true; SKIS.position.copy(p); SKIS.rotation.copy(g.rotation); return p; };
+// the three at the top of the slope, looking down it
+const TOP = V3(-3, 0, -38.5); TOP.y = GR(TOP.x, TOP.z);
+const atTop = k => { const p = TOP.clone().add(V3(...{ anna: [0, 0, 0], marie: [-1.3, 0, -.5], torvind: [1.3, 0, -.4] }[k])); p.y = GR(p.x, p.z); return p; };
+// the friends holding on at the hole
+const holders = (pose = HOLD, face = 'worry') => { put('marie', [FALL.x - 1.4, YI, FALL.z - .9], .6, pose, face); put('torvind', [FALL.x - 1.4, YI, FALL.z + 1.0], 2.6, pose, face); };
+// Anna under the ice: on her back, her face up in the air pocket
+const underAnna = (face = 'worry', o = {}) => put('annaIce', UI.at.clone().add(V3(-1.5, -.42, 0)), -Math.PI / 2, LIE, face, { lie: true, pitch: .26, roll: ROLL, fo: o });
+const ROLL = +(new URLSearchParams(location.search).get('roll') || -1.25);
+// Anna on the ice after they cut her out, Marie kneeling at her side
+const OUTP = V3(FALL.x - 1.2, YI + .01, 1.25);
+const CHEST = OUTP.clone().add(V3(-1.0, 0, .2));
+const outAnna = () => put('anna', OUTP, Math.PI / 2 + .2, LIE, 'neutral', { lie: true, fo: { blink: true } });
+// the helicopter: placed and turned toward its heading, nose first
+const heli = (p, yaw, t, bank = 0, pitch = .06) => { HL.group.visible = true; HL.group.position.copy(p); HL.group.rotation.set(pitch, yaw, bank, 'YXZ'); HL.spin(t, 1); };
+
+// ---- motion blur: several moments across a half-frame shutter, averaged on #mb over the picture ----
+const MB = document.getElementById('mb'), ag = MB.getContext('2d');
+const blurred = (t, n, draw) => { if (n <= 1) { draw(t); ST.render(); return; } ag.clearRect(0, 0, 1920, 1080);
+  for (let i = 0; i < n; i++) { draw(t - (1 / 60) * (i / (n - 1) - .5)); ST.render(); ag.globalAlpha = 1 / (i + 1); ag.drawImage(ST.R.domElement, 0, 0); }
+  ag.globalAlpha = 1; MB.style.display = 'block'; window.SUBFRAMES = n; };
+const P2 = p => { const s = ST.toScreen(p.toArray ? p.toArray() : p); return s[2] < 1 ? s : null; };
+const hm = s => s * 60;
+
+// ============================== the shots ==============================
+const SHOTS = [
+  // 0 the hook: the skis out of the ice, the two friends holding on; the clock of the heartless hours already running
+  [0, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(); cam(V3(FALL.x - .9, YI + .7, FALL.z), { L: 5.6 - 1.2 * ss(u), down: .2, F: 1500, yaw: .95 - .15 * u }); },
+    (t, u) => timer(1500, 200, hm(hm(2) + 35) * ss(pr(t, .3, 3.0)), { s: pop(t, .2) })],
+  // 1 two skis sticking out of a frozen stream: low and close
+  [5.8, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(); cam(V3(FALL.x - .4, YI + .5, FALL.z), { L: 3.2 - .5 * u, down: .1, F: 1500, yaw: 1.0 - .2 * u }); }],
+  // 2 two doctors holding on with everything they have
+  [10.0, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders({ ...HOLD, lean: .55 + .05 * Math.sin(t * 3) }); cam(V3(FALL.x - 1.4, YI + 1.0, FALL.z), { L: 4.2 - .5 * u, down: .12, F: 1500, yaw: 1.45 - .3 * u }); }],
+  // 3 under the ice, at the other end of the skis: their friend
+  [13.8, (t, u) => { lightIce(UI.at.toArray()); UI.setBubbles(t); underAnna('worry'); cam(UI.at.clone().add(V3(-.5, -.25, 0)), { L: 3.6 - .8 * ss(u), down: .05, F: 1500, yaw: .12 }); }],
+  // 4 Anna Bågenholm, 29, a surgeon in training: in the hospital corridor, walking toward us
+  [17.5, (t, u) => { lightIn(CO.at.toArray()); const z = 3.5 - 1.2 * u; put('annaDoctor', CO.at.clone().add(V3(0, 0, z)), 0, POSES.walk(t * .9), 'neutral'); cam(CO.at.clone().add(V3(0, 1.3, z)), { L: 5.5, down: .04, F: 1500, yaw: .12 }); },
+    (t, u) => stamp(120, 900, 'ANNA BÅGENHOLM, 29', 'A surgeon in training', { s: pop(t, 18.4) })],
+  // 5 closer on her face
+  [20.4, (t, u) => { lightIn(CO.at.toArray()); const z = 2.0 - .6 * u; put('annaDoctor', CO.at.clone().add(V3(0, 0, z)), 0, POSES.walk(t * .9), 'grin'); cam(CO.at.clone().add(V3(0, 1.5, z)), { L: 2.6 - .4 * u, down: .02, F: 1500, yaw: -.35 }); }],
+  // 6 May 20th, 1999, the mountains above Narvik: high and wide
+  [23.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); cam(V3(FALL.x + 30, YI + 4, 0), { L: 120 + 15 * u, down: .22 + .04 * u, F: 1400, yaw: -1.9 + .12 * u }); },
+    (t, u) => stamp(120, 900, 'ABOVE NARVIK, NORWAY', 'May 20, 1999', { s: pop(t, 23.4) })],
+  // 7 north of the Arctic Circle: the map
+  [26.8, (t, u) => { lightOut(FALL.toArray()); cam(V3(FALL.x + 30, YI + 4, 0), { L: 140, down: .27, F: 1400, yaw: -1.75 }); },
+    (t, u) => map(960, 540, 820, 900, 0, { s: pop(t, 26.8), heli: false })],
+  // 8 deep snow in May, the light lasting late: a slow crane over the slope
+  [30.2, (t, u) => { lightOut(FALL.toArray()); cam(V3(FALL.x, YI + 8 + 3 * u, -18), { L: 40, down: -.12 + .1 * ss(u), F: 1300, yaw: 1.2 - .15 * u }); }],
+  // 9 after work she skis: tracking beside her
+  [35.4, (t, u) => { RV.setHole(0); const p = skier('anna', .05 + .17 * u, { face: 'grin' }); lightOut(p.toArray()); cam(p.clone().add(V3(0, 1, 0)), { L: 7, down: .12, F: 1500, yaw: 1.7 }); }, null, 3],
+  // 10 another angle, from ahead and below, her turn spraying snow
+  [38.5, (t, u) => { RV.setHole(0); const p = skier('anna', .22 + .15 * u, { face: 'grin' }); lightOut(p.toArray()); cam(p.clone().add(V3(0, 1, 0)), { L: 9 - 2 * u, down: .02, F: 1500, yaw: .35 }); }, null, 3],
+  // 11 tonight there's a party: the three at the top, talking
+  [41.5, (t, u) => { lightOut(TOP.toArray()); SKIS.visible = false;
+      put('anna', atTop('anna'), .3, POSES.stand, 'grin', { fo: { talk: .5 + .5 * Math.sin(t * 9) } }); put('marie', atTop('marie'), .9, POSES.stand, 'grin'); put('torvind', atTop('torvind'), -.6, { ...POSES.stand, lRaise: .3 }, 'neutral');
+      cam(TOP.clone().add(V3(0, 1.2, 0)), { L: 7 - 1 * u, down: .02, F: 1500, yaw: .25 + .2 * u }); }],
+  // 12 her mentor is retiring: closer on Anna
+  [44.5, (t, u) => { lightOut(TOP.toArray()); put('anna', atTop('anna'), .3, POSES.stand, 'grin', { fo: { talk: .3 + .3 * Math.sin(t * 8) } }); put('marie', atTop('marie'), .9, POSES.stand, 'grin'); put('torvind', atTop('torvind'), -.6, POSES.stand, 'neutral');
+      cam(head('anna'), { L: 2.6 - .4 * u, down: -.02, F: 1500, yaw: .55 }); }],
+  // 13 one more run, with Marie and Torvind
+  [47.5, (t, u) => { lightOut(TOP.toArray()); put('anna', atTop('anna'), 0, SKI, 'grin'); put('marie', atTop('marie'), .1, POSES.stand, 'grin'); put('torvind', atTop('torvind'), -.1, POSES.stand, 'grin');
+      cam(TOP.clone().add(V3(0, 1.1, 0)), { L: 8.5 + 1.5 * u, down: -.02, F: 1500, yaw: -.15 + .25 * u }); },
+    (t, u) => { if (t > 48.6) { tag(P2(head('marie')), [P2(head('marie'))[0] - 160, 300], 'MARIE', { px: 40, s: pop(t, 48.6) }); tag(P2(head('torvind')), [P2(head('torvind'))[0] + 160, 300], 'TORVIND', { px: 40, s: pop(t, 49.0) }); }
+      if (t > 50.6) stamp(120, 900, 'BOTH OF THEM', 'Doctors too', { s: pop(t, 50.6) }); }],
+  // 14 the run she knew: looking down it from the top, steep to the stream and the waterfall
+  [53.4, (t, u) => { lightOut(TOP.toArray()); RV.setHole(0); put('anna', atTop('anna'), 0, SKI, 'neutral'); SKIS.visible = true; SKIS.position.copy(atTop('anna')); SKIS.rotation.set(0, 0, 0);
+      cam(TOP.clone().add(V3(0, 1.2, 0)), { L: 3.5 + 1.5 * u, down: .35, F: 1100, yaw: Math.PI + .15 }); }],
+  // 15 below the waterfall
+  [57.0, (t, u) => { lightOut([-24, YI + 6, 0]); cam(V3(-24, YI + 5, 0), { L: 24 - 3 * u, down: .05, F: 1300, yaw: 1.3 - .1 * u }); }],
+  // 16 on the way down, she loses control: a fast chase
+  [60.2, (t, u) => { RV.setHole(0); const p = skier('anna', .55 + .3 * u * u, { face: 'shock', roll: .25 * Math.sin(t * 9), pose: blendPose(SKI, { ...SKI, lRaise: 1.2, rRaise: 1.2, lean: .1 }, u) }); lightOut(p.toArray());
+      cam(p.clone().add(V3(0, 1, 0)), { L: 7.5, down: .22, F: 1500, yaw: Math.PI + .5 }); }, null, 5],
+  // 17 head first, onto her back on the frozen stream
+  [62.6, (t, u) => { RV.setHole(0); const f = ss(pr(t, 62.6, 64.4)), p0 = RUN(.88), p1 = V3(FALL.x, YI + .02, FALL.z), p = p0.clone().lerp(p1, f); p.y += Math.sin(f * Math.PI) * 1.2;
+      if (f < 1) { put('anna', p, Math.atan2(p1.x - p0.x, p1.z - p0.z), { ...LIE, lRaise: 1.5, rRaise: 1.5 }, 'shock', { lie: true, pitch: Math.PI - f * Math.PI }); }
+      else put('anna', p1, Math.atan2(p1.x - p0.x, p1.z - p0.z) + Math.PI, LIE, 'shock', { lie: true });
+      SKIS.visible = false; lightOut(p1.toArray()); cam(V3(FALL.x - 1, YI + 1, FALL.z - 1.5), { L: 9, down: .25, F: 1400, yaw: .7 + .1 * u }); }, null, 5],
+  // 18 the ice breaks
+  [66.4, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); const sink = ss(pr(t, 67.2, 68.6));
+      put('anna', V3(FALL.x - .6, YI + .02 - .9 * sink, FALL.z), Math.PI / 2 + .3, LIE, 'shock', { lie: true, pitch: -.5 * sink }); OUT.visible = sink > .9;
+      cam(V3(FALL.x, YI + .3, FALL.z), { L: 4.2 - .6 * u, down: .45, F: 1500, yaw: .3 }); }],
+  // 19 the water underneath is running: under the ice, the current
+  [68.7, (t, u) => { lightIce(UI.at.toArray()); UI.setBubbles(t * 3); ACT.annaIce.g.visible = false; cam(UI.at.clone().add(V3(-2 + 2 * u, -.8, 0)), { L: 6, down: -.05, F: 1300, yaw: 1.2 }); }, null, 3],
+  // 20 pulled under; the ice above her is eight inches thick
+  [71.0, (t, u) => { lightIce(UI.at.toArray()); UI.setBubbles(t); underAnna('shock'); cam(UI.at.clone().add(V3(-.5, -.2, 0)), { L: 4.2 - .8 * u, down: -.04, F: 1500, yaw: .05 }); },
+    (t, u) => { if (t > 73.4) tag(P2(UI.at.clone().add(V3(1.2, .2, 0))), [1440, 220], 'ICE: 8 INCHES (20 CM)', { px: 40, s: pop(t, 73.4) }); }],
+  // 21 Marie and Torvind reach her: all they can see are her feet and skis
+  [76.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; const f = ss(pr(t, 76.2, 79.5));
+      put('marie', V3(lerp(FALL.x - 4, FALL.x - 1.6, f), 0, lerp(-6, FALL.z - 1.0, f)).setY(GR(lerp(FALL.x - 4, FALL.x - 1.6, f), lerp(-6, FALL.z - 1.0, f)) + .02), .5, f < 1 ? POSES.walk(t * 1.4) : POSES.stand, 'shock');
+      put('torvind', V3(lerp(FALL.x - 6, FALL.x - 1.6, f), 0, lerp(-7, FALL.z + .9, f)).setY(GR(lerp(FALL.x - 6, FALL.x - 1.6, f), lerp(-7, FALL.z + .9, f)) + .02), .7, f < 1 ? POSES.walk(t * 1.4 + .5) : POSES.stand, 'shock');
+      cam(V3(FALL.x - 1, YI + .8, FALL.z), { L: 9 - 2 * u, down: .2, F: 1400, yaw: 1.0 }); }],
+  // 22 they pull; the water pulls harder
+  [81.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(PULL(t * 5), 'worry'); cam(V3(FALL.x - 1.0, YI + .8, FALL.z), { L: 3.3, down: .2, F: 1500, yaw: 1.7 - .25 * u }); }],
+  // 23 seven minutes after the fall, 6:27 in the evening, they call for help
+  [84.6, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; put('marie', [FALL.x - 1.4, YI, FALL.z - .9], .6, HOLD, 'worry');
+      put('torvind', [FALL.x - 2.6, YI, FALL.z + 1.6], 2.2, { ...POSES.stand, rRaise: 1.0, rTwist: 1.57, rElbow: 2.2, rSwing: .3 }, 'worry', { fo: { talk: .5 + .5 * Math.sin(t * 8) } });
+      cam(V3(FALL.x - 2, YI + 1.1, FALL.z + .5), { L: 6 - .8 * u, down: .1, F: 1500, yaw: .9 }); },
+    (t, u) => clock(1600, 330, 120, 18 * 60 + 20 + 7 * ss(pr(t, 85.2, 86.6)), { s: pop(t, 85.0), label: 'SEVEN MINUTES AFTER THE FALL' })],
+  // 24 a police officer, Bård Mikalsen, takes the call: at his desk, from the side
+  [89.9, (t, u) => { lightIn(PD.at.toArray()); put('mikalsen', PD.at.clone().add(V3(0, 0, -.05)), Math.PI, PHONE, 'worry', { fo: { talk: .4 + .4 * Math.sin(t * 7) } });
+      cam(PD.at.clone().add(V3(0, 1.05, -.4)), { L: 2.4 - .2 * u, down: .08, F: 1300, yaw: 1.0 - .1 * u }); },
+    (t, u) => stamp(120, 900, 'THE POLICE', 'Bård Mikalsen', { s: pop(t, 90.6) })],
+  // 25 one team from the top of the mountain and one from the bottom
+  [94.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; cam(V3(FALL.x + 10, YI + 4, -10), { L: 85 - 8 * u, down: .5, F: 1400, yaw: .55 }); },
+    (t, u) => { tag(P2(V3(FALL.x - 3, GR(FALL.x - 3, -38), -38)), [520, 170], 'TEAM 1: FROM THE TOP', { px: 38, s: pop(t, 95.0) });
+      tag(P2(V3(FALL.x + 40, YI, 0)), [1400, 860], 'TEAM 2: FROM THE BOTTOM', { px: 38, s: pop(t, 96.4) }); tag(P2(FALL), [960, 560], 'ANNA', { px: 34, s: pop(t, 94.4), fill: '#ff4a3d', col: '#ffffff' }); }],
+  // 26 he needs a helicopter: the Sea King has just taken off, the other way
+  [98.6, (t, u) => { const p = V3(-110 + 30 * (t - 98.6), YI + 42, 35); heli(p, Math.PI / 2, t, -.05); lightOut(p.toArray()); cam(p, { L: 48, down: -.22, F: 1400, yaw: -.5 + .2 * u }); }],
+  // 27 to carry a sick child: alongside it
+  [102.0, (t, u) => { const p = V3(-8 + 30 * (t - 102), YI + 42, 35); heli(p, Math.PI / 2, t, -.05); lightOut(p.toArray()); cam(p.clone().add(V3(0, 2, 0)), { L: 26, down: .02, F: 1500, yaw: .2 }); }],
+  // 28 Mikalsen keeps pushing
+  [105.3, (t, u) => { lightIn(PD.at.toArray()); put('mikalsen', PD.at.clone().add(V3(0, 0, -.05)), Math.PI, PHONE, 'worry', { fo: { talk: .5 + .5 * Math.sin(t * 9) } }); cam(head('mikalsen', -.4), { L: 1.6 - .2 * u, down: .02, F: 1500, yaw: 2.2 }); }],
+  // 29 until the dispatcher turns the helicopter around: it banks into the turn
+  [107.6, (t, u) => { const f = ss(u), yaw = Math.PI / 2 + Math.PI * f, p = V3(95 + 25 * Math.sin(Math.PI * f), YI + 42, 35 - 25 * (1 - Math.cos(Math.PI * f)));
+      heli(p, yaw, t, -.45 * Math.sin(Math.PI * f)); lightOut(p.toArray()); cam(V3(95, YI + 40, 22), { L: 60, down: -.08, F: 1400, yaw: .15 }); }],
+  // 30 under the ice, Anna has found a pocket of air
+  [110.2, (t, u) => { lightIce(UI.at.toArray()); UI.setBubbles(t); underAnna('worry'); cam(UI.at.clone().add(V3(0, 0, 0)), { L: 4.4 - 1.6 * ss(u), down: .02, F: 1500, yaw: .22 }); }],
+  // 31 she breathes, she fights, for 40 minutes she stays conscious
+  [115.3, (t, u) => { lightIce(UI.at.toArray()); UI.setBubbles(t); underAnna('worry', { talk: .3 + .3 * Math.sin(t * 4) }); cam(head('annaIce'), { L: 1.9 - .2 * u, down: 0, F: 1500, yaw: .1 }); },
+    (t, u) => timer(1500, 220, hm(40) * ss(pr(t, 116.8, 119.4)) + hm(hm(0)), { s: pop(t, 116.6), head: 'UNDER THE ICE' })],
+  // 32 the water pulls the heat out of her: a slow pull-out into the dark
+  [119.9, (t, u) => { lightIce(UI.at.toArray(), .5 * u); UI.setBubbles(t, 1 - .7 * u); underAnna('worry'); cam(UI.at.clone().add(V3(-.6, -.3, 0)), { L: 3 + 3 * ss(u), down: 0, F: 1500, yaw: .15 }); }],
+  // 33 then she stops moving; her heart stops
+  [123.8, (t, u) => { lightIce(UI.at.toArray(), .6); UI.setBubbles(t, .1); underAnna('neutral', { blink: true }); cam(UI.at.clone().add(V3(-.6, -.3, 0)), { L: 6, down: 0, F: 1500, yaw: .15 }); },
+    (t, u) => ecg(960, 820, 1000, 260, t, { s: 1, beatFrom: -Infinity, beatUntil: 125.0 })],
+  // 34 up on the ice, her friends don't know; they still hold on
+  [126.4, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(); cam(V3(FALL.x - .9, YI + .6, FALL.z), { L: 14 + 4 * u, down: .15, F: 1400, yaw: 1.9 }); }],
+  // 35 the first rescue team skis down from the top
+  [130.2, (t, u) => { RV.setHole(0); OUT.visible = true; holders(); ['rescuer1', 'rescuer2', 'rescuer3'].forEach((k, i) => { const p = RUN(clamp(.45 + .5 * u - i * .06)); put(k, p.clone().add(V3(i * .9 - .9, 0, 0)).setY(GR(p.x + i * .9 - .9, p.z)), .15, SKI, 'neutral', { pitch: .45 }); });
+      lightOut(FALL.toArray()); cam(RUN(.55 + .4 * u).add(V3(0, 1, 0)), { L: 13, down: .1, F: 1400, yaw: .9 }); }],
+  // 36 they tie a rope to her and pull: nothing
+  [133.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(HOLD); const a = V3(FALL.x - .6, YI + .35, FALL.z);
+      ['rescuer1', 'rescuer2'].forEach((k, i) => put(k, [FALL.x - 3.2 - i * 1.1, YI, FALL.z + .1], Math.PI / 2, PULL(t * 5 + i), 'worry'));
+      stick(ROPE, a, V3(FALL.x - 3.6, YI + 1.05, FALL.z + .1)); cam(V3(FALL.x - 2.3, YI + 1, FALL.z), { L: 6.5 - .8 * u, down: .15, F: 1500, yaw: .2 }); }],
+  // 37 they try to dig through the ice with a snow shovel: it won't break through
+  [136.1, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(); const ph = (t * 1.4) % 1;
+      put('rescuer3', [FALL.x + 1.3, YI, FALL.z - .6], -Math.PI / 2 - .2, POSES.rake(ph), 'worry'); SHOVEL.visible = true; SHOVEL.position.set(FALL.x + .7 - .15 * Math.sin(ph * Math.PI * 2), YI + .2, FALL.z - .55); SHOVEL.rotation.set(0, 0, .6);
+      cam(V3(FALL.x + .8, YI + .6, FALL.z - .4), { L: 3.2, down: .3, F: 1500, yaw: .2 + .2 * u }); }],
+  // 38 the second team arrives from the bottom, with a pointed garden shovel
+  [140.6, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); OUT.visible = true; holders(); const x = FALL.x + 22 - 14 * u;
+      put('rescuer4', [x, YI, -.6], -Math.PI / 2, POSES.walk(t * 1.1), 'neutral'); put('rescuer5', [x + 1.4, YI, .7], -Math.PI / 2, { ...POSES.walk(t * 1.1 + .5), rSwing: .6, rElbow: .9 }, 'neutral');
+      ACT.rescuer5.g.updateMatrixWorld(true); const hand = V3(.25, .9, .35).applyMatrix4(ACT.rescuer5.p.matrixWorld); SPADE.visible = true; SPADE.position.copy(hand).add(V3(0, -.5, 0)); SPADE.rotation.set(0, 0, -.3);
+      cam(V3(x - 1, YI + 1.4, 0), { L: 8, down: .1, F: 1500, yaw: -1.2 }); }],
+  // 39 it cuts through: at 7:40 they pull her out
+  [145.1, (t, u) => { lightOut(FALL.toArray()); RV.setHole(ss(pr(t, 145.1, 146.4))); const out = t > 146.6; OUT.visible = !out;
+      put('rescuer5', [FALL.x + 1.4, YI, FALL.z + .9], -Math.PI / 2 - .3, out ? PULL(0) : POSES.rake((t * 1.6) % 1), 'worry'); put('rescuer4', [FALL.x + 1.3, YI, FALL.z - 1.1], -Math.PI / 2 + .4, PULL(t * 4), 'worry');
+      put('marie', [FALL.x - 1.6, YI, FALL.z - 1.3], .7, out ? KNEEL(0) : HOLD, 'worry'); put('torvind', [FALL.x - 1.6, YI, FALL.z + 1.6], 2.4, HOLD, 'worry');
+      if (out) outAnna(); cam(V3(FALL.x, YI + .7, FALL.z), { L: 6.5 - 1 * u, down: .35, F: 1400, yaw: .45 }); },
+    (t, u) => clock(1600, 330, 120, 19 * 60 + 40, { s: pop(t, 147.0) })],
+  // 40 she has been in the water for 80 minutes: from overhead
+  [149.1, (t, u) => { lightOut(FALL.toArray()); RV.setHole(1); outAnna(); put('marie', CHEST.clone().add(V3(0, 0, -.62)), 0, KNEEL(0), 'worry'); cam(OUTP.clone().add(V3(-.8, .2, 0)), { L: 4.5 + .5 * u, down: 1.35, F: 1400, yaw: 0 }); },
+    (t, u) => timer(1460, 220, hm(hm(1) + 20) * ss(pr(t, 149.2, 150.6)), { s: pop(t, 149.15), head: 'IN THE WATER' })],
+  // 41 not breathing, no heartbeat, the pupils wide and fixed: close on her face
+  [151.6, (t, u) => { lightOut(FALL.toArray()); RV.setHole(1); outAnna(); cam(head('anna'), { L: 1.3 - .2 * u, down: .7, F: 1500, yaw: 1.6 }); },
+    (t, u) => ecg(1360, 880, 900, 230, t, { s: pop(t, 152.8) })],
+  // 42 by every sign you can see, Anna is dead: the one held shot, wide and still
+  [156.6, (t, u) => { lightOut(FALL.toArray()); RV.setHole(1); outAnna(); put('marie', CHEST.clone().add(V3(0, 0, -.62)), 0, KNEEL(0), 'worry'); put('torvind', OUTP.clone().add(V3(-1.2, 0, .9)), 2.3, POSES.stand, 'worry');
+      ['rescuer1', 'rescuer2', 'rescuer3', 'rescuer4', 'rescuer5'].forEach((k, i) => put(k, OUTP.clone().add(V3(1.5 + i * .7, 0, -1.6 + (i % 2) * 2.8)), Math.PI / 2 + (i % 2 ? .6 : -.6) + Math.PI, POSES.stand, 'worry'));
+      cam(OUTP, { L: 16, down: .25, F: 1400, yaw: .2 }); }],
+  // 43 but they are doctors, and they don't stop: CPR in the snow
+  [159.2, (t, u) => { lightOut(FALL.toArray()); RV.setHole(1); outAnna(); put('marie', CHEST.clone().add(V3(0, 0, -.62)), 0, KNEEL(t * 2 * Math.PI * 1.8), 'worry'); cam(CHEST.clone().add(V3(0, .5, -.3)), { L: 3.2 - .4 * u, down: .3, F: 1500, yaw: 1.1 }); }],
+  // 44 wide, the rescuers round them
+  [162.5, (t, u) => { lightOut(FALL.toArray()); RV.setHole(1); outAnna(); put('marie', CHEST.clone().add(V3(0, 0, -.62)), 0, KNEEL(t * 2 * Math.PI * 1.8), 'worry'); put('torvind', CHEST.clone().add(V3(-.5, 0, .75)), Math.PI, KNEEL(0), 'worry');
+      ['rescuer1', 'rescuer2', 'rescuer3'].forEach((k, i) => put(k, OUTP.clone().add(V3(1.8 + i * .7, 0, -1.2 + i * 1.1)), -Math.PI / 2 - .3, POSES.stand, 'worry'));
+      cam(OUTP, { L: 9 + 3 * u, down: .2, F: 1400, yaw: .55 }); }],
+  // 45 the helicopter comes over the ridge
+  [165.8, (t, u) => { const f = ss(u), p = V3(FALL.x + 8, YI + 70 - 35 * f, -110 + 70 * f); heli(p, 0, t, 0, .12); lightOut(FALL.toArray()); cam(OUTP.clone().add(V3(0, 1.5, 0)), { L: 7, down: -.35 - .1 * f, F: 1200, yaw: .25 }); RV.setHole(1); outAnna(); put('marie', CHEST.clone().add(V3(0, 0, -.62)), 0, KNEEL(t * 2 * Math.PI * 1.8), 'worry'); }],
+  // 46 the flight to the hospital in Tromsø: an hour
+  [168.2, (t, u) => { const p = V3(1000 + 50 * (t - 168.2), 60, 40); heli(p, Math.PI / 2, t, 0); lightOut(p.toArray()); cam(p, { L: 120, down: .15, F: 1300, yaw: -.9 }); },
+    (t, u) => map(960, 540, 820, 900, ss(pr(t, 168.6, 171.3)), { s: pop(t, 168.2) })],
+  // 47 over the fjord, the crew keeping up the CPR
+  [171.5, (t, u) => { const p = V3(1000 + 50 * (t - 168.2), 60, 40); heli(p, Math.PI / 2, t, 0); lightOut(p.toArray()); cam(p.clone().add(V3(0, 2, 0)), { L: 30 - 6 * u, down: -.05, F: 1400, yaw: -.5 + .3 * u }); }],
+  // 48 oxygen; the defibrillator; nothing
+  [174.7, (t, u) => { const p = V3(1000 + 50 * (t - 168.2), 60, 40); heli(p, Math.PI / 2, t, 0); lightOut(p.toArray()); cam(p.clone().add(V3(0, 1.5, 0)), { L: 14, down: .02, F: 1500, yaw: .1 }); },
+    (t, u) => ecg(960, 860, 1000, 240, t, { s: pop(t, 175.0) })],
+  // 49 9:10 that night, the University Hospital of North Norway: the staff hurrying down the corridor
+  [178.6, (t, u) => { lightIn(CO.at.toArray()); const z = 1 + 3 * u; ['nurse1', 'surgeon2', 'nurse2'].forEach((k, i) => put(k, CO.at.clone().add(V3(i * .7 - .7, 0, z - i * 1.4 - 2)), 0, POSES.walk(t * 1.6 + i * .3), 'worry'));
+      cam(CO.at.clone().add(V3(0, 1.4, z)), { L: 5, down: .05, F: 1400, yaw: 0 }); },
+    (t, u) => { stamp(120, 900, 'TROMSØ', 'University Hospital of North Norway', { s: pop(t, 179.2) }); clock(1640, 330, 110, 21 * 60 + 10, { s: pop(t, 178.8) }); }],
+  // 50 the doctor waiting for her: Mads Gilbert, head of the emergency department
+  [184.1, (t, u) => { lightIn(OR.at.toArray()); lamp(false); put('gilbert', OR.at.clone().add(V3(.1, 0, 1.1)), .25, POSES.stand, 'neutral'); cam(head('gilbert'), { L: 3.0 - .7 * u, down: .02, F: 1500, yaw: .1 }); },
+    (t, u) => stamp(120, 900, 'HEAD OF THE EMERGENCY DEPARTMENT', 'Mads Gilbert', { s: pop(t, 184.8) })],
+  // 51 ashen, ice cold, and looking absolutely dead
+  [189.2, (t, u) => { lightIn(OR.at.toArray(), .8); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } });
+      lamp(false); put('gilbert', OR.at.clone().add(V3(.1, 0, -.85)), 0, { ...POSES.stand, headPitch: .45 }, 'worry'); cam(OR.at.clone().add(V3(-.3, 1.1, 0)), { L: 3.4 - .5 * u, down: .4, F: 1500, yaw: .25 }); }],
+  // 52 her temperature: yours is 98.6; Anna's is 56.7
+  [195.0, (t, u) => { lightIn(OR.at.toArray(), .7); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); cam(OR.at.clone().add(V3(0, 1.1, 0)), { L: 6, down: .3, F: 1400, yaw: .35 + .1 * u }); },
+    (t, u) => thermo(960, 520, 560, ss(pr(t, 198.2, 200.6)), { s: pop(t, 195.2) })],
+  // 53 13.7 degrees Celsius, colder than anyone had ever survived
+  [205.5, (t, u) => { lightIn(OR.at.toArray(), .7); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); lamp(false); cam(head('annaOR'), { L: 1.5 - .2 * u, down: .45, F: 1500, yaw: .35 }); },
+    (t, u) => stamp(120, 900, '13.7°C · 56.7°F', 'Colder than anyone had survived', { s: pop(t, 205.7) })],
+  // 54 Gilbert knows a rule that doctors in the far north live by
+  [209.2, (t, u) => { lightIn(OR.at.toArray()); lamp(false); put('gilbert', OR.at.clone().add(V3(.1, 0, 1.1)), .25, POSES.stand, 'neutral'); cam(head('gilbert'), { L: 1.7 - .3 * u, down: 0, F: 1500, yaw: .45 }); }],
+  // 55 nobody is dead until they're warm and dead
+  [213.3, (t, u) => { lightIn(OR.at.toArray(), .6); lamp(false); put('gilbert', OR.at.clone().add(V3(.1, 0, 1.1)), .25, POSES.stand, 'neutral'); cam(head('gilbert'), { L: 2.6, down: 0, F: 1500, yaw: .2 + .1 * u }); },
+    (t, u) => rule(960, 850, 'THE RULE IN THE FAR NORTH', "Nobody is dead until\nthey're warm and dead", { s: pop(t, 213.4) })],
+  // 56 they connect her to a heart-lung machine
+  [215.9, (t, u) => { lightIn(OR.at.toArray()); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); put('surgeon2', OR.at.clone().add(V3(-1.2, 0, .55)), .7, { ...POSES.stand, lSwing: .8, rSwing: .8, lElbow: 1, rElbow: 1, lean: .2 }, 'neutral');
+      lamp(false); cam(OR.at.clone().add(V3(-1.6, .9, -.3)), { L: 3.0 - .5 * u, down: .12, F: 1400, yaw: .25 }); }],
+  // 57 it takes her blood out, warms it, and puts it back, degree by degree
+  [219.4, (t, u) => { lightIn(OR.at.toArray()); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); cam(OR.at.clone().add(V3(-1.2, 1, -.3)), { L: 4.6, down: .2, F: 1500, yaw: .6 + .3 * u }); },
+    (t, u) => thermo(1450, 520, 520, 1 - .35 * ss(pr(t, 220, 224.4)), { s: pop(t, 219.5) })],
+  // 58 more than a hundred doctors and nurses in shifts
+  [224.6, (t, u) => { lightIn(OR.at.toArray()); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } });
+      [['gilbert', [.1, 0, .85], Math.PI], ['nurse1', [-.6, 0, -.85], 0], ['surgeon2', [.7, 0, -.85], 0], ['nurse2', [-1.6, 0, .6], Math.PI * .8]].forEach(([k, d, f]) => put(k, OR.at.clone().add(V3(...d)), f, { ...POSES.stand, lSwing: .8, rSwing: .8, lElbow: 1, rElbow: 1, lean: .25 }, 'neutral'));
+      cam(OR.at.clone().add(V3(0, 1.1, 0)), { L: 6.5 + .8 * u, down: .3, F: 1400, yaw: .35 - .15 * u }); },
+    (t, u) => stamp(120, 900, 'IN SHIFTS, THROUGH THE NIGHT', '100+ doctors and nurses', { s: pop(t, 225.5) })],
+  // 59 at 10:15 the monitor moves: her heart beats again
+  [229.4, (t, u) => { lightIn(OR.at.toArray()); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); cam(OR.at.clone().add(V3(2.2, 1.2, -1.2)), { L: 3.2 - .5 * u, down: .1, F: 1500, yaw: -.4 }); },
+    (t, u) => { ecg(960, 820, 1100, 280, t, { s: 1, beatFrom: 231.0 }); clock(1660, 300, 100, 22 * 60 + 15, { s: pop(t, 229.6) }); }],
+  // 60 it had been stopped for 2 hours and 35 minutes
+  [233.4, (t, u) => { lightIn(OR.at.toArray()); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); cam(OR.at.clone().add(V3(0, 1.1, 0)), { L: 5.5 - .8 * u, down: .35, F: 1400, yaw: -.3 }); },
+    (t, u) => timer(960, 540, hm(hm(2) + 35) * ss(pr(t, 233.6, 235.6)), { s: pop(t, 233.45), head: 'HEART STOPPED' })],
+  // 61 by 12:49 her body is back to normal temperature
+  [236.7, (t, u) => { lightIn(OR.at.toArray()); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); cam(OR.at.clone().add(V3(.4, 1.1, 0)), { L: 4 - .4 * u, down: .45, F: 1500, yaw: .7 }); },
+    (t, u) => { clock(1640, 330, 110, 24 * 60 + 49, { s: pop(t, 236.9) }); stamp(120, 900, 'BODY TEMPERATURE', 'Back to normal', { s: pop(t, 237.6) }); }],
+  // 62 the work goes on until morning, nine hours in all
+  [240.5, (t, u) => { lightIn(OR.at.toArray(), .9); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } });
+      [['gilbert', [.1, 0, .85], Math.PI], ['nurse1', [-.6, 0, -.85], 0], ['nurse2', [-1.6, 0, .6], Math.PI * .8]].forEach(([k, d, f]) => put(k, OR.at.clone().add(V3(...d)), f, { ...POSES.stand, lSwing: .6, rSwing: .6, lElbow: .9, rElbow: .9, lean: .2 }, 'neutral'));
+      cam(OR.at.clone().add(V3(0, 1.1, 0)), { L: 6 + 2.5 * ss(u), down: .3, F: 1400, yaw: -.25 }); },
+    (t, u) => stamp(120, 900, 'UNTIL MORNING', '9 hours in all', { s: pop(t, 241.6) })],
+  // 63 why it worked: the ice water cooled her before her heart stopped
+  [244.7, (t, u) => { lightIce(UI.at.toArray(), .3); UI.setBubbles(t, .6); underAnna('worry'); cam(UI.at.clone().add(V3(-.6, -.3, 0)), { L: 5 - 1.2 * u, down: 0, F: 1500, yaw: -.1 }); },
+    (t, u) => stamp(120, 900, 'FIRST', 'The cold', { s: pop(t, 246.6) })],
+  // 64 a cold brain needs far less oxygen: close on her head in the pocket
+  [249.9, (t, u) => { lightIce(UI.at.toArray(), .5); UI.setBubbles(t, .3); underAnna('neutral', { blink: true }); cam(head('annaIce'), { L: 1.8 - .2 * u, down: 0, F: 1500, yaw: .05 }); },
+    (t, u) => stamp(120, 900, 'THEN', 'The heart stops', { s: pop(t, 252.0) })],
+  // 65 so when her heart stopped, her brain was already slowed down, and it held on
+  [254.0, (t, u) => { lightIn(OR.at.toArray(), .8); put('annaOR', OR.at.clone().add(V3(.8, .74, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, fo: { blink: true } }); lamp(false); cam(head('annaOR'), { L: 1.6 + .3 * u, down: .45, F: 1500, yaw: .2 }); }],
+  // 66 ten days after the fall, Anna wakes up
+  [258.2, (t, u) => { lightIn(IC.at.toArray()); put('annaGown', IC.at.clone().add(V3(.7, .68, 0)), Math.PI / 2, LIE, 'neutral', { lie: true, pitch: .15, fo: { blink: t < 259.6 } }); cam(head('annaGown'), { L: 2.2 - .4 * u, down: .5, F: 1500, yaw: .3 }); },
+    (t, u) => stamp(120, 900, 'TEN DAYS LATER', 'May 30, 1999', { s: pop(t, 258.4) })],
+  // 67 paralyzed from the neck down, on a ventilator
+  [260.9, (t, u) => { lightIn(IC.at.toArray()); put('annaGown', IC.at.clone().add(V3(.7, .68, 0)), Math.PI / 2, LIE, 'worry', { lie: true, pitch: .15 }); cam(IC.at.clone().add(V3(-.4, .9, 0)), { L: 4.5 - .5 * u, down: .3, F: 1400, yaw: .4 }); }],
+  // 68 at first she is angry they saved her
+  [264.9, (t, u) => { lightIn(IC.at.toArray(), .8); put('annaGown', IC.at.clone().add(V3(.7, .68, 0)), Math.PI / 2, LIE, 'worry', { lie: true, pitch: .15 }); cam(head('annaGown'), { L: 1.6 - .2 * u, down: .35, F: 1500, yaw: -.3 }); }],
+  // 69 she later told them she was sorry: she is very happy to be alive
+  [270.2, (t, u) => { lightIn(IC.at.toArray()); put('annaGown', IC.at.clone().add(V3(.7, .68, 0)), Math.PI / 2, LIE, 'grin', { lie: true, pitch: .2 }); put('gilbert', IC.at.clone().add(V3(-.3, 0, .9)), Math.PI, { ...POSES.stand, headPitch: .3 }, 'grin');
+      cam(IC.at.clone().add(V3(-.3, 1.1, .3)), { L: 3.6 - .4 * u, down: .2, F: 1500, yaw: .7 }); }],
+  // 70 months of recovery; the feeling comes back: sitting up by the window
+  [274.5, (t, u) => { lightIn(IC.at.toArray(), 1.1); put('annaGown', IC.at.clone().add(V3(.2, .55, .1)), -.2, { ...SIT, lSwing: .3, rSwing: .3, rRaise: .3 + .4 * ss(u), rElbow: .6 }, 'grin'); cam(IC.at.clone().add(V3(.2, 1.2, 0)), { L: 3.4 - .4 * u, down: .1, F: 1500, yaw: -.5 }); }],
+  // 71 in October, five months after the fall, she goes back to work
+  [278.9, (t, u) => { lightIn(CO.at.toArray()); const z = 6 - 2.2 * u; put('annaDoctor', CO.at.clone().add(V3(0, 0, z)), Math.PI, POSES.walk(t * .9), 'grin'); cam(CO.at.clone().add(V3(0, 1.3, z)), { L: 4.5, down: .05, F: 1400, yaw: Math.PI - .2 }); },
+    (t, u) => stamp(120, 900, 'BACK AT WORK', 'October 1999', { s: pop(t, 279.4) })],
+  // 72 she meets the people who brought her back
+  [283.1, (t, u) => { lightIn(CO.at.toArray()); put('annaDoctor', CO.at.clone().add(V3(0, 0, 1.6)), Math.PI, POSES.stand, 'grin');
+      [['gilbert', [-.5, 0, -.2], .3], ['nurse1', [.5, 0, -.4], -.3], ['nurse2', [0, 0, -1.2], 0]].forEach(([k, d, f]) => put(k, CO.at.clone().add(V3(...d)), f, k === 'gilbert' ? POSES.wave(t * 1.2) : POSES.stand, 'grin'));
+      cam(CO.at.clone().add(V3(0, 1.4, .6)), { L: 4.8 - .6 * u, down: .05, F: 1300, yaw: .26 - .08 * u }); }],
+  // 73 years later, a radiologist in the hospital where her life was saved
+  [287.8, (t, u) => { lightIn(IC.at.toArray()); put('annaDoctor', IC.at.clone().add(V3(-.9, 0, -.3)), .5, { ...POSES.stand, headPitch: .1 }, 'grin'); cam(IC.at.clone().add(V3(-1.2, 1.3, -.8)), { L: 3.6 - .5 * u, down: .05, F: 1500, yaw: .25 + .15 * u }); },
+    (t, u) => stamp(120, 900, 'YEARS LATER', 'A radiologist, in Tromsø', { s: pop(t, 288.6) })],
+  // 74 her case in The Lancet, and in medical textbooks
+  [294.3, (t, u) => { lightIn(CO.at.toArray()); put('annaDoctor', CO.at.clone().add(V3(0, 0, 2 - 1.5 * u)), 0, POSES.walk(t * .9), 'neutral'); cam(CO.at.clone().add(V3(0, 1.3, 1)), { L: 7 + 2 * u, down: .08, F: 1400, yaw: -.1 }); },
+    (t, u) => stamp(120, 900, 'WRITTEN UP IN', 'The Lancet, 2000', { s: pop(t, 295.0) })],
+  // 75 before 1999, not one survived
+  [301.5, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); cam(V3(FALL.x, YI + 2, 0), { L: 40 + 10 * u, down: .2, F: 1400, yaw: .9 }); },
+    (t, u) => survival(960, 540, 1400, 560, 0, { s: pop(t, 301.7) })],
+  // 76 from 1999 to 2013, nine did; Anna was one of the nine
+  [309.5, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); cam(V3(FALL.x, YI + 2, 0), { L: 50 + 6 * u, down: .2, F: 1400, yaw: .55 + .05 * u }); },
+    (t, u) => survival(960, 540, 1400, 560, ss(pr(t, 310.6, 313.4)), { s: 1 })],
+  // 77 so remember what the doctors in the far north say: the stream, empty, in the evening light
+  [315.7, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); cam(V3(FALL.x - 4, YI + 2, 0), { L: 30 - 6 * u, down: .12, F: 1400, yaw: 1.2 - .15 * u }); }],
+  // 78 nobody is dead until they're warm and dead; then the end (it keeps moving for the end screen)
+  [318.8, (t, u) => { lightOut(FALL.toArray()); RV.setHole(0); const v = (t - 318.8) / 17; cam(V3(FALL.x - 4, YI + 2 + 10 * v, 0), { L: 24 + 40 * v, down: .12 + .15 * v, F: 1400, yaw: 1.05 + .2 * v }); },
+    (t, u) => rule(960, 540, 'REMEMBER', "Nobody is dead until\nthey're warm and dead", { s: pop(t, 318.9) })],
+];
+window.DURATION = 336;
+const actors = Object.values(ACT);
+window.renderAt = t => {
+  clear(); MB.style.display = 'none'; window.SUBFRAMES = 1;
+  let i = SHOTS.length - 1; while (i > 0 && SHOTS[i][0] > t) i--;
+  const [t0, scene, overlay, blur = 1] = SHOTS[i], t1 = i + 1 < SHOTS.length ? SHOTS[i + 1][0] : window.DURATION, u = clamp((t - t0) / (t1 - t0));
+  const reset = () => { lamp(true); for (const a of actors) a.g.visible = false; SKIS.visible = OUT.visible = ROPE.visible = SHOVEL.visible = SPADE.visible = PHONE_M.visible = HL.group.visible = false; };
+  blurred(t, blur, tt => { reset(); scene(tt, clamp((tt - t0) / (t1 - t0))); });
+  if (overlay) overlay(t, u);
+  window.LABELS = LABELS.slice(); window.SHOT = i;
+};
+window.SHOTS = SHOTS.map(s => s[0]); window.done = true; window.renderAt(0);
+</script></body></html>

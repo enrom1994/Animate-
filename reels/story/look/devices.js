@@ -7,6 +7,7 @@
 //   timer(x, y, secs, o)               'NO HEARTBEAT' over a running h:mm:ss
 //   ecg(x, y, w, h, t, o)              a monitor trace: flat, or beating from o.beatFrom (seconds) on
 //   map(x, y, w, h, u, o)              northern Norway (real coastline), Narvik to Tromsø, the flight drawing in as u goes 0..1
+//   rule(x, y, top, big, o)            the film's rule of thumb: a wide panel, a small line over big type (big may have \n)
 //   survival(x, y, w, h, u, o)         before 1999: 0 survivors; 1999–2013: 9 of 24 (Hilmo et al. 2014), dots filling with u
 import { LABELS } from '/why/look/ui.js';
 let g; export function setupDevices(canvas) { g = canvas.getContext('2d'); }
@@ -26,21 +27,22 @@ export const clockText = mins => { const m = Math.floor(mins) % (24 * 60), h = M
 
 export function stamp(x, y, top, big, { s = 1, accent = C.ice } = {}) {
   if (s <= .01) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = clamp(s);
-  g.font = font(30); const w1 = g.measureText(top).width; g.font = font(64); const w2 = g.measureText(big).width, W = Math.max(w1, w2) + 40;
+  g.font = font(30); const w1 = g.measureText(top).width; g.font = font(64); const w2 = g.measureText(big).width, W = Math.max(w1, w2) + 56;
+  g.fillStyle = 'rgba(10,16,24,.58)'; rr(x - 14, y - 68, W + 14, 136, 16); g.fill();
   g.fillStyle = accent; g.fillRect(x, y - 52, 6, 104);
   g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 14; txt(top, x + 26, y - 26, 30, C.dim, 'left'); txt(big, x + 26, y + 22, 64, C.ink, 'left'); g.restore();
   if (s > .95) LABELS.push({ text: big, box: [x, y - 56, x + W, y + 56] });
 }
 
 export function clock(x, y, R, mins, { s = 1, label = null } = {}) {
-  const w = R * 2 + 80, h = R * 2 + 150;
+  g.font = font(26); const lw = label ? g.measureText(label).width + 60 : 0, w = Math.max(R * 2 + 80, lw), h = R * 2 + (label ? 190 : 150);
   panel(x, y, w, h, s, clockText(mins), () => {
-    const cy = -45; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.arc(0, cy, R, 0, Math.PI * 2); g.stroke();
+    const cy = label ? -65 : -45; g.strokeStyle = C.ink; g.lineWidth = 5; g.beginPath(); g.arc(0, cy, R, 0, Math.PI * 2); g.stroke();
     for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, r0 = R * (i % 3 ? .86 : .78); g.lineWidth = i % 3 ? 3 : 6; g.beginPath(); g.moveTo(Math.sin(a) * r0, cy - Math.cos(a) * r0); g.lineTo(Math.sin(a) * R * .94, cy - Math.cos(a) * R * .94); g.stroke(); }
     const hand = (a, len, wd, col) => { g.strokeStyle = col; g.lineWidth = wd; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, cy); g.lineTo(Math.sin(a) * len, cy - Math.cos(a) * len); g.stroke(); };
     hand((mins / 720) * Math.PI * 2, R * .52, 9, C.ink); hand((mins / 60) * Math.PI * 2, R * .8, 6, C.ice);
     g.fillStyle = C.ink; g.beginPath(); g.arc(0, cy, 9, 0, Math.PI * 2); g.fill();
-    txt(clockText(mins), 0, R + 10, 58); if (label) txt(label, 0, R + 58, 26, C.dim);
+    txt(clockText(mins), 0, cy + R + 55, 58); if (label) txt(label, 0, cy + R + 103, 26, C.dim);
   });
 }
 
@@ -70,12 +72,12 @@ export function timer(x, y, secs, { s = 1, head = 'NO HEARTBEAT' } = {}) {
 
 // one heartbeat shape over a unit of time: p in 0..1
 const beat = p => p < .1 ? 0 : p < .14 ? .12 * Math.sin((p - .1) / .04 * Math.PI) : p < .18 ? 0 : p < .2 ? -.15 : p < .23 ? 1 : p < .26 ? -.35 : p < .3 ? 0 : p < .42 ? .22 * Math.sin((p - .3) / .12 * Math.PI) : 0;
-export function ecg(x, y, w, h, t, { s = 1, beatFrom = Infinity, bpm = 50, col = null } = {}) {
+export function ecg(x, y, w, h, t, { s = 1, beatFrom = Infinity, beatUntil = Infinity, bpm = 50, col = null } = {}) {
   panel(x, y, w, h, s, 'ecg', () => {
-    const live = t >= beatFrom, c = col || (live ? '#62f08a' : C.red), span = 4, x0 = -w / 2 + 30, x1 = w / 2 - 30, mid = 10;
+    const on = tt => tt >= beatFrom && tt < beatUntil, live = on(t), c = col || (live ? '#62f08a' : C.red), span = 4, x0 = -w / 2 + 30, x1 = w / 2 - 30, mid = 10;
     g.strokeStyle = C.line; g.lineWidth = 1.5; for (let gx = x0; gx <= x1; gx += 40) { g.beginPath(); g.moveTo(gx, -h / 2 + 66); g.lineTo(gx, h / 2 - 20); g.stroke(); }
     g.strokeStyle = c; g.lineWidth = 5; g.lineJoin = 'round'; g.shadowColor = c; g.shadowBlur = 12; g.beginPath();
-    for (let i = 0; i <= 400; i++) { const px = x0 + (x1 - x0) * i / 400, tt = t - span + span * i / 400, v = tt >= beatFrom ? beat(((tt - beatFrom) * bpm / 60) % 1) : 0;
+    for (let i = 0; i <= 400; i++) { const px = x0 + (x1 - x0) * i / 400, tt = t - span + span * i / 400, v = on(tt) ? beat((((isFinite(beatFrom) ? tt - beatFrom : tt)) * bpm / 60) % 1) : 0;
       const py = mid - v * (h * .36); i ? g.lineTo(px, py) : g.moveTo(px, py); }
     g.stroke(); g.shadowBlur = 0; g.shadowColor = 'transparent'; txt(live ? 'HEARTBEAT' : 'NO HEARTBEAT', -w / 2 + 30, -h / 2 + 30, 26, live ? '#62f08a' : C.red, 'left');
   });
@@ -116,3 +118,9 @@ export function survival(x, y, w, h, u, { s = 1 } = {}) {
     txt(`${lit} of 24 survived`, rx, 150, 44, u > .05 ? C.ink : C.dim);
   });
 }
+
+export function rule(x, y, top, big, { s = 1, px = 76 } = {}) {
+  const lines = String(big).split('\n'); g.font = font(px); const w = Math.max(...lines.map(l => g.measureText(l).width)) + 140, h = lines.length * px * 1.15 + 130;
+  panel(x, y, w, h, s, big, () => { txt(top, 0, -h / 2 + 46, 28, C.ice); lines.forEach((l, i) => txt(l, 0, -h / 2 + 100 + px * .55 + i * px * 1.15, px)); });
+}
+
