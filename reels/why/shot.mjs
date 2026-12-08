@@ -6,7 +6,7 @@ const WHY = path.dirname(new URL(import.meta.url).pathname), REPO = path.resolve
 let chromium; try { ({ chromium } = createRequire(HOWTO + '/')('playwright')); } catch { ({ chromium } = createRequire(KIT + '/')('playwright')); }
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const server = http.createServer((req, res) => { const u = decodeURIComponent(req.url.split('?')[0]);
-  const p = u.startsWith('/why/') ? path.join(WHY, u.slice(5)) : u.startsWith('/node_modules/') ? path.join(KIT, u) : path.join(HOWTO, u);
+  const p = u.startsWith('/story/') ? path.join(WHY, '../story', u.slice(7)) : u.startsWith('/why/') ? path.join(WHY, u.slice(5)) : u.startsWith('/node_modules/') ? path.join(KIT, u) : path.join(HOWTO, u);
   fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': types[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); });
 await new Promise(r => server.listen(0, r));
 const [page, t, out, W = 1080, H = 1920] = process.argv.slice(2);

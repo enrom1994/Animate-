@@ -4,8 +4,8 @@
 //   tag(p, [ax, ay], text, o) a label at (ax, ay) with a leader line to the scene point p (screen px)
 //   ring(p, r, o)             a ring round a scene point; source(text) a small line bottom-left
 // Every label is logged to window.LABELS for the gate (box, text), so overlaps and the caption band can be checked.
-let g; export const LABELS = []; export function setupUI(canvas) { g = canvas.getContext('2d'); }
-export const clear = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1080, 1920); LABELS.length = 0; };
+let g, UW = 1080, UH = 1920; export const LABELS = []; export function setupUI(canvas) { g = canvas.getContext('2d'); UW = canvas.width; UH = canvas.height; }
+export const clear = () => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, UW, UH); LABELS.length = 0; };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const back = u => 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2);
 export const pop = (t, t0, d = .35) => t < t0 ? 0 : back(clamp((t - t0) / d));
@@ -37,5 +37,5 @@ export function ring(p, r, { col = '#ff3b2f', s = 1, w = 10 } = {}) {
   if (s <= .01 || !p) return; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.strokeStyle = col; g.lineWidth = w;
   g.beginPath(); g.arc(p[0], p[1], r * s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(s)); g.stroke(); g.restore();
 }
-export function source(text, { y = 1860 } = {}) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = font(28); g.fillStyle = 'rgba(255,255,255,.9)'; g.textAlign = 'left'; g.textBaseline = 'middle';
+export function source(text, { y = UH - 60 } = {}) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.font = font(28); g.fillStyle = 'rgba(255,255,255,.9)'; g.textAlign = 'left'; g.textBaseline = 'middle';
   g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 6; g.fillText(text, 40, y); g.restore(); }

@@ -31,10 +31,11 @@ export async function makeStage({ W = 1080, H = 1920, sunPos = [40, 34, 30], sky
   strip(800, .15, 0, 3.95); strip(800, .15, 0, -3.95); for (let x = -400; x < 400; x += 12) strip(3, .13, x, 0);
   }
   const cam = new THREE.PerspectiveCamera(40, W / H, .1, 4000);
+  // F is a focal length in px of this frame's height (so a 1080 x 1920 film is unchanged)
   // aim: the camera at look + L·(cos(down)·sin(yaw), sin(down), cos(down)·cos(yaw)); F gives the vertical field of view
   const aim = C => { const cd = Math.cos(C.down);
     cam.position.set(C.look[0] + C.L * cd * Math.sin(C.yaw), C.look[1] + C.L * Math.sin(C.down), C.look[2] + C.L * cd * Math.cos(C.yaw));
-    cam.fov = 2 * Math.atan(960 / C.F) * 180 / Math.PI; cam.updateProjectionMatrix(); cam.lookAt(...C.look); };
+    cam.fov = 2 * Math.atan(H / 2 / C.F) * 180 / Math.PI; cam.updateProjectionMatrix(); cam.lookAt(...C.look); };
   // the sun's shadow box follows a point (the subject), so shadows stay sharp wherever the truck is
   const follow = ([x, y, z]) => { sun.position.set(x + sunPos[0], y + sunPos[1], z + sunPos[2]);   // relative to the subject's height too (mountain roads)
     sun.target.position.set(x, y, z); sun.target.updateMatrixWorld(); };

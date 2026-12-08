@@ -4,7 +4,8 @@
 import fs from 'node:fs'; import path from 'node:path';
 const WHY = path.dirname(new URL(import.meta.url).pathname);
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === 'assets' || e.name.startsWith('.') ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-const files = process.argv.length > 2 ? process.argv.slice(2) : walk(WHY).filter(f => /look\/.*\.js$|\.html$/.test(f));
+// the Why channel and One Bad Day (reels/story) share this check
+const files = process.argv.length > 2 ? process.argv.slice(2) : [...walk(WHY), ...(fs.existsSync(path.join(WHY, '../story')) ? walk(path.join(WHY, '../story')) : [])].filter(f => /look\/.*\.js$|\.html$/.test(f));
 let bad = 0;
 for (const f of files) fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
   const k = l.indexOf('//'); if (k < 0 || !l.slice(0, k).trim() || /https?:\/\/|'\/\/|"\/\//.test(l)) return;
