@@ -21,10 +21,14 @@ speed = float(sys.argv[2]) if len(sys.argv) > 2 else 1.12
 k = Kokoro(os.path.join(KIT, "models/kokoro-v1.0.onnx"), os.path.join(KIT, "models/voices-v1.0.bin"), espeak_config=espeak)
 os.makedirs("audio", exist_ok=True)
 lines = json.load(open("script.json"))
-GAP = 0.12  # seconds of air between lines (playbook: near-gapless VO)
+# respell.json in the film folder: {"Bågenholm": "Bohgenholm", ...} — how the voice should say a name; captions keep the real spelling
+RESPELL = json.load(open("respell.json")) if os.path.exists("respell.json") else {}
+GAP = float(os.environ.get("GAP", 0.12))  # seconds of air between lines (Shorts: near-gapless; long-form stories breathe: GAP=0.4)
 out, t, meta = [], 0.0, []
 for i, line in enumerate(lines):
-    samples, sr = k.create(say(line), voice=voice, speed=speed, lang="en-us")   # the voice reads the numbers as words; the script keeps digits
+    spoken = say(line)
+    for a, b in RESPELL.items(): spoken = spoken.replace(a, b)   # names the voice gets wrong, respelled for it alone
+    samples, sr = k.create(spoken, voice=voice, speed=speed, lang="en-us")   # the voice reads the numbers as words; the script keeps digits
     # trim leading/trailing silence
     a = np.abs(samples); thr = 0.01
     idx = np.where(a > thr)[0]

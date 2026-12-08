@@ -1,0 +1,1 @@
+{"voice": "am_fenrir", "speed": 0.92, "gap": 0.4, "how": "GAP=0.4 python3 .claude/skills/stick-figure/engine/tools/tts_kokoro.py am_fenrir 0.92 (from this folder); hook gate with HOOK_SPEED=0.92"}

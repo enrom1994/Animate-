@@ -1,0 +1,18 @@
+hook gate · ep01-bagenholm · line 1: Before you call someone dead in the cold, hear how Anna lived 2 hours without a heartbeat.
+
+ 69 WORKABLE  The Warning              SPEC 62  ADDR 76  STAK 88  CURI 58  BREV 100  |  Before you call someone dead in the cold, hear how Anna lived 2 hours without a heartbeat.
+ 69 WORKABLE  The Warning              SPEC 62  ADDR 76  STAK 88  CURI 58  BREV 100  |  Before you call someone dead in the cold, hear what Anna survived at 56 degrees.
+ 69 WORKABLE  Before and After         SPEC 62  ADDR 76  STAK 88  CURI 58  BREV 100  |  Before you call a frozen body dead, hear how Anna came back after 80 minutes under ice.
+ 69 WORKABLE  The Warning              SPEC 62  ADDR 76  STAK 88  CURI 58  BREV 100  |  Before you call someone dead in the cold, hear how Anna's heart restarted 2 hours later.
+ 58 WORKABLE  The Warning              SPEC 40  ADDR 76  STAK 74  CURI 58  BREV 100  |  Before you call someone dead in the cold, hear what happened to Anna.
+ 55 WORKABLE  The Warning              SPEC 40  ADDR 76  STAK 48  CURI 58  BREV 100  |  Before you give up on someone frozen, hear how Anna's doctors brought her back.
+ 51 WEAK      Unclassified             SPEC 62  ADDR 96  STAK 62  CURI 24  BREV 100  |  If your heart stopped for 2 and a half hours, you'd be dead. Anna wasn't.
+ 50 WEAK      The Direct Address       SPEC 84  ADDR 96  STAK 36  CURI 24  BREV 100  |  If you fell through the ice, you'd have about 40 minutes. Anna had 80.
+ 48 WEAK      Unclassified             SPEC 84  ADDR 76  STAK 36  CURI 24  BREV 100  |  Your body is 98.6 degrees. Anna's was 56.7, and she lived.
+ 46 WEAK      The Impossible Claim     SPEC 40  ADDR 26  STAK 74  CURI 58  BREV 100  |  Never call someone dead until they're warm. Anna is the reason doctors say it.
+ 44 WEAK      Unclassified             SPEC 40  ADDR 76  STAK 48  CURI 24  BREV 100  |  You'd call her dead. Her doctors didn't, and they were right.
+ 42 WEAK      Unclassified             SPEC 84  ADDR 26  STAK 36  CURI 24  BREV 100  |  Her heart stopped for 2 hours and 35 minutes. Then she went back to work.
+ 42 WEAK      The Impossible Claim     SPEC 84  ADDR 26  STAK 36  CURI 24  BREV 100  |  Anna spent 80 minutes under the ice and 2 and a half hours without a heartbeat. She lived.
+ 41 WEAK      Unclassified             SPEC 78  ADDR 26  STAK 36  CURI 24  BREV 100  |  Anna was under the ice for 80 minutes, with no heartbeat for 2 and a half hours.
+ 41 WEAK      The Impossible Claim     SPEC 56  ADDR 26  STAK 36  CURI 41  BREV 100  |  Here's how a frozen skier came back after 2 and a half hours without a heartbeat.
+ 40 WEAK      Unclassified             SPEC 68  ADDR 26  STAK 36  CURI 24  BREV 100  |  Anna's body was 56 degrees. Her heart had stopped. The doctors kept going.
