@@ -15,4 +15,7 @@ Fetched by `reels/story/fetch_assets.py` into `reels/story/assets/` (not kept in
 ## Textures and sky (Poly Haven, CC0)
 - env/snow_02_*, env/snow_field_aerial_*, env/dark_rock_*; env/sky_snow_field.hdr (Snow Field)
 
+## Map
+- look/norway.json: the coastline of northern Norway, clipped from Natural Earth 1:10m land (public domain, naturalearthdata.com)
+
 Shared with Road Reasons: reels/why/assets (see reels/why/CREDITS.md).

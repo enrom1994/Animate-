@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day: devices</title>
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px; height: 540px; }</style>
+</head><body><div id="stage"><canvas id="bg" width="1920" height="1080"></canvas><canvas id="ui" width="1920" height="1080"></canvas></div>
+<script type="module">
+// Each device on a plain snowy-dusk backdrop. t = 0 clocks + stamp, 1 thermometers, 2 timer + monitor, 3 the map, 4 survival.
+// Fractions of t run each device's own animation (t = 1.5 is the thermometer half way down).
+import { setupUI, clear } from '/why/look/ui.js';
+import { setupDevices, stamp, clock, thermo, timer, ecg, map, survival, loadMap } from '/story/look/devices.js';
+await document.fonts.load('800 30px Cap'); await loadMap();
+const b = document.getElementById('bg').getContext('2d'), gr = b.createLinearGradient(0, 0, 0, 1080); gr.addColorStop(0, '#4d6f93'); gr.addColorStop(1, '#c9d3dc'); b.fillStyle = gr; b.fillRect(0, 0, 1920, 1080);
+const ui = document.getElementById('ui'); setupUI(ui); setupDevices(ui);
+window.renderAt = t => { clear(); const k = Math.floor(t + 1e-6), u = t - k || 1;
+  if (k === 0) { stamp(120, 920, 'NARVIK, NORWAY', 'May 20, 1999'); [18 * 60 + 27, 19 * 60 + 40, 21 * 60 + 10, 22 * 60 + 15, 24 * 60 + 49].forEach((m, i) => clock(230 + i * 365, 380, 120, m)); }
+  if (k === 1) thermo(960, 540, 560, u);
+  if (k === 2) { timer(960, 330, u * (2 * 3600 + 35 * 60)); ecg(960, 720, 1100, 300, 6 + u * 4, { beatFrom: 8 }); }
+  if (k === 3) map(960, 540, 900, 980, u);
+  if (k === 4) survival(960, 540, 1400, 560, u); };
+window.DURATION = 5; window.done = true; window.renderAt(0);
+</script></body></html>
