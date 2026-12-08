@@ -76,6 +76,9 @@ Anna Bågenholm, hypothermia, survival story, Norway, frozen, cardiac arrest, Tr
   - 5:01 (8.0 s): the "0" lands on "not one", with a hit.
   - 5:18 (17.2 s): the closing rule card, then the end screen; the camera cranes the whole time.
 - Two deliberately quiet cuts (4:24 and 4:30, "angry that they saved her" and "a life without dignity"). Every other cut has a cue.
+- Gate (`reels/why/check.mjs`, every 0.25 s): 0 label, caption or lint faults. It reported 3 "frame draws slowly" errors
+  (5.5–6.7 s at 3:27, 4:16 and 4:18), but those ran while the sound was being remixed on the same CPUs. Timed alone, the same
+  frames draw in 1.5, 1.6 and 4.2 s, all under the 5 s limit.
 - Not measured by a tool: how far the subject jumps between neighbouring shots. It was checked by eye on the stills of every shot.
 
 ## Render
