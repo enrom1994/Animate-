@@ -345,7 +345,8 @@
 "line": 45,
 "text": "They try to dig through with a snow shovel.",
 "voice": "They try to dig through with a snow shovel.",
-"pause": 0.35
+"pause": 0.35,
+"seed": 11
 },
 {
 "line": 45,
@@ -435,7 +436,8 @@
 "line": 54,
 "text": "Nothing.",
 "voice": "Nothing.",
-"pause": 1.2
+"pause": 1.2,
+"seed": 23
 },
 {
 "line": 55,
@@ -567,7 +569,8 @@
 "line": 72,
 "text": "On the thirtieth of May, she opens her eyes.",
 "voice": "On the thirtieth of May, she opens her eyes.",
-"pause": 0.55
+"pause": 0.55,
+"seed": 11
 },
 {
 "line": 73,
@@ -681,7 +684,8 @@
 "line": 89,
 "text": "They didn't.",
 "voice": "They didn't.",
-"pause": 1.2
+"pause": 1.2,
+"seed": 11
 },
 {
 "line": 90,

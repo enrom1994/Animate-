@@ -58,7 +58,9 @@ const SHOTS = [
   [S0(12, 1) - LEAD, (t, u) => ({ look: at(0, .45, 0), L: lerp(3.6, 3.3, u), down: .06, F: 1500, yaw: .62 })],                                   // Twenty.
   [S0(12, 2) - LEAD, (t, u) => ({ look: at(0, .4, 0), L: lerp(14, 13, u), down: .05, F: 1500, yaw: 1.2 })],                                      // Forty.
   [S0(13) - LEAD, (t, u) => ({ look: POL.eye.toArray(), L: lerp(2.2, 1.7, ss(u)), down: .02, F: 1150, yaw: lerp(.5, .3, u), set: 'police' })],   // Down in the town, a police officer…
+  [(S0(13) + E0(13)) / 2, (t, u) => ({ look: POL.eye.toArray(), L: lerp(1.45, 1.3, u), down: .06, F: 1250, yaw: lerp(-1.05, -1.15, u), set: 'police' })],   // the officer in profile, the phone at his ear
   [S0(14) - LEAD, (t, u) => { const x = lerp(HO.x + .2, H.POCKET.x + .25, ss(u)); return { look: [x, H.UY - .25, HO.z], L: 1.9, down: -.35, F: 1100, yaw: lerp(.2, .05, u), under: true }; }],   // …has found the one thing…
+  [(S0(14) + E0(14)) / 2, (t, u) => ({ look: [HO.x - .5, H.UY - .3, HO.z], L: lerp(2.9, 2.6, u), down: -.55, F: 1100, yaw: lerp(-.35, -.5, u), under: true })],   // from deep below, looking up at the ice and the light
   [S0(15) - LEAD, (t, u) => ({ look: [H.POCKET.x, H.UY - .08, H.POCKET.z], L: lerp(1.35, 1.15, u), down: -.22, F: 1100, yaw: lerp(.15, -.05, u), under: true })],   // A pocket of air.
   [S0(16, 0) - LEAD, (t, u) => ({ look: [H.POLES.x + .1, H.Y + .05, H.POLES.z], L: lerp(1.5, 1.25, u), down: .32, F: 1400, yaw: lerp(.9, 1.05, u) })],   // She's twenty-nine. She's training to be a surgeon.
   [S0(16, 2) - LEAD, (t, u) => ({ look: at(-6, 1.2, 0), L: lerp(34, 31, u), down: .16, F: 1500, yaw: 1.47 })],                   // And tonight was supposed to end at a party.
@@ -70,7 +72,7 @@ const SHOTS = [
   [S0(21) - LEAD, (t, u) => { const h = SK.skiers[0].P.bone('Head').getWorldPosition(new THREE.Vector3()); return { look: [h.x, h.y - .15, h.z], L: lerp(2.4, 2.1, u), down: -.06, F: 1500, yaw: lerp(1.45, 1.3, u), intact: true }; }],   // Tonight, her mentor is retiring…
   [S0(22, 0) - LEAD, (t, u) => ({ look: SK.path(.004).add(new THREE.Vector3(0, 1.1, 0)).toArray(), L: lerp(5.2, 4.6, u), down: .05, F: 1500, yaw: lerp(.9, .75, u), intact: true })],   // First, one more run… Marie, and Torvind…
   [S0(23) - LEAD, (t, u) => { const p = SK.skiers[0].group.position; return { look: [p.x, p.y + .6, p.z + 3], L: 10, down: .42, F: 1400, yaw: Math.PI - .25, intact: true }; }],   // It's a route Anna knows…
-  [S0(24, 0) - LEAD, (t, u) => ({ look: [TIP.x, TIP.y - .12, TIP.z], L: lerp(.95, .8, u), down: -.05, F: 1500, yaw: lerp(1.35, 1.5, u), intact: true, drip: true })],   // The snow up top is melting.
+  [S0(24, 0) - LEAD, (t, u) => ({ look: at(-7, 1.5, 0), L: lerp(21, 18, u), down: .2, F: 1400, yaw: lerp(1.25, 1.35, u), intact: true, drip: true })],                   // The snow up top is melting.
   [S0(24, 1) - LEAD, (t, u) => ({ look: [HO.x - .5, H.UY - .3, HO.z], L: lerp(2.6, 2.3, u), down: -.25, F: 1100, yaw: lerp(.3, .1, u), under: true, intact: true })],   // The stream is frozen over, but under the ice, it's running.
   [S0(25) - LEAD, (t, u) => { const p = SK.skiers[0].group.position; return { look: [p.x, p.y + .9, p.z], L: 2.7, down: .16, F: 1700, yaw: Math.PI - .15, intact: true }; }],   // Near the bottom, she loses control.
   [S0(26) - LEAD, (t, u) => ({ look: at(.3, .35, -1.6), L: lerp(5.5, 5, u), down: .03, F: 1500, yaw: 1.5, intact: true })],                                     // She falls head first, onto the frozen stream.
@@ -82,6 +84,7 @@ const SHOTS = [
   [S0(31) - LEAD, (t, u) => ({ look: at(0, .5, 0), L: 3.1, down: .12, F: 1500, yaw: lerp(.72, .86, u) })],                                                     // They grab hold. They pull. The water pulls back.
   [S0(32) - LEAD, (t, u) => ({ look: POL.clock.toArray(), L: lerp(.95, .8, u), down: -.02, F: 1300, yaw: lerp(.1, -.05, u), set: 'police' })],               // at twenty-seven minutes past six…
   [S0(33) - LEAD, (t, u) => ({ look: POL.eye.toArray(), L: lerp(2.2, 1.8, ss(u)), down: .02, F: 1150, yaw: lerp(.5, .3, u), set: 'police' })],                // Bård Mikalsen sends two rescue teams…
+  [(S0(33) + E0(33)) / 2, (t, u) => ({ look: POL.eye.toArray(), L: lerp(1.4, 1.25, u), down: .06, F: 1250, yaw: lerp(1.15, 1.05, u), set: 'police' })],   // the officer in profile, on the phone
   [S0(34, 0) - LEAD, (t, u) => { const h = POL.P.bone('Head').getWorldPosition(new THREE.Vector3()); return { look: [h.x, h.y - .05, h.z], L: lerp(1.2, 1.05, u), down: .0, F: 1400, yaw: lerp(-.25, -.4, u), set: 'police' }; }],   // He needs a helicopter.
   [S0(34, 1) - LEAD, (t, u) => { const p = HL.group.position; return { look: [p.x, p.y + 1, p.z], L: lerp(34, 30, u), down: -.16, F: 1500, yaw: -2.2, set: 'heli' }; }],   // The one at the rescue base has just taken off…
   [S0(35) - LEAD, (t, u) => { const p = HL.group.position; return { look: [p.x, p.y + 1, p.z], L: 40, down: -.12, F: 1500, yaw: lerp(-.6, .2, u), set: 'heli' }; }],   // It's turned around.
@@ -214,6 +217,7 @@ const drips = Array.from({ length: 3 }, (_, k) => { const m = new THREE.Mesh(new
 const placeDrips = (t, on) => drips.forEach(d => { const u = ((t * .45 + d.ph) % 1); d.m.visible = on; d.m.scale.setScalar(u < .5 ? .4 + 1.2 * u : 1); d.m.scale.y *= u < .5 ? 1 : 1.6; d.m.position.set(d.x, d.y0 - (u < .5 ? .01 : 9.8 * ((u - .5) * 1.1) ** 2 / 2), d.z); });
 // the last card holds under YouTube's end screen
 window.DURATION = TM.duration + 14; window.SHOT_STARTS = SHOTS.map(s => s[0]); window.H = H; window.WD = WD; window.ST = ST; window.SK = SK; window.TM = TM;
+window.PLACES = () => SHOTS.map((s, k) => { const a = s[0], b = k + 1 < SHOTS.length ? SHOTS[k + 1][0] : window.DURATION, C = s[1](a + .01, .001); return [+a.toFixed(3), +b.toFixed(3), C.under ? 'under' : C.set || 'ravine']; });
 window.renderAt = t => {
   let k = 0; while (k + 1 < SHOTS.length && t >= SHOTS[k + 1][0]) k++;
   POL.group.visible = false;
