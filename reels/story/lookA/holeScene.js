@@ -10,7 +10,8 @@ import { buildRavine, FALL, iceY } from '/story/look/ravine.js';
 
 const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(12345);   // seeded: every render process makes the same scene
 export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
-  const S = ST.S; await buildRavine(S); const airFog = new THREE.FogExp2(fog[0], fog[1]); S.fog = airFog;
+  // ravineSet: everything the ravine adds, hidden under the ice so that from below only the sky shows through the hole
+  const S = ST.S, before = new Set(S.children); await buildRavine(S); const ravineSet = S.children.filter(o => !before.has(o)); const airFog = new THREE.FogExp2(fog[0], fog[1]); S.fog = airFog;
   const Y = iceY(FALL.x) + .01, HO = new THREE.Vector3(FALL.x, Y, FALL.z);
   // the ravine's twelve-sided rocks become rounded, uneven stones; the snow loses its stretched colour texture on the steep slopes
   S.traverse(o => { if (!o.isMesh) return;
@@ -29,13 +30,13 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
       bool inside = false; vec2 P[${HP.length}]; ${HP.map((p, i) => `P[${i}] = vec2(${p[0].toFixed(4)}, ${p[1].toFixed(4)});`).join(' ')}
       for (int i = 0, j = ${HP.length - 1}; i < ${HP.length}; j = i++) { if (((P[i].y > d.y) != (P[j].y > d.y)) && (d.x < (P[j].x - P[i].x) * (d.y - P[i].y) / (P[j].y - P[i].y) + P[i].x)) inside = !inside; }
       if (inside) discard;`); }; m.needsUpdate = true; return m; };
-  S.traverse(o => { if (o.isMesh && o.getWorldPosition(new THREE.Vector3()).distanceTo(HO) < 2.5 && new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).length() < 4) o.visible = false;   // the ravine's flat hole and ring
+  S.traverse(o => { if (o.isMesh && o.getWorldPosition(new THREE.Vector3()).distanceTo(HO) < 2.5 && new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).length() < 4) { o.visible = false; o.userData.gone = true; }   // the ravine's flat hole and ring
     if (o.isMesh && o.material?.color?.getHexString?.() === 'a9c6d4') cut(o.material); });
-  const above = new THREE.Group(), below = new THREE.Group(); S.add(above, below);
+  const above = new THREE.Group(), below = new THREE.Group(); S.add(above, below); let edgeRef;
   // the broken edge: the cut face down through 20 cm of ice, black water, loose slabs
   { const N = 440, pos = [], idx = []; for (let i = 0; i <= N; i++) { const th = i / N * Math.PI * 2, r = rHole(th) - .002, x = Math.cos(th) * r, z = Math.sin(th) * r; pos.push(x, 0, z, x * 1.01, -.2, z * 1.01); if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-    const edge = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#2f5560', roughness: .12, side: THREE.DoubleSide, envMapIntensity: .35 })); edge.position.copy(HO); edge.receiveShadow = true; S.add(edge);
+    const edge = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#2f5560', roughness: .12, side: THREE.DoubleSide, envMapIntensity: .35 })); edge.position.copy(HO); edge.receiveShadow = true; S.add(edge); edgeRef = edge;
     const water = new THREE.Mesh(new THREE.CircleGeometry(1.2, 48), new THREE.MeshBasicMaterial({ color: '#030608' })); water.rotation.x = -Math.PI / 2; water.position.set(HO.x, Y - .12, HO.z); above.add(water);
     const shardM = new THREE.MeshStandardMaterial({ color: '#c3dde6', roughness: .25 });
     for (let k = 0; k < 9; k++) { const th = k * 2.39 + .4, r = rHole(th) + .12 + (k % 3) * .16, sh = new THREE.Shape(), m = 4 + (k % 3), sz = .07 + (k % 4) * .035;
@@ -44,7 +45,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
       const p = new THREE.Mesh(g2, shardM); p.position.set(HO.x + Math.cos(th) * r, Y - .005, HO.z + Math.sin(th) * r); p.rotation.set((k % 3 - 1) * .08, th * 1.7, (k % 2 - .5) * .1); p.castShadow = p.receiveShadow = true; above.add(p); } }
   // her skis and boots: head first under the ice, the boots at the waterline, ski bases up, the tips rising out; her legs go down into the water
   const skiM = new THREE.MeshStandardMaterial({ color: '#b8332c', roughness: .35, metalness: .1 }), bootM = new THREE.MeshStandardMaterial({ color: '#202327', roughness: .6 }), legM = new THREE.MeshStandardMaterial({ color: '#2a3a2e', roughness: .9 });
-  const ski = () => { const g = new THREE.BoxGeometry(.075, .016, 1.75, 1, 1, 40), p = g.attributes.position;
+  const ski = () => { const g = new THREE.BoxGeometry(.075, .016, 1.0, 1, 1, 24).translate(0, 0, .375), p = g.attributes.position;   // boot to tip only: the tail is in the water
     for (let i = 0; i < p.count; i++) { const z = p.getZ(i), k = Math.max(0, (z - .62) / .25); p.setY(i, p.getY(i) + k * k * .07); if (z > .75) p.setX(i, p.getX(i) * (1 - (z - .75) * 2.2)); } g.computeVertexNormals();
     const m = new THREE.Group(), s = new THREE.Mesh(g, skiM); s.castShadow = true; m.add(s);
     const boot = new THREE.Mesh(new THREE.CapsuleGeometry(.06, .2, 6, 12), bootM); boot.rotation.x = Math.PI / 2; boot.scale.set(1, 1, 1.35); boot.position.set(0, .085, -.05); boot.castShadow = true; m.add(boot);
@@ -53,7 +54,6 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
   const feet = new THREE.Group(); S.add(feet);
   const LEGDIR = new THREE.Vector3(-.78, -.62, 0).normalize();   // her legs go down and away under the ice, whatever the skis do
   const skis = [-.2, .2].map(dz => { const s = ski(); s.matrixAutoUpdate = false; feet.add(s); const base = new THREE.Vector3(HO.x, Y + .06, HO.z + dz);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.075, .09, 1.6, 12), legM); leg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), LEGDIR); leg.position.copy(base).addScaledVector(LEGDIR, .88); leg.castShadow = true; feet.add(leg);
     return { s, base }; });
   const DOWN = new THREE.Vector3(0, -1, 0), tv = new THREE.Vector3(), dv = new THREE.Vector3(), xv = new THREE.Vector3();
   // a ski stands from her boot along dir; returns the point at distance l along it (where a hand goes)
@@ -68,6 +68,19 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
     LeftHand: [0, 0, .3], RightHand: [0, 0, -.3] });
   const friends = [['#22384f', '#181b20', '#3a2b2b', .78, Math.PI], ['#3b2f45', '#16181c', '#23262c', -.78, 0]].map(([j, tr, h, dz, face], i) => {
     const P = mk({ jacket: j, trousers: tr, hat: h }); P.group.position.set(HO.x + .05, Y - .42, HO.z + dz * .72); P.group.rotation.y = face + (i ? .2 : -.2); P.pose(POSE(i ? 1 : -1, 0)); above.add(P.group); P.base = P.group.position.clone(); return P; });
+  // Anna: under the ice, lying just beneath it on her back, head toward the ceiling (where the air pocket is), legs rising to her boots in the hole.
+  // Her feet are solved onto the boots every frame, so whatever the skis do the legs stay in them; the current sways her body and arms.
+  const anna = mk({ jacket: '#4a2c2c', trousers: '#2a3a2e', hat: '#2b2f36' }); feet.add(anna.group);
+  const UPW = new THREE.Vector3(0, 1, 0), bx = new THREE.Vector3(), by = new THREE.Vector3(), bz = new THREE.Vector3(), mB = new THREE.Matrix4();
+  const placeAnna = t => { const s1 = Math.sin(t * .7), s2 = Math.sin(t * .45 + 1), s3 = Math.sin(t * 1.1 + 2);
+    anna.pose({ Spine: [-.05, 0, .04 * s2], Spine1: [-.04, 0, 0], Neck: [-.15, 0, 0], Head: [-.35, .1 * s2, 0],
+      LeftArm: [.55 + .12 * s1, 0, .35 + .1 * s3], RightArm: [.55 - .1 * s1, 0, -.35 - .1 * s3], LeftForeArm: [0, 0, .35 + .15 * s2], RightForeArm: [0, 0, -.35 - .15 * s1], LeftHand: [0, 0, .2], RightHand: [0, 0, -.2] });
+    by.set(-1, .3, .1 * s2).normalize(); bz.copy(UPW).addScaledVector(by, -UPW.dot(by)).normalize(); bx.crossVectors(by, bz);
+    anna.group.quaternion.setFromRotationMatrix(mB.makeBasis(bx, by, bz)); anna.group.position.set(0, 0, 0); anna.group.updateMatrixWorld(true);
+    const hip = new THREE.Vector3(HO.x - .52, Y + .06 - .56 + .03 * s1, HO.z + .04 * s2), hw = anna.bone('Hips').getWorldPosition(new THREE.Vector3());
+    anna.group.position.copy(hip).sub(hw); anna.group.updateMatrixWorld(true);
+    [['Left', 0], ['Right', 1]].forEach(([side, k]) => { skis[k].s.updateMatrixWorld(true); const ankle = new THREE.Vector3(0, .17, -.08).applyMatrix4(skis[k].s.matrixWorld);
+      anna.reach(side, ankle, new THREE.Vector3(.3, 1, 0), ['UpLeg', 'Leg', 'Foot']); }); };
   // breath in the cold: a soft cloud from each friend every few seconds, lit warm from behind
   const puffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
@@ -96,7 +109,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
   const v = new THREE.Vector3();
   return { HO, Y, UY, friends, feet, above, below,
     headOf: i => friends[i].bone('Head').getWorldPosition(new THREE.Vector3()), handOf: i => friends[i].bone('LeftHand').getWorldPosition(new THREE.Vector3()),
-    under: on => { below.visible = on; S.fog = on ? waterFog : airFog; S.environmentIntensity = on ? .25 : .9; },
+    under: on => { below.visible = on; edgeRef.visible = !on; ravineSet.forEach(o => { o.visible = !on && !o.userData.gone; }); S.fog = on ? waterFog : airFog; S.environmentIntensity = on ? .25 : .9; },
     // pull: 0 holding still, 1 leaning back with everything; the skis rise a little with them
     set: (t, { pull = 0 } = {}) => {
       friends.forEach((P, i) => { const breathe = .02 * Math.sin(t * 1.7 + i * 2), p = Math.max(0, Math.min(1, pull)); P.pose(POSE(i ? 1 : -1, p + breathe)); P.group.position.copy(P.base);
@@ -106,6 +119,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
         const on = aimSki(i ? 0 : 1, new THREE.Vector3(.12, 1, 0).addScaledVector(toward, .22 + .3 * p), .03 * p);
         P.group.updateMatrixWorld(true); const left = new THREE.Vector3(1, 0, 0).applyQuaternion(P.group.quaternion), down = new THREE.Vector3(0, -.5, 0);
         P.reach('Left', on(.58).addScaledVector(toward, .045), left.clone().add(down)); P.reach('Right', on(.4).addScaledVector(toward, .045), left.clone().negate().add(down)); });
+      placeAnna(t);
       friends.forEach((P, i) => { const ph = ((t + i * 1.6) % 3.2) / 1.6, sp = puffs[i]; if (ph > 1) { sp.material.opacity = 0; return; }
         const h = P.bone('Head').getWorldPosition(v), f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.quaternion);
         sp.position.copy(h).addScaledVector(f, .14 + .25 * ph).add(new THREE.Vector3(0, -.06 + .12 * ph, 0)); sp.scale.setScalar(.08 + .3 * ph); sp.material.opacity = .22 * Math.sin(Math.PI * ph); });

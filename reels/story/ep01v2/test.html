@@ -17,14 +17,14 @@ const pullAt = t => t < 16 ? 0 : t < 16.6 ? ss(pr(t, 16, 16.6)) : t < 19.6 ? .78
 const SHOTS = [
   [0, (t, u) => ({ look: at(0, .6, 0), L: lerp(8, 4.6, ss(u)), down: lerp(.07, .05, u), F: 1500, yaw: lerp(1.42, 1.5, u) })],                 // Two doctors are kneeling…
   [6.2, (t, u) => ({ look: at(0, .32, 0), L: lerp(1.55, 1.35, u), down: .14, F: 1500, yaw: lerp(1.38, 1.3, u) })],                               // The skis are still on their friend's feet.
-  [9.7, (t, u) => ({ look: [HO.x, H.UY - .1, HO.z], L: lerp(2.3, 2.9, u), down: -1.12, F: 1300, yaw: 1.45 + .15 * u, under: true })],            // The rest of her is under the ice.
+  [9.7, (t, u) => ({ look: [HO.x - .35, H.UY - .28, HO.z], L: lerp(2.4, 2.0, ss(u)), down: -.3, F: 1100, yaw: lerp(.25, .05, u), under: true })],            // The rest of her is under the ice.
   [13.2, (t, u) => ({ look: at(0, .5, 0), L: 3.3, down: .14, F: 1500, yaw: lerp(.7, .85, u) })],                                                // The water… They pull. She doesn't come free.
   [19.9, (t, u) => { const h = H.headOf(1); return { look: [h.x, h.y - .05, h.z], L: lerp(1.6, 1.35, u), down: .02, F: 1500, yaw: lerp(1.62, 1.48, u) }; }],   // They can't see her face. They can't hear her.
   [24.0, (t, u) => ({ look: at(0, .42, 0), L: lerp(2.7, 2.2, u), down: .03, F: 1300, yaw: lerp(1.4, 1.5, u) })],                                // There's no way to tell if she's alive.
-  [27.1, (t, u) => ({ look: at(0, -.05, 0), L: lerp(2.1, 1.7, ss(u)), down: 1.32, F: 1400, yaw: 1.45 + .25 * u })],                              // looking down into the black water, the skis rising to the hands          // And if they let go, the water could take her.
+  [27.1, (t, u) => ({ look: H.handOf(0).toArray(), L: lerp(1.05, .85, ss(u)), down: .3, F: 1300, yaw: lerp(1.15, 1.3, u) })],                              // low and close on the gloves locked on the ski, the black water behind          // And if they let go, the water could take her.
   [31.2, (t, u) => ({ look: at(0, .3, 0), L: lerp(6, 24, ss(u)), down: lerp(.22, .5, ss(u)), F: 1500, yaw: 1.45 + .1 * u })],                   // So they don't let go.
 ];
-window.DURATION = 34.5;
+window.DURATION = 34.5; window.H = H; window.ST = ST;
 window.renderAt = t => {
   let k = 0; while (k + 1 < SHOTS.length && t >= SHOTS[k + 1][0]) k++;
   H.set(t, { pull: pullAt(t) });
