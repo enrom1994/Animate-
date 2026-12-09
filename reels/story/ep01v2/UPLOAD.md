@@ -1,6 +1,6 @@
 # One Bad Day, film 1 (v2, look A): Anna Bågenholm: upload sheet
 
-**File:** `reels/story/ep01v2/ep01v2_bagenholm_upload.mp4` (1920×1080, 30 fps, 6:48, 12,238 frames, loudness -14.1 LUFS; a CRF 18 copy of the 2.3 GB master `ep01v2_bagenholm.mp4`). Not in git; render with the
+**File:** `reels/story/ep01v2/ep01v2_bagenholm_upload.mp4` (1920×1080, 30 fps, 6:48, 12,238 frames, loudness -14.1 LUFS; an 8 Mbps copy of the 2.3 GB master `ep01v2_bagenholm.mp4`). Not in git; render with the
 commands at the bottom.
 **Cover:** `cover_ep01v2.png` (1280×720): the opening frame, 3.4 s in. The two friends kneel at the hole, gripping the skis, against the low sun.
 **Subtitles:** upload `subtitles.srt` as English captions (125 cues, timed to the final voice).
