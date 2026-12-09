@@ -12,7 +12,8 @@
 import * as THREE from 'three';
 import { makeStageA } from '/story/lookA/stageA.js';
 import { buildHole } from '/story/lookA/holeScene.js';
-import { policeA } from '/story/lookA/sets.js';
+import { policeA, cabinA } from '/story/lookA/sets.js';
+import { makeRescue } from '/story/lookA/rescue.js';
 import { makeSkiers } from '/story/lookA/skiers.js';
 import { makeHeli } from '/story/look/heli.js';
 import { ground, WATERFALL_X } from '/story/look/ravine.js';
@@ -21,15 +22,21 @@ const S0 = (n, k = 0) => TM.items.filter(i => i.line === n)[k].start, E0 = n => 
 const ST = await makeStageA({ sunDir: [-1.45, 10], exposure: .42 }), H = await buildHole(ST), HO = H.HO;
 const POL = await policeA(ST.S, H.mk), SK = makeSkiers(H.mk, ground); SK.skiers.forEach(k => ST.S.add(k.group));
 const HL = await makeHeli(ST.R); ST.S.add(HL.group);
+const RS = makeRescue(ST.S, H.mk, H), CAB = await cabinA(ST.S, H.mk);
+const SK2 = makeSkiers(H.mk, ground, { who: [['#6e2c1f', '#17191d', '#2b2f36', '#c9c9c4'], ['#7a3a1c', '#15171b', '#3a2b2b', '#c9c9c4'], ['#5c2a24', '#1a1c20', '#23262c', '#c9c9c4']].map(([jacket, trousers, hat, ski]) => ({ jacket, trousers, hat, ski })) });
+SK2.skiers.forEach(k => ST.S.add(k.group));
 // no rock on her line down the slope: outcrops within 3 m of the run are removed
 { const pts = Array.from({ length: 80 }, (_, i) => SK.path(i / 79)); ST.S.traverse(o => { if (o.isMesh && o.material?.color?.getHexString?.() === '4b525c' && pts.some(p => Math.hypot(p.x - o.position.x, p.z - o.position.z) < 3 + (o.geometry.parameters?.radius || 1))) { o.visible = false; o.userData.gone = true; } }); }
 const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, pr = (t, a, b) => (t - a) / (b - a), lerp = (a, b, u) => a + (b - a) * u;
 const at = (dx, dy, dz) => [HO.x + dx, HO.y + dy, HO.z + dz], LEAD = .18;
+// a camera at a place, looking at a point (both [x, y, z] or Vector3)
+const A3 = p => p.isVector3 ? p.toArray() : p, from = (cam, look, F = 1400) => { cam = A3(cam); look = A3(look); const d = new THREE.Vector3(cam[0] - look[0], cam[1] - look[1], cam[2] - look[2]), L = d.length(); return { look, L, down: Math.asin(d.y / L), yaw: Math.atan2(d.x, d.z), F }; };
+const add = (p, dx, dy, dz) => { p = A3(p); return [p[0] + dx, p[1] + dy, p[2] + dz]; }, mix = (a, b, u) => { a = A3(a); b = A3(b); return a.map((v, i) => lerp(v, b[i], u)); };
 // the pull: still while the water is described, then heaves from "They pull.", straining after "She doesn't come free", then holding
 const P0 = S0(5) - .08, P1 = S0(7) - .4, Q0 = S0(31, 1) - .08;
 const pullAt = t => t >= Q0 - .2 && t < S0(32) ? (t < Q0 ? 0 : t < Q0 + .5 ? ss(pr(t, Q0, Q0 + .5)) : .8 + .2 * Math.sin((t - Q0 - .5) * 4.2)) : t < P0 ? 0 : t < P0 + .6 ? ss(pr(t, P0, P0 + .6)) : t < P1 ? .78 + .22 * Math.sin((t - P0 - .6) * 4.2) : t < P1 + 1 ? lerp(.78, .35, ss(pr(t, P1, P1 + 1))) : .35 + .05 * Math.sin(t * 9);
 // the sun sinks as the minutes pass: 10 degrees until "Ten minutes.", then 7, 4.5, 2.5 on "Twenty", "Forty", and lower after
-const sunAt = t => t < S0(12, 0) ? 10 : t < S0(12, 1) ? 8.5 : t < S0(12, 2) ? 7 : lerp(5.5, 4.5, ss(pr(t, S0(12, 2), S0(18))));
+const sunAt = t => t < S0(12, 0) ? 10 : t < S0(12, 1) ? 8.5 : t < S0(12, 2) ? 7 : t < S0(43) ? lerp(5.5, 4.5, ss(pr(t, S0(12, 2), S0(18)))) : lerp(4.5, 3.2, ss(pr(t, S0(43), S0(55))));
 
 const SHOTS = [
   // 1. The ice
@@ -79,10 +86,45 @@ const SHOTS = [
   [S0(40) - LEAD, (t, u) => ({ look: [H.POCKET.x + .1, H.UY - .1, H.POCKET.z], L: lerp(2.4, 2.25, u), down: -.18, F: 1500, yaw: .1, under: true })],             // Then she goes still.
   [S0(41) - LEAD, (t, u) => ({ look: [HO.x - .5, H.UY - .3, HO.z], L: lerp(4.2, 4.6, u), down: -.15, F: 1100, yaw: .4, under: true })],                       // Her heart stops.
   [S0(42) - LEAD, (t, u) => ({ look: at(0, .4, 0), L: lerp(14, 12.5, u), down: .05, F: 1500, yaw: 1.2 })],                                                     // On the ice, her friends are still holding on.
+  // 4. The shovel
+  [S0(43) - LEAD, (t, u) => from(at(1.2, .8, 2.1), add(SK2.skiers[0].group.position, 0, 1, 0), 1300)],                                                          // The first rescue team skis down from the top.
+  [S0(44, 0) - LEAD, (t, u) => from(at(lerp(1.2, 1.6, u), .95, -4.4), at(1.6, .55, .25), 1450)],                                                                  // They tie a rope to her, and pull.
+  [S0(44, 1) - LEAD, (t, u) => from(at(-1.5, lerp(.38, .42, u), -1.1), at(1.6, .5, .25), 1450)],                                                                           // She doesn't move.
+  [S0(45, 0) - LEAD, (t, u) => from(at(lerp(-3.4, -3.2, u), .95, 1.2), at(-1.3, .5, .6), 1450)],                                                                      // They try to dig through with a snow shovel.
+  [S0(45, 1) - LEAD, (t, u) => from(at(-2.0, .16, lerp(.5, .42, u)), at(-1.3, .08, .1), 1300)],                                                                   // It won't cut the ice.
+  [S0(46) - LEAD, (t, u) => from(at(2.4, .55, 2.6), [walkX(t), RS.floor(walkX(t), HO.z) + 1.1, HO.z + 1.1], 1500)],                                               // Then the second team comes up from below…
+  [S0(47) - LEAD, (t, u) => from(add(RS.CUT, -1.15, .34, lerp(.5, .45, u)), add(RS.CUT, 0, .16, .12), 1300)],                                                      // It cuts through.
+  [S0(48, 0) - LEAD, (t, u) => from(add(RS.CUT, lerp(-2.9, -2.6, u), .9, 1.6), add(RS.CUT, 0, .35, 0), 1400)],                                                      // At twenty to eight, they pull Anna out of the water.
+  [S0(48, 1) - LEAD, (t, u) => from(add(RS.annaChest(), lerp(8.5, 7.5, u), lerp(2.8, 2.5, u), -.6), add(RS.annaChest(), -.5, .2, 0), 1500)],                                            // Eighty minutes after she fell.
+  [S0(49, 0) - LEAD, (t, u) => from(add(RS.annaNeck(), lerp(.5, .3, u), .55, lerp(1.7, 1.5, u)), add(RS.annaNeck(), -.1, .2, -.25), 1400)],                                // She isn't breathing.
+  [S0(50) - LEAD, (t, u) => from(add(RS.annaChest(), lerp(1.7, 1.5, u), 1.0, -1.95), add(RS.annaChest(), 0, .3, .3), 1400)],                                               // Marie and Torvind start CPR, right there on the ice.
+  [S0(51) - LEAD, (t, u) => from([HO.x + 4, ground(HO.x + 4, HO.z + 9) + 1.6, HO.z + 9], add(HL.group.position, 0, 1.5, 0), 1250)],                                        // Then the helicopter comes over the ridge.
+  [S0(52) - LEAD, (t, u) => { const p = HL.group.position; return { look: [p.x, p.y + 1, p.z], L: lerp(38, 33, u), down: -.28, F: 1500, yaw: lerp(-2.0, -1.8, u), set: 'heli' }; }], // The flight to Tromsø takes an hour.
+  [S0(53, 0) - LEAD, (t, u) => ({ ...from(add(CAB.at, lerp(.72, .7, u), 1.4, lerp(-2.05, -1.9, u)), add(CAB.chest(), .15, .15, .35), 820), set: 'cabin' })],       // The crew doesn't stop.
+  [S0(53, 1) - LEAD, (t, u) => ({ ...from(add(CAB.chest(), -.4, .48, lerp(-.42, -.36, u)), add(CAB.chest(), .12, .16, 0), 900), set: 'cabin' })],                     // Compressions.
+  [S0(53, 3) - LEAD, (t, u) => ({ ...from(CAB.screen().addScaledVector(CAB.screenN(), lerp(1.1, 1.0, u)).add(new THREE.Vector3(0, .55, 0)), CAB.screen().lerp(CAB.chest(), .45), 850), set: 'cabin' })],                // The defibrillator.
+  [S0(54) - LEAD, (t, u) => ({ ...from(CAB.screen().addScaledVector(CAB.screenN(), lerp(.42, .3, ss(u))).add(new THREE.Vector3(0, .04, 0)), CAB.screen(), 1000), set: 'cabin' })],                      // Nothing.
 ];
 // the helicopter: lifting off from the coast, flying away from the ravine on its call, then turning back on "It's turned around."
 const HT0 = S0(34, 1) - 1, HTT = S0(35) + .3;
 const heliAt = t => { let x = 80, y = 70, z = 120, h = Math.PI * .5, bank = 0; for (let tt = HT0; tt < t; tt += .05) { const k = ss(pr(tt, HTT, HTT + 3.2)); h = Math.PI * .5 + Math.PI * k; bank = Math.sin(k * Math.PI) * .45; x += Math.sin(h) * 38 * .05; z += Math.cos(h) * 38 * .05; } return { x, y, z, h, bank }; };
+// chapter 4 on the ice: who is where, per line
+const walkX = t => HO.x + lerp(15, 5.2, ss(pr(t, S0(46) - LEAD, S0(47) - .4)));
+const placeRescue = t => { RS.hide(); SK2.skiers.forEach(k => { k.group.visible = false; });
+  if (t < S0(43) - LEAD || t >= S0(55) - LEAD) return;
+  if (t < S0(44) - LEAD) { SK2.skiers.forEach((k, i) => { k.group.visible = true; k.place(lerp(.5, .985, ss(pr(t, S0(43) - 1.2 - i * .45, E0(43) + .6))), t + i, { dx: [0, -1.4, 1.3][i], crouch: .45 }); }); return; }
+  const tie = H.handOf(0).clone().add(H.handOf(1)).multiplyScalar(.5).add(new THREE.Vector3(0, -.12, 0));
+  if (t < S0(45) - LEAD) { const p = t < S0(44) + 1 ? 0 : .78 + .22 * Math.sin((t - S0(44) - 1) * 3.6); RS.set(t, 'rope', 0, { tie, pull: Math.min(1, p * ss(pr(t, S0(44) + 1, S0(44) + 1.5)) + (t < S0(44) + 1 ? 0 : 0)) }); return; }
+  if (t < S0(46) - LEAD) { RS.set(t, 'shovel', Math.max(0, t - S0(45) + .2) * .85); return; }
+  if (t < S0(47) - LEAD) { const x = walkX(t); RS.set(t, 'walk', 0, { x, d: HO.x + 15 - x }); return; }
+  if (t < S0(48) - LEAD) { RS.set(t, 'stab', t - (S0(47) - 1.2)); return; }
+  if (t < S0(48, 1) - LEAD) { RS.set(t, 'haul', 0, { pull: .5 + .5 * Math.sin((t - S0(48)) * 2.6) }); return; }
+  RS.set(t, 'ice', t - S0(50), { pulse: t < S0(50) - LEAD, cpr: t >= S0(50) - LEAD }); };
+// the helicopter at the ravine: over the south ridge on "Then the helicopter comes over the ridge", down to a hover over the stream below
+const heli2At = t => { const u = ss(pr(t, S0(51) - .8, S0(52) + .5)), a = new THREE.Vector3(HO.x + 22, 31, -46), b = new THREE.Vector3(HO.x + 12, 15, -15);   // the ridge is 21 m up at z -40
+  const p = a.clone().lerp(b, u); p.y = lerp(a.y, b.y, ss(pr(t, S0(51), S0(52) + 1.5))); return { x: p.x, y: p.y, z: p.z, h: Math.atan2(b.x - a.x, b.z - a.z) * (1 - u) + (-Math.PI / 2) * u, bank: .12 * Math.sin(u * Math.PI) }; };
+// the flight north to Tromsø: high over the peaks, the sun low behind
+const heli3At = t => { const d = (t - S0(52) + 2) * 55; return { x: 300 + d * .4, y: 180, z: 200 + d, h: Math.atan2(.4, 1), bank: 0 }; };
 // her life under the ice: awake until "Then she goes still", the movement going out of her over that line
 const lifeAt = t => t < S0(40) ? 1 : 1 - ss(pr(t, S0(40), E0(40) + .6));
 // her run: standing at the top until "Both of them doctors", down the slope through the route lines, losing control near the bottom,
@@ -100,19 +142,20 @@ const TIP = (() => { let best = null; ST.S.traverse(o => { if (o.isMesh && o.geo
 const drips = Array.from({ length: 3 }, (_, k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), new THREE.MeshStandardMaterial({ color: '#dff3f8', roughness: .05, metalness: .2 })); m.scale.y = 1.6; ST.S.add(m);
   return { m, x: TIP.x, z: TIP.z, y0: TIP.y - .01, ph: k * .33 }; });
 const placeDrips = (t, on) => drips.forEach(d => { const u = ((t * .45 + d.ph) % 1); d.m.visible = on; d.m.scale.setScalar(u < .5 ? .4 + 1.2 * u : 1); d.m.scale.y *= u < .5 ? 1 : 1.6; d.m.position.set(d.x, d.y0 - (u < .5 ? .01 : 9.8 * ((u - .5) * 1.1) ** 2 / 2), d.z); });
-window.DURATION = Math.min(TM.duration, S0(43)); window.H = H; window.ST = ST; window.SK = SK; window.TM = TM;
+window.DURATION = Math.min(TM.duration, S0(55)); window.SHOT_STARTS = SHOTS.map(s => s[0]); window.H = H; window.ST = ST; window.SK = SK; window.TM = TM;
 window.renderAt = t => {
   let k = 0; while (k + 1 < SHOTS.length && t >= SHOTS[k + 1][0]) k++;
   POL.group.visible = false;
-  H.set(t, { pull: pullAt(t), life: lifeAt(t) }); POL.set(t, 18 * 60 + 27 + Math.max(0, t - S0(32)) / 60); placeSkiers(t);
-  { const q = heliAt(t); HL.group.position.set(q.x, q.y, q.z); HL.group.rotation.set(0, q.h, 0); HL.group.rotateZ(-q.bank); HL.spin(t); }
+  H.set(t, { pull: pullAt(t), life: lifeAt(t) }); POL.set(t, 18 * 60 + 27 + Math.max(0, t - S0(32)) / 60); placeSkiers(t); placeRescue(t);
+  CAB.group.visible = t >= S0(53) - LEAD - .01 && t < S0(55) - LEAD; if (CAB.group.visible) CAB.set(t, { cpr: t < S0(54) - LEAD ? 1 : 0, bagOn: t < S0(54) - LEAD ? 1 : 0, shock: t >= S0(53, 3) + .6 && t < S0(54) - LEAD ? t - S0(53, 3) - .6 : -1 });
+  { const q = t >= S0(52) - LEAD ? heli3At(t) : t >= S0(51) - LEAD - .5 ? heli2At(t) : heliAt(t); HL.group.position.set(q.x, q.y, q.z); HL.group.rotation.set(0, q.h, 0); HL.group.rotateZ(-q.bank); HL.spin(t); }
   const a = SHOTS[k][0], b = k + 1 < SHOTS.length ? SHOTS[k + 1][0] : window.DURATION, C = SHOTS[k][1](t, (t - a) / (b - a));
   H.under(!!C.under); H.intact(!!C.intact); if (!C.under) ST.setSun(-1.45, C.intact ? 9 : sunAt(t));
-  H.showFriends(!C.intact && t >= S0(31) - LEAD || t < S0(18)); placeDrips(t, !!C.drip);
+  H.showFriends(!C.intact && t >= S0(31) - LEAD && t < S0(48) - LEAD || t < S0(18)); if (t >= S0(48) - LEAD) H.feet.visible = false; placeDrips(t, !!C.drip);
   const card = document.getElementById('card'); if (C.card) { card.innerHTML = `<b>${C.card[0]}</b>${C.card[1]}`; card.style.opacity = Math.min(ss(pr(t, a + .5, a + 1.3)), 1 - ss(pr(t, b - 1.2, b - .4))); } else card.style.opacity = 0;
   POL.group.visible = C.set === 'police';
-  ST.follow(C.set === 'police' ? POL.at.toArray() : C.set === 'heli' ? HL.group.position.toArray() : HO.toArray());
-  ST.R.toneMappingExposure = C.under && t > S0(38) && t < S0(42) ? lerp(.42, .3, ss(pr(t, S0(38), S0(41)))) : .42; ST.aim(C); ST.render(t); window.SHOT = k; window.LABELS = [];
+  ST.follow(C.set === 'police' ? POL.at.toArray() : C.set === 'heli' ? HL.group.position.toArray() : C.set === 'cabin' ? CAB.at.toArray() : HO.toArray());
+  ST.R.toneMappingExposure = C.under && t > S0(38) && t < S0(42) ? lerp(.42, .3, ss(pr(t, S0(38), S0(41)))) : C.set === 'cabin' ? .5 : .42; ST.aim(C); ST.render(t); window.SHOT = k; window.LABELS = [];
 };
 window.done = true; window.renderAt(0);
 </script></body></html>

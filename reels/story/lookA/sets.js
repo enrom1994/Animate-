@@ -66,3 +66,68 @@ export async function policeA(S, mk, at = new THREE.Vector3(600, 0, 0)) {
   set(0);
   return { group: g, at, set, P, clock: new THREE.Vector3(1.45, 1.95, -D / 2 + .03).add(at), eye: new THREE.Vector3(0, 1.1, -.3).add(at) };
 }
+
+// The helicopter cabin in flight, at dusk: a stretcher down the left side, Anna on it, one crewman doing compressions from the aisle,
+// one at her head squeezing the oxygen bag, the defibrillator on the floor with its trace on the screen. Windows glow with the low sun.
+//   const C = await cabinA(ST.S, mk);  C.set(t, { cpr, bag, shock, flat })   C.screen, C.chest(), C.head(), C.at
+export async function cabinA(S, mk, at = new THREE.Vector3(-600, 300, 0)) {
+  const g = new THREE.Group(); g.position.copy(at); S.add(g);
+  const W = 2.0, L = 4.6, Hh = 1.75, wall = M('#3c413d', { roughness: .9 }), trim = M('#26292b', { roughness: .7 });
+  box(g, M('#24272a', { roughness: .85 }), -W / 2, -.06, -L / 2, W / 2, 0, L / 2);                                                   // floor
+  for (let k = 0; k < 14; k++) box(g, M('#1c1e20'), -W / 2, 0, -L / 2 + .15 + k * .32, W / 2, .006, -L / 2 + .17 + k * .32);           // floor ribs
+  box(g, wall, -W / 2, Hh, -L / 2, W / 2, Hh + .06, L / 2); box(g, wall, -W / 2, 0, -L / 2 - .06, W / 2, Hh, -L / 2); box(g, trim, -W / 2, 0, L / 2, W / 2, Hh, L / 2 + .06);
+  // side walls with three windows each: the opening shows a sky panel (the dusk outside, drawn without fog)
+  const skyTex = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 128; const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, '#5d7896'); gr.addColorStop(.55, '#c99a78'); gr.addColorStop(.7, '#f0b070'); gr.addColorStop(.74, '#3a4352'); gr.addColorStop(1, '#232a35'); x.fillStyle = gr; x.fillRect(0, 0, 8, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const winZ = [-1.3, 0, 1.3], wy0 = .95, wy1 = 1.45, ww = .26;
+  [-1, 1].forEach(sd => { const x0 = sd * W / 2, x1 = x0 + sd * .06, lo = Math.min(x0, x1), hi = Math.max(x0, x1);
+    let z = -L / 2; winZ.forEach(wz => { box(g, wall, lo, 0, z, hi, Hh, wz - ww); box(g, wall, lo, 0, wz - ww, hi, wy0, wz + ww); box(g, wall, lo, wy1, wz - ww, hi, Hh, wz + ww); z = wz + ww; }); box(g, wall, lo, 0, z, hi, Hh, L / 2);
+    winZ.forEach(wz => { const p = new THREE.Mesh(new THREE.PlaneGeometry(ww * 2, wy1 - wy0), new THREE.MeshBasicMaterial({ map: skyTex, fog: false })); p.position.set(x1 + sd * .01, (wy0 + wy1) / 2, wz); p.rotation.y = -sd * Math.PI / 2; g.add(p);
+      const glow = new THREE.PointLight('#ffb070', 1.2, 2.2, 1.6); glow.position.set(x0 - sd * .25, (wy0 + wy1) / 2, wz); g.add(glow); }); });
+  // a dim cold light overhead, cables and a grab rail along the roof
+  const roofL = new THREE.PointLight('#a9bdd0', 1.0, 5, 1.2); roofL.position.set(.2, Hh - .15, .2); g.add(roofL);
+  box(g, trim, -.05, Hh - .08, -L / 2, .05, Hh - .04, L / 2); box(g, M('#555a5e', { metalness: .6, roughness: .4 }), .55, Hh - .25, -1.6, .57, Hh - .23, 1.6);
+  // the stretcher: a frame on short legs along the left side, a pad on it
+  const SX = -.42; box(g, M('#9aa0a6', { metalness: .6, roughness: .4 }), SX - .3, .28, -1.05, SX + .3, .31, 1.05); box(g, M('#2b4a6a', { roughness: .7 }), SX - .27, .31, -1.0, SX + .27, .37, 1.0);
+  for (const [x, z] of [[SX - .27, -1.0], [SX + .27, -1.0], [SX - .27, 1.0], [SX + .27, 1.0]]) box(g, M('#9aa0a6', { metalness: .6 }), x - .015, 0, z - .015, x + .015, .28, z + .015);
+  // Anna on the stretcher, on her back, head forward (+z); her left side toward the wall
+  const anna = mk({ jacket: '#4a2c2c', trousers: '#2a3a2e', hat: null }); g.add(anna.group);
+  const AP = { LeftArm: [1.35, 0, .1], RightArm: [1.35, 0, -.1], LeftForeArm: [0, 0, .15], RightForeArm: [0, 0, -.15], Neck: [0, .08, 0], Head: [-.1, .2, 0], LeftFoot: [-.5, 0, 0], RightFoot: [-.5, 0, 0] };
+  anna.group.rotation.set(-Math.PI / 2, Math.PI, 0, 'YXZ'); anna.group.position.set(0, 0, 0); anna.pose(AP); g.updateMatrixWorld(true);
+  const lift = at.y - new THREE.Box3().setFromObject(anna.group, true).min.y + .02 + .37;   // her back on the pad (top at .37), the cloth puffed 2 cm
+  // the crew: flight suits, white helmets
+  const crew = [mk({ jacket: '#3d4636', trousers: '#353d30', hat: '#2f3336' }), mk({ jacket: '#3d4636', trousers: '#353d30', hat: '#2f3336' })]; crew.forEach(P => g.add(P.group));
+  const KN = (lean, head) => ({ LeftUpLeg: [.25, 0, .06], RightUpLeg: [.25, 0, -.06], LeftLeg: [-1.65, 0, 0], RightLeg: [-1.65, 0, 0], LeftFoot: [.6, 0, 0], RightFoot: [.6, 0, 0],
+    Spine: [.36 + lean, 0, 0], Spine1: [.14 + lean * .3, 0, 0], Spine2: [.06, 0, 0], Neck: [.05, 0, 0], Head: [head, 0, 0] });
+  // the oxygen bag at her head, and the defibrillator on the floor in the aisle, its screen tilted up toward the crew
+  const bag = new THREE.Group(); g.add(bag); const bagB = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), M('#3b6ea8', { roughness: .5 })); bagB.scale.set(1, 1, 1.9); bag.add(bagB);
+  const mask = new THREE.Mesh(new THREE.ConeGeometry(.055, .07, 16, 1, true), M('#cfd6da', { roughness: .3, transparent: true, opacity: .8, side: THREE.DoubleSide })); mask.rotation.x = Math.PI / 2; mask.position.z = -.17; bag.add(mask);
+  const defib = new THREE.Group(); defib.position.set(.12, 0, -.8); defib.rotation.y = .55; g.add(defib);   // in the aisle by her legs, the screen toward the front and the aisle
+  box(defib, M('#8a7a2a', { roughness: .55 }), -.17, 0, -.12, .17, .2, .12); box(defib, M('#1a1a1a'), -.17, .2, -.12, .17, .23, .12);
+  const sc = document.createElement('canvas'); sc.width = 256; sc.height = 160; const scx = sc.getContext('2d'), scT = new THREE.CanvasTexture(sc); scT.colorSpace = THREE.SRGBColorSpace;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(.2, .125), new THREE.MeshBasicMaterial({ map: scT, toneMapped: false })); screen.position.set(0, .2 + .065, .121); screen.rotation.x = -.35; defib.add(screen);
+  // a monitor's green glow on the crew's hands and faces
+  const scL = new THREE.PointLight('#5dff9a', .5, 1.4, 1.5); scL.position.set(0, .4, .3); defib.add(scL);
+  // the trace: flat, with the small bumps compressions make; a white flash at the shock
+  const drawTrace = (t, cpr, flash) => { scx.fillStyle = flash > 0 ? `rgba(230,255,240,${.9 * flash})` : '#04100a'; scx.fillRect(0, 0, 256, 160); if (flash > .5) { scT.needsUpdate = true; return; }
+    scx.fillStyle = '#0d2a18'; for (let x = 16; x < 256; x += 32) for (let y = 16; y < 160; y += 32) scx.fillRect(x, y, 2, 2);   // a faint dot grid
+    scx.shadowColor = '#59ff95'; scx.shadowBlur = 8;
+    scx.strokeStyle = '#59ff95'; scx.lineWidth = 3; scx.beginPath(); for (let x = 0; x <= 236; x += 2) { const tt = t - (236 - x) / 236 * 3; const v = cpr ? 18 * Math.max(0, Math.sin(tt * 1.8 * Math.PI * 2)) ** 3 : 0;
+      const y = 92 - v + 1.2 * Math.sin(x * .9 + t * 3); x ? scx.lineTo(x + 10, y) : scx.moveTo(x + 10, y); } scx.stroke(); scx.shadowBlur = 0; scT.needsUpdate = true; };
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), Wp = (P, n) => P.bone(n).getWorldPosition(new THREE.Vector3());
+  const set = (t, { cpr = 1, bagOn = 1, shock = -1 } = {}) => {
+    const jolt = shock >= 0 && shock < .35 ? Math.sin(shock / .35 * Math.PI) : 0;
+    anna.group.position.set(SX, lift, -.85); anna.pose({ ...AP, Spine: [-.15 * jolt, 0, 0], LeftArm: [1.35, 0, .1 + .3 * jolt], RightArm: [1.35, 0, -.1 - .3 * jolt] });
+    g.updateMatrixWorld(true); const chest = Wp(anna, 'Spine2'), head = Wp(anna, 'Head');
+    const c = cpr && shock < 0 ? Math.max(0, Math.sin(t * 1.8 * Math.PI * 2)) : 0, P = crew[0];
+    P.group.position.set(SX + .62, -.42 + .0, chest.z - at.z); P.group.rotation.set(0, -Math.PI / 2, 0); P.pose(KN(shock >= 0 ? .15 : .55 + .1 * c, .45)); g.updateMatrixWorld(true);
+    if (shock >= 0) { P.reach('Left', V(chest.x + .7, at.y + .35, chest.z + .2), V(0, -1, 0)); P.reach('Right', V(chest.x + .72, at.y + .4, chest.z - .2), V(0, -1, 0)); }
+    else { const top = chest.y + .14 - .045 * c; P.reach('Left', V(chest.x + .02, top, chest.z + .03), V(0, -.2, 1)); P.reach('Right', V(chest.x + .02, top + .02, chest.z - .03), V(0, -.2, -1)); }
+    const Q = crew[1]; Q.group.position.set(SX + .1, -.42, head.z - at.z + .55); Q.group.rotation.set(0, Math.PI, 0); Q.pose(KN(.55, .55)); g.updateMatrixWorld(true);
+    const sq = bagOn ? Math.max(0, Math.sin(t * .5 * Math.PI * 2)) : 0; bag.position.set(head.x - at.x, head.y - at.y + .16, head.z - at.z + .12); bag.rotation.set(-.5, 0, 0); bagB.scale.set(1 - .25 * sq, 1 - .25 * sq, 1.9);
+    g.updateMatrixWorld(true); const bw = bag.getWorldPosition(new THREE.Vector3()); Q.reach('Right', bw.clone().add(V(-.05, .05, .02)), V(-1, -.3, 0)); Q.reach('Left', head.clone().add(V(.08, .05, -.02)), V(1, -.3, 0));
+    drawTrace(t, !!c, shock >= 0 && shock < .25 ? 1 - shock / .25 : 0); scL.intensity = .5 + (shock >= 0 && shock < .25 ? 4 * (1 - shock / .25) : 0); };
+  set(0);
+  return { group: g, at, set, anna, crew, screen: () => screen.getWorldPosition(new THREE.Vector3()), screenN: () => new THREE.Vector3(0, Math.sin(.35), Math.cos(.35)).applyQuaternion(screen.parent.getWorldQuaternion(new THREE.Quaternion())), chest: () => Wp(anna, 'Spine2'), head: () => Wp(anna, 'Head') };
+}

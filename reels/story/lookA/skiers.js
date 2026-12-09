@@ -12,14 +12,14 @@ const pole = () => { const g = new THREE.Group(), m = new THREE.MeshStandardMate
   const b = new THREE.Mesh(new THREE.TorusGeometry(.045, .006, 6, 16), new THREE.MeshStandardMaterial({ color: '#222' })); b.rotation.x = Math.PI / 2; b.position.y = -1.1; g.add(b);
   g.traverse(o => { if (o.isMesh) o.castShadow = true; }); return g; };
 
-export function makeSkiers(mk, ground, { top = [-4, -43], bottom = [6, -2.7] } = {}) {
+export function makeSkiers(mk, ground, { top = [-4, -43], bottom = [6, -2.7], who: whoIn } = {}) {
   // the run: from the plateau down the steep south slope to the stream, in long S-turns that die out toward the bottom
   const path = s => { const x = top[0] + (bottom[0] - top[0]) * s + 5 * Math.sin(s * Math.PI * 3.2) * Math.max(0, 1 - s) ** 1.3, z = top[1] + (bottom[1] - top[1]) * s;
     return new THREE.Vector3(x, ground(x, z), z); };
   const who = [{ jacket: '#4a2c2c', trousers: '#2a3a2e', hat: '#2b2f36', ski: '#b8332c' },   // Anna (the same colours as under the ice)
                { jacket: '#22384f', trousers: '#181b20', hat: '#3a2b2b', ski: '#2d5d8a' },   // Marie
                { jacket: '#3b2f45', trousers: '#16181c', hat: '#23262c', ski: '#e0b33a' }];  // Torvind
-  const skiers = who.map(c => {
+  const skiers = (whoIn || who).map(c => {
     const P = mk(c), g = new THREE.Group(), M = new THREE.MeshStandardMaterial({ color: c.ski, roughness: .35, metalness: .1 });
     g.add(P.group); const skis = [ski(M), ski(M)]; skis.forEach(s => g.add(s)); const poles = [pole(), pole()]; poles.forEach(p => g.add(p));
     const fwd = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3(), q = new THREE.Quaternion(), m4 = new THREE.Matrix4();

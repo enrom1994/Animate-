@@ -30,7 +30,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
       const g = new THREE.CylinderGeometry(r * .002, r, h, 96, 32, true),   // not ConeGeometry: three 0.169 keeps only one triangle per quad of a cone with several rows
       p = g.attributes.position, col = []; const seed = i * 7.3;
       for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k), z = p.getZ(k), v = (y + h / 2) / h, a = Math.atan2(z, x);
-        const ridge = 1 - Math.abs(2 * vn(a * 1.6 + seed, v * 2.2) - 1), n = fb(a * 2.2 + seed, v * 3), sc = 1 + .5 * (n - .5) + .35 * (ridge - .5);
+        const ridge = 1 - Math.abs(2 * vn(a * 1.6 + seed, v * 2.2) - 1), r2 = 1 - Math.abs(2 * vn(a * 6 + seed * 2, v * 3.5) - 1), n = fb(a * 2.2 + seed, v * 3), sc = 1 + .5 * (n - .5) + .35 * (ridge - .5) + .24 * (r2 - .5) * (1 - .5 * v);   // big buttresses, then smaller ribs and gullies
         p.setXYZ(k, x * sc, y, z * sc);   // only outward: moving rows up or down folds the surface over itself
         const sn = THREE.MathUtils.smoothstep(v + .22 * (fb(a * 1.3 + seed, v * 1.7) - .5) - .15 * (1 - ridge), .3, .52), c = rockC.clone().lerp(snowC, sn); col.push(c.r, c.g, c.b); }
       g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); o.geometry = g; o.material = mat; });
