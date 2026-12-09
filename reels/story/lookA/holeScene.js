@@ -24,12 +24,13 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
   const rHole = th => { const d = [Math.cos(th), Math.sin(th)]; let best = 9; for (let i = 0; i < HP.length; i++) { const a = HP[i], b = HP[(i + 1) % HP.length], ex = b[0] - a[0], ey = b[1] - a[1], den = d[0] * ey - d[1] * ex; if (Math.abs(den) < 1e-6) continue;
     const tt = (a[0] * ey - a[1] * ex) / den, u = (a[0] * d[1] - a[1] * d[0]) / den; if (tt > 0 && u >= 0 && u <= 1) best = Math.min(best, tt); } return best; };
   // cut the hole out of any material: fragments over the polygon are discarded
-  const cut = m => { m.onBeforeCompile = sh => {
+  const HOLE = { value: 1 };   // 0: the ice still whole (before she falls), 1: the hole
+  const cut = m => { m.onBeforeCompile = sh => { sh.uniforms.uHole = HOLE;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvW = (modelMatrix * vec4(position, 1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('void main() {', `void main() { vec2 d = vW.xz - vec2(${HO.x.toFixed(3)}, ${HO.z.toFixed(3)});
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;\nuniform float uHole;').replace('void main() {', `void main() { vec2 d = vW.xz - vec2(${HO.x.toFixed(3)}, ${HO.z.toFixed(3)});
       bool inside = false; vec2 P[${HP.length}]; ${HP.map((p, i) => `P[${i}] = vec2(${p[0].toFixed(4)}, ${p[1].toFixed(4)});`).join(' ')}
       for (int i = 0, j = ${HP.length - 1}; i < ${HP.length}; j = i++) { if (((P[i].y > d.y) != (P[j].y > d.y)) && (d.x < (P[j].x - P[i].x) * (d.y - P[i].y) / (P[j].y - P[i].y) + P[i].x)) inside = !inside; }
-      if (inside) discard;`); }; m.needsUpdate = true; return m; };
+      if (inside && uHole > .5) discard;`); }; m.needsUpdate = true; return m; };
   S.traverse(o => { if (o.isMesh && o.getWorldPosition(new THREE.Vector3()).distanceTo(HO) < 2.5 && new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).length() < 4) { o.visible = false; o.userData.gone = true; }   // the ravine's flat hole and ring
     if (o.isMesh && o.material?.color?.getHexString?.() === 'a9c6d4') cut(o.material); });
   const above = new THREE.Group(), below = new THREE.Group(); S.add(above, below); let edgeRef;
@@ -97,6 +98,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ color: '#ffe9d0', size: .012, transparent: true, opacity: .8, depthWrite: false })); m.position.copy(HO); above.add(m); return m; })();
   // below the ice: a glowing ceiling with the hole cut in it, light falling through, specks in the water, a dark tank round the camera
   const POCKET = new THREE.Vector3(HO.x - 1.02, 0, HO.z), POCKET_R = .42;
+  const FLOW = { value: 0 }, pocketBits = [];
   const UY = Y - .205, waterFog = new THREE.FogExp2('#0b2b35', .32);
   { const ceil = new THREE.Mesh(new THREE.PlaneGeometry(40, 40, 1, 1), cut(new THREE.MeshBasicMaterial({ color: '#5fa9b8', side: THREE.DoubleSide })));
     const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, 512, 512);
@@ -106,13 +108,13 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
     ceil.rotation.x = Math.PI / 2; ceil.position.set(HO.x, UY, HO.z); below.add(ceil);
     // the air pocket over her head: a shallow dome up into the ice, its water surface a silver mirror seen from below
     const prev = ceil.material.onBeforeCompile; ceil.material.onBeforeCompile = sh => { prev(sh);
-      sh.fragmentShader = sh.fragmentShader.replace('if (inside) discard;', `if (inside || length(vW.xz - vec2(${POCKET.x.toFixed(3)}, ${POCKET.z.toFixed(3)})) < ${POCKET_R}) discard;`); };
+      sh.fragmentShader = sh.fragmentShader.replace('if (inside && uHole > .5) discard;', `if ((inside && uHole > .5) || (uHole > .5 && length(vW.xz - vec2(${POCKET.x.toFixed(3)}, ${POCKET.z.toFixed(3)})) < ${POCKET_R})) discard;`); };
     const dome = new THREE.Mesh(new THREE.SphereGeometry(POCKET_R, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#a9dbe4', side: THREE.BackSide }));
-    dome.scale.y = .15 / POCKET_R; dome.position.set(POCKET.x, UY, POCKET.z); below.add(dome);
+    dome.scale.y = .15 / POCKET_R; dome.position.set(POCKET.x, UY, POCKET.z); below.add(dome); pocketBits.push(dome);
     const sheen = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 10, 64, 64, 64);
       gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.8, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
     const surf = new THREE.Mesh(new THREE.CircleGeometry(POCKET_R * 1.02, 48), new THREE.MeshBasicMaterial({ map: sheen, color: '#e6f6fa', transparent: true, depthWrite: false, side: THREE.DoubleSide }));
-    surf.rotation.x = -Math.PI / 2; surf.position.set(POCKET.x, UY + .004, POCKET.z); below.add(surf);
+    surf.rotation.x = -Math.PI / 2; surf.position.set(POCKET.x, UY + .004, POCKET.z); below.add(surf); pocketBits.push(surf);
     const tank = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 14, 40, 1, true), new THREE.MeshBasicMaterial({ color: '#061a21', side: THREE.BackSide })); tank.position.set(HO.x, UY - 7, HO.z); below.add(tank);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(18, 40), new THREE.MeshBasicMaterial({ color: '#04141a' })); floor.rotation.x = -Math.PI / 2; floor.position.set(HO.x, UY - 14, HO.z); below.add(floor);
     const shaftTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'), gx = g.createLinearGradient(0, 0, 64, 0);
@@ -121,12 +123,18 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
     for (let k = 0; k < 7; k++) { const w = .35 + rnd() * .5, r = new THREE.Mesh(new THREE.PlaneGeometry(w, 5.5), new THREE.MeshBasicMaterial({ map: shaftTex, color: '#cdeff5', transparent: true, opacity: .1 + rnd() * .08, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
       r.geometry.translate(0, -2.75, 0); r.position.set(HO.x + (rnd() - .5) * .8, UY, HO.z + (rnd() - .5) * .6); r.rotation.set((rnd() - .5) * .35, rnd() * Math.PI, (rnd() - .5) * .35); below.add(r); }
     const n = 500, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = HO.x - 5 + rnd() * 10; p[i * 3 + 1] = UY - rnd() * 6; p[i * 3 + 2] = HO.z - 5 + rnd() * 10; }
-    const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(p, 3)); below.add(new THREE.Points(g2, new THREE.PointsMaterial({ color: '#a8d8e0', size: .01, transparent: true, opacity: .5, depthWrite: false }))); }
+    const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(p, 3)); const pm = new THREE.PointsMaterial({ color: '#a8d8e0', size: .01, transparent: true, opacity: .5, depthWrite: false });
+    pm.onBeforeCompile = sh => { sh.uniforms.uT = FLOW; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed.x = mod(position.x - ${(HO.x - 5).toFixed(3)} + uT * .35, 10.0) + ${(HO.x - 5).toFixed(3)};`); };   // the current carries the specks downstream
+    below.add(new THREE.Points(g2, pm)); }
   below.visible = false;
-  const v = new THREE.Vector3();
-  return { HO, Y, UY, POCKET, POLES, mk, friends, anna, feet, above, below,
+  const v = new THREE.Vector3(); let intactNow = false;
+  return { HOLE, HO, Y, UY, POCKET, POLES, mk, friends, anna, feet, above, below,
     headOf: i => friends[i].bone('Head').getWorldPosition(new THREE.Vector3()), handOf: i => friends[i].bone('LeftHand').getWorldPosition(new THREE.Vector3()),
-    under: on => { below.visible = on; edgeRef.visible = !on; ravineSet.forEach(o => { o.visible = !on && !o.userData.gone; }); S.fog = on ? waterFog : airFog; S.environmentIntensity = on ? .25 : .9; },
+    showFriends: on => { friends.forEach(P => { P.group.visible = on; }); puffs.forEach(p => { p.visible = on; }); },
+    // intact: the ice before she falls: no hole, no friends, no skis or poles, nobody under it
+    intact: on => { intactNow = on; HOLE.value = on ? 0 : 1; pocketBits.forEach(o => { o.visible = !on; }); above.children.forEach(o => { if (!o.isPoints) o.visible = !on; }); feet.visible = !on; edgeRef.visible = edgeRef.visible && !on; },
+    under: on => { below.visible = on; edgeRef.visible = !on && !intactNow; ravineSet.forEach(o => { o.visible = !on && !o.userData.gone; }); S.fog = on ? waterFog : airFog; S.environmentIntensity = on ? .25 : .9; },
     // pull: 0 holding still, 1 leaning back with everything; the skis rise a little with them
     set: (t, { pull = 0 } = {}) => {
       friends.forEach((P, i) => { const breathe = .02 * Math.sin(t * 1.7 + i * 2), p = Math.max(0, Math.min(1, pull)); P.pose(POSE(i ? 1 : -1, p + breathe)); P.group.position.copy(P.base);
@@ -136,7 +144,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
         const on = aimSki(i ? 0 : 1, new THREE.Vector3(.12, 1, 0).addScaledVector(toward, .22 + .3 * p), .03 * p);
         P.group.updateMatrixWorld(true); const left = new THREE.Vector3(1, 0, 0).applyQuaternion(P.group.quaternion), down = new THREE.Vector3(0, -.5, 0);
         P.reach('Left', on(.58).addScaledVector(toward, .045), left.clone().add(down)); P.reach('Right', on(.4).addScaledVector(toward, .045), left.clone().negate().add(down)); });
-      placeAnna(t);
+      placeAnna(t); FLOW.value = t;
       friends.forEach((P, i) => { const ph = ((t + i * 1.6) % 3.2) / 1.6, sp = puffs[i]; if (ph > 1) { sp.material.opacity = 0; return; }
         const h = P.bone('Head').getWorldPosition(v), f = new THREE.Vector3(0, 0, 1).applyQuaternion(P.group.quaternion);
         sp.position.copy(h).addScaledVector(f, .14 + .25 * ph).add(new THREE.Vector3(0, -.06 + .12 * ph, 0)); sp.scale.setScalar(.08 + .3 * ph); sp.material.opacity = .22 * Math.sin(Math.PI * ph); });
