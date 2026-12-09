@@ -36,6 +36,17 @@ export async function loadFigure() {
     const pose = P => { for (const [n, b] of Object.entries(bones)) b.quaternion.copy(rest[n]);
       for (const [n, r] of Object.entries(P)) { const b = bones[n]; if (!b) continue; b.quaternion.multiply(q.setFromEuler(e.set(r[0], r[1], r[2], 'XYZ'))); }
       group.updateMatrixWorld(true); };
-    return { group, bones, pose, bone: n => bones[n] };
+    // reach: put one hand (side 'Left' or 'Right') on a world point by turning the upper arm and forearm (two-bone IK).
+    // The elbow bends toward pole (a world direction, e.g. down and outward). The bones' own +Y runs along the arm.
+    const W = (b, v = new THREE.Vector3()) => b.getWorldPosition(v), Y1 = new THREE.Vector3(0, 1, 0);
+    const aimBone = (b, dir) => { const wq = b.getWorldQuaternion(new THREE.Quaternion()), cur = Y1.clone().applyQuaternion(wq);
+      const nq = new THREE.Quaternion().setFromUnitVectors(cur, dir.clone().normalize()).multiply(wq), pq = b.parent.getWorldQuaternion(new THREE.Quaternion());
+      b.quaternion.copy(pq.invert().multiply(nq)); b.updateMatrixWorld(true); };
+    const reach = (side, target, pole) => { const A = bones[side + 'Arm'], F = bones[side + 'ForeArm'], Hd = bones[side + 'Hand']; group.updateMatrixWorld(true);
+      const s = W(A), a = W(F).distanceTo(s), b = W(Hd).distanceTo(W(F)), d = target.clone().sub(s), c = Math.min(d.length(), (a + b) * .999), u = d.normalize();
+      const w = pole.clone().addScaledVector(u, -pole.dot(u)).normalize(), al = Math.acos(Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c))));
+      const e = s.clone().addScaledVector(u, a * Math.cos(al)).addScaledVector(w, a * Math.sin(al));
+      aimBone(A, e.clone().sub(s)); aimBone(F, s.clone().addScaledVector(u, c).sub(W(F))); };
+    return { group, bones, pose, reach, bone: n => bones[n] };
   };
 }
