@@ -2,7 +2,7 @@
 
 **File:** `reels/story/ep01v2/ep01v2_bagenholm.mp4` (1920×1080, 30 fps, 6:48, loudness -14 LUFS). Not in git; render with the
 commands at the bottom.
-**Cover:** `cover_ep01v2.png`: the opening frame. The two friends kneel at the hole, gripping the skis, against the low sun.
+**Cover:** `cover_ep01v2.png` (1280×720): the opening frame, 3.4 s in. The two friends kneel at the hole, gripping the skis, against the low sun.
 **Subtitles:** upload `subtitles.srt` as English captions (125 cues, timed to the final voice).
 **This replaces v1** (`reels/story/ep01-bagenholm/`). Upload only one of the two.
 
