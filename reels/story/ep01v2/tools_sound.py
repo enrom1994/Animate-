@@ -34,7 +34,7 @@ def one(name, t, g, af=None, dur=None, fo=.15, to=None):
     (to if to is not None else hits)[i0:i0 + n] += s[:n] * fade(n, int(.005 * SR), int(fo * SR)) * db(g)
 
 WIND, RIVER, UNDER, HUM = 'story/winter_wind_loop_mixkit1175', 'ambience/river_water_flowing_mixkit2454', 'story/underwater_white_noise_mixkit1209', 'story/deep_cinematic_wind_hum_mixkit1177'
-ROOM, RESP, ROTOR, FAR = 'atmosphere/cinematic_room_tone_loop_mixkit3199', 'story/An_artificial_respirator_mixkit2229', 'story/helicopter_propellers_in_the_sky_mixkit2704', 'story/helicopter_flying_far_away_mixkit2696'
+ROOM, RESP, ROTOR, FAR = 'atmosphere/cinematic_room_tone_loop_mixkit3199', 'story/an_artificial_respirator_mixkit2229', 'story/helicopter_propellers_in_the_sky_mixkit2704', 'story/helicopter_flying_far_away_mixkit2696'
 PLACE = {
     'ravine': [(WIND, -15, None), (RIVER, -25, 'lowpass=f=900')],
     'under': [(UNDER, -13, 'lowpass=f=650'), (HUM, -20, None)],
