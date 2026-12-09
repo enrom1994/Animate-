@@ -31,7 +31,9 @@ export async function makeStageA({ W = 1920, H = 1080, sunDir = [-.35, 3.2], tur
   document.getElementById('stage').appendChild(R.domElement);
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
   // the sky: sunDir = [azimuth (radians, 0 = toward -z, turning toward +x), elevation (degrees)]
-  const sky = new Sky(); sky.scale.setScalar(2500); S.add(sky); const U = sky.material.uniforms;
+  const sky = new Sky(); sky.scale.setScalar(2500); S.add(sky);
+  sky.renderOrder = -1; sky.material.depthTest = false; sky.material.depthWrite = false;
+  const U = sky.material.uniforms;   // the sky is drawn first, behind everything: the far peaks reach past the sky box
   U.turbidity.value = turbidity; U.rayleigh.value = rayleigh; U.mieCoefficient.value = .006; U.mieDirectionalG.value = .86;
   const el = THREE.MathUtils.degToRad(sunDir[1]), toSun = new THREE.Vector3(Math.sin(sunDir[0]) * Math.cos(el), Math.sin(el), -Math.cos(sunDir[0]) * Math.cos(el));
   U.sunPosition.value.copy(toSun);

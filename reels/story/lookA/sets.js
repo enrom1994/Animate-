@@ -34,6 +34,16 @@ export async function policeA(S, mk, at = new THREE.Vector3(600, 0, 0)) {
   ridge(900, 160, '#2b3a4d', 1); ridge(500, 90, '#1d2836', 3);
   const lm = new THREE.SpriteMaterial({ map: glowTex(), color: '#ffc27a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
   for (let k = 0; k < 40; k++) { const sp = new THREE.Sprite(lm); sp.position.set(-120 + rnd() * 240, -4 + rnd() * 6, -480 + rnd() * 30); sp.scale.setScalar(1.5 + rnd() * 2); g.add(sp); }
+  // a wall clock beside the window: its hands are set from the time of evening (minutes past midnight)
+  const face = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#e9e4d6'; x.beginPath(); x.arc(128, 128, 124, 0, 7); x.fill();
+    x.strokeStyle = '#222'; x.lineWidth = 8; x.stroke(); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; x.lineWidth = k % 3 ? 4 : 9; x.beginPath(); x.moveTo(128 + Math.sin(a) * 96, 128 - Math.cos(a) * 96); x.lineTo(128 + Math.sin(a) * 114, 128 - Math.cos(a) * 114); x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const clock = new THREE.Group(); clock.position.set(1.45, 1.95, -D / 2 + .03); g.add(clock);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(.17, 40), new THREE.MeshStandardMaterial({ map: face, roughness: .6 })); clock.add(disc);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(.172, .012, 8, 40), M('#2a2724', { metalness: .4 })); clock.add(rim);
+  const hand = (len, w) => { const h = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(w, len, .006), new THREE.MeshBasicMaterial({ color: '#151515' })); m.position.y = len / 2 - .015; h.add(m); h.position.z = .01; clock.add(h); return h; };
+  const hourH = hand(.09, .012), minH = hand(.135, .008);
+  const setClock = mins => { minH.rotation.z = -(mins % 60) / 60 * Math.PI * 2; hourH.rotation.z = -((mins / 60) % 12) / 12 * Math.PI * 2; };
   // the desk, the lamp, the radio, papers
   const wood = M('#4a3626', { roughness: .6 }); box(g, wood, -1.0, .72, -1.25, .9, .77, -.45); for (const [x, z] of [[-.95, -1.2], [.85, -1.2], [-.95, -.5], [.85, -.5]]) box(g, wood, x - .03, 0, z - .03, x + .03, .72, z + .03);
   box(g, M('#2c3036', { metalness: .3, roughness: .5 }), -.85, .77, -1.15, -.4, 1.02, -.95);                   // radio set
@@ -48,11 +58,11 @@ export async function policeA(S, mk, at = new THREE.Vector3(600, 0, 0)) {
   const phone = new THREE.Group(); g.add(phone); box(phone, M('#151515', { roughness: .4 }), -.025, -.1, -.02, .025, .1, .02);
   const POSE = (t) => ({ LeftUpLeg: [1.5, 0, .08], RightUpLeg: [1.5, 0, -.08], LeftLeg: [-1.45, 0, 0], RightLeg: [-1.45, 0, 0], Spine: [.12 + .02 * Math.sin(t * .9), 0, 0], Spine1: [.08, 0, 0],
     Neck: [.05, 0, 0], Head: [.18, -.15 + .05 * Math.sin(t * .4), .08] });
-  const set = t => { P.pose(POSE(t)); P.group.updateMatrixWorld(true);
+  const set = (t, mins = 18 * 60 + 27) => { setClock(mins); P.pose(POSE(t)); P.group.updateMatrixWorld(true);
     const head = P.bone('Head').getWorldPosition(new THREE.Vector3()), side = new THREE.Vector3(-1, 0, 0).applyQuaternion(P.group.quaternion);   // his right
     const ear = head.clone().addScaledVector(side, .1).add(new THREE.Vector3(0, -.02, 0)); P.reach('Right', ear, new THREE.Vector3(0, -1, 0).addScaledVector(side, .6));
     const pen = new THREE.Vector3(.25, .8, -.86).add(at); P.reach('Left', pen, new THREE.Vector3(0, -1, 0).addScaledVector(side, -.6));
     const hand = P.bone('RightHand').getWorldPosition(new THREE.Vector3()); phone.position.copy(hand).sub(at).addScaledVector(side, .02); phone.lookAt(head); };
   set(0);
-  return { group: g, at, set, P, eye: new THREE.Vector3(0, 1.1, -.3).add(at) };
+  return { group: g, at, set, P, clock: new THREE.Vector3(1.45, 1.95, -D / 2 + .03).add(at), eye: new THREE.Vector3(0, 1.1, -.3).add(at) };
 }
