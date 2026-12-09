@@ -124,3 +124,13 @@ export function rule(x, y, top, big, { s = 1, px = 76 } = {}) {
   panel(x, y, w, h, s, big, () => { txt(top, 0, -h / 2 + 46, 28, C.ice); lines.forEach((l, i) => txt(l, 0, -h / 2 + 100 + px * .55 + i * px * 1.15, px)); });
 }
 
+
+// how much oxygen the brain needs, warm against cold: two bars, no numbers (qualitative; the cold one shrinks in as u goes 0..1)
+export function oxygen(x, y, u, { s = 1 } = {}) {
+  const w = 900, h = 380, cold = 1 - .78 * ease(clamp(u));
+  panel(x, y, w, h, s, 'oxygen', () => {
+    txt('OXYGEN THE BRAIN NEEDS', 0, -h / 2 + 50, 28, C.ice);
+    const bar = (yy, f, col, name) => { const L = -w / 2 + 230, bw = w - 300; txt(name, L - 30, yy, 30, C.ink, 'right'); g.fillStyle = 'rgba(244,241,234,.12)'; rr(L, yy - 22, bw, 44, 22); g.fill(); g.fillStyle = col; rr(L, yy - 22, Math.max(44, bw * f), 44, 22); g.fill(); };
+    bar(-20, 1, C.red, 'WARM'); bar(90, cold, C.ice, 'COLD');
+  });
+}
