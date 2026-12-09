@@ -61,6 +61,10 @@ can measure, so a film can be audited before it is rendered in full.
 
 - **Creative sound design is planned, not sprinkled.** Risers lead up to a reveal, whooshes ride camera moves and
   transitions, hits land after the important sentence, drones hold tension under a problem.
+- **Long films (over 3 minutes, e.g. One Bad Day) are scored like a documentary, not a Short.** No whoosh per cut and no cue
+  count for the first 20 s. Sound comes from the place: wind, water, ice, breath, rotor, monitors. It changes when the place
+  changes (above or under the ice, outdoors or indoors). Hits are kept for the few lines that turn the story, and silence is used
+  on purpose under the heaviest lines. Approved on the look A test of One Bad Day film 1 (December 2026).
 - Target: 8–13 cues in the first 20 s, then at least one cue per cut or reveal. Every cut that moves gets a whoosh;
   every number that lands gets a hit.
 - Real recorded sounds only (see the `real-sfx` skill). The cue list is written with the shot list.

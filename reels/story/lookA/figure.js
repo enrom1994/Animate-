@@ -26,7 +26,7 @@ export async function loadFigure() {
           .replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( mix(cT, cJ, smoothstep(.93, .99, vRestY / REST_H)), opacity );'); };
       m.defines = { REST_H: 1.75 }; o.material = m; });
     // the hat: a knitted cap over the crown, on the head bone so it follows every turn of the head
-    const head = bones.Head; if (head) { const capM = new THREE.MeshStandardMaterial({ color: hat, roughness: 1, side: THREE.DoubleSide });
+    const head = bones.Head; if (head && hat) { const capM = new THREE.MeshStandardMaterial({ color: hat, roughness: 1, side: THREE.DoubleSide });
       const cap = new THREE.Mesh(new THREE.SphereGeometry(.104, 24, 16), capM); cap.scale.set(1, 1.0, 1.08); cap.rotation.x = -.25; cap.castShadow = true;
       const wp = head.getWorldPosition(new THREE.Vector3()); cap.position.set(0, .14 / (head.getWorldScale(new THREE.Vector3()).y || 1), .005); head.add(cap); cap.userData.wp = wp;
 }

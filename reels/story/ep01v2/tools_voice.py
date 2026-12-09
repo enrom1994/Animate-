@@ -1,0 +1,13 @@
+# Voices lines.json with Chatterbox (the approved voice: George as reference), one wav per item, resumable.
+# Run with the Chatterbox venv:  <venv>/bin/python tools_voice.py <ref.wav>
+import json, os, sys, torch, torchaudio as ta
+from chatterbox.tts import ChatterboxTTS
+D = os.path.dirname(os.path.abspath(__file__)); ref = sys.argv[1]
+torch.set_num_threads(4); m = ChatterboxTTS.from_pretrained(device='cpu'); items = json.load(open(D + '/lines.json'))
+m.prepare_conditionals(ref, exaggeration=.45)
+for i, it in enumerate(items):
+    f = f'{D}/audio/lines/{i:03d}.wav'
+    if os.path.exists(f): continue
+    torch.manual_seed(7); w = m.generate(it['voice'], exaggeration=.45, cfg_weight=.35)
+    ta.save(f + '.tmp.wav', w, m.sr); os.replace(f + '.tmp.wav', f); print(i, len(items), flush=True)
+print('done', flush=True)

@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>One Bad Day: Trapped Under the Ice</title>
+<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px !important; height: 540px !important; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
+<body><div id="stage"></div>
+<script type="module">
+// One Bad Day, film 1 (second version), look A. Every shot starts on its line of narration: timing.json (written by
+// tools_assemble.py from the voiced sentences) gives each sentence's start and end, so re-voicing a line re-times the picture.
+// Shots: [start time, camera(t, u) -> { look, L, down, F, yaw, under?, set? }], u running 0..1 across the shot.
+import * as THREE from 'three';
+import { makeStageA } from '/story/lookA/stageA.js';
+import { buildHole } from '/story/lookA/holeScene.js';
+import { policeA } from '/story/lookA/sets.js';
+const TM = await (await fetch('/story/ep01v2/timing.json')).json();
+const S0 = (n, k = 0) => TM.items.filter(i => i.line === n)[k].start, E0 = n => { const a = TM.items.filter(i => i.line === n); return a[a.length - 1].end; };
+const ST = await makeStageA({ sunDir: [-1.45, 10], exposure: .42 }), H = await buildHole(ST), HO = H.HO;
+const POL = await policeA(ST.S, H.mk);
+const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, pr = (t, a, b) => (t - a) / (b - a), lerp = (a, b, u) => a + (b - a) * u;
+const at = (dx, dy, dz) => [HO.x + dx, HO.y + dy, HO.z + dz], LEAD = .18;
+// the pull: still while the water is described, then heaves from "They pull.", straining after "She doesn't come free", then holding
+const P0 = S0(5) - .08, P1 = S0(7) - .4;
+const pullAt = t => t < P0 ? 0 : t < P0 + .6 ? ss(pr(t, P0, P0 + .6)) : t < P1 ? .78 + .22 * Math.sin((t - P0 - .6) * 4.2) : t < P1 + 1 ? lerp(.78, .35, ss(pr(t, P1, P1 + 1))) : .35 + .05 * Math.sin(t * 9);
+// the sun sinks as the minutes pass: 10 degrees until "Ten minutes.", then 7, 4.5, 2.5 on "Twenty", "Forty", and lower after
+const sunAt = t => t < S0(12, 0) ? 10 : t < S0(12, 1) ? 8.5 : t < S0(12, 2) ? 7 : lerp(5.5, 4.5, ss(pr(t, S0(12, 2), S0(18))));
+
+const SHOTS = [
+  // 1. The ice
+  [0, (t, u) => ({ look: at(0, .6, 0), L: lerp(8, 4.6, ss(u)), down: lerp(.07, .05, u), F: 1500, yaw: lerp(1.42, 1.5, u) })],                 // Two doctors are kneeling…
+  [S0(2) - LEAD, (t, u) => ({ look: at(0, .32, 0), L: lerp(1.55, 1.35, u), down: .14, F: 1500, yaw: lerp(1.38, 1.3, u) })],                      // The skis are still on their friend's feet.
+  [S0(3) - LEAD, (t, u) => ({ look: [HO.x - .35, H.UY - .28, HO.z], L: lerp(2.4, 2.0, ss(u)), down: -.3, F: 1100, yaw: lerp(.25, .05, u), under: true })],   // The rest of her is under the ice.
+  [S0(4) - LEAD, (t, u) => ({ look: at(0, .5, 0), L: 3.3, down: .14, F: 1500, yaw: lerp(.7, .85, u) })],                                         // The water… They pull. She doesn't come free.
+  [S0(7) - LEAD, (t, u) => { const h = H.headOf(1); return { look: [h.x, h.y - .05, h.z], L: lerp(1.6, 1.35, u), down: .02, F: 1500, yaw: lerp(1.62, 1.48, u) }; }],   // They can't see her face. They can't hear her.
+  [S0(9) - LEAD, (t, u) => ({ look: at(0, .42, 0), L: lerp(2.7, 2.2, u), down: .03, F: 1300, yaw: lerp(1.4, 1.5, u) })],                         // There's no way to tell if she's alive.
+  [S0(10) - LEAD, (t, u) => ({ look: H.handOf(0).toArray(), L: lerp(1.05, .85, ss(u)), down: .3, F: 1300, yaw: lerp(1.15, 1.3, u) })],          // And if they let go, the water could take her.
+  [S0(11) - LEAD, (t, u) => ({ look: at(0, .3, 0), L: lerp(6, 24, ss(u)), down: lerp(.22, .5, ss(u)), F: 1500, yaw: 1.45 + .1 * u })],          // So they don't let go.
+  [S0(12, 0) - LEAD, (t, u) => ({ look: at(0, .4, 0), L: lerp(9, 8.4, u), down: .1, F: 1500, yaw: 2.15 })],                                       // Ten minutes.
+  [S0(12, 1) - LEAD, (t, u) => ({ look: at(0, .45, 0), L: lerp(3.6, 3.3, u), down: .06, F: 1500, yaw: .62 })],                                   // Twenty.
+  [S0(12, 2) - LEAD, (t, u) => ({ look: at(0, .4, 0), L: lerp(14, 13, u), down: .05, F: 1500, yaw: 1.2 })],                                      // Forty.
+  [S0(13) - LEAD, (t, u) => ({ look: POL.eye.toArray(), L: lerp(2.2, 1.7, ss(u)), down: .02, F: 1150, yaw: lerp(.5, .3, u), set: 'police' })],   // Down in the town, a police officer…
+  [S0(14) - LEAD, (t, u) => { const x = lerp(HO.x + .2, H.POCKET.x + .25, ss(u)); return { look: [x, H.UY - .25, HO.z], L: 1.9, down: -.35, F: 1100, yaw: lerp(.2, .05, u), under: true }; }],   // …has found the one thing…
+  [S0(15) - LEAD, (t, u) => ({ look: [H.POCKET.x, H.UY - .08, H.POCKET.z], L: lerp(1.35, 1.15, u), down: -.22, F: 1100, yaw: lerp(.15, -.05, u), under: true })],   // A pocket of air.
+  [S0(16, 0) - LEAD, (t, u) => ({ look: [H.POLES.x + .1, H.Y + .05, H.POLES.z], L: lerp(1.5, 1.25, u), down: .32, F: 1400, yaw: lerp(.9, 1.05, u) })],   // She's twenty-nine. She's training to be a surgeon.
+  [S0(16, 2) - LEAD, (t, u) => ({ look: at(-6, 1.2, 0), L: lerp(34, 31, u), down: .16, F: 1500, yaw: 1.47 })],                   // And tonight was supposed to end at a party.
+  [S0(17) - LEAD, (t, u) => ({ look: at(lerp(0, -20, ss(u)), lerp(.4, 8, ss(u)), 0), L: lerp(4, 30, ss(u)), down: lerp(.2, .35, ss(u)), F: 1400, yaw: lerp(1.5, 1.2, u) })],   // Go back to the top of the mountain.
+];
+window.DURATION = Math.min(TM.duration, S0(18)); window.H = H; window.ST = ST; window.TM = TM;
+window.renderAt = t => {
+  let k = 0; while (k + 1 < SHOTS.length && t >= SHOTS[k + 1][0]) k++;
+  H.set(t, { pull: pullAt(t) }); POL.set(t);
+  const a = SHOTS[k][0], b = k + 1 < SHOTS.length ? SHOTS[k + 1][0] : window.DURATION, C = SHOTS[k][1](t, (t - a) / (b - a));
+  H.under(!!C.under); if (!C.under) ST.setSun(-1.45, sunAt(t));
+  ST.follow(C.set === 'police' ? POL.at.toArray() : HO.toArray()); ST.aim(C); ST.render(t); window.SHOT = k; window.LABELS = [];
+};
+window.done = true; window.renderAt(0);
+</script></body></html>

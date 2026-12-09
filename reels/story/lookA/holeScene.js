@@ -74,13 +74,20 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
   const UPW = new THREE.Vector3(0, 1, 0), bx = new THREE.Vector3(), by = new THREE.Vector3(), bz = new THREE.Vector3(), mB = new THREE.Matrix4();
   const placeAnna = t => { const s1 = Math.sin(t * .7), s2 = Math.sin(t * .45 + 1), s3 = Math.sin(t * 1.1 + 2);
     anna.pose({ Spine: [-.05, 0, .04 * s2], Spine1: [-.04, 0, 0], Neck: [-.15, 0, 0], Head: [-.35, .1 * s2, 0],
-      LeftArm: [.55 + .12 * s1, 0, .35 + .1 * s3], RightArm: [.55 - .1 * s1, 0, -.35 - .1 * s3], LeftForeArm: [0, 0, .35 + .15 * s2], RightForeArm: [0, 0, -.35 - .15 * s1], LeftHand: [0, 0, .2], RightHand: [0, 0, -.2] });
-    by.set(-1, .3, .1 * s2).normalize(); bz.copy(UPW).addScaledVector(by, -UPW.dot(by)).normalize(); bx.crossVectors(by, bz);
+      LeftArm: [1.15 + .12 * s1, 0, .55 + .1 * s3], RightArm: [1.15 - .1 * s1, 0, -.55 - .1 * s3], LeftForeArm: [0, 0, .35 + .15 * s2], RightForeArm: [0, 0, -.35 - .15 * s1], LeftHand: [0, 0, .2], RightHand: [0, 0, -.2] });
+    by.set(-1, .65, .1 * s2).normalize(); bz.copy(UPW).addScaledVector(by, -UPW.dot(by)).normalize(); bx.crossVectors(by, bz);
     anna.group.quaternion.setFromRotationMatrix(mB.makeBasis(bx, by, bz)); anna.group.position.set(0, 0, 0); anna.group.updateMatrixWorld(true);
     const hip = new THREE.Vector3(HO.x - .52, Y + .06 - .56 + .03 * s1, HO.z + .04 * s2), hw = anna.bone('Hips').getWorldPosition(new THREE.Vector3());
     anna.group.position.copy(hip).sub(hw); anna.group.updateMatrixWorld(true);
     [['Left', 0], ['Right', 1]].forEach(([side, k]) => { skis[k].s.updateMatrixWorld(true); const ankle = new THREE.Vector3(0, .17, -.08).applyMatrix4(skis[k].s.matrixWorld);
       anna.reach(side, ankle, new THREE.Vector3(.3, 1, 0), ['UpLeg', 'Leg', 'Foot']); }); };
+  // her ski poles, dropped in the snow beside the hole when she fell
+  const POLES = new THREE.Vector3(HO.x + 1.25, Y, HO.z + 1.55);
+  [[0, .35, .02], [.22, -.25, .05]].forEach(([dx, ry, rz]) => { const pg = new THREE.Group(); pg.position.set(POLES.x + dx, Y + .012, POLES.z + dx * .6); pg.rotation.set(0, ry, 0); above.add(pg);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.008, .009, 1.25, 8), new THREE.MeshStandardMaterial({ color: '#c9ccd1', metalness: .8, roughness: .3 })); shaft.rotation.set(Math.PI / 2, 0, 0); shaft.rotation.z = rz; pg.add(shaft);
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(.016, .014, .16, 10), new THREE.MeshStandardMaterial({ color: '#1a1a1a', roughness: .7 })); grip.rotation.x = Math.PI / 2; grip.position.z = .6; pg.add(grip);
+    const basket = new THREE.Mesh(new THREE.TorusGeometry(.045, .006, 6, 18), new THREE.MeshStandardMaterial({ color: '#222' })); basket.position.set(0, .03, -.52); basket.rotation.x = .3; pg.add(basket);
+    pg.traverse(o => { if (o.isMesh) o.castShadow = true; }); });
   // breath in the cold: a soft cloud from each friend every few seconds, lit warm from behind
   const puffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
@@ -89,6 +96,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
   const flakes = (() => { const n = 900, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { p[i * 3] = -6 + rnd() * 12; p[i * 3 + 1] = rnd() * 4; p[i * 3 + 2] = -5 + rnd() * 10; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ color: '#ffe9d0', size: .012, transparent: true, opacity: .8, depthWrite: false })); m.position.copy(HO); above.add(m); return m; })();
   // below the ice: a glowing ceiling with the hole cut in it, light falling through, specks in the water, a dark tank round the camera
+  const POCKET = new THREE.Vector3(HO.x - 1.02, 0, HO.z), POCKET_R = .42;
   const UY = Y - .205, waterFog = new THREE.FogExp2('#0b2b35', .32);
   { const ceil = new THREE.Mesh(new THREE.PlaneGeometry(40, 40, 1, 1), cut(new THREE.MeshBasicMaterial({ color: '#5fa9b8', side: THREE.DoubleSide })));
     const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#9a9a9a'; g.fillRect(0, 0, 512, 512);
@@ -96,6 +104,15 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; for (let k = 0; k < 40; k++) { g.beginPath(); let x = rnd() * 512, y = rnd() * 512; g.moveTo(x, y); for (let s = 0; s < 6; s++) { x += (rnd() - .5) * 90; y += (rnd() - .5) * 90; g.lineTo(x, y); } g.stroke(); }
     const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(5, 5); tx.colorSpace = THREE.SRGBColorSpace; ceil.material.map = tx;
     ceil.rotation.x = Math.PI / 2; ceil.position.set(HO.x, UY, HO.z); below.add(ceil);
+    // the air pocket over her head: a shallow dome up into the ice, its water surface a silver mirror seen from below
+    const prev = ceil.material.onBeforeCompile; ceil.material.onBeforeCompile = sh => { prev(sh);
+      sh.fragmentShader = sh.fragmentShader.replace('if (inside) discard;', `if (inside || length(vW.xz - vec2(${POCKET.x.toFixed(3)}, ${POCKET.z.toFixed(3)})) < ${POCKET_R}) discard;`); };
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(POCKET_R, 40, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#a9dbe4', side: THREE.BackSide }));
+    dome.scale.y = .15 / POCKET_R; dome.position.set(POCKET.x, UY, POCKET.z); below.add(dome);
+    const sheen = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 10, 64, 64, 64);
+      gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.8, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+    const surf = new THREE.Mesh(new THREE.CircleGeometry(POCKET_R * 1.02, 48), new THREE.MeshBasicMaterial({ map: sheen, color: '#e6f6fa', transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    surf.rotation.x = -Math.PI / 2; surf.position.set(POCKET.x, UY + .004, POCKET.z); below.add(surf);
     const tank = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 14, 40, 1, true), new THREE.MeshBasicMaterial({ color: '#061a21', side: THREE.BackSide })); tank.position.set(HO.x, UY - 7, HO.z); below.add(tank);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(18, 40), new THREE.MeshBasicMaterial({ color: '#04141a' })); floor.rotation.x = -Math.PI / 2; floor.position.set(HO.x, UY - 14, HO.z); below.add(floor);
     const shaftTex = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d'), gx = g.createLinearGradient(0, 0, 64, 0);
@@ -107,7 +124,7 @@ export async function buildHole(ST, { fog = ['#7f93ab', .024] } = {}) {
     const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(p, 3)); below.add(new THREE.Points(g2, new THREE.PointsMaterial({ color: '#a8d8e0', size: .01, transparent: true, opacity: .5, depthWrite: false }))); }
   below.visible = false;
   const v = new THREE.Vector3();
-  return { HO, Y, UY, friends, feet, above, below,
+  return { HO, Y, UY, POCKET, POLES, mk, friends, anna, feet, above, below,
     headOf: i => friends[i].bone('Head').getWorldPosition(new THREE.Vector3()), handOf: i => friends[i].bone('LeftHand').getWorldPosition(new THREE.Vector3()),
     under: on => { below.visible = on; edgeRef.visible = !on; ravineSet.forEach(o => { o.visible = !on && !o.userData.gone; }); S.fog = on ? waterFog : airFog; S.environmentIntensity = on ? .25 : .9; },
     // pull: 0 holding still, 1 leaning back with everything; the skis rise a little with them

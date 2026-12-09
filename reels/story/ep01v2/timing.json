@@ -1,0 +1,933 @@
+{
+"duration": 497.833,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "Two doctors are kneeling on a frozen mountain stream, holding on to a pair of skis.",
+"start": 0,
+"end": 7.373,
+"voiced": false
+},
+{
+"i": 1,
+"line": 2,
+"text": "The skis are still on their friend's feet.",
+"start": 7.923,
+"end": 11.61,
+"voiced": false
+},
+{
+"i": 2,
+"line": 3,
+"text": "The rest of her is under the ice.",
+"start": 12.16,
+"end": 15.847,
+"voiced": false
+},
+{
+"i": 3,
+"line": 4,
+"text": "The water underneath is moving.",
+"start": 17.047,
+"end": 19.351,
+"voiced": false
+},
+{
+"i": 4,
+"line": 5,
+"text": "They pull.",
+"start": 19.901,
+"end": 20.822,
+"voiced": false
+},
+{
+"i": 5,
+"line": 6,
+"text": "She doesn't come free.",
+"start": 21.372,
+"end": 23.216,
+"voiced": false
+},
+{
+"i": 6,
+"line": 7,
+"text": "They can't see her face.",
+"start": 23.766,
+"end": 26.07,
+"voiced": false
+},
+{
+"i": 7,
+"line": 8,
+"text": "They can't hear her.",
+"start": 26.62,
+"end": 28.463,
+"voiced": false
+},
+{
+"i": 8,
+"line": 9,
+"text": "There's no way to tell if she's alive.",
+"start": 29.013,
+"end": 32.7,
+"voiced": false
+},
+{
+"i": 9,
+"line": 10,
+"text": "And if they let go, the water could take her.",
+"start": 33.25,
+"end": 37.858,
+"voiced": false
+},
+{
+"i": 10,
+"line": 11,
+"text": "So they don't let go.",
+"start": 38.408,
+"end": 40.712,
+"voiced": false
+},
+{
+"i": 11,
+"line": 12,
+"text": "Ten minutes.",
+"start": 41.912,
+"end": 42.834,
+"voiced": false
+},
+{
+"i": 12,
+"line": 12,
+"text": "Twenty.",
+"start": 43.184,
+"end": 43.645,
+"voiced": false
+},
+{
+"i": 13,
+"line": 12,
+"text": "Forty.",
+"start": 43.995,
+"end": 44.456,
+"voiced": false
+},
+{
+"i": 14,
+"line": 13,
+"text": "Down in the town, a police officer is trying to get them a helicopter, but the only one nearby has already flown off on another call.",
+"start": 45.006,
+"end": 56.987,
+"voiced": false
+},
+{
+"i": 15,
+"line": 14,
+"text": "And under eight inches of ice, in water colder than anything you've ever felt, Anna B\u00e5genholm has found the one thing that can keep her alive a little longer.",
+"start": 57.537,
+"end": 70.901,
+"voiced": false
+},
+{
+"i": 16,
+"line": 15,
+"text": "A pocket of air.",
+"start": 72.101,
+"end": 73.944,
+"voiced": false
+},
+{
+"i": 17,
+"line": 16,
+"text": "She's twenty-nine.",
+"start": 75.144,
+"end": 76.066,
+"voiced": false
+},
+{
+"i": 18,
+"line": 16,
+"text": "She's training to be a surgeon.",
+"start": 76.416,
+"end": 79.181,
+"voiced": false
+},
+{
+"i": 19,
+"line": 16,
+"text": "And tonight was supposed to end at a party.",
+"start": 79.531,
+"end": 83.679,
+"voiced": false
+},
+{
+"i": 20,
+"line": 17,
+"text": "Go back to the top of the mountain.",
+"start": 84.229,
+"end": 87.915,
+"voiced": false
+},
+{
+"i": 21,
+"line": 18,
+"text": "It's the twentieth of May, nineteen ninety-nine, in the mountains above Narvik, in the far north of Norway.",
+"start": 89.265,
+"end": 97.56,
+"voiced": false
+},
+{
+"i": 22,
+"line": 19,
+"text": "Up here, in May, the snow is still deep, and the light lasts late into the evening.",
+"start": 98.11,
+"end": 105.944,
+"voiced": false
+},
+{
+"i": 23,
+"line": 20,
+"text": "Anna is from Sweden.",
+"start": 106.494,
+"end": 108.338,
+"voiced": false
+},
+{
+"i": 24,
+"line": 20,
+"text": "She came here to train at the hospital, and after work, she skis.",
+"start": 108.688,
+"end": 114.678,
+"voiced": false
+},
+{
+"i": 25,
+"line": 21,
+"text": "Tonight, her mentor is retiring, and there's a party.",
+"start": 115.228,
+"end": 119.376,
+"voiced": false
+},
+{
+"i": 26,
+"line": 22,
+"text": "First, one more run, with two colleagues.",
+"start": 119.926,
+"end": 123.152,
+"voiced": false
+},
+{
+"i": 27,
+"line": 22,
+"text": "Marie, and Torvind.",
+"start": 123.502,
+"end": 124.884,
+"voiced": false
+},
+{
+"i": 28,
+"line": 22,
+"text": "Both of them doctors.",
+"start": 125.234,
+"end": 127.077,
+"voiced": false
+},
+{
+"i": 29,
+"line": 23,
+"text": "It's a route Anna knows: down a steep slope, to a stream below a waterfall.",
+"start": 128.277,
+"end": 135.19,
+"voiced": false
+},
+{
+"i": 30,
+"line": 24,
+"text": "The snow up top is melting.",
+"start": 135.74,
+"end": 138.505,
+"voiced": false
+},
+{
+"i": 31,
+"line": 24,
+"text": "The stream is frozen over, but under the ice, it's running.",
+"start": 138.855,
+"end": 143.924,
+"voiced": false
+},
+{
+"i": 32,
+"line": 25,
+"text": "Near the bottom, she loses control.",
+"start": 144.474,
+"end": 147.239,
+"voiced": false
+},
+{
+"i": 33,
+"line": 26,
+"text": "She falls head first, onto the frozen stream.",
+"start": 147.789,
+"end": 151.476,
+"voiced": false
+},
+{
+"i": 34,
+"line": 27,
+"text": "And the ice gives way.",
+"start": 152.676,
+"end": 154.98,
+"voiced": false
+},
+{
+"i": 35,
+"line": 28,
+"text": "The current pulls her under.",
+"start": 156.33,
+"end": 158.634,
+"voiced": false
+},
+{
+"i": 36,
+"line": 29,
+"text": "Above her, eight inches of ice.",
+"start": 159.184,
+"end": 161.949,
+"voiced": false
+},
+{
+"i": 37,
+"line": 30,
+"text": "When Marie and Torvind reach her, all they can see are her feet, and her skis.",
+"start": 162.499,
+"end": 169.872,
+"voiced": false
+},
+{
+"i": 38,
+"line": 31,
+"text": "They grab hold.",
+"start": 170.422,
+"end": 171.805,
+"voiced": false
+},
+{
+"i": 39,
+"line": 31,
+"text": "They pull.",
+"start": 172.155,
+"end": 173.076,
+"voiced": false
+},
+{
+"i": 40,
+"line": 31,
+"text": "The water pulls back.",
+"start": 173.426,
+"end": 175.27,
+"voiced": false
+},
+{
+"i": 41,
+"line": 32,
+"text": "Seven minutes after the fall, at twenty-seven minutes past six, they get a call through.",
+"start": 175.82,
+"end": 182.732,
+"voiced": false
+},
+{
+"i": 42,
+"line": 33,
+"text": "The police officer who takes it, B\u00e5rd Mikalsen, sends two rescue teams: one from the top of the mountain, one from the bottom.",
+"start": 183.282,
+"end": 193.881,
+"voiced": false
+},
+{
+"i": 43,
+"line": 34,
+"text": "He needs a helicopter.",
+"start": 194.431,
+"end": 196.274,
+"voiced": false
+},
+{
+"i": 44,
+"line": 34,
+"text": "The one at the rescue base has just taken off, carrying a sick child.",
+"start": 196.624,
+"end": 203.076,
+"voiced": false
+},
+{
+"i": 45,
+"line": 35,
+"text": "It's turned around.",
+"start": 203.626,
+"end": 205.009,
+"voiced": false
+},
+{
+"i": 46,
+"line": 36,
+"text": "Under the ice, Anna is awake.",
+"start": 206.209,
+"end": 208.974,
+"voiced": false
+},
+{
+"i": 47,
+"line": 37,
+"text": "She's found the air.",
+"start": 209.524,
+"end": 211.367,
+"voiced": false
+},
+{
+"i": 48,
+"line": 37,
+"text": "She's breathing.",
+"start": 211.717,
+"end": 212.638,
+"voiced": false
+},
+{
+"i": 49,
+"line": 38,
+"text": "For forty minutes, she stays conscious.",
+"start": 213.188,
+"end": 215.953,
+"voiced": false
+},
+{
+"i": 50,
+"line": 39,
+"text": "And the whole time, the water is drawing the heat out of her body.",
+"start": 216.503,
+"end": 222.955,
+"voiced": false
+},
+{
+"i": 51,
+"line": 40,
+"text": "Then she goes still.",
+"start": 224.155,
+"end": 225.998,
+"voiced": false
+},
+{
+"i": 52,
+"line": 41,
+"text": "Her heart stops.",
+"start": 226.548,
+"end": 227.931,
+"voiced": false
+},
+{
+"i": 53,
+"line": 42,
+"text": "On the ice, her friends are still holding on.",
+"start": 229.131,
+"end": 233.278,
+"voiced": false
+},
+{
+"i": 54,
+"line": 43,
+"text": "The first rescue team skis down from the top.",
+"start": 234.628,
+"end": 238.776,
+"voiced": false
+},
+{
+"i": 55,
+"line": 44,
+"text": "They tie a rope to her, and pull.",
+"start": 239.326,
+"end": 243.012,
+"voiced": false
+},
+{
+"i": 56,
+"line": 44,
+"text": "She doesn't move.",
+"start": 243.362,
+"end": 244.745,
+"voiced": false
+},
+{
+"i": 57,
+"line": 45,
+"text": "They try to dig through with a snow shovel.",
+"start": 245.295,
+"end": 249.442,
+"voiced": false
+},
+{
+"i": 58,
+"line": 45,
+"text": "It won't cut the ice.",
+"start": 249.792,
+"end": 252.097,
+"voiced": false
+},
+{
+"i": 59,
+"line": 46,
+"text": "Then the second team comes up from below, with a pointed garden shovel.",
+"start": 252.647,
+"end": 258.637,
+"voiced": false
+},
+{
+"i": 60,
+"line": 47,
+"text": "It cuts through.",
+"start": 259.187,
+"end": 260.57,
+"voiced": false
+},
+{
+"i": 61,
+"line": 48,
+"text": "At twenty to eight, they pull Anna out of the water.",
+"start": 261.77,
+"end": 266.839,
+"voiced": false
+},
+{
+"i": 62,
+"line": 48,
+"text": "Eighty minutes after she fell.",
+"start": 267.189,
+"end": 269.493,
+"voiced": false
+},
+{
+"i": 63,
+"line": 49,
+"text": "She isn't breathing.",
+"start": 270.043,
+"end": 271.426,
+"voiced": false
+},
+{
+"i": 64,
+"line": 49,
+"text": "There's no pulse.",
+"start": 271.776,
+"end": 273.158,
+"voiced": false
+},
+{
+"i": 65,
+"line": 50,
+"text": "Marie and Torvind start CPR, right there on the ice.",
+"start": 273.708,
+"end": 278.316,
+"voiced": false
+},
+{
+"i": 66,
+"line": 51,
+"text": "Then the helicopter comes over the ridge.",
+"start": 278.866,
+"end": 282.092,
+"voiced": false
+},
+{
+"i": 67,
+"line": 52,
+"text": "The flight to Troms\u00f8 takes an hour.",
+"start": 282.642,
+"end": 285.868,
+"voiced": false
+},
+{
+"i": 68,
+"line": 53,
+"text": "The crew doesn't stop.",
+"start": 286.418,
+"end": 288.261,
+"voiced": false
+},
+{
+"i": 69,
+"line": 53,
+"text": "Compressions.",
+"start": 288.611,
+"end": 289.072,
+"voiced": false
+},
+{
+"i": 70,
+"line": 53,
+"text": "Oxygen.",
+"start": 289.422,
+"end": 289.883,
+"voiced": false
+},
+{
+"i": 71,
+"line": 53,
+"text": "The defibrillator.",
+"start": 290.233,
+"end": 291.155,
+"voiced": false
+},
+{
+"i": 72,
+"line": 54,
+"text": "Nothing.",
+"start": 291.705,
+"end": 292.165,
+"voiced": false
+},
+{
+"i": 73,
+"line": 55,
+"text": "At ten past nine that night, she reaches the University Hospital of North Norway.",
+"start": 294.165,
+"end": 300.617,
+"voiced": false
+},
+{
+"i": 74,
+"line": 56,
+"text": "The doctor waiting for her is Mads Gilbert.",
+"start": 301.167,
+"end": 304.854,
+"voiced": false
+},
+{
+"i": 75,
+"line": 56,
+"text": "He'd later say she was ashen, ice cold, and looked absolutely dead.",
+"start": 305.204,
+"end": 310.734,
+"voiced": false
+},
+{
+"i": 76,
+"line": 57,
+"text": "They take her temperature.",
+"start": 311.284,
+"end": 313.127,
+"voiced": false
+},
+{
+"i": 77,
+"line": 58,
+"text": "Normal is ninety-eight point six.",
+"start": 313.677,
+"end": 315.981,
+"voiced": false
+},
+{
+"i": 78,
+"line": 59,
+"text": "Anna's is fifty-six point seven.",
+"start": 317.181,
+"end": 319.485,
+"voiced": false
+},
+{
+"i": 79,
+"line": 59,
+"text": "Thirteen point seven, in Celsius.",
+"start": 319.835,
+"end": 322.139,
+"voiced": false
+},
+{
+"i": 80,
+"line": 59,
+"text": "Colder than anyone had ever survived.",
+"start": 322.489,
+"end": 325.254,
+"voiced": false
+},
+{
+"i": 81,
+"line": 60,
+"text": "But doctors in the far north have a rule for this.",
+"start": 325.804,
+"end": 330.874,
+"voiced": false
+},
+{
+"i": 82,
+"line": 61,
+"text": "Nobody is dead until they're warm and dead.",
+"start": 332.074,
+"end": 335.76,
+"voiced": false
+},
+{
+"i": 83,
+"line": 62,
+"text": "At nine forty, they connect her to a heart-lung machine.",
+"start": 336.96,
+"end": 341.568,
+"voiced": false
+},
+{
+"i": 84,
+"line": 63,
+"text": "It takes the blood out of her body, warms it, and sends it back.",
+"start": 342.118,
+"end": 348.57,
+"voiced": false
+},
+{
+"i": 85,
+"line": 63,
+"text": "One degree at a time.",
+"start": 348.92,
+"end": 351.224,
+"voiced": false
+},
+{
+"i": 86,
+"line": 64,
+"text": "More than a hundred doctors and nurses take turns, through the night.",
+"start": 351.774,
+"end": 357.304,
+"voiced": false
+},
+{
+"i": 87,
+"line": 65,
+"text": "At a quarter past ten, the monitor moves.",
+"start": 358.504,
+"end": 362.191,
+"voiced": false
+},
+{
+"i": 88,
+"line": 66,
+"text": "Her heart is beating.",
+"start": 363.391,
+"end": 365.234,
+"voiced": false
+},
+{
+"i": 89,
+"line": 67,
+"text": "It had been stopped for more than two and a half hours.",
+"start": 366.434,
+"end": 371.964,
+"voiced": false
+},
+{
+"i": 90,
+"line": 68,
+"text": "By ten to one in the morning, she's warm again.",
+"start": 372.514,
+"end": 377.122,
+"voiced": false
+},
+{
+"i": 91,
+"line": 69,
+"text": "But a heartbeat isn't the whole answer.",
+"start": 378.472,
+"end": 381.698,
+"voiced": false
+},
+{
+"i": 92,
+"line": 70,
+"text": "Nobody knows yet what the cold has done to her brain.",
+"start": 382.248,
+"end": 387.317,
+"voiced": false
+},
+{
+"i": 93,
+"line": 71,
+"text": "For ten days, she doesn't wake up.",
+"start": 387.867,
+"end": 391.093,
+"voiced": false
+},
+{
+"i": 94,
+"line": 72,
+"text": "On the thirtieth of May, she opens her eyes.",
+"start": 392.293,
+"end": 396.441,
+"voiced": false
+},
+{
+"i": 95,
+"line": 73,
+"text": "She can't move.",
+"start": 396.991,
+"end": 398.373,
+"voiced": false
+},
+{
+"i": 96,
+"line": 73,
+"text": "She's paralysed from the neck down.",
+"start": 398.723,
+"end": 401.488,
+"voiced": false
+},
+{
+"i": 97,
+"line": 74,
+"text": "And at first, she's angry that they saved her.",
+"start": 402.038,
+"end": 406.185,
+"voiced": false
+},
+{
+"i": 98,
+"line": 75,
+"text": "Later, she'll tell them she's sorry, and that she's very happy to be alive.",
+"start": 406.735,
+"end": 413.187,
+"voiced": false
+},
+{
+"i": 99,
+"line": 76,
+"text": "Slowly, over months, the feeling comes back.",
+"start": 414.387,
+"end": 417.613,
+"voiced": false
+},
+{
+"i": 100,
+"line": 77,
+"text": "In October, five months after the fall, she walks back into the hospital in Troms\u00f8, and meets the people who brought her back.",
+"start": 418.163,
+"end": 428.762,
+"voiced": false
+},
+{
+"i": 101,
+"line": 78,
+"text": "Ten years later, she's still there.",
+"start": 429.312,
+"end": 432.077,
+"voiced": false
+},
+{
+"i": 102,
+"line": 78,
+"text": "A radiologist, in the hospital that saved her.",
+"start": 432.427,
+"end": 436.114,
+"voiced": false
+},
+{
+"i": 103,
+"line": 79,
+"text": "The cold nearly killed her.",
+"start": 437.464,
+"end": 439.768,
+"voiced": false
+},
+{
+"i": 104,
+"line": 80,
+"text": "It's also the reason she lived.",
+"start": 440.318,
+"end": 443.083,
+"voiced": false
+},
+{
+"i": 105,
+"line": 81,
+"text": "The water cooled her before her heart stopped.",
+"start": 443.633,
+"end": 447.319,
+"voiced": false
+},
+{
+"i": 106,
+"line": 82,
+"text": "And a cold brain needs very little oxygen.",
+"start": 447.869,
+"end": 451.556,
+"voiced": false
+},
+{
+"i": 107,
+"line": 83,
+"text": "So when the blood stopped moving, her brain had already slowed right down.",
+"start": 452.106,
+"end": 458.097,
+"voiced": false
+},
+{
+"i": 108,
+"line": 84,
+"text": "And it waited.",
+"start": 459.297,
+"end": 460.679,
+"voiced": false
+},
+{
+"i": 109,
+"line": 85,
+"text": "Before Anna, no one at that hospital had survived this, with a heart stopped by the cold.",
+"start": 461.229,
+"end": 469.063,
+"voiced": false
+},
+{
+"i": 110,
+"line": 86,
+"text": "In the fourteen years after her, nine people did.",
+"start": 469.613,
+"end": 473.761,
+"voiced": false
+},
+{
+"i": 111,
+"line": 87,
+"text": "Two doctors, on a frozen stream, holding on to a pair of skis.",
+"start": 474.961,
+"end": 480.952,
+"voiced": false
+},
+{
+"i": 112,
+"line": 88,
+"text": "If they'd let go, the water could have taken her.",
+"start": 481.502,
+"end": 486.11,
+"voiced": false
+},
+{
+"i": 113,
+"line": 89,
+"text": "They didn't.",
+"start": 486.66,
+"end": 487.582,
+"voiced": false
+},
+{
+"i": 114,
+"line": 90,
+"text": "And neither did anyone after them.",
+"start": 488.782,
+"end": 491.547,
+"voiced": false
+},
+{
+"i": 115,
+"line": 91,
+"text": "Nobody is dead until they're warm and dead.",
+"start": 492.097,
+"end": 495.783,
+"voiced": false
+}
+]
+}

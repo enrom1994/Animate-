@@ -50,5 +50,11 @@ export async function makeStageA({ W = 1920, H = 1080, sunDir = [-.35, 3.2], tur
   const aim = A => { const cd = Math.cos(A.down);
     cam.position.set(A.look[0] + A.L * cd * Math.sin(A.yaw), A.look[1] + A.L * Math.sin(A.down), A.look[2] + A.L * cd * Math.cos(A.yaw));
     cam.fov = 2 * Math.atan(H / 2 / A.F) * 180 / Math.PI; cam.updateProjectionMatrix(); cam.lookAt(...A.look); };
-  return { R, S, cam, sun, toSun, follow, aim, bloom, grade, render: (t = 0) => { grade.uniforms.t.value = t; C.render(); } };
+  // setSun: move the sun during a film (time passing). The light warms and dims as it nears the ridge; the sky's own light on the
+  // scene (the environment) dims with it. The environment map itself is kept, which is close enough over a few degrees.
+  const base = { power: sunPower, env: S.environmentIntensity, color: new THREE.Color(sunColor) };
+  const setSun = (az, elDeg) => { const e = THREE.MathUtils.degToRad(elDeg); toSun.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); U.sunPosition.value.copy(toSun);
+    const k = THREE.MathUtils.clamp((elDeg + 1) / 11, 0, 1); sun.intensity = base.power * k * k; sun.color.copy(base.color).lerp(new THREE.Color('#ff7a40'), 1 - k);
+    S.environmentIntensity = base.env * (.35 + .65 * k); };
+  return { R, S, cam, sun, toSun, follow, aim, bloom, grade, setSun, U, render: (t = 0) => { grade.uniforms.t.value = t; C.render(); } };
 }
