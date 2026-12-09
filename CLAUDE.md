@@ -3,7 +3,12 @@
 Before planning, editing or rendering any video in this repo, read `EDITING.md` (the house editing rulebook) and audit
 the film against its section 5 before a full render.
 
-**The hook gate, for every new Short, video or script, on every channel.** Before any voice is recorded, write at least five
+**Long films (over 3 minutes, e.g. One Bad Day in `reels/story/`) open differently: no hook formula and no hook gate.** They open
+inside the moment of highest tension, told as a scene, and never give away the outcome in line 1 or the title. The title raises
+the question; the film earns the answer. Write `<film>/OPENING.md` before any voice: the opening's first 30 seconds, the question
+it leaves the viewer with, and where in the film that question is answered (the later the better).
+
+**The hook gate, for every new Short, on every channel.** Before any voice is recorded, write at least five
 candidate hooks against the 21 formulas in `.claude/skills/yt-script/hooks.json` into `<film>/hooks.txt`, put the chosen one as
 line 1 of `<film>/script.json`, and run `python3 reels/hookgate.py <film>`. It must pass (5.5 s or less spoken, score 60 or more, the top scorer or
 within 5 points of it) and its `hooks_report.txt` stays with the film. Write the hook and the title as a pair: line 1 confirms

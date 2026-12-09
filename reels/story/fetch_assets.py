@@ -10,7 +10,8 @@ UA = {'User-Agent': 'animation-pipeline/1.0'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=300)
 MODELS = {   # file name -> Sketchfab uid (CC BY 4.0)
   'seaking': 'd549997221334a219d9900cda201cbeb', 'or_table': 'e3a4512227d34b098e2ef0d11c8a80fd', 'heartlung': '34f7d192bd8d4ca498b5e3d4948101ba',
-  'monitor': '295ed50eeaa249e8bbeed7b305d3da71', 'console': '89065e109790417191467cfececf2c7c', 'bed': 'f8c13a19e84343e7b644c19f7b9488d3'}
+  'monitor': '295ed50eeaa249e8bbeed7b305d3da71', 'console': '89065e109790417191467cfececf2c7c', 'bed': 'f8c13a19e84343e7b644c19f7b9488d3',
+  'mannequin': '5e9898a1ac2048d89fbcdfdb55f8c6b0'}   # look A's people (rigged, 1.75 m)
 TEXTURES = {'snow_02': ('Diffuse', 'nor_gl', 'Rough'), 'snow_field_aerial': ('Diffuse', 'nor_gl', 'Rough'), 'dark_rock': ('Diffuse', 'nor_gl', 'Rough')}
 HDRIS = {'sky_snow_field.hdr': ('snow_field', '2k')}
 SFX = os.path.realpath(os.path.join(HERE, '../../.claude/kit/sfx/library/story'))
