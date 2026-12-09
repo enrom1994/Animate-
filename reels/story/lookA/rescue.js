@@ -72,7 +72,7 @@ export function makeRescue(S, mk, H) {
   const LIFT = (() => { anna.group.rotation.set(-Math.PI / 2, -Math.PI / 2, 0, 'YXZ'); anna.group.position.set(0, 0, 0); anna.pose(ANNA_POSE);
     return -new THREE.Box3().setFromObject(anna.group, true).min.y + .02; })();   // the cloth is puffed 2 cm past the skin
   const layAnna = (jolt = 0) => { anna.group.visible = true; anna.group.rotation.set(-Math.PI / 2, -Math.PI / 2, 0, 'YXZ'); anna.group.position.set(FEET.x, Y + LIFT, FEET.z);
-    anna.pose({ ...ANNA_POSE, Spine: [-.12 * jolt, 0, 0], Spine1: [-.06 * jolt, 0, 0], LeftArm: [1.35, 0, .12 + .25 * jolt], RightArm: [1.35, 0, -.12 - .25 * jolt] }); };
+    anna.pose({ ...ANNA_POSE, Spine: [-.12 * jolt, 0, 0], Spine1: [-.06 * jolt, 0, 0] }); anna.restArms(V(0, 0, 1), UP); };
   const W = n => anna.bone(n).getWorldPosition(V());
 
   const hide = () => { people.forEach(P => { P.group.visible = false; }); [rope, snowShovel, spade, cutHole, ...shards].forEach(o => { o.visible = false; }); chips.forEach(c => { c.m.visible = false; }); };

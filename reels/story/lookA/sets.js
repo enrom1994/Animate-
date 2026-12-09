@@ -118,7 +118,7 @@ export async function cabinA(S, mk, at = new THREE.Vector3(-600, 300, 0)) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), Wp = (P, n) => P.bone(n).getWorldPosition(new THREE.Vector3());
   const set = (t, { cpr = 1, bagOn = 1, shock = -1 } = {}) => {
     const jolt = shock >= 0 && shock < .35 ? Math.sin(shock / .35 * Math.PI) : 0;
-    anna.group.position.set(SX, lift, -.85); anna.pose({ ...AP, Spine: [-.15 * jolt, 0, 0], LeftArm: [1.35, 0, .1 + .3 * jolt], RightArm: [1.35, 0, -.1 - .3 * jolt] });
+    anna.group.position.set(SX, lift, -.85); anna.pose({ ...AP, Spine: [-.15 * jolt, 0, 0] }); g.updateMatrixWorld(true); anna.restArms(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0));
     g.updateMatrixWorld(true); const chest = Wp(anna, 'Spine2'), head = Wp(anna, 'Head');
     const c = cpr && shock < 0 ? Math.max(0, Math.sin(t * 1.8 * Math.PI * 2)) : 0, P = crew[0];
     P.group.position.set(SX + .62, -.42 + .0, chest.z - at.z); P.group.rotation.set(0, -Math.PI / 2, 0); P.pose(KN(shock >= 0 ? .15 : .55 + .1 * c, .45)); g.updateMatrixWorld(true);
@@ -130,4 +130,105 @@ export async function cabinA(S, mk, at = new THREE.Vector3(-600, 300, 0)) {
     drawTrace(t, !!c, shock >= 0 && shock < .25 ? 1 - shock / .25 : 0); scL.intensity = .5 + (shock >= 0 && shock < .25 ? 4 * (1 - shock / .25) : 0); };
   set(0);
   return { group: g, at, set, anna, crew, screen: () => screen.getWorldPosition(new THREE.Vector3()), screenN: () => new THREE.Vector3(0, Math.sin(.35), Math.cos(.35)).applyQuaternion(screen.parent.getWorldQuaternion(new THREE.Quaternion())), chest: () => Wp(anna, 'Spine2'), head: () => Wp(anna, 'Head') };
+}
+
+// a canvas-backed screen texture: draw(ctx, w, h) each frame, then .up()
+const screenTex = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return { c, x: c.getContext('2d'), t, up: () => { t.needsUpdate = true; } }; };
+// an analogue wall clock facing +z; returns the group and set(mins after midnight)
+const wallClock = (parent, pos, R = .17) => { const k = new THREE.Group(); k.position.copy(pos); parent.add(k);
+  const f = screenTex(256, 256), x = f.x; x.fillStyle = '#e9e4d6'; x.beginPath(); x.arc(128, 128, 124, 0, 7); x.fill(); x.strokeStyle = '#222'; x.lineWidth = 8; x.stroke();
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; x.lineWidth = i % 3 ? 4 : 9; x.beginPath(); x.moveTo(128 + Math.sin(a) * 96, 128 - Math.cos(a) * 96); x.lineTo(128 + Math.sin(a) * 114, 128 - Math.cos(a) * 114); x.stroke(); } f.up();
+  k.add(new THREE.Mesh(new THREE.CircleGeometry(R, 40), new THREE.MeshStandardMaterial({ map: f.t, roughness: .6 }))); k.add(new THREE.Mesh(new THREE.TorusGeometry(R * 1.01, .012, 8, 40), M('#2a2724', { metalness: .4 })));
+  const hand = (len, w) => { const h = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(w, len, .006), new THREE.MeshBasicMaterial({ color: '#151515' })); m.position.y = len / 2 - .015; h.add(m); h.position.z = .01; k.add(h); return h; };
+  const hh = hand(R * .53, .012), mh = hand(R * .8, .008);
+  return { group: k, set: mins => { mh.rotation.z = -(mins % 60) / 60 * Math.PI * 2; hh.rotation.z = -((mins / 60) % 12) / 12 * Math.PI * 2; } }; };
+
+// The University Hospital of North Norway, Tromsø (no names or marks on it): outside, the helicopter pad in front of a long lit block
+// in the low evening sun; inside, the operating room, dark but for the lamp over the table, the door to the bright corridor behind.
+//   const HS = await hospitalA(ST.S, mk);  HS.out (the pad's centre), HS.set(t, o)   o: { mins, temp, beatFrom, team, gilbert, flow }
+export async function hospitalA(S, mk, at = new THREE.Vector3(1200, 0, 0)) {
+  const g = new THREE.Group(); g.position.copy(at); S.add(g);
+  // ---- outside
+  const snow = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), M('#c3ccd6', { roughness: 1 })); snow.rotation.x = -Math.PI / 2; snow.receiveShadow = true; g.add(snow);
+  const winTex = (cols, rows, seed) => { const f = screenTex(cols * 16, rows * 24), x = f.x; let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    x.fillStyle = '#2a2f37'; x.fillRect(0, 0, cols * 16, rows * 24); for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const v = r(); x.fillStyle = v < .35 ? '#3a404a' : v < .8 ? '#ffd9a0' : '#d8ecff'; x.fillRect(i * 16 + 3, j * 24 + 5, 10, 13); }
+    f.up(); return f.t; };
+  const block = (w, h, d, x, z, seed) => { const t = winTex(Math.round(w / 2.2), Math.round(h / 3.4), seed), side = M('#4a505a', { roughness: .9 }), front = new THREE.MeshStandardMaterial({ color: '#ffffff', map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .9, roughness: .6 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [side, side, M('#3a3f47'), side, front, side]); m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = true; g.add(m); };
+  block(80, 24, 18, 10, -70, 5); block(34, 40, 20, -42, -64, 9); block(40, 16, 16, 62, -58, 13);
+  const PAD = new THREE.Vector3(0, 0, -24);
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(11, 48), M('#2a2d31', { roughness: .7 })); pad.rotation.x = -Math.PI / 2; pad.position.set(PAD.x, .03, PAD.z); pad.receiveShadow = true; g.add(pad);
+  const white = new THREE.MeshBasicMaterial({ color: '#d9dde0' }), ring = new THREE.Mesh(new THREE.RingGeometry(8.6, 9.1, 64), white); ring.rotation.x = -Math.PI / 2; ring.position.set(PAD.x, .04, PAD.z); g.add(ring);
+  [[-1.5, 0, .5, 5.5], [1.5, 0, .5, 5.5], [0, 0, 3, .5]].forEach(([x, z, w, d]) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(w, d), white); b.rotation.x = -Math.PI / 2; b.position.set(PAD.x + x, .045, PAD.z + z); g.add(b); });   // the H
+  const lm = new THREE.SpriteMaterial({ map: glowTex(), color: '#9dffb0', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, sp = new THREE.Sprite(lm); sp.position.set(PAD.x + Math.cos(a) * 11.3, .25, PAD.z + Math.sin(a) * 11.3); sp.scale.setScalar(.9); g.add(sp); }
+  // ---- the operating room, 150 m in front of the block (far enough that the fog hides each from the other)
+  const OR = new THREE.Group(); OR.position.set(0, 0, 150); g.add(OR); const ORw = new THREE.Vector3(0, 0, 150).add(at);
+  const Wd = 7, Dp = 7, Hh = 3.1, wall = M('#3f4b50', { roughness: .9 }), dx0 = -2.6, dx1 = -1.0, dy1 = 2.25;   // the door in the back wall
+  box(OR, M('#323b40', { roughness: .55 }), -Wd / 2, -.05, -Dp / 2, Wd / 2, 0, Dp / 2); box(OR, M('#2c3438'), -Wd / 2, Hh, -Dp / 2, Wd / 2, Hh + .1, Dp / 2);
+  box(OR, wall, -Wd / 2, 0, -Dp / 2 - .12, dx0, Hh, -Dp / 2); box(OR, wall, dx1, 0, -Dp / 2 - .12, Wd / 2, Hh, -Dp / 2); box(OR, wall, dx0, dy1, -Dp / 2 - .12, dx1, Hh, -Dp / 2);
+  box(OR, wall, -Wd / 2 - .12, 0, -Dp / 2, -Wd / 2, Hh, Dp / 2); box(OR, wall, Wd / 2, 0, -Dp / 2, Wd / 2 + .12, Hh, Dp / 2); box(OR, wall, -Wd / 2, 0, Dp / 2, Wd / 2, Hh, Dp / 2 + .12);
+  const hall = new THREE.Mesh(new THREE.PlaneGeometry(dx1 - dx0 + .4, dy1 + .2), new THREE.MeshBasicMaterial({ color: '#dfe9ec' })); hall.position.set((dx0 + dx1) / 2, dy1 / 2, -Dp / 2 - 1.2); OR.add(hall);
+  box(OR, M('#d0d8da', { roughness: .8 }), dx0 - .2, 0, -Dp / 2 - 1.3, dx0, Hh, -Dp / 2 - .12); box(OR, M('#d0d8da', { roughness: .8 }), dx1, 0, -Dp / 2 - 1.3, dx1 + .2, Hh, -Dp / 2 - .12);
+  const hallL = new THREE.PointLight('#e8f2f4', 6, 7, 1.2); hallL.position.set((dx0 + dx1) / 2, 2, -Dp / 2 - .7); OR.add(hallL);
+  // the table, the lamp over it
+  const TY = .9; box(OR, M('#5d666b', { metalness: .5, roughness: .4 }), -.12, 0, -.12, .12, TY - .08, .12); box(OR, M('#262b2e', { roughness: .6 }), -1.05, TY - .08, -.28, 1.05, TY, .28);
+  const lampG = new THREE.Group(); lampG.position.set(0, 2.25, .05); OR.add(lampG); box(lampG, M('#9aa3a8', { metalness: .6, roughness: .35 }), -.02, .05, -.02, .02, .85, .02);
+  const dome = new THREE.Mesh(new THREE.CylinderGeometry(.34, .4, .12, 32), M('#b7c0c4', { metalness: .5, roughness: .3 })); lampG.add(dome);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(.33, 32), new THREE.MeshBasicMaterial({ color: '#fbfdff' })); face.rotation.x = Math.PI / 2; face.position.y = -.061; lampG.add(face);
+  const spot = new THREE.SpotLight('#f4f8ff', 9, 6, .5, .6, 1.2); spot.position.set(0, 2.15, .05); spot.target.position.set(0, 0, 0); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); OR.add(spot, spot.target);
+  // Anna on the table, on her back, head toward -x, a sheet over her from the chest down
+  const anna = mk({ jacket: '#5d686d', trousers: '#5d686d', hat: null }); OR.add(anna.group);
+  const AP = { LeftArm: [1.3, 0, .15], RightArm: [1.3, 0, -.15], LeftForeArm: [0, 0, .1], RightForeArm: [0, 0, -.1], Head: [-.1, 0, 0], LeftFoot: [-.5, 0, 0], RightFoot: [-.5, 0, 0] };
+  anna.group.rotation.set(-Math.PI / 2, Math.PI / 2, 0, 'YXZ'); anna.group.position.set(0, 0, 0); anna.pose(AP); g.updateMatrixWorld(true);
+  const lift = ORw.y - new THREE.Box3().setFromObject(anna.group, true).min.y + .02 + TY; anna.group.position.set(.88, lift, 0);
+  const sheet = new THREE.Mesh(new THREE.BoxGeometry(1.5, .14, .66, 12, 1, 4), M('#7ea2ad', { roughness: .95 })); { const p = sheet.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); if (p.getY(i) > 0) p.setY(i, p.getY(i) - 6 * (Math.abs(z) - .2) ** 2 * (Math.abs(z) > .2)); } sheet.geometry.computeVertexNormals(); }
+  sheet.position.set(.38, TY + .17, 0); sheet.castShadow = sheet.receiveShadow = true; OR.add(sheet);
+  // the heart-lung machine at the foot of the table: a cart, four roller pumps turning, the reservoir, the heater's read-out, the lines to her
+  const HLM = new THREE.Group(); HLM.position.set(1.65, 0, -1.05); HLM.rotation.y = -.5; OR.add(HLM);
+  box(HLM, M('#c9cfd2', { roughness: .5 }), -.55, .12, -.32, .55, .78, .32); box(HLM, M('#2a2e31'), -.55, 0, -.3, .55, .12, .3);
+  const rollers = [-.39, -.13, .13, .39].map(x => { const h = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .07, 28), M('#8b9398', { metalness: .6, roughness: .3 })); h.position.set(x, .815, .02); HLM.add(h);
+    const r = new THREE.Group(); r.position.set(x, .86, .02); HLM.add(r); box(r, M('#d9dde0', { metalness: .5 }), -.1, 0, -.015, .1, .03, .015); return r; });
+  const poleM = M('#9aa3a8', { metalness: .6, roughness: .35 }); box(HLM, poleM, .48, .78, -.2, .51, 1.75, -.17);
+  const res = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, .3, 24), new THREE.MeshStandardMaterial({ color: '#e6eef2', transparent: true, opacity: .35, roughness: .1 })); res.position.set(.36, 1.45, -.18); HLM.add(res);
+  const blood = new THREE.Mesh(new THREE.CylinderGeometry(.068, .068, .17, 24), M('#6d0c10', { roughness: .25, emissive: '#2a0304' })); blood.position.set(.36, 1.385, -.18); HLM.add(blood);
+  const heat = screenTex(256, 128); const heatS = new THREE.Mesh(new THREE.PlaneGeometry(.26, .13), new THREE.MeshBasicMaterial({ map: heat.t, toneMapped: false })); heatS.position.set(-.2, .55, .325); HLM.add(heatS);
+  const stripe = (() => { const f = screenTex(64, 8), x = f.x; x.fillStyle = '#5a0a0d'; x.fillRect(0, 0, 64, 8); x.fillStyle = '#8f1418'; x.fillRect(0, 0, 22, 8); f.up(); f.t.wrapS = f.t.wrapT = THREE.RepeatWrapping; f.t.repeat.set(40, 1); return f.t; })();
+  const lineM = new THREE.MeshStandardMaterial({ map: stripe, roughness: .2, emissive: '#250304' }); g.updateMatrixWorld(true);
+  const groin = new THREE.Vector3(.05, TY + .12, .18);
+  const lineTo = (a, k) => { const A = HLM.localToWorld(a.clone()).sub(ORw), mid = A.clone().lerp(groin, .5).add(new THREE.Vector3(0, -.35, .15 + k * .1)); const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([A, mid, groin.clone().add(new THREE.Vector3(.05 * k, 0, 0))]), 48, .009, 8), lineM); m.castShadow = true; OR.add(m); };
+  lineTo(new THREE.Vector3(-.39, .86, .1), 0); lineTo(new THREE.Vector3(-.13, .86, .1), 1);
+  // the monitor on its boom by her head: the trace, and the rate
+  const mon = screenTex(512, 288); const monG = new THREE.Group(); monG.position.set(-1.2, 1.85, -.75); monG.rotation.y = .55; OR.add(monG);
+  box(monG, M('#22272a', { roughness: .5 }), -.3, -.19, -.04, .3, .19, 0); box(monG, poleM, -.02, .19, -.03, .02, Hh - 1.85, -.01);
+  const monS = new THREE.Mesh(new THREE.PlaneGeometry(.56, .315), new THREE.MeshBasicMaterial({ map: mon.t, toneMapped: false })); monS.position.z = .002; monG.add(monS);
+  const monL = new THREE.PointLight('#7dffb0', .6, 1.6, 1.5); monL.position.set(0, 0, .3); monG.add(monL);
+  const clock = wallClock(OR, new THREE.Vector3(1.9, 2.35, -Dp / 2 + .03), .2);
+  // the team in scrubs: places around the table, and Gilbert
+  const scrub = ['#2f5d66', '#355f6a', '#2b5560', '#3a6470', '#2f5d66', '#31596a', '#2d5a63'];
+  const team = scrub.map(c => { const P = mk({ jacket: c, trousers: c, hat: c, puff: .012 }); OR.add(P.group); return P; });
+  const FOOT = (() => { const P = team[0]; P.group.position.set(0, 0, 0); P.group.rotation.set(0, 0, 0); P.pose({}); return P.bone('LeftFoot').getWorldPosition(new THREE.Vector3()).y - ORw.y; })();
+  const stand = (P, x, z, yaw, pose) => { P.group.visible = true; P.group.position.set(x, 0, z); P.group.rotation.set(0, yaw, 0); P.pose(pose); const f = Math.min(P.bone('LeftFoot').getWorldPosition(new THREE.Vector3()).y, P.bone('RightFoot').getWorldPosition(new THREE.Vector3()).y) - ORw.y; P.group.position.y = FOOT - f; P.group.updateMatrixWorld(true); };
+  const atTable = (P, x, z, t, k) => { const yaw = Math.atan2(-x * .15, -z); stand(P, x, z, yaw, { Spine: [.28 + .03 * Math.sin(t * .7 + k), 0, 0], Spine1: [.1, 0, 0], Head: [.35, .1 * Math.sin(t * .4 + k), 0] });
+    const f = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), L = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), base = new THREE.Vector3(x, TY + .14, z).add(ORw).addScaledVector(f, Math.abs(z) - .3);
+    P.reach('Left', base.clone().addScaledVector(L, .16 + .03 * Math.sin(t * 1.3 + k)), new THREE.Vector3(0, -1, 0).addScaledVector(L, .6)); P.reach('Right', base.clone().addScaledVector(L, -.16), new THREE.Vector3(0, -1, 0).addScaledVector(L, -.6)); };
+  const PLACES = [[[-.4, .72], [.45, .72], [-.1, -.72], [-1.55, .1], [1.25, -1.55]], [[.1, .72], [-.6, -.72], [.5, -.72], [-1.55, -.2], [1.4, -1.6]], [[-.6, .72], [.3, .72], [-.2, -.72], [-1.6, .2], [1.2, -1.5]]];
+  let beatsT = []; const ecg = p => p < .04 ? 0 : p < .08 ? .12 * Math.sin((p - .04) / .04 * Math.PI) : p < .12 ? 0 : p < .135 ? -.12 : p < .16 ? 1 : p < .18 ? -.25 : p < .3 ? 0 : p < .42 ? .22 * Math.sin((p - .3) / .12 * Math.PI) : 0;
+  const set = (t, { mins = 21 * 60 + 10, temp = null, beatFrom = Infinity, team: cfg = 0, gilbert = false, flow = 0, bpm = 46, empty = false, noPerf = false } = {}) => {
+    anna.group.visible = sheet.visible = !empty; anna.pose(AP); anna.group.updateMatrixWorld(true); anna.restArms(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0));
+    clock.set(mins); rollers.forEach((r, i) => { r.rotation.y = flow * t * (i % 2 ? 2.2 : 2.6); }); stripe.offset.x = -flow * t * 1.5;
+    team.forEach(P => { P.group.visible = false; });
+    if (gilbert === 'table') atTable(team[6], -.35, -.72, t, 6);
+    else if (gilbert) { const P = team[6]; stand(P, (dx0 + dx1) / 2, -Dp / 2 - .25, 0, { LeftArm: [1.3, 0, .1], RightArm: [1.3, 0, -.1], LeftForeArm: [0, 0, .15], RightForeArm: [0, 0, -.15], Head: [.12, 0, 0], Spine: [.02, 0, 0] }); }
+    if (cfg >= 0) PLACES[cfg % 3].forEach(([x, z], k) => { if (k === 4 && noPerf) return; if (k === 4) stand(team[k], x, z, -.9, { Spine: [.12, 0, 0], Head: [.4, 0, 0], LeftArm: [1.1, 0, .5], RightArm: [1.1, 0, -.5], LeftForeArm: [0, 0, .6], RightForeArm: [0, 0, -.6] }); else atTable(team[k], x, z, t, k); });
+    // the heater's read-out
+    const hx = heat.x; hx.fillStyle = '#07100c'; hx.fillRect(0, 0, 256, 128); if (temp !== null) { hx.fillStyle = '#ffb86b'; hx.font = '700 64px sans-serif'; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.fillText(`${temp.toFixed(1)}°C`, 128, 66); } heat.up();
+    // the monitor: a sweeping trace, flat until beatFrom (film seconds), then beats; the rate in the corner
+    const mx = mon.x; mx.fillStyle = '#030806'; mx.fillRect(0, 0, 512, 288); mx.shadowColor = '#59ff95'; mx.shadowBlur = 10; mx.strokeStyle = '#59ff95'; mx.lineWidth = 4; mx.beginPath();
+    for (let x = 0; x <= 400; x += 2) { const tt = t - (400 - x) / 400 * 4; let v = 0; if (tt >= beatFrom) { const p = ((tt - beatFrom) * bpm / 60) % 1; v = ecg(p); } const y = 150 - v * 90 + 1.5 * Math.sin(x * .7 + t * 2); x ? mx.lineTo(x + 20, y) : mx.moveTo(x + 20, y); }
+    mx.stroke(); mx.shadowBlur = 0; mx.fillStyle = '#59ff95'; mx.font = '700 56px sans-serif'; mx.textAlign = 'right'; mx.fillText(t >= beatFrom + 2 ? String(bpm) : '0', 496, 60); mon.up(); };
+  set(0);
+  const W = o => o.getWorldPosition(new THREE.Vector3());
+  return { group: g, out: PAD.clone().add(at), or: ORw, OR, set, anna, team, lamp: () => W(lampG), monitor: () => W(monS), monitorN: () => new THREE.Vector3(0, 0, 1).applyQuaternion(monS.getWorldQuaternion(new THREE.Quaternion())),
+    heater: () => W(heatS), heaterN: () => new THREE.Vector3(0, 0, 1).applyQuaternion(heatS.getWorldQuaternion(new THREE.Quaternion())), door: new THREE.Vector3((dx0 + dx1) / 2, 0, -Dp / 2).add(ORw), clock: () => W(clock.group), rollers: () => W(rollers[1]), chest: () => anna.bone('Spine2').getWorldPosition(new THREE.Vector3()), head: () => anna.bone('Head').getWorldPosition(new THREE.Vector3()) };
 }

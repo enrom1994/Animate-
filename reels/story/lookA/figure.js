@@ -47,6 +47,9 @@ export async function loadFigure() {
       const w = pole.clone().addScaledVector(u, -pole.dot(u)).normalize(), al = Math.acos(Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c))));
       const e = s.clone().addScaledVector(u, a * Math.cos(al)).addScaledVector(w, a * Math.sin(al));
       aimBone(A, e.clone().sub(s)); aimBone(F, s.clone().addScaledVector(u, c).sub(W(F))); };
-    return { group, bones, pose, reach, bone: n => bones[n] };
+    // lying on her back: hands resting at her sides by the hips, elbows down. left: her left side, up: the way her face points (world)
+    const restArms = (left, up) => { const hip = W(bones.Hips), feet = W(bones.LeftFoot).add(W(bones.RightFoot)).multiplyScalar(.5).sub(hip).normalize();
+      [['Left', 1], ['Right', -1]].forEach(([sd, k]) => reach(sd, hip.clone().addScaledVector(left, .27 * k).addScaledVector(feet, .06).addScaledVector(up, -.02), left.clone().multiplyScalar(.4 * k).addScaledVector(up, -1))); };
+    return { group, bones, pose, reach, restArms, bone: n => bones[n] };
   };
 }

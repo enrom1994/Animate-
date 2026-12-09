@@ -1,10 +1,11 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>One Bad Day: Trapped Under the Ice</title>
-<style>html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px !important; height: 540px !important; }
+<style>@font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; } #stage { position: relative; width: 960px; height: 540px; } canvas { position: absolute; left: 0; top: 0; width: 960px !important; height: 540px !important; }
   #card { position: absolute; left: 48px; bottom: 44px; z-index: 2; color: #f3ede2; font: 500 18px/1.35 Georgia, 'Times New Roman', serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.55); opacity: 0; }
   #card b { display: block; font-weight: 400; font-size: 13px; letter-spacing: .22em; opacity: .75; }</style>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script></head>
-<body><div id="stage"><div id="card"></div></div>
+<body><div id="stage"><canvas id="ui" width="1920" height="1080" style="z-index:2"></canvas><div id="card"></div></div>
 <script type="module">
 // One Bad Day, film 1 (second version), look A. Every shot starts on its line of narration: timing.json (written by
 // tools_assemble.py from the voiced sentences) gives each sentence's start and end, so re-voicing a line re-times the picture.
@@ -12,17 +13,22 @@
 import * as THREE from 'three';
 import { makeStageA } from '/story/lookA/stageA.js';
 import { buildHole } from '/story/lookA/holeScene.js';
-import { policeA, cabinA } from '/story/lookA/sets.js';
+import { policeA, cabinA, hospitalA } from '/story/lookA/sets.js';
+import { setupUI, clear, pop, LABELS } from '/why/look/ui.js';
+import { setupDevices, thermo, rule, survival, map, loadMap } from '/story/look/devices.js';
 import { makeRescue } from '/story/lookA/rescue.js';
 import { makeSkiers } from '/story/lookA/skiers.js';
 import { makeHeli } from '/story/look/heli.js';
 import { ground, WATERFALL_X } from '/story/look/ravine.js';
 const TM = await (await fetch('/story/ep01v2/timing.json')).json();
+await document.fonts.load('800 54px Cap'); await loadMap(); { const ui = document.getElementById('ui'); setupUI(ui); setupDevices(ui); }
 const S0 = (n, k = 0) => TM.items.filter(i => i.line === n)[k].start, E0 = n => { const a = TM.items.filter(i => i.line === n); return a[a.length - 1].end; };
 const ST = await makeStageA({ sunDir: [-1.45, 10], exposure: .42 }), H = await buildHole(ST), HO = H.HO;
 const POL = await policeA(ST.S, H.mk), SK = makeSkiers(H.mk, ground); SK.skiers.forEach(k => ST.S.add(k.group));
 const HL = await makeHeli(ST.R); ST.S.add(HL.group);
-const RS = makeRescue(ST.S, H.mk, H), CAB = await cabinA(ST.S, H.mk);
+const RS = makeRescue(ST.S, H.mk, H), CAB = await cabinA(ST.S, H.mk), HS = await hospitalA(ST.S, H.mk);
+// the helicopter's wheels: how far its origin sits above the lowest point of the model
+const HL_BASE = (() => { HL.group.position.set(0, 0, 0); HL.group.rotation.set(0, 0, 0); HL.group.updateMatrixWorld(true); return -new THREE.Box3().setFromObject(HL.group).min.y; })();
 const SK2 = makeSkiers(H.mk, ground, { who: [['#6e2c1f', '#17191d', '#2b2f36', '#c9c9c4'], ['#7a3a1c', '#15171b', '#3a2b2b', '#c9c9c4'], ['#5c2a24', '#1a1c20', '#23262c', '#c9c9c4']].map(([jacket, trousers, hat, ski]) => ({ jacket, trousers, hat, ski })) });
 SK2.skiers.forEach(k => ST.S.add(k.group));
 // no rock on her line down the slope: outcrops within 3 m of the run are removed
@@ -104,6 +110,22 @@ const SHOTS = [
   [S0(53, 1) - LEAD, (t, u) => ({ ...from(add(CAB.chest(), -.4, .48, lerp(-.42, -.36, u)), add(CAB.chest(), .12, .16, 0), 900), set: 'cabin' })],                     // Compressions.
   [S0(53, 3) - LEAD, (t, u) => ({ ...from(CAB.screen().addScaledVector(CAB.screenN(), lerp(1.1, 1.0, u)).add(new THREE.Vector3(0, .55, 0)), CAB.screen().lerp(CAB.chest(), .45), 850), set: 'cabin' })],                // The defibrillator.
   [S0(54) - LEAD, (t, u) => ({ ...from(CAB.screen().addScaledVector(CAB.screenN(), lerp(.42, .3, ss(u))).add(new THREE.Vector3(0, .04, 0)), CAB.screen(), 1000), set: 'cabin' })],                      // Nothing.
+  // 5. Warm and dead
+  [S0(55) - LEAD, (t, u) => ({ ...from(add(HS.out, lerp(34, 31, u), 2.2, 40), add(HS.out, lerp(-14, -4, ss(u)), lerp(14, 5, ss(u)), -6), 1400), set: 'out', card: ['21:10', 'University Hospital of North Norway, Tromsø'] })], // At ten past nine that night…
+  [S0(56, 0) - LEAD, (t, u) => ({ ...from(add(HS.or, lerp(1.4, 1.2, u), 1.3, lerp(2.5, 2.2, u)), add(HS.door, 0, 1.15, 0), 1200), set: 'or' })],          // The doctor waiting for her is Mads Gilbert.
+  [S0(56, 1) - LEAD, (t, u) => ({ ...from(add(HS.head(), lerp(-.35, -.25, u), .22, 1.25), add(HS.head(), .45, .12, -.35), 1300), set: 'or' })],                            // He'd later say she was ashen, ice cold…
+  [S0(57) - LEAD, (t, u) => ({ ...from(add(HS.or, lerp(2.7, 2.5, u), 1.75, 2.6), add(HS.or, 0, 1.0, 0), 1300), set: 'or' })],                               // They take her temperature.
+  [S0(58) - LEAD, (t, u) => ({ ...from(add(HS.head(), lerp(-.2, -.1, u), .5, 1.6), add(HS.head(), .55, .1, 0), 1300), set: 'or', dev: (t, u) => thermo(1420, 520, 540, ss(pr(t, S0(59) - .1, S0(59, 1))), { s: pop(t, S0(58) - .1) }) })],   // Normal is… Anna's is…
+  [S0(60) - LEAD, (t, u) => ({ ...from(add(HS.or, -2.7, lerp(1.1, 1.2, u), 1.5), add(HS.or, -.4, 1.35, -.6), 1300), set: 'or' })],                          // But doctors in the far north have a rule for this.
+  [S0(61) - LEAD, (t, u) => ({ ...from(add(HS.or, lerp(3.2, 2.8, u), 2.0, 3.2), add(HS.or, 0, .9, 0), 1200), set: 'or', dim: .5, dev: (t, u) => rule(960, 540, 'THE RULE IN THE FAR NORTH', "Nobody is dead until\nthey're warm and dead", { s: pop(t, S0(61) - .1) }) })],   // Nobody is dead…
+  [S0(62) - LEAD, (t, u) => ({ ...from(HS.rollers().addScaledVector(HLMf(), lerp(1.3, 1.15, u)).add(new THREE.Vector3(-.3, 1.15, 0)), HS.rollers().add(new THREE.Vector3(0, .05, 0)), 1250), set: 'or' })], // At nine forty, the heart-lung machine.
+  [S0(63, 0) - LEAD, (t, u) => ({ ...from(HS.rollers().addScaledVector(HLMf(), .62).add(new THREE.Vector3(lerp(.15, -.05, u), .32, 0)), HS.rollers(), 1300), set: 'or' })],   // It takes the blood out of her body…
+  [S0(63, 1) - LEAD, (t, u) => ({ ...from(HS.heater().addScaledVector(HS.heaterN(), lerp(.5, .42, u)).add(new THREE.Vector3(0, .05, 0)), HS.heater(), 1300), set: 'or' })],   // One degree at a time.
+  [S0(64) - LEAD, (t, u) => ({ ...from(add(HS.or, 3.0, 2.55, 3.0), add(HS.or, 0, .9, -.4), 1100), set: 'or' })],                                            // More than a hundred doctors and nurses…
+  [S0(65) - LEAD, (t, u) => ({ ...from(HS.monitor().addScaledVector(HS.monitorN(), lerp(.85, .7, u)), HS.monitor(), 1300), set: 'or' })],                   // At a quarter past ten, the monitor moves.
+  [S0(66) - LEAD, (t, u) => ({ ...from(HS.monitor().addScaledVector(HS.monitorN(), lerp(.7, 1.5, ss(u))).add(new THREE.Vector3(0, -.1 * u, 0)), HS.monitor().lerp(HS.chest(), .3 * u), 1300), set: 'or' })],   // Her heart is beating.
+  [S0(67) - LEAD, (t, u) => ({ ...from(add(HS.or, lerp(2.0, 3.1, ss(u)), 1.9, lerp(2.2, 3.2, ss(u))), add(HS.or, 0, 1.0, 0), 1200), set: 'or' })],           // It had been stopped for more than two and a half hours.
+  [S0(68) - LEAD, (t, u) => ({ ...from(HS.heater().addScaledVector(HS.heaterN(), lerp(.55, .45, u)).add(new THREE.Vector3(0, .06, 0)), HS.heater(), 1300), set: 'or' })],   // By ten to one in the morning…
 ];
 // the helicopter: lifting off from the coast, flying away from the ravine on its call, then turning back on "It's turned around."
 const HT0 = S0(34, 1) - 1, HTT = S0(35) + .3;
@@ -125,6 +147,18 @@ const heli2At = t => { const u = ss(pr(t, S0(51) - .8, S0(52) + .5)), a = new TH
   const p = a.clone().lerp(b, u); p.y = lerp(a.y, b.y, ss(pr(t, S0(51), S0(52) + 1.5))); return { x: p.x, y: p.y, z: p.z, h: Math.atan2(b.x - a.x, b.z - a.z) * (1 - u) + (-Math.PI / 2) * u, bank: .12 * Math.sin(u * Math.PI) }; };
 // the flight north to Tromsø: high over the peaks, the sun low behind
 const heli3At = t => { const d = (t - S0(52) + 2) * 55; return { x: 300 + d * .4, y: 180, z: 200 + d, h: Math.atan2(.4, 1), bank: 0 }; };
+// chapter 5 in the hospital: the evening clock, the heater, the team, the heart
+const HLMf = () => new THREE.Vector3(Math.sin(-.5), 0, Math.cos(-.5));   // the heart-lung machine's front
+const hospAt = t => { const o = { mins: 21 * 60 + 12 + (t - S0(56)) / 30, temp: null, team: t >= S0(57) - LEAD ? 0 : -1, gilbert: t < S0(56, 1) - LEAD ? 'door' : t < S0(62) - LEAD ? 'table' : false, empty: t < S0(56, 1) - LEAD, flow: 0 };
+  if (t >= S0(62) - LEAD && t < S0(64) - LEAD) o.noPerf = true;
+  if (t >= S0(62) - LEAD) { o.mins = 21 * 60 + 40 + (t - S0(62)) / 10; o.flow = ss(pr(t, S0(62) + .8, S0(62) + 2)); o.temp = t < S0(64) - LEAD ? 13.7 + (t >= S0(63, 1) - LEAD ? Math.floor(ss(pr(t, S0(63, 1), E0(63) + .4)) * 10) / 10 : 0) : null; }
+  if (t >= S0(64) - LEAD) { const u = pr(t, S0(64) - LEAD, S0(65) - LEAD); o.mins = lerp(21 * 60 + 45, 22 * 60 + 14, u); o.team = Math.floor(u * 7); }   // a night's shifts, quickly
+  if (t >= S0(65) - LEAD) { o.mins = 22 * 60 + 15 + (t - S0(65)) / 60; o.team = 0; o.beatFrom = S0(65) + 1.1; }
+  if (t >= S0(68) - LEAD) { o.mins = 49; o.temp = 36.4; }
+  return o; };
+// the landing at the hospital
+const heli4At = t => { const u = ss(pr(t, S0(55) - 2, E0(55) + 1.5)), P = HS.out, a = new THREE.Vector3(P.x - 70, 42, P.z - 5);   // in from the side, across the front of the block
+  return { x: lerp(a.x, P.x, u), y: lerp(a.y, P.y + HL_BASE, Math.min(1, u * 1.05)), z: lerp(a.z, P.z, u), h: Math.atan2(P.x - a.x, P.z - a.z), bank: 0 }; };
 // her life under the ice: awake until "Then she goes still", the movement going out of her over that line
 const lifeAt = t => t < S0(40) ? 1 : 1 - ss(pr(t, S0(40), E0(40) + .6));
 // her run: standing at the top until "Both of them doctors", down the slope through the route lines, losing control near the bottom,
@@ -142,20 +176,22 @@ const TIP = (() => { let best = null; ST.S.traverse(o => { if (o.isMesh && o.geo
 const drips = Array.from({ length: 3 }, (_, k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), new THREE.MeshStandardMaterial({ color: '#dff3f8', roughness: .05, metalness: .2 })); m.scale.y = 1.6; ST.S.add(m);
   return { m, x: TIP.x, z: TIP.z, y0: TIP.y - .01, ph: k * .33 }; });
 const placeDrips = (t, on) => drips.forEach(d => { const u = ((t * .45 + d.ph) % 1); d.m.visible = on; d.m.scale.setScalar(u < .5 ? .4 + 1.2 * u : 1); d.m.scale.y *= u < .5 ? 1 : 1.6; d.m.position.set(d.x, d.y0 - (u < .5 ? .01 : 9.8 * ((u - .5) * 1.1) ** 2 / 2), d.z); });
-window.DURATION = Math.min(TM.duration, S0(55)); window.SHOT_STARTS = SHOTS.map(s => s[0]); window.H = H; window.ST = ST; window.SK = SK; window.TM = TM;
+window.DURATION = Math.min(TM.duration, S0(69)); window.SHOT_STARTS = SHOTS.map(s => s[0]); window.H = H; window.ST = ST; window.SK = SK; window.TM = TM;
 window.renderAt = t => {
   let k = 0; while (k + 1 < SHOTS.length && t >= SHOTS[k + 1][0]) k++;
   POL.group.visible = false;
   H.set(t, { pull: pullAt(t), life: lifeAt(t) }); POL.set(t, 18 * 60 + 27 + Math.max(0, t - S0(32)) / 60); placeSkiers(t); placeRescue(t);
   CAB.group.visible = t >= S0(53) - LEAD - .01 && t < S0(55) - LEAD; if (CAB.group.visible) CAB.set(t, { cpr: t < S0(54) - LEAD ? 1 : 0, bagOn: t < S0(54) - LEAD ? 1 : 0, shock: t >= S0(53, 3) + .6 && t < S0(54) - LEAD ? t - S0(53, 3) - .6 : -1 });
-  { const q = t >= S0(52) - LEAD ? heli3At(t) : t >= S0(51) - LEAD - .5 ? heli2At(t) : heliAt(t); HL.group.position.set(q.x, q.y, q.z); HL.group.rotation.set(0, q.h, 0); HL.group.rotateZ(-q.bank); HL.spin(t); }
+  if (t >= S0(55) - LEAD) HS.set(t, hospAt(t));
+  { const q = t >= S0(55) - LEAD ? heli4At(t) : t >= S0(52) - LEAD ? heli3At(t) : t >= S0(51) - LEAD - .5 ? heli2At(t) : heliAt(t); HL.group.position.set(q.x, q.y, q.z); HL.group.rotation.set(0, q.h, 0); HL.group.rotateZ(-q.bank); HL.spin(t); }
   const a = SHOTS[k][0], b = k + 1 < SHOTS.length ? SHOTS[k + 1][0] : window.DURATION, C = SHOTS[k][1](t, (t - a) / (b - a));
   H.under(!!C.under); H.intact(!!C.intact); if (!C.under) ST.setSun(-1.45, C.intact ? 9 : sunAt(t));
   H.showFriends(!C.intact && t >= S0(31) - LEAD && t < S0(48) - LEAD || t < S0(18)); if (t >= S0(48) - LEAD) H.feet.visible = false; placeDrips(t, !!C.drip);
   const card = document.getElementById('card'); if (C.card) { card.innerHTML = `<b>${C.card[0]}</b>${C.card[1]}`; card.style.opacity = Math.min(ss(pr(t, a + .5, a + 1.3)), 1 - ss(pr(t, b - 1.2, b - .4))); } else card.style.opacity = 0;
-  POL.group.visible = C.set === 'police';
-  ST.follow(C.set === 'police' ? POL.at.toArray() : C.set === 'heli' ? HL.group.position.toArray() : C.set === 'cabin' ? CAB.at.toArray() : HO.toArray());
-  ST.R.toneMappingExposure = C.under && t > S0(38) && t < S0(42) ? lerp(.42, .3, ss(pr(t, S0(38), S0(41)))) : C.set === 'cabin' ? .5 : .42; ST.aim(C); ST.render(t); window.SHOT = k; window.LABELS = [];
+  POL.group.visible = C.set === 'police'; HS.group.visible = C.set === 'out' || C.set === 'or';
+  clear(); if (C.dev) C.dev(t, (t - a) / (b - a));
+  ST.follow(C.set === 'police' ? POL.at.toArray() : C.set === 'heli' ? HL.group.position.toArray() : C.set === 'cabin' ? CAB.at.toArray() : C.set === 'out' ? HS.out.toArray() : C.set === 'or' ? HS.or.toArray() : HO.toArray());
+  ST.R.toneMappingExposure = C.under && t > S0(38) && t < S0(42) ? lerp(.42, .3, ss(pr(t, S0(38), S0(41)))) : C.set === 'cabin' ? .5 : C.set === 'or' ? .45 * (C.dim || 1) : .42; ST.aim(C); ST.render(t); window.SHOT = k; window.LABELS = LABELS.slice();
 };
 window.done = true; window.renderAt(0);
 </script></body></html>
