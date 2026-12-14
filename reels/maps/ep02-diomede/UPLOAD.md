@@ -1,7 +1,7 @@
 # Maps pilot 2: The Island That Can See Tomorrow (upload sheet)
 
 **Look:** the new stick-figure style, made entirely in code (three.js 3D sets, our own characters, a painterly filter on the world, no AI images).
-**File:** `ep02_diomede.mp4`: 1080×1920, 30 fps, 1,874 frames, 62.5 s. Not in git (re-render with the commands at the bottom).
+**File:** `ep02_diomede.mp4`: 1080×1920, 30 fps, 1,874 frames, 62.5 s, -14.1 LUFS, 91 MB. Not in git (re-render with the commands at the bottom).
 **Cover frame:** about 0:22.5 (both islands from the air, the yellow date line between them, YESTERDAY ISLAND and TOMORROW ISLAND labelled); `cover.png` is that frame. Pick it in the Shorts cover picker.
 **Captions:** upload `subtitles.srt` as English (34 cues, the script's spelling on the voice's timing).
 
