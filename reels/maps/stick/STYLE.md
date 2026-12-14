@@ -31,3 +31,12 @@ A character on screen is never frozen. Every rig in a shot goes through `act()`,
 - **Walks:** a walk cycle goes in as `base` (legs from the walk, arms mixed with the gesture), so people talk, wave and look
   round while they walk.
 - New gestures are checked on `gestures.html` (front and three-quarter) before a film uses them.
+
+## Layout (the gate: `stick/check.mjs`, see CLAUDE.md)
+
+- Labels, stamps and flags place themselves inside the frame and out of the caption band (`fit` in overlay.js); a pointer aims at a
+  point of its target that is on screen.
+- Nothing printed over a face. In a close-up the head fills the middle third, so labels go at the top (y about 300) or just above the
+  caption band, and flags go to the sides.
+- Lines on the ground are 3D, so characters stand on them and walls hide them.
+- The camera never sits inside a tree crown, a wall or a balcony; hide or move scenery within a few metres of the lens instead.

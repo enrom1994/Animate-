@@ -4,6 +4,13 @@ const INK = '#121218', YEL = '#ffd21f';
 export const ease = k => k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
 export const back = k => { k = Math.max(0, Math.min(1, k)); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+// every box drawn this frame (canvas px), for the layout check (check.mjs): { kind, text, x0, y0, x1, y1 }, or a path { kind: 'path', pts }
+export const BOXES = []; globalThis.__ovBoxes = BOXES;
+export const resetBoxes = () => { BOXES.length = 0; };
+// keep a w x h box (centred on x, y) inside the frame and out of the caption band (captions sit at y 1420)
+const FW = 1080, FH = 1920, BAND = [1345, 1495], M = 24;
+export function fit(x, y, w, h) { x = clamp(x, w / 2 + M, FW - w / 2 - M); if (y + h / 2 > BAND[0] && y - h / 2 < BAND[1]) y = y < 1420 ? BAND[0] - h / 2 : BAND[1] + h / 2; return [x, clamp(y, h / 2 + M, FH - h / 2 - M)]; }
+export const markBox = (kind, text, cx, cy, w, h) => BOXES.push({ kind, text, x0: cx - w / 2, y0: cy - h / 2, x1: cx + w / 2, y1: cy + h / 2 });
 
 export function caption(g, W, words, t, y = 1420) {
   const cur = words.filter(w => w.s <= t + 0.03); if (!cur.length) return; const last = cur[cur.length - 1];
@@ -11,7 +18,7 @@ export function caption(g, W, words, t, y = 1420) {
   const grp = words.filter(w => w.g === last.g); const txt = grp.map(w => w.w.toUpperCase().replace(/[,.]$/, ''));
   g.save(); let px = 104; g.font = `800 ${px}px Cap`; const gap = 30; let ws = txt.map(s => g.measureText(s).width); let tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);
   while (tot * 1.12 > W - 90) { px -= 4; g.font = `800 ${px}px Cap`; ws = txt.map(s => g.measureText(s).width); tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1); }
-  const pop = 1 + 0.12 * (1 - ease((t - grp[0].s) / 0.12)); g.translate(W / 2, y); g.scale(pop, pop); let x = -tot / 2;
+  const pop = 1 + 0.12 * (1 - ease((t - grp[0].s) / 0.12)); markBox('caption', txt.join(' '), W / 2, y, (tot + px * 0.24) * pop, px * 1.05 * pop); g.translate(W / 2, y); g.scale(pop, pop); let x = -tot / 2;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   grp.forEach((w, i) => { const cx = x + ws[i] / 2, act = w === last || (w.s <= t && t < w.e + 0.05);
     g.lineWidth = px * 0.24; g.strokeStyle = INK; g.strokeText(txt[i], cx, 0); g.fillStyle = act ? YEL : '#ffffff'; g.fillText(txt[i], cx, 0); x += ws[i] + gap; });
@@ -20,11 +27,12 @@ export function caption(g, W, words, t, y = 1420) {
 // a rounded label, optionally with a pointer line to (px, py)
 export function label(g, text, x, y, { px: pointX, py: pointY, size = 50, bg = '#ffffff', fg = INK, k = 1, sub = null, subSize = 30 } = {}) {
   if (k <= 0) return; g.save(); const s = back(k);
+  { g.font = `800 ${size}px Cap`; let bw0 = g.measureText(text).width + size, h0 = size * 1.45; if (sub) { g.font = `800 ${subSize}px Cap`; bw0 = Math.max(bw0, g.measureText(sub).width + subSize); h0 += subSize * 1.2; } [x, y] = fit(x, y, bw0, h0); }
   if (pointX != null) { g.strokeStyle = INK; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (pointX - x) * ease(k), y + (pointY - y) * ease(k)); g.stroke();
     g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(pointX, pointY, 10 * ease(k), 0, 7); g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); }
   g.translate(x, y); g.scale(s, s); g.font = `800 ${size}px Cap`; const w = g.measureText(text).width + size * 1.0; let h = size * 1.45; let sw = 0;
   if (sub) { g.font = `800 ${subSize}px Cap`; sw = g.measureText(sub).width + subSize; h += subSize * 1.2; g.font = `800 ${size}px Cap`; }
-  const bw = Math.max(w, sw); g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.roundRect(-bw / 2 + 6, -h / 2 + 8, bw, h, 18); g.fill();
+  const bw = Math.max(w, sw); markBox('label', text, x, y, bw * s, h * s); if (pointX != null) BOXES.push({ kind: 'path', text, pts: [[x, y], [pointX, pointY]], tip: [pointX, pointY] }); g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.roundRect(-bw / 2 + 6, -h / 2 + 8, bw, h, 18); g.fill();
   g.fillStyle = bg; g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.roundRect(-bw / 2, -h / 2, bw, h, 18); g.fill(); g.stroke();
   g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
   if (sub) { g.font = `800 ${subSize}px Cap`; g.globalAlpha = 0.7; g.fillText(sub, 0, -h / 2 + subSize * 0.95); g.globalAlpha = 1; g.font = `800 ${size}px Cap`; g.fillText(text, 0, subSize * 0.55); }
@@ -43,14 +51,16 @@ export function calCard(g, x, y, top, day, time, { k = 1, col = '#c0392b', rot =
 }
 // a big stamped word or number (a year, "+21 HOURS")
 export function stamp(g, text, x, y, { k = 1, size = 190, fill = YEL, rot = -0.07, sub = null } = {}) {
-  if (k <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); const s = 1 + 0.6 * (1 - ease(k * 3)); g.scale(s, s); g.globalAlpha = clamp(k * 4);
-  g.font = `${size}px Num`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * 0.16; g.strokeStyle = INK; g.strokeText(text, 0, 0); g.fillStyle = fill; g.fillText(text, 0, 0);
+  if (k <= 0) return; g.save(); g.font = `${size}px Num`; [x, y] = fit(x, y, g.measureText(text).width + size * 0.3, sub ? size * 1.15 : size * 0.9); g.translate(x, y); g.rotate(rot); const s = 1 + 0.6 * (1 - ease(k * 3)); g.scale(s, s); g.globalAlpha = clamp(k * 4);
+  g.font = `${size}px Num`; { const tw = g.measureText(text).width + size * 0.16; markBox('stamp', text, x, y + (sub ? size * 0.12 : 0), tw * s, (sub ? size * 1.05 : size * 0.85) * s); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = size * 0.16; g.strokeStyle = INK; g.strokeText(text, 0, 0); g.fillStyle = fill; g.fillText(text, 0, 0);
   if (sub) { g.font = `800 ${size * 0.26}px Cap`; g.lineWidth = size * 0.06; g.strokeText(sub, 0, size * 0.62); g.fillStyle = '#fff'; g.fillText(sub, 0, size * 0.62); }
   g.restore();
 }
 // a flag badge (us / ru), drawn
 export function flagBadge(g, kind, x, y, { k = 1, w = 170, name = null } = {}) {
-  if (k <= 0) return; g.save(); g.translate(x, y); const s = back(k); g.scale(s, s); const h = w * 0.62;
+  if (k <= 0) return; { const bw = name ? Math.max(w, name.length * 34) : w, bh = w * 0.62 + (name ? 70 : 0); [x, y] = fit(x, y + (name ? 30 : 0), bw, bh); if (name) y -= 30; } g.save(); g.translate(x, y); const s = back(k); g.scale(s, s); const h = w * 0.62;
+  markBox('flag', kind, x, y + (name ? 30 : 0) * s, (name ? Math.max(w, name.length * 34) : w) * s, (h + (name ? 70 : 0)) * s);
   g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-w / 2 + 8, -h / 2 + 10, w, h);
   if (kind === 'ca') { g.fillStyle = '#ffffff'; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = '#d52b1e'; g.fillRect(-w / 2, -h / 2, w / 4, h); g.fillRect(w / 4, -h / 2, w / 4, h);
     const s = h * 0.0072; g.beginPath(); [[0, -48], [9, -30], [20, -36], [16, -12], [34, -22], [30, -12], [44, -6], [24, 10], [28, 20], [4, 16], [5, 40], [-5, 40], [-4, 16], [-28, 20], [-24, 10], [-44, -6], [-30, -12], [-34, -22], [-16, -12], [-20, -36], [-9, -30]].forEach(([x, y], i) => i ? g.lineTo(x * s, y * s) : g.moveTo(x * s, y * s)); g.closePath(); g.fill(); }
@@ -62,7 +72,7 @@ export function flagBadge(g, kind, x, y, { k = 1, w = 170, name = null } = {}) {
 }
 // a dashed path through screen points, drawn up to k
 export function dashPath(g, pts, k, { col = '#ffffff', width = 9, dash = [26, 18] } = {}) {
-  if (k <= 0 || pts.length < 2) return; let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+  if (k <= 0 || pts.length < 2) return; BOXES.push({ kind: 'path', text: 'dash', pts: pts.map(p => [p[0], p[1]]) }); let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
   let rem = L * clamp(k); g.save(); g.lineCap = 'round'; g.setLineDash(dash); g.strokeStyle = INK; g.lineWidth = width + 8; const path = () => { g.beginPath(); g.moveTo(...pts[0]); let r = rem; for (let i = 1; i < pts.length && r > 0; i++) { const f = Math.min(1, r / seg[i - 1]); g.lineTo(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f); r -= seg[i - 1]; } };
   path(); g.stroke(); g.strokeStyle = col; g.lineWidth = width; path(); g.stroke(); g.restore();
 }

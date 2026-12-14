@@ -248,7 +248,13 @@ export function dress(rig, kind, col = '#3a2a4a') {
     const hat = new THREE.Group(); const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.03, 24), tm('#2a2030')); hat.add(brim); const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.16, 18), tm('#2a2030')); crown.position.y = 0.09; hat.add(crown);
     const fl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), tm('#d86a8a')); fl.position.set(0.17, 0.12, 0.08); hat.add(fl); hat.position.y = 0.24; hat.rotation.x = -0.1; rig.head.add(hat);
     [sk, brim, crown, fl].forEach(m => { m.layers.set(1); m.layers.enable(0); m.castShadow = true; }); }
-  if (kind === 'tricorn') { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.36, 0.14, 3), tm('#1e1a18')); h.position.y = 0.26; h.rotation.y = Math.PI / 6; rig.head.add(h); h.layers.set(1); h.layers.enable(0); h.castShadow = true; }
+  if (kind === 'tricorn') {   // a round crown, and the brim turned up into three walls (the point at the front)
+    const h = new THREE.Group(), m = tm('#1e1a18'), trim = tm('#c9a23a'); h.position.y = 0.2; rig.head.add(h);
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), m); crown.scale.set(1, 0.75, 1); crown.position.y = 0.04; h.add(crown);
+    for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3 + Math.PI, wall = new THREE.Group(); wall.rotation.y = a; h.add(wall);
+      const w = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.15, 0.035), m); w.position.set(0, 0.07, 0.25); w.rotation.x = -0.35; wall.add(w);
+      const tr = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.025, 0.045), trim); tr.position.set(0, 0.145, 0.225); tr.rotation.x = -0.35; wall.add(tr); }
+    h.traverse(o => { if (o.isMesh) { o.layers.set(1); o.layers.enable(0); o.castShadow = true; } }); }
 }
 // a fundraising jar with coins
 export function jar() { const g = new THREE.Group(); const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.28, 0.75, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#cfe8f0', transparent: true, opacity: 0.35, roughness: 0.05, side: THREE.DoubleSide })); glass.position.y = 0.375; g.add(glass);
@@ -256,3 +262,24 @@ export function jar() { const g = new THREE.Group(); const glass = new THREE.Mes
   const lid = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.03, 8, 24), new THREE.MeshStandardMaterial({ color: '#888', metalness: 0.7 })); lid.rotation.x = Math.PI / 2; lid.position.y = 0.75; g.add(lid);
   g.fill = k => { const h = Math.max(0.01, 0.72 * k); coins.scale.y = h; coins.position.y = h / 2; };
   g.fill(0); return g; }
+
+// A dashed line painted on the ground (the border, the 45th parallel), drawn with the cast: crisp, and hidden by people and buildings in front of it.
+//   const L = groundLine(ST.cast, { x0: -300, x1: 300 });  L.set({ z, k, width, dash, col, on })
+// It sits on the kerb top (y 0.17) where Canusa Street's kerb runs (x -55..95) and just above the grass elsewhere.
+export function groundLine(parent, { x0 = -300, x1 = 300, n = 400 } = {}) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+  g.fillStyle = '#121218'; g.beginPath(); g.roundRect(4, 2, 160, 60, 26); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(16, 14, 136, 36, 16); g.fill();
+  const tex = new THREE.CanvasTexture(c); tex.wrapS = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const pos = new Float32Array((n + 1) * 6), uv = new Float32Array((n + 1) * 4), idx = [];
+  for (let i = 1; i <= n; i++) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const mat = new THREE.MeshBasicMaterial({ map: tex, color: '#ffd21f', alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+  const mesh = new THREE.Mesh(geo, mat); mesh.name = 'groundLine'; mesh.renderOrder = 1; mesh.visible = false; mesh.frustumCulled = false; parent.add(mesh);
+  const yAt = x => x > -55 && x < 95 ? 0.2 : 0.08;   // the kerb top along Canusa Street, else just above the grass
+  // the line runs from x = from for a share k of the way to x1, at z; dashes are fixed in the world (dash metres per dash)
+  const set = ({ z = BZ, k = 1, width = 0.35, dash = 1.6, col = '#ffd21f', on = true, from = x0 } = {}) => {
+    mesh.visible = on && k > 0; if (!mesh.visible) return; const to = from + Math.min(1, k) * (x1 - from);
+    for (let i = 0; i <= n; i++) { const x = from + (to - from) * i / n, y = yAt(x); pos.set([x, y, z - width / 2, x, y, z + width / 2], i * 6); uv.set([x / dash, 0, x / dash, 1], i * 4); }
+    geo.attributes.position.needsUpdate = true; geo.attributes.uv.needsUpdate = true; geo.computeBoundingSphere(); mat.color.set(col); };
+  return { mesh, set };
+}

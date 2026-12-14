@@ -16,7 +16,11 @@ const br = await chromium.launch({ args: process.env.GL === 'swiftshader' ? ['--
 await pg.goto(`http://localhost:${server.address().port}${page.startsWith('/') ? page : '/moneylook/' + page}`);   // a path from the root, or a page in moneylook/
 await pg.waitForFunction(() => window.done && window.renderAt, null, { timeout: 30000 });   // (this wait once sat behind the comment above, so it never ran)
 const shot = () => pg.screenshot({ clip: { x: 0, y: 0, width: VW, height: VH }, type: 'png', scale: DPR > 1 ? 'device' : 'css' });
-if (mode === 'shots') console.log(JSON.stringify(await pg.evaluate(() => ({ dur: window.DURATION, shots: window.SHOTS || [] }))));   // print the page's shot list
+if (mode === 'probe') { const fps = Number(a || 4), dur = await pg.evaluate(() => window.DURATION), out = [];   // probe <fps> <out.json>: the page's window.__probe() after each frame (stick/check.mjs reads it)
+  const [F0, F1] = (process.env.RANGE || `0:${Math.floor(dur * fps)}`).split(':').map(Number);
+  for (let n = F0; n < F1; n++) { const t = n / fps; await pg.evaluate(t => window.renderAt(t), t); out.push({ t, shot: await pg.evaluate(t => (window.SHOTS || []).findIndex(s => t >= s[0] && t < s[1]), t), whip: await pg.evaluate(t => (window.WHIPS || []).some(w => t >= w[0] - 0.05 && t <= w[1] + 0.05), t), ...(await pg.evaluate(() => window.__probe ? window.__probe() : {})) }); }
+  fs.writeFileSync(b, JSON.stringify(out)); console.log(`probed ${out.length} frames`); }
+else if (mode === 'shots') console.log(JSON.stringify(await pg.evaluate(() => ({ dur: window.DURATION, shots: window.SHOTS || [] }))));   // print the page's shot list
 else if (mode === 'stills') { fs.mkdirSync(b, { recursive: true }); for (const t of a.split(',').map(Number)) { await pg.evaluate(t => window.renderAt(t), t); fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot()); } }
 else { const fps = Number(b || 30), dur = await pg.evaluate(() => window.DURATION), T0 = Date.now();
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-vf', `scale=${OW}:${OH}:flags=lanczos`, '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a], { stdio: ['pipe', 'inherit', 'inherit'] });
