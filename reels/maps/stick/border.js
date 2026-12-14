@@ -234,18 +234,19 @@ export async function buildInside(world) {
     for (const s of [1, -1]) { const ch = new THREE.Group(); const seat = box(0.46, 0.06, 0.46, woodM); seat.position.y = 0.46; ch.add(seat); const back = box(0.46, 0.55, 0.06, woodM); back.position.set(0, 0.75, -0.2); ch.add(back); for (const [a, b] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) { const l = box(0.05, 0.46, 0.05, woodM); l.position.set(a, 0.23, b); ch.add(l); } ch.position.set(0.4 * s, 0, s * 1.05); ch.rotation.y = s > 0 ? Math.PI : 0; g.add(ch); }
     g.position.set(x, 0, z); g.rotation.y = 0.1; G.add(sh(g)); I.tables.push(g); }
   // the front door, in the south wall on the US side (east of the line), and a window band
-  const fdoor = box(2.0, 2.9, 0.2, std({ color: '#5a3520', roughness: 0.55 })); fdoor.position.set(6.5, 1.45, LD / 2 - 0.05); G.add(fdoor); I.frontDoor = new THREE.Vector3(IN.x + 6.5, 0, IN.z + LD / 2 - 0.8);
+  const fdoor = box(2.0, 2.9, 0.2, std({ color: '#5a3520', roughness: 0.55 })); fdoor.position.set(6.5, 1.45, LD / 2 - 0.2); G.add(fdoor); I.frontDoor = new THREE.Vector3(IN.x + 6.5, 0, IN.z + LD / 2 - 0.8);
   const skyM = new THREE.MeshBasicMaterial({ color: '#cfe6f6', toneMapped: false });
   const inWin = (px, pz, nx, nz) => { const g = new THREE.Group(); g.position.set(px + nx * 0.15, 2.6, pz + nz * 0.15); g.rotation.y = Math.atan2(nx, nz);
     const p = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.0), skyM); p.position.z = 0.02; g.add(p);
-    for (const [w, h, x, y, d] of [[1.6, 0.1, 0, 1.05, 0.1], [1.6, 0.1, 0, -1.05, 0.1], [0.1, 2.2, -0.75, 0, 0.1], [0.1, 2.2, 0.75, 0, 0.1], [0.06, 2.0, 0, 0, 0.08], [1.4, 0.06, 0, 0.2, 0.06]]) { const b = box(w, h, d, trimM); b.position.set(x, y, d / 2); g.add(b); }
+    for (const [w, h, x, y, d] of [[1.6, 0.1, 0, 1.05, 0.1], [1.6, 0.1, 0, -1.05, 0.1], [0.1, 2.0, -0.75, 0, 0.1], [0.1, 2.0, 0.75, 0, 0.1], [0.06, 2.0, 0, 0, 0.08], [1.4, 0.06, 0, 0.2, 0.06]]) { const b = box(w, h, d, trimM); b.position.set(x, y, d / 2); g.add(b); }
     G.add(g); };
   inWin(-6, LD / 2, 0, -1); inWin(-1, LD / 2, 0, -1); inWin(LW / 2, 0.4, -1, 0); inWin(-LW / 2, 5.8, 1, 0);
   // lights: warm lamps and window light
   for (const [x, y, z, i] of [[-4, 4.2, -3, 30], [4, 4.2, 0, 30], [0, 4.2, 4, 26], [8, 4.2, -4, 20]]) { const l = new THREE.PointLight('#ffd9a0', i, 16, 1.6); l.position.set(x, y, z); G.add(l); }
   // ---- upstairs: the opera house. Floor at F1 + 0.3; the stage at the west (Canadian) end ----
+  // its parquet lies 2 cm above the slab under it (they shared a height and flickered); the door inside stands 5 cm proud of the wall
   const U = new THREE.Group(); U.position.y = F1 + 0.3; G.add(U); I.up = U;
-  const uf = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), texMat(parq, 6, 4, { color: '#a87a4a' })); uf.rotation.x = -Math.PI / 2; uf.receiveShadow = true; U.add(uf);
+  const uf = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), texMat(parq, 6, 4, { color: '#a87a4a' })); uf.rotation.x = -Math.PI / 2; uf.position.y = 0.02; uf.receiveShadow = true; U.add(uf);
   const uwM = std({ color: '#b89a78', roughness: 0.85 });
   I.upWalls = {};
   const uwall = (name, w, x, z, ry) => { const m = box(w, F2H, 0.3, uwM); m.position.set(x, F2H / 2, z); m.rotation.y = ry; U.add(m); I.upWalls[name] = m; };
