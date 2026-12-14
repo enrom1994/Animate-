@@ -2,7 +2,7 @@
 
 **Look:** the stick-figure style, made entirely in code (three.js 3D sets, our own characters, a painterly filter on the world, no AI images).
 **File:** `ep03_border_town.mp4`: 1080×1920, 30 fps, 2,399 frames, 80.0 s, mixed to -14 LUFS. Not in git (re-render with the commands at the bottom).
-**Cover frame:** 0:01.8 (the kid smiling under the CANADA and USA flags, caption "BETWEEN 2 COUNTRIES"); `cover.png` is that frame. Pick it in the Shorts cover picker. Final file: 1080×1920, 2,399 frames, 80.0 s, 135.2 MB, -14.1 LUFS (re-cut after the layout gate).
+**Cover frame:** 0:01.8 (the kid smiling under the CANADA and USA flags, caption "BETWEEN 2 COUNTRIES"); `cover.png` is that frame. Pick it in the Shorts cover picker. Final file: 1080×1920, 2,399 frames, 80.0 s, 137 MB, -14.1 LUFS.2 MB, -14.1 LUFS (re-cut after the layout gate).
 **Captions:** upload `subtitles.srt` as English (40 cues, the script's spelling on the voice's timing).
 
 ## Title
@@ -47,6 +47,14 @@ heads, labels off the frame or behind the caption, the camera inside a maple cro
 a 3D line on the ground, overlays fit themselves to the frame, every flagged shot re-framed. Gate on the re-render: **0 errors,
 17 warnings**, each judged on a still (pointer over the kid's coat, tricorn tips at the top edge, the near surveyor under the caption
 for 0.3 s while the camera rises, the floor-level line shot, dashed routes behind the walker).
+
+Second re-cut (14 Dec): the maples stood in the houses' porches. Trees are now placed by a clearance rule against every house box, and
+the gate tests scenery on every frame: scenery inside scenery, a person inside a wall, step or trunk, feet floating or sunk, set pieces
+in the air, a tree on a road, pavement or driveway. It caught and the cut fixes: Ami floating 0.2 m at the door (shot 3), the neighbour
+sunk into the kerb (18 s), and the stair cutaway walking through end walls, the stage and the seats over gaps between treads. The
+library now has real doors in its east and upper walls, solid treads and landings, and the walk is timed to "crossed" and "came".
+Every standing character is settled onto what is under them each frame (`stick/ground.js`). Gate: **0 errors, 17 warnings** judged
+on stills; `gate_pass.json` stamps this version and the renderer refuses a video of any other.
 
 ## Render
 ```
