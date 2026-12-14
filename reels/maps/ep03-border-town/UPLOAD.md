@@ -56,6 +56,16 @@ library now has real doors in its east and upper walls, solid treads and landing
 Every standing character is settled onto what is under them each frame (`stick/ground.js`). Gate: **0 errors, 17 warnings** judged
 on stills; `gate_pass.json` stamps this version and the renderer refuses a video of any other.
 
+Third re-cut (14 Dec), flicker and layout:
+- **Flicker (Z-FIGHT gate check):** the new Canadian door sat on a window; window glass and frames were 1 cm apart or flush with the
+  walls; the opera floor sat on the ceiling slab; the front door was flush inside its frame; chair backs met the seats; Canusa Street
+  and the side street overlapped. All now 2 cm or more apart; the gate draws the world twice in opposite orders and fails any overlap.
+- **Library on the street (ON-ROAD check):** Canusa Street ran under the library and the side street clipped the tower. Canusa now
+  ends at the side street, 10 m short of the library; the side street moved 3 m east.
+- **Last shot:** the camera goes round to the real Canadian door; each door label shows only while its door is in view.
+- **Flashing on fast moves (STROBE check):** the motion blur now follows the picture's whole motion (pan, zoom and roll) and is a
+  smooth two-pass streak, so bricks, shelves and seats no longer jump as separate copies. Chair legs thickened to 8 cm.
+
 ## Render
 ```
 SIZE=1080x1920 RANGE=0:600 node reels/howto/moneylook/render2d.mjs /maps/ep03-border-town/film.html video part_0.mp4 30   (and 600:1200, 1200:1800, 1800:2399)

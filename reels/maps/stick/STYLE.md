@@ -79,4 +79,7 @@ A swing inside a shot can move the picture 60 to 3,000 px a frame. With the old 
 jumped frame to frame and read as flashing. Now the smear is the whole picture's motion over half a frame (`imageFlow` in camera.js,
 a 180-degree shutter), up to 520 px; the gate's STROBE check fails a frame that moves over 60 px with too little smear. Thin parts
 (chair legs, rails) are at least 8 cm thick, or they shimmer as the camera drifts. Averaging extra views of the frame was tried and
-only turned a jump into ghost copies.
+only turned a jump into ghost copies. The smear covers zoom and roll too (a punch-in moves the picture outward in every direction,
+so a shift-only smear is about zero), and it is drawn in two passes, n samples into a spare canvas and that n times across the move,
+so its samples are never more than ~1.5 px apart. With single-pass samples 8-16 px apart, a long smear was a row of separate copies
+of the red seats and bookshelves, and those copies jumped every frame: the flashing in ep. 3's library walk.
