@@ -82,7 +82,8 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   C.addPass(new OutputPass()); const grade = new ShaderPass(GRADE); C.addPass(grade);
   // depth-only copy of the world, so the cast is hidden behind it
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });
-  const aim = A => { cam.position.set(...A.pos); cam.fov = A.fov ?? 40; cam.near = A.near ?? 0.05; cam.far = A.far ?? 8000; cam.updateProjectionMatrix(); dome.position.copy(cam.position); dome.scale.setScalar((A.far ?? 8000) / 8000); cam.up.set(0, 1, 0); cam.lookAt(...A.look); if (A.roll) cam.rotateZ(A.roll);
+  // the near plane grows with the shot's distance (1.5%, 5 cm to 60 cm), so far walls keep their depth precision and don't flicker
+  const aim = A => { cam.position.set(...A.pos); cam.fov = A.fov ?? 40; cam.near = A.near ?? Math.min(0.6, Math.max(0.05, 0.015 * (cam.position.distanceTo(new THREE.Vector3(...A.look)) || 0))); cam.far = A.far ?? 8000; cam.updateProjectionMatrix(); dome.position.copy(cam.position); dome.scale.setScalar((A.far ?? 8000) / 8000); cam.up.set(0, 1, 0); cam.lookAt(...A.look); if (A.roll) cam.rotateZ(A.roll);
     bokeh.uniforms.focus.value = A.focus ?? cam.position.distanceTo(new THREE.Vector3(...A.look)); bokeh.uniforms.aperture.value = A.aperture ?? aperture; follow(new THREE.Vector3(...A.look)); };
   const render = t => {
     grade.uniforms.t.value = t;

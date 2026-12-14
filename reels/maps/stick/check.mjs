@@ -12,6 +12,8 @@
 //   FLOAT/SUNK  a character's lowest foot above or below the surface under it (ground, floor, step, porch) by over 0.1 / 0.08 m
 //   FLOATING    a piece of scenery (a top-level object of the set, or a solid) hanging over 0.15 m above what is under it
 //   TREE-ROAD   a tree standing on a road, pavement or driveway (meshes a set tags userData.hard)
+//   Z-FIGHT     two surfaces at the same depth (a door on a window, a sign on a wall): which one shows depends on draw order, so it
+//               flickers as the camera moves. Found by drawing the world twice in opposite orders; over 40 px of 270x480 is an error.
 //   (a character or prop that is meant to be in the air sets userData.air = true: a swimmer, a jumper, a bird, a cloud)
 //   BLOCKED     (warning) scenery within 2.5 m filling over 30% of the view (a tree crown in front of the lens)
 //   PATH-FACE   (warning) a dashed path or pointer line drawn across a face
@@ -28,6 +30,12 @@ const parts = total && JOBS > 1 ? [...Array(JOBS)].map((_, i) => [Math.floor(tot
 const runs = parts.map((rg, i) => new Promise(res => { const tmp = path.join(os.tmpdir(), `probe_${process.pid}_${i}.json`); let log = '';
   const p = spawn('node', [R2D, page, 'probe', String(fps), tmp], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, SIZE: '1080x1920', GL: process.env.GL || 'swiftshader', ...(rg ? { RANGE: rg.join(':') } : {}) } });
   p.stdout.on('data', d => log += d); p.on('close', () => res({ tmp, log })); }));
+// code hidden by a comment: a '//' in the middle of a line turns the rest of it off (twice in Dec 2026 it hid the camera aim and a street)
+{ const dirs = [path.resolve(path.dirname(new URL(import.meta.url).pathname)), path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, '')))];
+  let bad = 0; for (const d of dirs) for (const fn of fs.readdirSync(d).filter(n => /\.(js|mjs|html)$/.test(n))) fs.readFileSync(path.join(d, fn), 'utf8').split('\n').forEach((l, i) => {
+    const m = l.match(/^(.*?[;{}])\s*\/\/(?!\/)(.*)$/); if (!m || /['"`]/.test(m[1].slice(-1)) || /https?:$/.test(m[1])) return;
+    if (/;\s*[\w$.\[\]]+\s*(=[^=]|\+=|\()|\b(const|let|for|if|return)\b[^;]*;/.test(m[2])) { bad++; console.log(`COMMENTED-OUT  ${fn}:${i + 1}  code after '//': ${m[2].trim().slice(0, 90)}`); } });
+  if (bad) { console.log(`gate FAILED: ${bad} line(s) with code after a mid-line comment`); process.exit(1); } }
 const F = [];
 for (const { tmp, log } of await Promise.all(runs)) { for (const l of log.split('\n')) if (l.includes('[pageerror]')) console.log(l);
   if (!fs.existsSync(tmp)) { console.log(log); process.exit(2); } F.push(...JSON.parse(fs.readFileSync(tmp, 'utf8'))); fs.unlinkSync(tmp); }
@@ -38,6 +46,7 @@ const segHits = (p, q, b) => { for (let i = 0; i <= 20; i++) { const x = p[0] + 
 const faults = [];   // { t, shot, sev, kind, what }
 const add = (f, sev, kind, what) => faults.push({ t: f.t, shot: f.shot, sev, kind, what });
 for (const f of F) {
+  if (f.zf && f.zf.px > 12) for (const p of f.zf.pairs) if (p.n > 6) add(f, f.zf.px > 40 && p.n > 20 ? 'error' : 'warn', 'Z-FIGHT', `${p.what}: ${p.n} px at ${p.x},${p.y}`);
   const boxes = (f.boxes || []).filter(b => b.kind !== 'path'), paths = (f.boxes || []).filter(b => b.kind === 'path');
   const heads = (f.heads || []).filter(h => h.y1 - h.y0 > 50 && h.x1 > 0 && h.x0 < W && h.y1 > 0 && h.y0 < H);
   for (const b of boxes) {

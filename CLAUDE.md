@@ -53,6 +53,10 @@ No AI image or video generators anywhere in the pipeline.
   driveway. A set tags its hard surfaces `userData.hard`; anything meant to be in the air (a swimmer, a jumper, a bird) sets `userData.air`.
   People stand by rule too: the page calls `settle()` (`stick/ground.js`) on every standing character each frame, so feet land on the
   kerb, step, tread or porch under them; a typed height is only a hint.
+- **Flicker and hidden code are gate errors too.** The gate draws the world twice in opposite orders and flags any two surfaces at the
+  same depth (Z-FIGHT: ep. 3's new door sat on a window, its window frames were flush with the walls, two streets overlapped), and it
+  fails on any line where a mid-line `//` turns code off. Keep layers at least 2 cm apart, or give the top one a polygon offset.
+  A label that points at a thing must only show while that thing is in view (ep. 3's "CANADA DOOR" pointed through the building).
 - **The renderer enforces the gate.** A pass writes `<film>/gate_pass.json` with a fingerprint of the film's files and `stick/*.js`;
   `render2d.mjs` refuses `video` for a stick film whose fingerprint no longer matches. Change anything it uses and it must pass again.
 - **Scenery is placed by rule, never by typed coordinates:** a set tags its solids (`userData.solid`: houses, buildings, trees) and

@@ -327,6 +327,7 @@ shot(S(11) - 0.05, S(12) - 0.05, (t, k) => { setScene('in'); I.cutaway(true);
 });
 // 31. "Now Canadians have a door of their own." — the new Canadian entrance appears on the north side
 const CAD = T.caDoorPos();
+const seenRc = new THREE.Raycaster(); const seen = p => { const o = ST.cam.position, d = new THREE.Vector3(p[0] - o.x, p[1] - o.y, p[2] - o.z), n = d.length(); seenRc.set(o, d.normalize()); seenRc.far = n - 0.6; return seenRc.intersectObject(T.lib, true).length === 0; };
 shot(S(12) - 0.05, Wd('one', 2) - 0.05, (t, k) => { setScene('town'); const on = back(clamp((t - Wd('door', 4) + 0.15) / 0.4)); T.caDoor(on > 0.01);
   const d = (t - S(12)) * 1.4; const p0 = [CAD.x - FW.x * (5 - Math.min(4, d)), CAD.z - FW.z * (5 - Math.min(4, d))]; put(ami, p0[0], p0[1], LIB.rot); walker(ami, t, Math.min(4, d), { beats: [[Wd('own') - 0.05, 'cheer']], seed: 60, face: { eyes: 'happy', mouth: 'grin', blush: true } });
   return { cam: shake(handheld(move(t, orbit([CAD.x - FW.x * 1.5, 1.4, CAD.z - FW.z * 1.5], 10, LIB.rot + PI + 0.25, 0.15, 50), [Wd('door', 4) - 0.1, 0.3, orbit([CAD.x - FW.x * 0.8, 1.5, CAD.z - FW.z * 0.8], 7.5, LIB.rot + PI + 0.12, 0.08, 48, 0.04), 'snap']), t, 1), t, Wd('door', 4) + 0.1, 0.6),
@@ -338,9 +339,12 @@ shot(Wd('one', 2) - 0.05, E(12) + 1.4, (t, k) => { setScene('town'); T.caDoor(tr
   put(kid, pf[0], pf[2], YAW_IN - PI); act(kid, t, { beats: [[Wd('one', 2), 'wave'], [Wd('doors') + 0.1, 'cheer']], seed: 61, energy: 1.3, face: { eyes: 'happy', mouth: 'grin', blush: true, mouthRest: 'grin' }, talk: true, words: WORDS });
   put(ami, pc[0], pc[1], LIB.rot + PI); act(ami, t, { beats: [[Wd('countries', 4), 'wave']], seed: 62, energy: 1.2, face: { eyes: 'happy', mouth: 'grin' } });
   const c = v3(T.libPoint(0, 7, 0));
-  return { line: { from: LIB.x - 80 }, cam: move(t, orbit(c, 40, LIB.rot + 0.7, 0.22, 48), [Wd('one', 2), E(12) + 1.4 - Wd('one', 2), orbit(c, 52, LIB.rot + 1.5, 0.3, 48, -0.03), 'lin']),
-    ov: () => { const f = scr(v3(T.libPoint(0, 2, 8.5))), b = scr(v3(T.libPoint(-5.5, 2, -8.5))); 
-      if (f[2]) label(g, 'USA DOOR', clamp(f[0], 200, W - 200), 1180, { size: 46, k: (t - Wd('front', 3)) / 0.3, px: f[0], py: f[1] }); if (b[2]) label(g, 'CANADA DOOR', clamp(b[0], 220, W - 220), 420, { size: 46, k: (t - Wd('doors')) / 0.3, px: b[0], py: b[1] });
+  // the camera goes round the building, from the US front door to the Canadian door at the back, landing on "doors"
+  const sw = ease(clamp((t - Wd('one', 2)) / (Wd('doors') - Wd('one', 2) + 0.2)));
+  return { line: { from: LIB.x - 80 }, cam: orbit(c, 44 + sw * 4, LIB.rot + 0.45 + sw * 2.35, 0.2 + sw * 0.05, 48),
+    ov: () => { const fp = v3(T.libPoint(0, 2, 8.5)), bp = v3(T.libPoint(-4.5, 2, -7.7)), f = scr(fp), b = scr(bp);   // a label only on a door the camera can see
+      if (f[2] && seen(fp)) label(g, 'USA DOOR', clamp(f[0], 200, W - 200), 1180, { size: 46, k: (t - Wd('one', 2) - 0.2) / 0.3, px: f[0], py: f[1] });
+      if (b[2] && seen(bp)) label(g, 'CANADA DOOR', clamp(b[0], 220, W - 220), 1180, { size: 46, k: (t - Wd('doors')) / 0.3, px: b[0], py: b[1] });
       fade(g, W, H, (t - E(12) - 0.9) / 0.45); } };
 });
 const DUR = E(12) + 1.4;

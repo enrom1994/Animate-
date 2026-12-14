@@ -16,6 +16,30 @@ export function installProbe(ST, cast) {
   const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
   const label = o => { for (let p = o; p; p = p.parent) if (p.name) return p.name; const q = o.getWorldPosition(new THREE.Vector3()); return `${o.geometry?.type || o.type}@${q.x.toFixed(1)},${q.y.toFixed(1)},${q.z.toFixed(1)}`; };
   window.__probeCtx = { ST, cast }; window.__V = THREE.Vector3;   // for the self-test (check.mjs --selftest)
+  // Z-FIGHT: the world drawn twice into a small target as flat ID colours, once in each draw order. Where two surfaces sit at the same depth
+  // (a door on a window, a decal on a wall) the winner depends on the order, and on screen it flickers as the camera moves.
+  const ZW = 270, ZH = 480, zrt = new THREE.WebGLRenderTarget(ZW, ZH), zb = [new Uint8Array(ZW * ZH * 4), new Uint8Array(ZW * ZH * 4)], idM = new Map();
+  const zfight = () => {
+    const { R, S, world } = ST; if (!R || !world) return null; const ms = [];
+    world.traverse(o => { const m = Array.isArray(o.material) ? o.material[0] : o.material; if (o.isMesh && !o.isSprite && shown(o) && m && !m.transparent && m.depthWrite !== false && m.colorWrite !== false && m.side !== THREE.BackSide) ms.push(o); });
+    const hid = []; for (const c of S.children) if (c !== world && c.visible) { c.visible = false; hid.push(c); }
+    const keep = ms.map(o => [o.material, o.renderOrder]);
+    ms.forEach((o, i) => { const id = i + 1, m0 = Array.isArray(o.material) ? o.material[0] : o.material; let m = idM.get(o.uuid);
+      if (!m) { m = new THREE.MeshBasicMaterial({ fog: false, toneMapped: false }); idM.set(o.uuid, m); }
+      m.color.setRGB((id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255, THREE.LinearSRGBColorSpace); m.side = m0.side;
+      m.polygonOffset = m0.polygonOffset; m.polygonOffsetFactor = m0.polygonOffsetFactor; m.polygonOffsetUnits = m0.polygonOffsetUnits; o.material = m; });
+    const fog = S.fog, ov = S.overrideMaterial, bg = S.background, tm = R.toneMapping, ac = R.autoClear, cc = R.getClearColor(new THREE.Color()), ca = R.getClearAlpha(), rt = R.getRenderTarget();
+    S.fog = null; S.overrideMaterial = null; S.background = null; R.toneMapping = THREE.NoToneMapping; R.autoClear = true; R.setClearColor(0x000000, 1); R.setRenderTarget(zrt);
+    for (let p = 0; p < 2; p++) { ms.forEach((o, i) => o.renderOrder = p ? ms.length - i : i); R.render(S, cam); R.readRenderTargetPixels(zrt, 0, 0, ZW, ZH, zb[p]); }
+    R.setRenderTarget(rt); R.setClearColor(cc, ca); R.autoClear = ac; R.toneMapping = tm; S.fog = fog; S.overrideMaterial = ov; S.background = bg;
+    ms.forEach((o, i) => { o.material = keep[i][0]; o.renderOrder = keep[i][1]; }); hid.forEach(c => c.visible = true);
+    const pairs = new Map(); let n = 0;
+    const idAt = (b, k) => b[k] | (b[k + 1] << 8) | (b[k + 2] << 16);
+    for (let k = 0; k < zb[0].length; k += 4) { const a = idAt(zb[0], k), c = idAt(zb[1], k); if (a === c) continue; n++;
+      const key = [a, c].sort((x, y) => x - y).join(':'); const e = pairs.get(key) || { n: 0, x: 0, y: 0, a, c }; e.n++; const q = k / 4; e.x += q % ZW; e.y += Math.floor(q / ZW); pairs.set(key, e); }
+    const nm = id => { const o = ms[id - 1]; if (!o) return id ? `#${id}` : 'sky'; const q = o.getWorldPosition(new THREE.Vector3()); return `${label(o)} (${o.geometry.type.replace('Geometry', '')} ${q.x.toFixed(1)},${q.y.toFixed(1)},${q.z.toFixed(1)})`; };
+    return { px: n, pairs: [...pairs.values()].sort((p, q) => q.n - p.n).slice(0, 3).map(e => ({ n: e.n, what: `${nm(e.a)} / ${nm(e.c)}`, x: Math.round(e.x / e.n * W / ZW), y: Math.round(H - e.y / e.n * H / ZH) })) };
+  };
   window.__probe = () => {
     cam.updateMatrixWorld(); const heads = [], bodies = [];
     for (const r of cast) { if (!shown(r.root)) continue; const h = screenBox(r.head), b = screenBox(r.root); if (h) heads.push({ name: r.root.name || r.name, ...h }); if (b) bodies.push({ name: r.root.name || r.name, ...b }); }
@@ -72,6 +96,7 @@ export function installProbe(ST, cast) {
       const c = bb.getCenter(new THREE.Vector3()), h = under(c.x, bb.min.y + 0.3, c.z, m => within(m, o));
       const gap = h ? bb.min.y - h.point.y : bb.min.y; if (gap > 0.15) floating.push(`${o.name || label(o)} ${gap.toFixed(2)} m up`); }
     for (const [o] of sol) if (o.userData.solid === 'tree') { const p = o.getWorldPosition(new THREE.Vector3()); const h = under(p.x, p.y + 0.4, p.z, m => within(m, o)); const hd = h && hardOf(h.object); if (hd) treeHard.push(`${o.name} on the ${hd}`); }
-    return { feet, personIn: [...new Set(personIn)], floating, treeHard, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    const zf = zfight();
+    return { zf, feet, personIn: [...new Set(personIn)], floating, treeHard, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }

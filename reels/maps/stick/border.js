@@ -21,11 +21,17 @@ const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
 const glassM = std({ color: '#2b3e52', roughness: 0.15, metalness: 0.3, envMapIntensity: 1.2 });
 const trimM = std({ color: '#f4f1ea', roughness: 0.6 });
 function windowMesh(w = 1.0, h = 1.5, arch = false) {
-  const g = new THREE.Group(); const fr = box(w + 0.2, h + 0.2, 0.1, trimM); g.add(fr);
-  const gl = box(w, h, 0.12, glassM); g.add(gl);
-  const mul = box(0.06, h, 0.14, trimM); g.add(mul); const mh = box(w, 0.06, 0.14, trimM); g.add(mh);
-  if (arch) { const a = new THREE.Mesh(new THREE.CylinderGeometry(w / 2 + 0.1, w / 2 + 0.1, 0.1, 20, 1, false, -Math.PI / 2, Math.PI), trimM); a.rotation.x = Math.PI / 2; a.position.y = h / 2; g.add(a);
-    const ag = new THREE.Mesh(new THREE.CylinderGeometry(w / 2, w / 2, 0.12, 20, 1, false, -Math.PI / 2, Math.PI), glassM); ag.rotation.x = Math.PI / 2; ag.position.y = h / 2; g.add(ag); }
+  // layers stand at least 2 cm apart, so no two faces share a depth (they flicker as the camera moves): glass 2 cm out from the wall,
+  // the mullions 6-7 cm, the frame 9 cm. The frame is four bars round the glass, never a slab behind it.
+  const g = new THREE.Group(), add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
+  add(new THREE.PlaneGeometry(w, h), glassM, 0, 0, 0.02);
+  const bar = (bw, bh, d, x, y) => add(new THREE.BoxGeometry(bw, bh, d), trimM, x, y, d / 2 - 0.05);
+  bar(w + 0.2, 0.1, 0.14, 0, -h / 2 - 0.05); if (!arch) bar(w + 0.2, 0.1, 0.14, 0, h / 2 + 0.05);
+  for (const sx of [-1, 1]) bar(0.1, h, 0.14, sx * (w / 2 + 0.05), 0);   // between the top and bottom bars, never across them
+  bar(0.06, h, 0.12, 0, 0); bar(w, 0.06, 0.11, 0, arch ? -h * 0.1 : 0);
+  if (arch) { add(new THREE.CircleGeometry(w / 2, 20, 0, Math.PI), glassM, 0, h / 2, 0.02);
+    const rim = add(new THREE.RingGeometry(w / 2, w / 2 + 0.1, 20, 1, 0, Math.PI), trimM, 0, h / 2, 0.09); rim.material = trimM;
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(w / 2 + 0.1, w / 2 + 0.1, 0.14, 20, 1, true, -Math.PI / 2, Math.PI), trimM); sh.rotation.x = Math.PI / 2; sh.position.set(0, h / 2, 0.02); g.add(sh); }
   return g;
 }
 // a maple in autumn: a trunk and clusters of leaves
@@ -95,7 +101,8 @@ export async function buildTown(world) {
   // ground: lawns
   T.trees = []; const lawn = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), texMat(grass, 70, 52, { color: '#b8c890' })); lawn.rotation.x = -Math.PI / 2; lawn.receiveShadow = true; W.add(lawn);
   // Canusa Street, along the line, entirely on the Canadian side
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(150, 7.6), texMat(asph, 30, 1.6, { color: '#9a9a9a' })); road.name = 'Canusa Street'; road.userData.hard = true; road.rotation.x = -Math.PI / 2; road.position.set(20, 0.03, BZ - 3.8); road.receiveShadow = true; W.add(road);
+  // Canusa Street is drawn over the side street where they meet (polygon offset), so the junction never flickers
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(150, 7.6), texMat(asph, 30, 1.6, { color: '#9a9a9a' })); road.name = 'Canusa Street'; Object.assign(road.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); road.userData.hard = true; road.rotation.x = -Math.PI / 2; road.position.set(20, 0.03, BZ - 3.8); road.receiveShadow = true; W.add(road);
   const kerbM = std({ color: '#b9b4aa' });
   for (const z of [BZ - 7.6, BZ]) { const k = box(150, 0.16, 0.22, kerbM); k.name = 'kerb'; k.userData.hard = true; k.position.set(20, 0.08, z); W.add(sh(k)); }
   const walk = new THREE.Mesh(new THREE.PlaneGeometry(150, 2.2), texMat(conc, 40, 0.6, { color: '#d8d4cc' })); walk.name = 'pavement'; walk.userData.hard = true; walk.rotation.x = -Math.PI / 2; walk.position.set(20, 0.06, BZ - 9.0); walk.receiveShadow = true; W.add(walk);
@@ -142,6 +149,7 @@ export async function buildTown(world) {
   // windows on the long faces: tall arched ones upstairs (the opera house), plain below (the library)
   for (const s of [1, -1]) for (let i = 0; i < 5; i++) { const x = -LW / 2 + 2.6 + i * 3.9; if (s > 0 && i === 2) continue;
     const a = windowMesh(1.3, 3.2, true); a.position.set(x, 8.6, s * (LD / 2 + 0.05)); if (s < 0) a.rotation.y = Math.PI; L.add(a);
+    if (s < 0 && i === 1) continue;   // the Canadian door's place
     const b = windowMesh(1.4, 2.0); b.position.set(x, 2.6, s * (LD / 2 + 0.05)); if (s < 0) b.rotation.y = Math.PI; L.add(b); }
   for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const z = -LD / 2 + 3 + i * 4.5; const a = windowMesh(1.3, 3.2, true); a.position.set(s * (LW / 2 + 0.05), 8.6, z); a.rotation.y = s * Math.PI / 2; L.add(a); const b = windowMesh(1.4, 2.0); b.position.set(s * (LW / 2 + 0.05), 2.6, z); b.rotation.y = s * Math.PI / 2; L.add(b); }
   // the front entrance faces +z (south, the US): a porch, steps, double doors
@@ -150,10 +158,11 @@ export async function buildTown(world) {
   const doorM = std({ color: '#5a3520', roughness: 0.6 }); const dark = box(2.4, 3.2, 0.1, std({ color: '#140e0a' })); dark.position.set(0, 2.5, -0.02); ent.add(dark);
   const leaves = [1, -1].map(s => { const hg = new THREE.Group(); hg.position.set(s * 1.2, 0, 0.1); const lf = box(1.2, 3.2, 0.12, doorM); lf.position.set(-s * 0.6, 2.5, 0); hg.add(lf); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), std({ color: '#c8a040', metalness: 0.7 })); kn.position.set(-s * 1.05, 2.4, 0.1); hg.add(kn); ent.add(hg); return [hg, s]; });
   T.frontDoor = k => leaves.forEach(([hg, s]) => hg.rotation.y = s * k * 1.4);
-  const back = new THREE.Group(); back.position.set(-5.5, 0, -LD / 2); back.rotation.y = Math.PI; L.add(back);
-  { const st = box(3.0, 0.44, 1.6, grM); st.position.set(0, 0.22, 0.8); back.add(st); const bd = box(1.8, 2.8, 0.14, std({ color: '#2a5a7a', roughness: 0.5 })); bd.position.set(0, 1.85, 0.05); back.add(bd);
+  const back = new THREE.Group(); back.position.set(-LW / 2 + 2.6 + 3.9, 0, -LD / 2); back.rotation.y = Math.PI; L.add(back);
+  { const st = box(3.0, 0.44, 1.6, grM); st.position.set(0, 0.22, 0.8); back.add(st); const bd = box(1.8, 2.8, 0.14, std({ color: '#2a5a7a', roughness: 0.5 })); bd.position.set(0, 1.85, 0.0); back.add(bd);
+    for (const [w, h, x, y] of [[2.2, 0.2, 0, 3.35], [0.2, 2.9, -1.0, 1.9], [0.2, 2.9, 1.0, 1.9]]) { const f = box(w, h, 0.24, grM); f.position.set(x, y, 0.0); back.add(f); }
     const can = box(2.8, 0.14, 1.4, texMat(slate, 1, 1, { color: '#5d6068' })); can.position.set(0, 3.5, 0.6); can.rotation.x = -0.15; back.add(can); }
-  T.caDoor = on => back.visible = on; T.caDoorPos = () => { const v = new THREE.Vector3(-5.5, 0, -LD / 2 - 2.0); L.localToWorld(v); return v; };
+  T.caDoor = on => back.visible = on; T.caDoorPos = () => { const v = new THREE.Vector3(-LW / 2 + 2.6 + 3.9, 0, -LD / 2 - 2.0); L.localToWorld(v); return v; };
   const arch = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.28, 8, 24, Math.PI), grM); arch.position.set(0, 4.1, 0.25); ent.add(arch);
   for (const x of [-1.6, 1.6]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 4.1, 12), grM); c.position.set(x, 2.05, 0.3); ent.add(c); }
   sh(L); T.libDoor = () => { const v = new THREE.Vector3(0, 0, LD / 2 + 2.2); L.localToWorld(v); return v; };
@@ -161,7 +170,7 @@ export async function buildTown(world) {
   // granite blocks along the line by the library
   for (let i = -3; i <= 3; i++) { if (Math.abs(i) < 1) continue; const b = box(0.9, 0.7, 0.9, grM); b.position.set(LIB.x + i * 9 * Math.sign(i) * 0.5 + i * 2.5, 0.35, BZ + 0.2); b.rotation.y = hash(i + 30); W.add(sh(b)); }
   // the side street the library stands on, through the town
-  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.name = 'side street'; side.userData.hard = true; side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 19, 0.03, BZ + 5); side.receiveShadow = true; W.add(side);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.name = 'side street'; side.userData.hard = true; side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 19, 0.02, BZ + 5); side.receiveShadow = true; W.add(side);
   T.tick = t => { flowT.offset.x = -t * 0.8; };
   // eras: 'old' = open land before the town; 'now' = today. The library can rise from the ground (k 0..1)
   L.name = 'library'; L.userData.solid = true; placeTrees(W, T, [...T.caHouses, ...T.usHouses, T.well, L]);
@@ -226,7 +235,11 @@ export async function buildInside(world) {
   // the front door, in the south wall on the US side (east of the line), and a window band
   const fdoor = box(2.0, 2.9, 0.2, std({ color: '#5a3520', roughness: 0.55 })); fdoor.position.set(6.5, 1.45, LD / 2 - 0.05); G.add(fdoor); I.frontDoor = new THREE.Vector3(IN.x + 6.5, 0, IN.z + LD / 2 - 0.8);
   const skyM = new THREE.MeshBasicMaterial({ color: '#cfe6f6', toneMapped: false });
-  for (const [x, z, ry] of [[-6, LD / 2 - 0.12, 0], [-1, LD / 2 - 0.12, 0], [10, 0, Math.PI / 2], [-LW / 2 + 0.12, 5.8, Math.PI / 2]]) { const fr = box(1.6, 2.2, 0.06, trimM); fr.position.set(x, 2.6, z); fr.rotation.y = ry; G.add(fr); const p = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.0), skyM); p.position.set(x, 2.6, z); p.rotation.y = ry + (z > 0 && ry === 0 ? Math.PI : 0) + (ry !== 0 && x > 0 ? Math.PI : 0); p.translateZ(0.05); G.add(p); }
+  const inWin = (px, pz, nx, nz) => { const g = new THREE.Group(); g.position.set(px + nx * 0.15, 2.6, pz + nz * 0.15); g.rotation.y = Math.atan2(nx, nz);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.0), skyM); p.position.z = 0.02; g.add(p);
+    for (const [w, h, x, y, d] of [[1.6, 0.1, 0, 1.05, 0.1], [1.6, 0.1, 0, -1.05, 0.1], [0.1, 2.2, -0.75, 0, 0.1], [0.1, 2.2, 0.75, 0, 0.1], [0.06, 2.0, 0, 0, 0.08], [1.4, 0.06, 0, 0.2, 0.06]]) { const b = box(w, h, d, trimM); b.position.set(x, y, d / 2); g.add(b); }
+    G.add(g); };
+  inWin(-6, LD / 2, 0, -1); inWin(-1, LD / 2, 0, -1); inWin(LW / 2, 0.4, -1, 0); inWin(-LW / 2, 5.8, 1, 0);
   // lights: warm lamps and window light
   for (const [x, y, z, i] of [[-4, 4.2, -3, 30], [4, 4.2, 0, 30], [0, 4.2, 4, 26], [8, 4.2, -4, 20]]) { const l = new THREE.PointLight('#ffd9a0', i, 16, 1.6); l.position.set(x, y, z); G.add(l); }
   // ---- upstairs: the opera house. Floor at F1 + 0.3; the stage at the west (Canadian) end ----
