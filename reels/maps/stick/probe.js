@@ -15,7 +15,7 @@ export function installProbe(ST, cast) {
     return behind ? null : { x0, y0, x1, y1 }; };
   const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
   const label = o => { for (let p = o; p; p = p.parent) if (p.name) return p.name; const q = o.getWorldPosition(new THREE.Vector3()); return `${o.geometry?.type || o.type}@${q.x.toFixed(1)},${q.y.toFixed(1)},${q.z.toFixed(1)}`; };
-  window.__probeCtx = { ST, cast }; window.__V = THREE.Vector3;   // for the self-test (check.mjs --selftest)
+  window.__probeCtx = { ST, cast }; window.__V = THREE.Vector3; window.__THREE = THREE;   // for the self-test (check.mjs --selftest)
   // Z-FIGHT: the world drawn twice into a small target as flat ID colours, once in each draw order. Where two surfaces sit at the same depth
   // (a door on a window, a decal on a wall) the winner depends on the order, and on screen it flickers as the camera moves.
   const ZW = 270, ZH = 480, zrt = new THREE.WebGLRenderTarget(ZW, ZH), zb = [new Uint8Array(ZW * ZH * 4), new Uint8Array(ZW * ZH * 4)], idM = new Map();
@@ -95,8 +95,17 @@ export function installProbe(ST, cast) {
       const sz = bb.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.z) > 30 || bb.min.y > 6) continue; if (!fr.intersectsBox(bb)) continue;
       const c = bb.getCenter(new THREE.Vector3()), h = under(c.x, bb.min.y + 0.3, c.z, m => within(m, o));
       const gap = h ? bb.min.y - h.point.y : bb.min.y; if (gap > 0.15) floating.push(`${o.name || label(o)} ${gap.toFixed(2)} m up`); }
+    // a building on a road: rays from above across its footprint; where the building is the first thing hit, nothing hard may lie under it
+    const hards = []; ST.world.traverseVisible(o => { if (o.isMesh && hardOf(o)) hards.push(o); });
+    const onRoad = [];
+    if (hards.length) for (const [o, bx] of sol) if (o.userData.solid !== 'tree' && fr.intersectsBox(bx)) { let n = 0; const what = new Set();
+      const NX = Math.max(4, Math.ceil((bx.max.x - bx.min.x) / 1.2)), NZ = Math.max(4, Math.ceil((bx.max.z - bx.min.z) / 1.2));   // a point every 1.2 m or closer
+      for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const x = bx.min.x + (bx.max.x - bx.min.x) * (i + 0.5) / NX, z = bx.min.z + (bx.max.z - bx.min.z) * (j + 0.5) / NZ;
+        rc.set(new THREE.Vector3(x, bx.max.y + 5, z), new THREE.Vector3(0, -1, 0)); rc.far = bx.max.y + 20; const hs = rc.intersectObjects([o, ...hards], true);
+        if (hs.length && within(hs[0].object, o)) { const hd = hs.find(h => !within(h.object, o) && h.point.y < bx.min.y + 0.5); if (hd) { n++; what.add(hardOf(hd.object)); } } }
+      if (n) onRoad.push(`${o.name || 'a building'} stands on the ${[...what].join(', ')} (${n} footprint points)`); }
     for (const [o] of sol) if (o.userData.solid === 'tree') { const p = o.getWorldPosition(new THREE.Vector3()); const h = under(p.x, p.y + 0.4, p.z, m => within(m, o)); const hd = h && hardOf(h.object); if (hd) treeHard.push(`${o.name} on the ${hd}`); }
     const zf = zfight();
-    return { zf, feet, personIn: [...new Set(personIn)], floating, treeHard, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    return { zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }

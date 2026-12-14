@@ -12,6 +12,7 @@
 //   FLOAT/SUNK  a character's lowest foot above or below the surface under it (ground, floor, step, porch) by over 0.1 / 0.08 m
 //   FLOATING    a piece of scenery (a top-level object of the set, or a solid) hanging over 0.15 m above what is under it
 //   TREE-ROAD   a tree standing on a road, pavement or driveway (meshes a set tags userData.hard)
+//   ON-ROAD     a building standing on a road, pavement or driveway (ep. 3's library stood on the end of Canusa Street)
 //   Z-FIGHT     two surfaces at the same depth (a door on a window, a sign on a wall): which one shows depends on draw order, so it
 //               flickers as the camera moves. Found by drawing the world twice in opposite orders; over 40 px of 270x480 is an error.
 //   (a character or prop that is meant to be in the air sets userData.air = true: a swimmer, a jumper, a bird, a cloud)
@@ -63,6 +64,7 @@ for (const f of F) {
   for (const c of (f.feet || [])) add(f, 'error', c.gap > 0 ? 'FLOAT' : 'SUNK', `${c.name}'s feet ${c.gap > 0 ? 'above' : 'below'} the ${c.on} by ${Math.abs(c.gap)} m`);
   for (const c of (f.floating || [])) add(f, 'error', 'FLOATING', `scenery in the air: ${c}`);
   for (const c of (f.treeHard || [])) add(f, 'error', 'TREE-ROAD', `tree on a hard surface: ${c}`);
+  for (const c of (f.onRoad || [])) add(f, 'error', 'ON-ROAD', c);
   if (f.inside?.length) add(f, 'error', 'IN-SOLID', `camera inside ${f.inside.join(', ')}`);
   if (f.near?.frac > 0.25) add(f, 'error', 'IN-SOLID', `${Math.round(f.near.frac * 100)}% of the view within 0.9 m (${f.near.what.join(', ')})`);
   if (f.block?.frac > 0.3) add(f, 'warn', 'BLOCKED', `${Math.round(f.block.frac * 100)}% of the view is scenery within 2.5 m (${f.block.what.join(', ')})`);

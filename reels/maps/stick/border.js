@@ -102,10 +102,11 @@ export async function buildTown(world) {
   T.trees = []; const lawn = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), texMat(grass, 70, 52, { color: '#b8c890' })); lawn.rotation.x = -Math.PI / 2; lawn.receiveShadow = true; W.add(lawn);
   // Canusa Street, along the line, entirely on the Canadian side
   // Canusa Street is drawn over the side street where they meet (polygon offset), so the junction never flickers
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(150, 7.6), texMat(asph, 30, 1.6, { color: '#9a9a9a' })); road.name = 'Canusa Street'; Object.assign(road.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); road.userData.hard = true; road.rotation.x = -Math.PI / 2; road.position.set(20, 0.03, BZ - 3.8); road.receiveShadow = true; W.add(road);
+  // Canusa Street runs x -42..95: it ends at the side street, short of the library (it used to run on under the building)
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(137, 7.6), texMat(asph, 27, 1.6, { color: '#9a9a9a' })); road.name = 'Canusa Street'; Object.assign(road.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); road.userData.hard = true; road.rotation.x = -Math.PI / 2; road.position.set(26.5, 0.03, BZ - 3.8); road.receiveShadow = true; W.add(road);
   const kerbM = std({ color: '#b9b4aa' });
-  for (const z of [BZ - 7.6, BZ]) { const k = box(150, 0.16, 0.22, kerbM); k.name = 'kerb'; k.userData.hard = true; k.position.set(20, 0.08, z); W.add(sh(k)); }
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(150, 2.2), texMat(conc, 40, 0.6, { color: '#d8d4cc' })); walk.name = 'pavement'; walk.userData.hard = true; walk.rotation.x = -Math.PI / 2; walk.position.set(20, 0.06, BZ - 9.0); walk.receiveShadow = true; W.add(walk);
+  for (const z of [BZ - 7.6, BZ]) { const k = box(137, 0.16, 0.22, kerbM); k.name = 'kerb'; k.userData.hard = true; k.position.set(26.5, 0.08, z); W.add(sh(k)); }
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(137, 2.2), texMat(conc, 36, 0.6, { color: '#d8d4cc' })); walk.name = 'pavement'; walk.userData.hard = true; walk.rotation.x = -Math.PI / 2; walk.position.set(26.5, 0.06, BZ - 9.0); walk.receiveShadow = true; W.add(walk);
   // houses: Canadian side faces south (+z), US side faces north (-z); US driveways cross the line onto the street
   const roofM = texMat(slate, 3, 2, { color: '#7a7f88' });
   const cols = ['#f2efe6', '#efe3b8', '#c9d9e6', '#d8e0c8', '#f0d8c8', '#e6e6e6'];
@@ -160,7 +161,7 @@ export async function buildTown(world) {
   T.frontDoor = k => leaves.forEach(([hg, s]) => hg.rotation.y = s * k * 1.4);
   const back = new THREE.Group(); back.position.set(-LW / 2 + 2.6 + 3.9, 0, -LD / 2); back.rotation.y = Math.PI; L.add(back);
   { const st = box(3.0, 0.44, 1.6, grM); st.position.set(0, 0.22, 0.8); back.add(st); const bd = box(1.8, 2.8, 0.14, std({ color: '#2a5a7a', roughness: 0.5 })); bd.position.set(0, 1.85, 0.0); back.add(bd);
-    for (const [w, h, x, y] of [[2.2, 0.2, 0, 3.35], [0.2, 2.9, -1.0, 1.9], [0.2, 2.9, 1.0, 1.9]]) { const f = box(w, h, 0.24, grM); f.position.set(x, y, 0.0); back.add(f); }
+    for (const [w, h, x, y] of [[2.2, 0.2, 0, 3.35], [0.2, 2.8, -1.0, 1.85], [0.2, 2.8, 1.0, 1.85]]) { const f = box(w, h, 0.24, grM); f.position.set(x, y, 0.0); back.add(f); }
     const can = box(2.8, 0.14, 1.4, texMat(slate, 1, 1, { color: '#5d6068' })); can.position.set(0, 3.5, 0.6); can.rotation.x = -0.15; back.add(can); }
   T.caDoor = on => back.visible = on; T.caDoorPos = () => { const v = new THREE.Vector3(-LW / 2 + 2.6 + 3.9, 0, -LD / 2 - 2.0); L.localToWorld(v); return v; };
   const arch = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.28, 8, 24, Math.PI), grM); arch.position.set(0, 4.1, 0.25); ent.add(arch);
@@ -170,7 +171,7 @@ export async function buildTown(world) {
   // granite blocks along the line by the library
   for (let i = -3; i <= 3; i++) { if (Math.abs(i) < 1) continue; const b = box(0.9, 0.7, 0.9, grM); b.position.set(LIB.x + i * 9 * Math.sign(i) * 0.5 + i * 2.5, 0.35, BZ + 0.2); b.rotation.y = hash(i + 30); W.add(sh(b)); }
   // the side street the library stands on, through the town
-  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.name = 'side street'; side.userData.hard = true; side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 19, 0.02, BZ + 5); side.receiveShadow = true; W.add(side);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.name = 'side street'; side.userData.hard = true; side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 22, 0.02, BZ + 5); side.receiveShadow = true; W.add(side);
   T.tick = t => { flowT.offset.x = -t * 0.8; };
   // eras: 'old' = open land before the town; 'now' = today. The library can rise from the ground (k 0..1)
   L.name = 'library'; L.userData.solid = true; placeTrees(W, T, [...T.caHouses, ...T.usHouses, T.well, L]);
@@ -305,7 +306,7 @@ export function jar() { const g = new THREE.Group(); const glass = new THREE.Mes
 
 // A dashed line painted on the ground (the border, the 45th parallel), drawn with the cast: crisp, and hidden by people and buildings in front of it.
 //   const L = groundLine(ST.cast, { x0: -300, x1: 300 });  L.set({ z, k, width, dash, col, on })
-// It sits on the kerb top (y 0.17) where Canusa Street's kerb runs (x -55..95) and just above the grass elsewhere.
+// It sits on the kerb top (y 0.17) where Canusa Street's kerb runs (x -42..95) and just above the grass elsewhere.
 export function groundLine(parent, { x0 = -300, x1 = 300, n = 400 } = {}) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
   g.fillStyle = '#121218'; g.beginPath(); g.roundRect(4, 2, 160, 60, 26); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(16, 14, 136, 36, 16); g.fill();
@@ -315,7 +316,7 @@ export function groundLine(parent, { x0 = -300, x1 = 300, n = 400 } = {}) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx);
   const mat = new THREE.MeshBasicMaterial({ map: tex, color: '#ffd21f', alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
   const mesh = new THREE.Mesh(geo, mat); mesh.name = 'groundLine'; mesh.renderOrder = 1; mesh.visible = false; mesh.frustumCulled = false; parent.add(mesh);
-  const yAt = x => x > -55 && x < 95 ? 0.2 : 0.08;   // the kerb top along Canusa Street, else just above the grass
+  const yAt = x => x > -42 && x < 95 ? 0.2 : 0.08;   // the kerb top along Canusa Street, else just above the grass
   // the line runs from x = from for a share k of the way to x1, at z; dashes are fixed in the world (dash metres per dash)
   const set = ({ z = BZ, k = 1, width = 0.35, dash = 1.6, col = '#ffd21f', on = true, from = x0 } = {}) => {
     mesh.visible = on && k > 0; if (!mesh.visible) return; const to = from + Math.min(1, k) * (x1 - from);
