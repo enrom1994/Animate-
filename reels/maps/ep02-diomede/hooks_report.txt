@@ -1,0 +1,10 @@
+hook gate · ep02-diomede · line 1: You can see tomorrow from America, 4 km away, but never go there. Why?
+
+ 71 WORKABLE  The Question             SPEC 68  ADDR 76  STAK 62  CURI 76  BREV 100  |  You can see tomorrow from America, 4 km away, but never go there. Why?
+ 57 WORKABLE  The Question             SPEC 63  ADDR 76  STAK 36  CURI 76  BREV 100  |  You can stand in America and see tomorrow, just 4 km away. But why?
+ 56 WORKABLE  The Impossible Claim     SPEC 46  ADDR 96  STAK 48  CURI 41  BREV 100  |  You can stand in America and see tomorrow. But you can never go there.
+ 53 WEAK      The Impossible Claim     SPEC 40  ADDR 76  STAK 48  CURI 41  BREV 100  |  You could never walk to tomorrow, even when the sea freezes. Here's why.
+ 47 WEAK      The Question             SPEC 84  ADDR 26  STAK 36  CURI 59  BREV 100  |  Two islands, 4 km apart, and 21 hours between them. Why?
+ 45 WEAK      The Clock                SPEC 62  ADDR 76  STAK 36  CURI 24  BREV 100  |  You can see tomorrow from this island. It's under 4 km away.
+ 45 WEAK      Unclassified             SPEC 40  ADDR 96  STAK 22  CURI 41  BREV 100  |  You can wave at tomorrow from America, but you can't visit it.
+ 40 WEAK      The Question             SPEC 40  ADDR 26  STAK 22  CURI 76  BREV 100  |  This island looks at tomorrow every single day. But how?

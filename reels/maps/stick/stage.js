@@ -1,0 +1,98 @@
+// stage.js: the "painted diorama" look for the maps channel's stick-figure Shorts, all in code.
+// The world is rendered with a physical sky, painted cloud cards, soft shadows, depth of field and a Kuwahara
+// filter (which turns a 3D render into flat brush patches); the cast is then drawn on top, crisp, with ink outlines,
+// using the world's depth so a rock in front still hides a leg.
+//   const ST = await makeStage({ W: 1080, H: 1920 });  ST.world / ST.cast (groups), ST.aim({ pos, look, fov }), ST.render(t)
+import * as THREE from 'three';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+export const CAST_LAYER = 1;
+
+// Kuwahara: for each pixel, the four quadrants around it; keep the mean of the one with the least variance.
+const KUWAHARA = {
+  uniforms: { tDiffuse: { value: null }, res: { value: new THREE.Vector2() }, r: { value: 4 } },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 res; uniform int r; varying vec2 vUv;
+    void main() { vec2 px = 1.0 / res; vec3 m[4]; vec3 s[4]; for (int k = 0; k < 4; k++) { m[k] = vec3(0.0); s[k] = vec3(0.0); }
+      for (int j = -5; j <= 5; j++) for (int i = -5; i <= 5; i++) { if (abs(i) > r || abs(j) > r) continue;
+        vec3 c = texture2D(tDiffuse, vUv + vec2(float(i), float(j)) * px * 1.35).rgb;
+        if (i <= 0 && j <= 0) { m[0] += c; s[0] += c * c; } if (i >= 0 && j <= 0) { m[1] += c; s[1] += c * c; }
+        if (i <= 0 && j >= 0) { m[2] += c; s[2] += c * c; } if (i >= 0 && j >= 0) { m[3] += c; s[3] += c * c; } }
+      float n = float((r + 1) * (r + 1)); float best = 1e9; vec3 col = vec3(0.0);
+      for (int k = 0; k < 4; k++) { vec3 mu = m[k] / n; vec3 v = abs(s[k] / n - mu * mu); float vv = v.r + v.g + v.b; if (vv < best) { best = vv; col = mu; } }
+      gl_FragColor = vec4(col, 1.0); }`,
+};
+// grade: warm, a touch more saturated, gentle vignette, grain
+const GRADE = {
+  uniforms: { tDiffuse: { value: null }, t: { value: 0 }, sat: { value: 1.18 }, warm: { value: new THREE.Vector3(1.03, 1.0, 0.97) }, vig: { value: 0.35 }, grain: { value: 0.025 } },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float t, sat, vig, grain; uniform vec3 warm; varying vec2 vUv;
+    float h(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main() { vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(.299, .587, .114));
+      c.rgb = mix(vec3(l), c.rgb, sat) * warm; vec2 q = vUv - .5; c.rgb *= 1.0 - vig * smoothstep(.3, .9, length(q * vec2(1.6, 1.0)));
+      c.rgb += (h(vUv * 1000.0 + t) - .5) * grain; gl_FragColor = c; }`,
+};
+
+// a painted cloud card: soft lobes, shaded underneath
+export function cloudTexture(seed = 1) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
+  const hs = n => { const x = Math.sin(n * 127.1 + seed * 31.7) * 43758.5453; return x - Math.floor(x); };
+  const lobes = []; for (let i = 0; i < 11; i++) lobes.push([90 + hs(i) * 330, 140 - Math.sin(i / 10 * Math.PI) * 60 * (0.6 + hs(i + 5) * 0.6), 40 + hs(i + 9) * 45]);
+  for (const [x, y, r] of lobes) { const gr = g.createRadialGradient(x, y + r * 0.35, r * 0.2, x, y, r); gr.addColorStop(0, '#c9d6e6'); gr.addColorStop(1, '#c9d6e600'); g.fillStyle = gr; g.beginPath(); g.arc(x, y + 8, r * 1.05, 0, 7); g.fill(); }
+  for (const [x, y, r] of lobes) { const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.4, r * 0.1, x, y, r); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.75, '#f4f7fb'); gr.addColorStop(1, '#f4f7fb00'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure = 0.9, fog = ['#cfe0ee', 0.00022], kuwahara = 4, focus = 12, aperture = 0.0005, maxblur = 0.004 } = {}) {
+  const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R.setSize(W, H, false); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure; R.outputColorSpace = THREE.SRGBColorSpace;
+  (document.getElementById('stage') || document.body).appendChild(R.domElement);
+  const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 4000);
+  const world = new THREE.Group(), cast = new THREE.Group(); S.add(world, cast);
+  const sky = new Sky(); sky.scale.setScalar(3000); S.add(sky); sky.material.depthWrite = false;
+  const U = sky.material.uniforms; U.turbidity.value = 1.6; U.rayleigh.value = 0.9; U.mieCoefficient.value = 0.003; U.mieDirectionalG.value = 0.82;
+  const el = THREE.MathUtils.degToRad(sun[1]), toSun = new THREE.Vector3(Math.sin(sun[0]) * Math.cos(el), Math.sin(el), -Math.cos(sun[0]) * Math.cos(el));
+  U.sunPosition.value.copy(toSun);
+  // the visible sky is painted: a gradient dome (the physical sky above only lights the scene)
+  const domeT = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512);
+    gr.addColorStop(0, '#1d63c4'); gr.addColorStop(0.32, '#3f8ee0'); gr.addColorStop(0.47, '#9fd0f2'); gr.addColorStop(0.5, '#e4f2fb'); gr.addColorStop(1, '#e4f2fb'); g.fillStyle = gr; g.fillRect(0, 0, 8, 512);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(3400, 32, 24), new THREE.MeshBasicMaterial({ map: domeT, side: THREE.BackSide, fog: false, toneMapped: false, depthWrite: false })); dome.renderOrder = -2; S.add(dome);
+  sky.visible = false;
+  const pm = new THREE.PMREMGenerator(R), envS = new THREE.Scene(), sky2 = new Sky(); sky2.scale.setScalar(3000); Object.assign(sky2.material.uniforms, THREE.UniformsUtils.clone(U)); envS.add(sky2);
+  S.environment = pm.fromScene(envS, 0.04).texture; S.environmentIntensity = 0.75;
+  S.fog = new THREE.FogExp2(fog[0], fog[1]);
+  const key = new THREE.DirectionalLight('#fff1dc', 3.6); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+  Object.assign(key.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 400 }); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.03; key.shadow.radius = 4;
+  S.add(key, key.target); const hemi = new THREE.HemisphereLight('#bcd6f0', '#6a5a48', 0.55); S.add(hemi);
+  const follow = p => { key.position.copy(p).addScaledVector(toSun, 150); key.target.position.copy(p); key.target.updateMatrixWorld(); };
+  // world finish
+  const C = new EffectComposer(R); C.setPixelRatio(1); C.setSize(W, H);
+  const rp = new RenderPass(S, cam); C.addPass(rp);
+  const bokeh = new BokehPass(S, cam, { focus, aperture, maxblur }); C.addPass(bokeh);
+  const kuw = new ShaderPass(KUWAHARA); kuw.uniforms.res.value.set(W, H); kuw.uniforms.r.value = kuwahara; C.addPass(kuw);
+  C.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.22, 0.5, 0.92));
+  C.addPass(new OutputPass()); const grade = new ShaderPass(GRADE); C.addPass(grade);
+  // depth-only copy of the world, so the cast is hidden behind it
+  const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });
+  const aim = A => { cam.position.set(...A.pos); cam.fov = A.fov ?? 40; cam.updateProjectionMatrix(); cam.up.set(0, 1, 0); cam.lookAt(...A.look); if (A.roll) cam.rotateZ(A.roll);
+    bokeh.uniforms.focus.value = A.focus ?? cam.position.distanceTo(new THREE.Vector3(...A.look)); bokeh.uniforms.aperture.value = A.aperture ?? aperture; follow(new THREE.Vector3(...A.look)); };
+  const render = t => {
+    grade.uniforms.t.value = t;
+    cam.layers.set(0); dome.visible = true; cast.visible = false; world.visible = true;
+    R.autoClear = true; C.render();
+    // cast on top
+    R.autoClear = false; R.clearDepth(); cast.visible = false; dome.visible = false; S.overrideMaterial = depthOnly; const fogW = S.fog; S.fog = null;
+    R.toneMapping = THREE.NoToneMapping; R.setRenderTarget(null); R.render(S, cam); S.overrideMaterial = null;
+    world.visible = false; cast.visible = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure * 1.05; R.render(S, cam);
+    world.visible = true; dome.visible = true; S.fog = fogW; R.toneMappingExposure = exposure; R.autoClear = true;
+  };
+  return { R, S, cam, world, cast, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
+}

@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Style frame for the stick-figure look: Little Diomede's shore, the kid presenting, an elder looking across at Big Diomede.
+import * as THREE from 'three';
+import { makeStage, cloudTexture } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { buildVillage, groundY } from '/maps/stick/village.js';
+const W = 1080, H = 1920;
+const ST = await makeStage({ W, H, sun: [1.25, 24] });
+const V = await buildVillage(ST.world);
+// painted clouds, far off over the strait
+for (let i = 0; i < 9; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTexture(i + 1), fog: false, depthWrite: false, toneMapped: false })); const a = -0.9 + i * 0.22;
+  m.position.set(Math.sin(a) * 2800, 700 + (i % 3) * 220, Math.cos(a) * 2800); m.scale.set(520 + (i % 4) * 140, 260 + (i % 4) * 70, 1); ST.world.add(m); }
+// foreground: a boulder and a drum near the waterline
+const kid = stickman({ coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a', boot: '#4a3426' });
+const elder = stickman({ coat: '#2f7d8a', hat: 'hood', hoodCol: '#2f7d8a', fur: '#efe3cc', boot: '#3a2a20' });
+ST.cast.add(kid.root, elder.root);
+const binos = new THREE.Group(); for (const s of [1, -1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.16, 12), new THREE.MeshToonMaterial({ color: '#202228' })); c.rotation.x = Math.PI / 2; c.position.x = 0.055 * s; binos.add(c); }
+ST.cast.add(binos);
+const ov = document.getElementById('ov'), g = ov.getContext('2d'); await document.fonts.load('800 80px Cap');
+function caption(words, key) { g.save(); g.font = '800 92px Cap'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const ws = words.map(w => g.measureText(w.toUpperCase()).width), gap = 28, tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1); let x = (W - tot) / 2; const y = 1400;
+  words.forEach((w, i) => { const cx = x + ws[i] / 2; g.lineWidth = 22; g.strokeStyle = '#121218'; g.strokeText(w.toUpperCase(), cx, y); g.fillStyle = key.includes(i) ? '#ffd21f' : '#ffffff'; g.fillText(w.toUpperCase(), cx, y); x += ws[i] + gap; }); g.restore(); }
+window.DURATION = 2;
+window.renderAt = async t => {
+  V.tick(t);
+  const kx = -0.1, kz = 4.7; kid.root.position.set(kx, groundY(kx, kz) + 0.05, kz); kid.root.rotation.y = Math.PI + 0.35;
+  kid.pose({ aR: [-1.0, 0.75, -0.1], aL: [0.25, 0.2, -1.6], lL: [0.08, 0.05], lR: [-0.12, 0.08], turn: 0.2, cock: 0.1, lean: -0.05 });
+  kid.face({ eyes: 'normal', mouth: 'grin', brow: 'up', px: 0.4 });
+  const ex = 1.45, ez = 7.6; elder.root.position.set(ex, groundY(ex, ez) + 0.05, ez); elder.root.rotation.y = 0.12;
+  elder.pose({ aL: [1.55, 0.35, -1.75], aR: [1.55, 0.35, -1.75], nod: -0.05 }); elder.face({ eyes: 'closed', mouth: 'flat' });
+  ST.S.updateMatrixWorld(true); const hp = elder.head.localToWorld(new THREE.Vector3(0, 0.03, 0.3)); binos.position.copy(hp); binos.rotation.y = elder.root.rotation.y;
+  V.place('drum', -1.25, 3.9, 0.4); V.place('drum2', -1.55, 4.6, 1.1); V.place('crate', -1.05, 3.1, 0.3); V.place('crate2', -1.1, 3.15, 0.7, 0.6); V.place('rope', -0.55, 3.7); V.place('buoy', 2.3, 7.3); V.place('buoy2', 2.75, 7.0);
+  ST.aim({ pos: [0.9, 1.45, 0.4], look: [0.2, 2.15, 9.5], fov: 50, focus: 4.4, aperture: 0.0008 });
+  ST.render(t);
+  g.clearRect(0, 0, W, H); caption(['These', 'are', 'the'], []); g.save(); g.translate(0, 110); caption(['Diomede', 'Islands'], [0, 1]); g.restore();
+};
+window.done = true;
+</script></body></html>
