@@ -27,3 +27,13 @@ Use only what is here; where the pages disagree it is marked, and the script avo
 - Five inhabited buildings in Derby Line are split by the border [D].
 - Canusa Street: the border runs down the middle line. The houses on the south side are in Vermont, but their driveways come out into Quebec, and "the street itself is entirely within Canada" [S].
 - Derby Line's sewage is treated in Canada, and its drinking water comes from Canadian wells [D][S].
+
+## The building (for the model), from [H]
+- Queen Anne Revival, architect James Ball; walls of granite from Stanstead, two feet thick.
+- Library on the ground floor; the theatre fills the second and third floors (with a balcony); a painted Venice scene on the drop curtain.
+- The black line runs diagonally across the public spaces, including what is now the children's room.
+- Outside, the border is marked by granite blocks and boulders. Addresses: 93 Caswell Avenue (Derby Line) and 1 rue Church (Stanstead).
+- Not in the sources, so stylized: roof shape, towers, porch, colours beyond the granite.
+
+## Script fix
+- Line 3 says the border runs "along" Canusa Street, not "down the middle": [S] says the street itself is entirely in Canada.

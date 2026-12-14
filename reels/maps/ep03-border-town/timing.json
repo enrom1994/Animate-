@@ -1,0 +1,110 @@
+{
+"tempo": 1.12,
+"duration": 80.114,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "You can walk between 2 countries in this library. So why did Canadians lose the front door?",
+"start": 0.0,
+"end": 6.341,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "This is Derby Line, Vermont. And this is Stanstead, Quebec.",
+"start": 6.698,
+"end": 10.861,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "The border runs right along Canusa Street.",
+"start": 11.129,
+"end": 13.739,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "The houses on one side are in America, but their driveways come out in Canada.",
+"start": 14.006,
+"end": 18.455,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "The American town even drinks water from Canadian wells.",
+"start": 18.768,
+"end": 21.946,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "The line was meant to follow the 45th parallel, but an old survey drew it too far north. Both countries kept the mistake.",
+"start": 22.303,
+"end": 29.629,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "Then, over a century ago, a Canadian-born woman named Martha Haskell built a library and opera house right on the line. On purpose. So both countries could share it.",
+"start": 29.941,
+"end": 40.976,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "A black line crosses the floor. The books and the stage are in Canada. The front door is in America.",
+"start": 41.333,
+"end": 47.501,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "For years, Canadians could walk in that door without customs, as long as they went straight back home.",
+"start": 47.858,
+"end": 53.601,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "Then, in 2025, the US said Canadians would have to pass US customs first.",
+"start": 53.869,
+"end": 60.154,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "A fundraiser asked for 100,000 Canadian dollars. It raised 170,000 in a week.",
+"start": 60.512,
+"end": 67.214,
+"voiced": true
+},
+{
+"i": 11,
+"line": 12,
+"text": "For a while, Canadians climbed three flights of stairs, crossed the opera house, and came back down.",
+"start": 67.571,
+"end": 73.124,
+"voiced": true
+},
+{
+"i": 12,
+"line": 13,
+"text": "Now Canadians have a door of their own. One library, two countries, two front doors.",
+"start": 73.482,
+"end": 78.578,
+"voiced": true
+}
+]
+}

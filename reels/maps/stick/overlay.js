@@ -52,7 +52,9 @@ export function stamp(g, text, x, y, { k = 1, size = 190, fill = YEL, rot = -0.0
 export function flagBadge(g, kind, x, y, { k = 1, w = 170, name = null } = {}) {
   if (k <= 0) return; g.save(); g.translate(x, y); const s = back(k); g.scale(s, s); const h = w * 0.62;
   g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-w / 2 + 8, -h / 2 + 10, w, h);
-  if (kind === 'ru') { ['#ffffff', '#1c4fb0', '#d52b1e'].forEach((c, i) => { g.fillStyle = c; g.fillRect(-w / 2, -h / 2 + i * h / 3, w, h / 3 + 1); }); }
+  if (kind === 'ca') { g.fillStyle = '#ffffff'; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = '#d52b1e'; g.fillRect(-w / 2, -h / 2, w / 4, h); g.fillRect(w / 4, -h / 2, w / 4, h);
+    const s = h * 0.0072; g.beginPath(); [[0, -48], [9, -30], [20, -36], [16, -12], [34, -22], [30, -12], [44, -6], [24, 10], [28, 20], [4, 16], [5, 40], [-5, 40], [-4, 16], [-28, 20], [-24, 10], [-44, -6], [-30, -12], [-34, -22], [-16, -12], [-20, -36], [-9, -30]].forEach(([x, y], i) => i ? g.lineTo(x * s, y * s) : g.moveTo(x * s, y * s)); g.closePath(); g.fill(); }
+  else if (kind === 'ru') { ['#ffffff', '#1c4fb0', '#d52b1e'].forEach((c, i) => { g.fillStyle = c; g.fillRect(-w / 2, -h / 2 + i * h / 3, w, h / 3 + 1); }); }
   else { for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#b22234'; g.fillRect(-w / 2, -h / 2 + i * h / 13, w, h / 13 + 1); } g.fillStyle = '#3c3b6e'; g.fillRect(-w / 2, -h / 2, w * 0.4, h * 7 / 13); g.fillStyle = '#fff'; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { g.beginPath(); g.arc(-w / 2 + 9 + c * 13, -h / 2 + 8 + r * 12, 2.6, 0, 7); g.fill(); } }
   g.strokeStyle = INK; g.lineWidth = 7; g.strokeRect(-w / 2, -h / 2, w, h);
   if (name) { g.font = '800 48px Cap'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = INK; g.strokeText(name, 0, h / 2 + 46); g.fillStyle = '#fff'; g.fillText(name, 0, h / 2 + 46); }

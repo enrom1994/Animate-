@@ -16,7 +16,8 @@ const br = await chromium.launch({ args: process.env.GL === 'swiftshader' ? ['--
 await pg.goto(`http://localhost:${server.address().port}${page.startsWith('/') ? page : '/moneylook/' + page}`);   // a path from the root, or a page in moneylook/
 await pg.waitForFunction(() => window.done && window.renderAt, null, { timeout: 30000 });   // (this wait once sat behind the comment above, so it never ran)
 const shot = () => pg.screenshot({ clip: { x: 0, y: 0, width: VW, height: VH }, type: 'png', scale: DPR > 1 ? 'device' : 'css' });
-if (mode === 'stills') { fs.mkdirSync(b, { recursive: true }); for (const t of a.split(',').map(Number)) { await pg.evaluate(t => window.renderAt(t), t); fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot()); } }
+if (mode === 'shots') console.log(JSON.stringify(await pg.evaluate(() => ({ dur: window.DURATION, shots: window.SHOTS || [] }))));   // print the page's shot list
+else if (mode === 'stills') { fs.mkdirSync(b, { recursive: true }); for (const t of a.split(',').map(Number)) { await pg.evaluate(t => window.renderAt(t), t); fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot()); } }
 else { const fps = Number(b || 30), dur = await pg.evaluate(() => window.DURATION), T0 = Date.now();
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-vf', `scale=${OW}:${OH}:flags=lanczos`, '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a], { stdio: ['pipe', 'inherit', 'inherit'] });
   const N = Math.round(dur * fps), [F0, F1] = (process.env.RANGE || `0:${N}`).split(':').map(Number);   // RANGE=a:b renders frames a..b-1 (to split a render across processes)

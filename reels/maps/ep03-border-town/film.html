@@ -1,0 +1,335 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Num'; src: url('/maps/look/fonts/Anton.ttf') format('truetype'); }
+  html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Maps ep. 3: "This Library Is in 2 Countries" (the Haskell Free Library, Derby Line VT / Stanstead QC), stick-figure look.
+// Every frame is renderAt(t); shots are cut on the voice (timing.json) and beats on words (words.json).
+import * as THREE from 'three';
+import { makeStage, cloudTexture } from '/maps/stick/stage.js';
+import { stickman, walk } from '/maps/stick/stickman.js';
+import { buildTown, buildInside, dress, jar, BZ, LIB, IN } from '/maps/stick/border.js';
+import { caption, label, stamp, flagBadge, dashPath, fade, ease, back, clamp } from '/maps/stick/overlay.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, prog } from '/maps/stick/camera.js';
+import { act } from '/maps/stick/acting.js';
+const W = 1080, H = 1920, PI = Math.PI;
+const TM = await (await fetch('/maps/ep03-border-town/timing.json')).json(), IT = TM.items;
+const WORDS = await (await fetch('/maps/ep03-border-town/words.json')).json();
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const Wd = (w, n = 1) => { let c = 0; for (const x of WORDS) if (norm(x.w) === norm(w) && ++c === n) return x.s; throw new Error('no word ' + w + ' #' + n); };
+const We = (w, n = 1) => { let c = 0; for (const x of WORDS) if (norm(x.w) === norm(w) && ++c === n) return x.e; throw new Error('no word ' + w); };
+const ST = await makeStage({ W, H, sun: [0.9, 34] });
+const T = await buildTown(ST.world); const I = await buildInside(ST.world);
+const clouds = new THREE.Group(); ST.world.add(clouds);
+for (let i = 0; i < 12; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTexture(i + 1), fog: false, depthWrite: false, toneMapped: false })); const a = i * 0.52;
+  m.position.set(Math.sin(a) * 1600, 420 + (i % 3) * 140, Math.cos(a) * 1600); m.scale.set(420 + (i % 4) * 120, 210 + (i % 4) * 60, 1); clouds.add(m); }
+// ---- cast ----
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' });
+const ami = stickman({ name: 'ami', coat: '#2f8a5a', hat: 'beanie', hatCol: '#c0392b', hatCol2: '#f3e7c8', mitt: '#3a2a20' });
+const martha = stickman({ name: 'martha', coat: '#5a3a6a', trim: '#e8d8c8', mitt: '#efe6d8' }); dress(martha, 'skirt', '#4a2a5a');
+const surv = [stickman({ name: 's1', coat: '#3a4a6a', mitt: '#e8e0d0' }), stickman({ name: 's2', coat: '#7a3a2a', mitt: '#e8e0d0' })]; surv.forEach(s => dress(s, 'tricorn'));
+const off = stickman({ name: 'official', coat: '#4a5560', hat: 'beanie', hatCol: '#3a4048', hatCol2: '#3a4048', boot: '#1e1e22', mitt: '#1e1e22' });
+const nb = stickman({ name: 'neighbour', coat: '#c97a2a', mitt: '#e8d8c0' });
+const FOLK = ['#7a4a8c', '#3f6fa8', '#8c3a3a', '#4f7a4a', '#a8607a', '#c9a23a'].map((c, i) => stickman({ name: 'f' + i, coat: c, hat: i % 2 ? 'beanie' : null, hatCol: ['#2f5fa8', '#c0392b', '#3a3a3a'][i % 3], hatCol2: '#f3e7c8' }));
+const CAST = [kid, ami, martha, ...surv, off, nb, ...FOLK]; CAST.forEach(c => ST.cast.add(c.root));
+// props
+const tm = c => new THREE.MeshToonMaterial({ color: c });
+const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 12), new THREE.MeshToonMaterial({ color: '#bfe6ff' })); glass.position.y = -0.09; nb.arms[1].wrist.add(glass);
+const tripod = new THREE.Group(); { const wd = tm('#6a4a2a'); for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1.45, 6), wd); l.position.set(Math.sin(i * 2.1) * 0.25, 0.68, Math.cos(i * 2.1) * 0.25); l.rotation.set(Math.cos(i * 2.1) * 0.18, 0, -Math.sin(i * 2.1) * 0.18); tripod.add(l); }
+  const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.45, 12), tm('#b08a3a')); sc.rotation.x = PI / 2; sc.position.y = 1.42; tripod.add(sc); } ST.cast.add(tripod);
+const pole = new THREE.Group(); { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.4, 6), tm('#e8e0d0')); p.position.y = 1.2; pole.add(p); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 6), tm('#c0392b')); b.position.y = 0.3 + i * 0.6; pole.add(b); } } ST.cast.add(pole);
+const JAR = jar(); ST.cast.add(JAR); const jtable = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.8), tm('#8a6a4a')); ST.cast.add(jtable); const jlegs = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.78, 0.7), tm('#e8e0d0')); ST.cast.add(jlegs);
+// ---- overlay ----
+const ov = document.getElementById('ov'), g = ov.getContext('2d');
+await document.fonts.load('800 80px Cap'); await document.fonts.load('80px Num');
+// ---- helpers ----
+const lerp = (a, b, k) => a + (b - a) * k, L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const scr = p => ST.project(new THREE.Vector3(...p));
+const head = (r, dy = 1.52) => { const p = r.root.position; return [p.x, p.y + dy, p.z]; };
+const mid = (r, dy = 0.95) => head(r, dy);
+function put(r, x, z, yaw, y = 0) { r.root.visible = true; r.root.position.set(x, y + 0.04, z); r.root.rotation.set(0, yaw, 0); return r; }
+const IX = (x, y, z) => [IN.x + x, y, IN.z + z];
+const v3 = v => [v.x, v.y, v.z];
+const DOOR = T.libDoor(), FW = new THREE.Vector3(Math.sin(LIB.rot), 0, Math.cos(LIB.rot)), RT = new THREE.Vector3(Math.cos(LIB.rot), 0, -Math.sin(LIB.rot));
+const YAW_IN = LIB.rot + PI;                 // facing the front door
+const at = (base, f = 0, r = 0) => [base.x + FW.x * f + RT.x * r, 0, base.z + FW.z * f + RT.z * r];
+// walk a figure along a polyline at speed v (m/s) from time t0; returns the walked distance
+function follow(r, pts, t, t0, v = 1.1, y = 0) { let d = Math.max(0, (t - t0) * v), rem = d;
+  for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    if (rem <= L || i === pts.length - 1) { const k = Math.min(1, rem / Math.max(L, 1e-6)); r.root.visible = true; r.root.position.set(lerp(a[0], b[0], k), lerp(a[1], b[1], k) + y + 0.04, lerp(a[2], b[2], k)); r.root.rotation.set(0, Math.atan2(b[0] - a[0], b[2] - a[2]), 0); return Math.min(d, d); }
+    rem -= L; } return d; }
+function walker(r, t, d, o = {}) { const wk = walk(d); act(r, t, { base: { ...wk, mix: 0.7, ...(o.base || {}) }, beats: o.beats || [], seed: o.seed || 0, face: o.face || { eyes: 'normal', mouth: 'smile' }, energy: o.energy ?? 0.8 }); }
+function setScene(which) { const inn = which === 'in'; T.group.visible = !inn; I.group.visible = inn; clouds.visible = !inn;
+  ST.S.fog.density = inn ? 0.004 : 0.0016; ST.S.fog.color.set(inn ? '#e8d8b8' : '#cfe0ee'); ST.setShadow(inn ? 0 : 26); }
+function resetAll() { CAST.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.pose(); c.face({}); });
+  [tripod, pole, JAR, jtable, jlegs].forEach(o => o.visible = false); glass.visible = false;
+  T.era('now'); T.xray(0); T.frontDoor(0); T.caDoor(false); I.cutaway(false); ST.look('day'); ST.sunTo(0.9, 34); }
+// a big red X, drawn
+function redX(cx, cy, k, s = 160) { if (k <= 0) return; g.save(); g.translate(cx, cy); const sc = back(clamp(k)); g.scale(sc, sc); g.lineCap = 'round';
+  for (const [w, c] of [[64, '#121218'], [40, '#e23b2e']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-s, -s); g.lineTo(s, s); g.moveTo(s, -s); g.lineTo(-s, s); g.stroke(); } g.restore(); }
+function check(cx, cy, k, s = 110) { if (k <= 0) return; g.save(); g.translate(cx, cy); const sc = back(clamp(k)); g.scale(sc, sc); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const [w, c] of [[60, '#121218'], [36, '#3cc46a']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(-s, 0); g.lineTo(-s * 0.3, s * 0.7); g.lineTo(s, -s * 0.7); g.stroke(); } g.restore(); }
+// a money bar: goal marker and a fill that can overshoot
+function goalBar(k, x, y, { val, goal }) { if (k <= 0) return; g.save(); g.translate(x, y); const s = back(clamp(k)); g.scale(s, s); const w = 820, h = 90;
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.roundRect(-w / 2 + 8, -h / 2 + 10, w, h, 45); g.fill();
+  g.fillStyle = '#fffdf6'; g.strokeStyle = '#121218'; g.lineWidth = 9; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 45); g.fill(); g.stroke();
+  const gx = -w / 2 + w * 0.56; const f = Math.min(1, val / 180000) * (w - 16); g.fillStyle = val >= goal ? '#3cc46a' : '#ffd21f'; g.beginPath(); g.roundRect(-w / 2 + 8, -h / 2 + 8, Math.max(40, f), h - 16, 37); g.fill();
+  g.strokeStyle = '#121218'; g.lineWidth = 8; g.setLineDash([16, 10]); g.beginPath(); g.moveTo(gx, -h / 2 - 30); g.lineTo(gx, h / 2 + 30); g.stroke(); g.setLineDash([]);
+  g.font = '800 34px Cap'; g.textAlign = 'center'; g.fillStyle = '#121218'; g.fillText('GOAL CA$100,000', gx, -h / 2 - 48);
+  g.font = '150px Num'; g.lineWidth = 22; g.lineJoin = 'round'; g.strokeStyle = '#121218'; const txt = 'CA$' + Math.round(val).toLocaleString('en-US'); g.strokeText(txt, 0, h / 2 + 150); g.fillStyle = val >= goal ? '#3cc46a' : '#ffd21f'; g.fillText(txt, 0, h / 2 + 150); g.restore(); }
+// screen points of the border line (z = BZ) between x0 and x1
+const borderPts = (x0 = -110, x1 = 110, n = 24, z = BZ) => { const p = []; for (let i = 0; i <= n; i++) { const s = scr([lerp(x0, x1, i / n), 0.05, z]); if (s[2]) p.push([s[0], s[1]]); } return p; };
+// the interior border line's screen points
+const inLine = () => [scr(v3(I.lineA.clone().add(new THREE.Vector3(IN.x, 0.02, IN.z)))), scr(v3(I.lineB.clone().add(new THREE.Vector3(IN.x, 0.02, IN.z))))].map(p => [p[0], p[1]]);
+// ---- shots ----
+const S = i => IT[i].start, E = i => IT[i].end;
+const SH = []; const shot = (t0, t1, fn) => SH.push({ t0, t1, fn });
+const LN = { a: [-4.5, -7.5], b: [3.8, 7.5] }; const NRM = [0.875, -0.484];   // the interior line and its normal (west = Canada -> east = USA)
+// 1. "You can walk between 2 countries" — the kid steps over the black line on the library floor
+shot(0, Wd('in', 1) - 0.05, (t, k) => { setScene('in');
+  const d = (t - 0.1) * 0.9, p0 = [-0.35 - NRM[0] * 1.6, 0.35 - NRM[1] * 1.6]; put(kid, IN.x + p0[0] + NRM[0] * d, IN.z + p0[1] + NRM[1] * d, Math.atan2(NRM[0], NRM[1]));
+  walker(kid, t, d, { beats: [[Wd('2') - 0.1, 'present']], seed: 1, face: { eyes: 'normal', mouth: 'grin', brow: 'up', mouthRest: 'grin' } });
+  const tg = mid(kid, 0.7);
+  return { cam: handheld(move(t, { pos: IX(-3.0, 0.4, -5.2), look: [tg[0], 0.6, tg[2]], fov: 50 }, [Wd('between') - 0.05, 0.5, orbit(head(kid), 2.6, Math.atan2(NRM[0], NRM[1]) - 0.5, 0.1, 46)], [Wd('2') - 0.06, 0.22, orbit(head(kid), 1.8, Math.atan2(NRM[0], NRM[1]) - 0.15, 0.0, 44, 0.08), 'snap']), t, 1),
+    ov: () => { const [a, b] = inLine(); const kk = clamp(t / 0.5); const ca = scr(IX(-3.2, 0, 3.5)), us = scr(IX(3.6, 0, -2.5));
+      flagBadge(g, 'ca', clamp(ca[0], 160, W - 160), 330, { k: (t - Wd('countries') + 0.1) / 0.3, name: 'CANADA' }); flagBadge(g, 'us', clamp(us[0], 160, W - 160), 610, { k: (t - Wd('countries')) / 0.3, name: 'USA' });
+      if (t < Wd('2')) label(g, 'THE BORDER', W / 2, 330, { size: 56, bg: '#ffd21f', k: (t - 0.3) / 0.3, px: lerp(a[0], b[0], 0.6), py: lerp(a[1], b[1], 0.6) }); } };
+});
+// 2. "in this library." — outside, a low tilt up the granite front to the tower
+shot(Wd('in', 1) - 0.05, Wd('so', 1) - 0.05, (t, k) => { setScene('town');
+  put(kid, ...at(DOOR, 4.0, -1.5).filter((_, i) => i !== 1), YAW_IN - PI); act(kid, t, { beats: [[Wd('library') - 0.1, 'thumb']], seed: 2, face: { eyes: 'normal', mouth: 'grin' }, talk: true, words: WORDS });
+  const c0 = at(DOOR, 10, 4.5), top = v3(T.libPoint(10.4, 17, 6.9));
+  return { cam: handheld(move(t, { pos: [c0[0], 0.9, c0[2]], look: head(kid), fov: 52, roll: 0.06 }, [Wd('library') - 0.2, 0.9, { pos: [c0[0] + FW.x * 2, 1.1, c0[2] + FW.z * 2], look: top, fov: 56, roll: -0.04 }]), t, 1),
+    ov: () => { label(g, 'HASKELL FREE LIBRARY', W / 2, 330, { size: 52, sub: 'AND OPERA HOUSE', k: (t - Wd('library')) / 0.3 }); } };
+});
+// 3. "So why did Canadians lose the front door?" — the doors swing shut in front of the Canadian kid
+shot(Wd('so', 1) - 0.05, S(1) - 0.05, (t, k) => { setScene('town');
+  const shut = back(clamp((t - Wd('lose') + 0.05) / 0.35)); T.frontDoor(1 - shut);
+  put(ami, ...at(DOOR, 0.4, 0).filter((_, i) => i !== 1), YAW_IN, 0.22); act(ami, t, { beats: [[0, 'reach'], [Wd('lose') + 0.15, 'shock'], [Wd('door', 1), 'headGrab']], seed: 3, energy: 1.3, face: t < Wd('lose') + 0.1 ? { eyes: 'happy', mouth: 'grin' } : { eyes: 'wide', mouth: 'o', brow: 'sad', sweat: true } });
+  put(kid, ...at(DOOR, 3.2, 2.0).filter((_, i) => i !== 1), YAW_IN - PI + 0.6); act(kid, t, { beats: [[Wd('why') - 0.12, 'shrug'], [Wd('canadians') - 0.05, 'pointL']], seed: 4, face: { eyes: 'normal', brow: 'up', mouthRest: 'o' }, talk: true, words: WORDS });
+  const back3 = at(DOOR, 5.5, -2.5);
+  return { cam: handheld(shake(move(t, orbit(head(kid), 2.0, YAW_IN - PI + 0.6, -0.05, 44, 0.1), [Wd('canadians') - 0.1, 0.25, { pos: [back3[0], 1.5, back3[2]], look: v3(T.libPoint(0, 2.0, 7.5)), fov: 46 }, 'snap'], [Wd('front') - 0.05, 0.3, { pos: [back3[0] - FW.x * 2, 1.7, back3[2] - FW.z * 2], look: v3(T.libPoint(0, 2.2, 7.5)), fov: 40, roll: 0.05 }, 'snap']), t, Wd('lose') + 0.3, 0.7), t, 1),
+    ov: () => { const d = scr(v3(T.libPoint(0, 2.5, 7.6))); redX(d[0], d[1], (t - Wd('door', 1)) / 0.3, 170); } };
+});
+// 4. "This is Derby Line, Vermont." — over the US side
+shot(S(1) - 0.05, Wd('and', 1) - 0.05, (t, k) => { setScene('town');
+  return { cam: move(t, { pos: [10, 30, -40], look: [22, 0, 18], fov: 50, roll: 0.04 }, [S(1), 2.0, { pos: [18, 22, -26], look: [24, 0, 16], fov: 48, roll: -0.03 }]),
+    ov: () => { const p = scr([22, 8, 16]); flagBadge(g, 'us', W / 2, 430, { k: (t - Wd('vermont')) / 0.3 }); label(g, 'DERBY LINE', W / 2, 700, { size: 70, sub: 'VERMONT, USA', k: (t - Wd('derby')) / 0.3, px: p[0], py: p[1] }); } };
+});
+// 5. "And this is Stanstead, Quebec." — whip round to the Canadian side
+shot(Wd('and', 1) - 0.05, S(2) - 0.05, (t, k) => { setScene('town');
+  return { cam: move(t, { pos: [34, 26, 44], look: [20, 0, -12], fov: 50, roll: -0.05 }, [Wd('and', 1), 1.8, { pos: [26, 20, 34], look: [18, 0, -14], fov: 48 }]),
+    ov: () => { const p = scr([18, 8, -14]); flagBadge(g, 'ca', W / 2, 430, { k: (t - Wd('quebec')) / 0.3 }); label(g, 'STANSTEAD', W / 2, 700, { size: 70, sub: 'QUEBEC, CANADA', k: (t - Wd('stanstead')) / 0.3, px: p[0], py: p[1] }); } };
+});
+// 6. "The border runs right along Canusa Street." — straight down: the line draws along the street, then down to the kerb
+shot(S(2) - 0.05, S(3) - 0.05, (t, k) => { setScene('town');
+  put(kid, 14, BZ - 0.4, PI * 0.5); act(kid, t, { beats: [[Wd('along') - 0.1, 'balance']], seed: 5, face: { eyes: 'happy', mouth: 'grin' } });
+  return { cam: move(t, overhead([16, 0, BZ - 2], 52, 0.25, 46), [Wd('canusa') - 0.15, 0.7, { pos: [8, 0.5, BZ + 0.3], look: [22, 0.8, BZ - 0.6], fov: 52, roll: 0.1 }]),
+    ov: () => { dashPath(g, borderPts(-60, 100, 30), (t - Wd('border') + 0.05) / 0.9, { col: '#ffd21f', width: 14 }); if (t < Wd('canusa') + 0.4) label(g, 'BORDER', W / 2, 330, { size: 60, bg: '#ffd21f', k: (t - Wd('border')) / 0.3 });
+      const r = scr([16, 0, BZ - 3.8]); if (t > Wd('canusa') - 0.1) label(g, 'CANUSA STREET', W / 2, 330, { size: 58, sub: 'CANADA + USA', k: (t - Wd('canusa')) / 0.3 }); } };
+});
+// 7. "The houses on one side are in America," — tracking along the US houses
+shot(S(3) - 0.05, Wd('but', 1) - 0.05, (t, k) => { setScene('town');
+  return { cam: handheld(move(t, { pos: [-4 + k * 10, 1.6, BZ - 3], look: [6 + k * 10, 3.0, BZ + 14], fov: 54 }, [Wd('america') - 0.15, 0.25, { pos: [-4 + k * 10, 1.5, BZ - 1.5], look: [6 + k * 10, 3.4, BZ + 14], fov: 46, roll: 0.05 }, 'snap']), t, 1),
+    ov: () => { flagBadge(g, 'us', W / 2, 400, { k: (t - Wd('america')) / 0.3, name: 'USA' }); } };
+});
+// 8. "but their driveways come out in Canada." — the neighbour walks down the drive and over the line
+shot(Wd('but', 1) - 0.05, S(4) - 0.05, (t, k) => { setScene('town');
+  const [dx, dz] = T.drive0; const d = (t - Wd('but', 1) + 0.1) * 2.0; put(nb, dx, BZ + 3.6 - d, PI); walker(nb, t, d, { seed: 8, face: { eyes: 'happy', mouth: 'smile' } });
+  put(kid, dx - 2.4, BZ - 2.2, 0.9); act(kid, t, { beats: [[Wd('canada') - 0.1, 'pointOut']], seed: 9, face: { eyes: 'wide', mouth: 'o', brow: 'up' } });
+  const nz = nb.root.position.z; return { cam: handheld(move(t, { pos: [dx + 4.5, 5.5, nz + 3.5], look: [dx - 0.3, 0.8, nz - 2.2], fov: 50 }, [Wd('come') - 0.1, 0.9, { pos: [dx + 3.2, 1.2, BZ - 3.2], look: [dx - 0.3, 0.9, nz - 0.6], fov: 50, roll: -0.04 }]), t, 1),
+    ov: () => { const a = scr([dx - 4, 0.05, BZ]), b = scr([dx + 4, 0.05, BZ]); if (a[2] && b[2]) dashPath(g, [[a[0], a[1]], [b[0], b[1]]], 1, { col: '#ffd21f', width: 12 }); const crossed = nb.root.position.z < BZ;
+      label(g, 'DRIVEWAY', W / 2, 330, { size: 56, k: (t - Wd('driveways')) / 0.3 }); flagBadge(g, crossed ? 'ca' : 'us', W / 2, 600, { k: (t - Wd('driveways') - 0.2) / 0.3, name: crossed ? 'CANADA' : 'USA' }); } };
+});
+// 9. "The American town even drinks water" — the neighbour on his porch with a glass
+shot(S(4) - 0.05, Wd('from', 1) - 0.05, (t, k) => { setScene('town');
+  const h0 = T.usHouses[0].position; put(nb, h0.x + 0.4, h0.z - 4.4, PI, 0.66); glass.visible = true;
+  const sip = clamp((t - Wd('drinks') + 0.1) / 0.3) * (1 - clamp((t - Wd('water') - 0.5) / 0.3));
+  nb.pose({ aR: [lerp(0.6, 2.2, sip), lerp(0.3, 0.1, sip), lerp(-1.4, -2.55, sip)], aL: [0.1, 0.2, -0.3], nod: lerp(0, -0.35, sip) }); nb.face({ eyes: sip > 0.5 ? 'closed' : 'happy', mouth: 'smile' });
+  return { cam: handheld(move(t, orbit(head(nb, 1.3), 4.2, PI + 0.5, 0.15, 50), [Wd('drinks') - 0.1, 0.25, orbit(head(nb, 1.4), 2.1, PI + 0.2, 0.05, 44, -0.06), 'snap']), t, 1),
+    ov: () => { flagBadge(g, 'us', W / 2, 360, { k: (t - Wd('american')) / 0.3, name: 'DERBY LINE' }); } };
+});
+// 10. "from Canadian wells." — x-ray: the water main from the Canadian well house, under the line, to the US
+shot(Wd('from', 1) - 0.05, S(5) - 0.05, (t, k) => { setScene('town'); T.xray(clamp((t - Wd('from', 1)) / 0.4));
+  return { cam: move(t, { pos: [40, 30, BZ + 30], look: [28, 0, BZ - 6], fov: 50 }, [Wd('from', 1), 1.6, { pos: [38, 36, BZ + 24], look: [28, 0, BZ - 8], fov: 50, roll: 0.03 }]),
+    ov: () => { dashPath(g, borderPts(-20, 80, 20), 1, { col: '#ffd21f', width: 10 }); const w = scr([32, 3.5, BZ - 26]); label(g, 'CANADIAN WELLS', clamp(w[0], 250, W - 250), 360, { size: 52, bg: '#bfe6ff', k: (t - Wd('wells')) / 0.3, px: w[0], py: w[1] }); flagBadge(g, 'ca', 880, 620, { k: (t - Wd('canadian', 1)) / 0.3, w: 130 }); } };
+});
+// 11. "The line was meant to follow the 45th parallel," — high over the town; the planned line, well to the south
+const P45 = BZ + 70;
+shot(S(5) - 0.05, Wd('but', 2) - 0.05, (t, k) => { setScene('town');
+  return { cam: move(t, { pos: [20, 95, BZ + 105], look: [20, 0, BZ + 30], fov: 48 }, [S(5), Wd('but', 2) - S(5), { pos: [30, 120, BZ + 125], look: [24, 0, BZ + 34], fov: 48, roll: -0.03 }, 'lin']),
+    ov: () => { dashPath(g, borderPts(-200, 240, 30, P45), (t - Wd('45th') + 0.1) / 0.8, { col: '#ffffff', width: 12 }); const p = scr([20, 0, P45]);
+      label(g, '45TH PARALLEL', W / 2, Math.min(H - 500, p[1] + 150), { size: 58, sub: 'THE PLAN', k: (t - Wd('parallel')) / 0.3 }); } };
+});
+// 12. "but an old survey drew it too far north." — surveyors in the 1700s; the line jumps north
+shot(Wd('but', 2) - 0.05, Wd('both', 1) - 0.05, (t, k) => { setScene('town'); T.era('old', 0);
+  tripod.visible = true; tripod.position.set(10, 0, BZ + 3); tripod.rotation.y = PI; put(surv[0], 10, BZ + 3.9, PI); act(surv[0], t, { hold: { aL: [1.3, 0.1, -1.4], aR: [1.2, 0.2, -1.2], nod: 0.25, lean: 0.25 }, seed: 12, face: { eyes: 'closed', mouth: 'flat' } });
+  pole.visible = true; pole.position.set(9.4, 0, BZ - 16); put(surv[1], 10.0, BZ - 16, 0.2); act(surv[1], t, { beats: [[Wd('north') - 0.1, 'wave']], hold: t < Wd('north') ? { aR: [0.5, 0.6, -0.6] } : null, seed: 13, face: { eyes: 'happy', mouth: 'grin' } });
+  return { cam: handheld(move(t, { pos: [11.5, 1.85, BZ + 6.5], look: [10, 1.2, BZ - 16], fov: 46 }, [Wd('drew') - 0.1, 0.25, { pos: [11.0, 1.85, BZ + 5.6], look: [9.8, 1.3, BZ - 16], fov: 40, roll: 0.03 }, 'snap'], [Wd('north') - 0.1, 0.8, { pos: [18, 14, BZ + 22], look: [10, 0, BZ - 6], fov: 50, roll: -0.05 }]), t, 1),
+    ov: () => { stamp(g, '1700s', W / 2, 340, { k: (t - Wd('old')) / 0.3, size: 150, sub: 'SURVEYORS' }); const j = ease((t - Wd('north') + 0.1) / 0.6);
+      if (t > Wd('north') - 0.15) { dashPath(g, borderPts(-60, 90, 20, lerp(BZ + 24, BZ, j)), 1, { col: '#ffd21f', width: 12 }); label(g, 'TOO FAR NORTH', W / 2, 1180, { size: 52, bg: '#ffd21f', k: (t - Wd('north')) / 0.3 }); } } };
+});
+// 13. "Both countries kept the mistake." — a handshake over the line (the 1842 treaty)
+shot(Wd('both', 1) - 0.05, S(6) - 0.05, (t, k) => { setScene('town'); T.era('old', 0);
+  const sh2 = clamp((t - Wd('kept') + 0.1) / 0.3); put(surv[0], 12, BZ + 0.55, PI); put(surv[1], 12, BZ - 0.55, 0);
+  [surv[0], surv[1]].forEach((r, i) => act(r, t, { hold: { aR: [lerp(0.2, 1.1, sh2), 0.1, lerp(-0.3, -0.35, sh2) + Math.sin(t * 14) * 0.12 * sh2] }, seed: 14 + i, face: { eyes: 'happy', mouth: i ? 'smile' : 'grin' } }));
+  return { cam: handheld(move(t, orbit([12, 1.3, BZ], 4.5, PI / 2 + 0.25, 0.05, 48), [Wd('mistake') - 0.1, 0.4, orbit([12, 1.2, BZ], 3.0, PI / 2 - 0.2, 0.25, 46, 0.05)]), t, 1),
+    ov: () => { dashPath(g, borderPts(-20, 40, 12), 1, { col: '#ffd21f', width: 12 }); stamp(g, '1842', W / 2, 340, { k: (t - Wd('countries', 2)) / 0.3, size: 180, sub: 'TREATY' }); label(g, 'MISTAKE KEPT', W / 2, 1180, { size: 56, k: (t - Wd('mistake')) / 0.3 }); } };
+});
+// 14. "Then, over a century ago, a Canadian-born woman named Martha Haskell" — Martha on the empty lot by the line
+const LOT = [LIB.x + 1.5, BZ + 1.2];
+shot(S(6) - 0.05, Wd('built') - 0.05, (t, k) => { setScene('town'); T.era('now', 0); ST.look('gold'); ST.sunTo(1.4, 16);
+  put(martha, LOT[0], LOT[1], 0.4); act(martha, t, { beats: [[Wd('woman') - 0.1, 'present'], [Wd('haskell') - 0.1, 'wave']], seed: 15, face: { eyes: 'happy', mouth: 'smile', blush: true } });
+  return { cam: handheld(move(t, orbit(head(martha), 9, 0.4 + 0.9, 0.35, 48), [Wd('woman') - 0.1, 1.0, orbit(head(martha), 3.2, 0.4 + 0.35, 0.05, 46)], [Wd('martha') - 0.05, 0.25, orbit(head(martha), 2.0, 0.4, -0.02, 42, -0.05), 'snap']), t, 1),
+    ov: () => { stamp(g, '1901', W / 2, 330, { k: (t - Wd('century')) / 0.3, size: 150, sub: 'OVER A CENTURY AGO' }); dashPath(g, borderPts(LIB.x - 30, LIB.x + 30, 12), 1, { col: '#ffd21f', width: 10 });
+      label(g, 'MARTHA STEWART HASKELL', W / 2, 1200, { size: 46, sub: 'BORN IN CANADA', k: (t - Wd('martha')) / 0.3 }); } };
+});
+// 15. "built a library and opera house right on the line." — the granite building rises over her
+shot(Wd('built') - 0.05, Wd('on', 3) - 0.05, (t, k) => { setScene('town'); ST.look('gold'); ST.sunTo(1.4, 16);
+  const rise = back(clamp((t - Wd('built')) / 1.1)); T.era('now', rise);
+  put(martha, ...at(DOOR, 6, 3).filter((_, i) => i !== 1), YAW_IN - 0.3); act(martha, t, { beats: [[Wd('built'), 'shock'], [Wd('opera') - 0.1, 'present']], seed: 16, face: { eyes: 'wide', mouth: 'grin', brow: 'up' } });
+  const c = at(DOOR, 24, 9);
+  return { cam: shake(move(t, { pos: [c[0], 1.0, c[2]], look: v3(T.libPoint(0, 3, 0)), fov: 54, roll: 0.05 }, [Wd('built'), 1.2, { pos: [c[0], 2.2, c[2]], look: v3(T.libPoint(0, 10, 0)), fov: 56, roll: -0.03 }]), t, Wd('built') + 0.9, 0.9),
+    ov: () => { dashPath(g, borderPts(LIB.x - 40, LIB.x + 40, 14), 1, { col: '#ffd21f', width: 12 }); label(g, 'LIBRARY + OPERA HOUSE', W / 2, 330, { size: 48, k: (t - Wd('opera', 1)) / 0.3 }); } };
+});
+// 16. "On purpose." — punch in on Martha
+shot(Wd('on', 3) - 0.05, Wd('so', 2) - 0.05, (t, k) => { setScene('town'); ST.look('gold'); ST.sunTo(1.4, 16);
+  put(martha, ...at(DOOR, 6, 3).filter((_, i) => i !== 1), YAW_IN - PI + 0.4); act(martha, t, { beats: [[Wd('purpose') - 0.1, 'emph']], seed: 17, energy: 1.3, face: { eyes: 'normal', mouth: 'grin', brow: 'angry' } });
+  return { cam: shake(handheld(move(t, orbit(head(martha), 2.6, YAW_IN - PI + 0.4, -0.15, 46, 0.1), [Wd('purpose') - 0.1, 0.22, orbit(head(martha), 2.2, YAW_IN - PI + 0.3, -0.12, 42, -0.08), 'snap']), t, 1), t, Wd('purpose') + 0.1, 0.5),
+    ov: () => { stamp(g, 'ON PURPOSE', W / 2, 360, { k: (t - Wd('purpose')) / 0.35, size: 150 }); } };
+});
+// 17. "So both countries could share it." — neighbours from both sides walk up to the door together
+shot(Wd('so', 2) - 0.05, S(7) - 0.05, (t, k) => { setScene('town');
+  const d = (t - Wd('so', 2)) * 1.1;
+  FOLK.forEach((r, i) => { const side = i < 3 ? -1 : 1; const st = at(DOOR, 5 + (i % 3) * 1.3, side * (0.9 + Math.max(0, 3.2 - d) + (i % 3) * 0.45)); put(r, st[0], st[2], side < 0 ? LIB.rot + PI / 2 : LIB.rot - PI / 2); walker(r, t, Math.min(d, 3.2) + i * 0.3, { seed: 20 + i, face: { eyes: 'happy', mouth: i % 2 ? 'smile' : 'grin' } }); });
+  const c = at(DOOR, 22, 0);
+  return { cam: handheld(move(t, { pos: [c[0], 16, c[2]], look: at(DOOR, 6, 0).map((v, i) => i === 1 ? 0.6 : v), fov: 50 }, [Wd('share') - 0.1, 0.8, { pos: [c[0] - FW.x * 8, 5, c[2] - FW.z * 8], look: at(DOOR, 4, 0).map((v, i) => i === 1 ? 1.4 : v), fov: 48, roll: 0.04 }]), t, 1),
+    ov: () => { const a = scr(v3(new THREE.Vector3(...at(DOOR, 9, -7)).setY(2))), b = scr(v3(new THREE.Vector3(...at(DOOR, 9, 7)).setY(2)));
+      flagBadge(g, 'ca', W * 0.28, 420, { k: (t - Wd('both', 2)) / 0.3, w: 140, name: 'CANADA' }); flagBadge(g, 'us', W * 0.72, 420, { k: (t - Wd('countries', 3)) / 0.3, w: 140, name: 'USA' }); } };
+});
+// 18. "A black line crosses the floor." — inside, at floor level along the line
+shot(S(7) - 0.05, Wd('books') - 0.3, (t, k) => { setScene('in');
+  const a = IX(LN.a[0], 0, LN.a[1]), b = IX(LN.b[0], 0, LN.b[1]); const p = L3(b, a, 0.15 + 0.25 * k);
+  return { cam: handheld(move(t, { pos: [p[0] + 0.25, 0.22, p[2] + 0.4], look: L3(b, a, 0.75).map((v, i) => i === 1 ? 0.15 : v), fov: 56, roll: 0.06 }, [Wd('floor') - 0.1, 0.6, { pos: [p[0] + 2.0, 3.2, p[2] + 1.0], look: L3(b, a, 0.55).map((v, i) => i === 1 ? 0 : v), fov: 54, roll: 0 }]), t, 0.6),
+    ov: () => { const [aa, bb] = inLine(); label(g, 'THE BORDER', W / 2, 330, { size: 58, bg: '#ffd21f', k: (t - Wd('black')) / 0.3, px: lerp(aa[0], bb[0], 0.5), py: lerp(aa[1], bb[1], 0.5) }); } };
+});
+// 19. "The books" — shelves on the Canadian side
+shot(Wd('books') - 0.3, Wd('stage') - 0.1, (t, k) => { setScene('in');
+  put(kid, IN.x - 6, IN.z - 4.4, 2.6); act(kid, t, { beats: [[Wd('books') - 0.05, 'present']], seed: 19, face: { eyes: 'happy', mouth: 'grin' } });
+  return { cam: handheld(move(t, { pos: IX(-2.5, 1.5, -1.0), look: IX(-6.5, 1.4, -7), fov: 52, roll: -0.04 }, [Wd('books') + 0.1, 0.5, { pos: IX(-3.6, 1.3, -2.5), look: IX(-7, 1.4, -7.4), fov: 50 }]), t, 1),
+    ov: () => { flagBadge(g, 'ca', W / 2, 400, { k: (t - Wd('books')) / 0.3, name: 'CANADA' }); label(g, 'BOOKS', W / 2, 1180, { size: 60, k: (t - Wd('books')) / 0.3 }); } };
+});
+// 20. "and the stage are in Canada." — upstairs: the stage and the painted Venice curtain
+shot(Wd('stage') - 0.1, Wd('front', 2) - 0.25, (t, k) => { setScene('in');
+  return { cam: handheld(move(t, { pos: IX(8, 8.6, 2), look: IX(-9, 8.6, 0), fov: 54, roll: 0.05 }, [Wd('stage'), 1.4, { pos: IX(4, 8.2, 0.5), look: IX(-9, 8.8, 0), fov: 54 }], [Wd('canada', 2) - 0.1, 0.25, { pos: IX(2, 8.0, 0.3), look: IX(-9, 9.0, 0), fov: 50, roll: -0.04 }, 'snap']), t, 1),
+    ov: () => { flagBadge(g, 'ca', W / 2, 400, { k: (t - Wd('canada', 2)) / 0.3, name: 'CANADA' }); label(g, 'THE STAGE', W / 2, 1180, { size: 60, k: (t - Wd('stage')) / 0.3 }); } };
+});
+// 21. "The front door is in America." — down to the front door, inside
+shot(Wd('front', 2) - 0.25, S(8) - 0.05, (t, k) => { setScene('in');
+  put(kid, IN.x + 4.6, IN.z + 5.2, 0.9); act(kid, t, { beats: [[Wd('front', 2), 'pointOut'], [Wd('america', 2) - 0.05, 'thumb']], seed: 21, face: { eyes: 'normal', brow: 'up', mouth: 'grin', mouthRest: 'grin' }, talk: true, words: WORDS });
+  return { cam: handheld(move(t, { pos: IX(1.5, 1.6, 2.0), look: IX(6.5, 1.5, 7.5), fov: 50 }, [Wd('america', 2) - 0.1, 0.25, { pos: IX(3.2, 1.4, 3.6), look: IX(6.5, 1.6, 7.5), fov: 44, roll: 0.05 }, 'snap']), t, 1),
+    ov: () => { flagBadge(g, 'us', W / 2, 400, { k: (t - Wd('america', 2)) / 0.3, name: 'USA' }); label(g, 'FRONT DOOR', W / 2, 1180, { size: 60, k: (t - Wd('door', 2)) / 0.3 }); } };
+});
+// 22. "For years, Canadians could walk in that door without customs," — the Canadian kid crosses over and walks in
+const fromCA = [at(DOOR, 4, -13), at(DOOR, 6, -5), at(DOOR, 3.2, -0.5), at(DOOR, 0.8, 0)];
+shot(S(8) - 0.05, Wd('as') - 0.05, (t, k) => { setScene('town'); T.frontDoor(1);
+  const d = follow(ami, fromCA, t, S(8) - 0.3, 2.0); walker(ami, t, d, { beats: [[Wd('customs', 1) - 0.1, 'wave']], seed: 22, face: { eyes: 'happy', mouth: 'grin' } });
+  return { cam: handheld(move(t, orbit(mid(ami), 6.5, YAW_IN + PI / 2 + 0.5, 0.35, 50), [Wd('walk', 2) - 0.1, 1.0, orbit(mid(ami), 4.0, YAW_IN + PI - 0.5, 0.15, 48)]), t, 1),
+    ov: () => { stamp(g, 'FOR YEARS', W / 2, 330, { k: (t - Wd('years')) / 0.3, size: 130 }); const c = scr(head(ami, 2.3)); if (t > Wd('customs', 1) - 0.1) { label(g, 'NO CUSTOMS', W / 2, 1180, { size: 58, k: (t - Wd('customs', 1)) / 0.3 }); check(W / 2, 1000, (t - Wd('customs', 1)) / 0.3, 80); } } };
+});
+// 23. "as long as they went straight back home." — and straight back out, over the line, home
+const backCA = [at(DOOR, 0.8, 0), at(DOOR, 3.2, -0.5), at(DOOR, 6, -5), at(DOOR, 6, -14)];
+shot(Wd('as') - 0.05, S(9) - 0.05, (t, k) => { setScene('town'); T.frontDoor(1);
+  const d = follow(ami, backCA, t, Wd('as') - 0.05, 2.4); walker(ami, t, d * 1.1, { seed: 23, face: { eyes: 'happy', mouth: 'smile' } });
+  const c = at(DOOR, 14, -4);
+  return { cam: handheld(move(t, { pos: [c[0], 9, c[2]], look: mid(ami), fov: 50 }, [Wd('straight') - 0.1, 0.25, { pos: [c[0], 6, c[2]], look: mid(ami), fov: 42 }, 'snap']), t, 1),
+    ov: () => { dashPath(g, borderPts(LIB.x - 40, LIB.x + 40, 14), 1, { col: '#ffd21f', width: 10 }); const pts = backCA.map(p => scr([p[0], 0.1, p[2]])).filter(p => p[2]).map(p => [p[0], p[1]]); dashPath(g, pts, (t - Wd('straight')) / 0.8, { col: '#ffffff', width: 10 });
+      label(g, 'STRAIGHT BACK HOME', W / 2, 330, { size: 52, k: (t - Wd('back')) / 0.3 }); flagBadge(g, 'ca', W / 2, 1180, { k: (t - Wd('home')) / 0.3, w: 130 }); } };
+});
+// 24. "Then, in 2025," — the doors swing shut; an official steps in front of them
+shot(S(9) - 0.05, Wd('said') - 0.35, (t, k) => { setScene('town');
+  T.frontDoor(1 - back(clamp((t - Wd('2025') + 0.1) / 0.35)));
+  put(off, ...at(DOOR, 0.3, 0).filter((_, i) => i !== 1), YAW_IN - PI, 0.22); act(off, t, { beats: [[0, 'cross']], seed: 24, energy: 0.6, face: { eyes: 'half', mouth: 'flat', brow: 'angry' } });
+  const c = at(DOOR, 9, 3);
+  return { cam: shake(move(t, { pos: [c[0], 1.0, c[2]], look: v3(T.libPoint(0, 3.5, 7.5)), fov: 50, roll: -0.06 }, [Wd('2025') - 0.1, 0.3, { pos: [c[0] - FW.x * 3, 1.3, c[2] - FW.z * 3], look: v3(T.libPoint(0, 2.4, 7.5)), fov: 46, roll: 0.04 }, 'snap']), t, Wd('2025') + 0.2, 0.9),
+    ov: () => { stamp(g, '2025', W / 2, 380, { k: (t - Wd('2025')) / 0.3, size: 230 }); } };
+});
+// 25. "the US said Canadians would have to pass US customs first." — the official stops the Canadian kid at the door
+shot(Wd('said') - 0.35, S(10) - 0.05, (t, k) => { setScene('town');
+  put(off, ...at(DOOR, 0.3, 0).filter((_, i) => i !== 1), YAW_IN - PI, 0.22); act(off, t, { beats: [[0, 'cross'], [Wd('canadians', 3) - 0.1, 'stop'], [Wd('customs', 2) - 0.1, 'point']], seed: 25, energy: 0.8, face: { eyes: 'half', mouth: 'flat', brow: 'angry' }, talk: true, words: WORDS });
+  const d = Math.min(2.6, (t - Wd('said') + 0.35) * 1.6); const p = at(DOOR, 5 - d, -0.3); put(ami, p[0], p[2], YAW_IN); act(ami, t, { base: d < 2.6 ? { ...walk(d), mix: 0.7 } : {}, beats: [[Wd('canadians', 3) + 0.1, 'shock'], [Wd('first') - 0.1, 'sad']], seed: 26, face: { eyes: 'wide', mouth: 'o', brow: 'sad' } });
+  return { cam: handheld(move(t, orbit(head(off), 3.4, YAW_IN - PI + 0.7, 0.0, 48), [Wd('canadians', 3) - 0.1, 0.25, orbit(head(ami), 2.4, YAW_IN + 0.6, 0.05, 46, 0.06), 'snap'], [Wd('customs', 2) - 0.1, 0.25, orbit(head(off), 2.0, YAW_IN - PI + 0.3, -0.1, 42, -0.05), 'snap']), t, 1),
+    ov: () => { label(g, 'U.S. CUSTOMS FIRST', W / 2, 330, { size: 56, bg: '#ffffff', k: (t - Wd('customs', 2)) / 0.3 }); } };
+});
+// 26. "A fundraiser asked for 100,000 Canadian dollars." — a jar on a table by the library, neighbours queue
+const JT = at(DOOR, 7, -9);
+shot(S(10) - 0.05, Wd('it', 3) - 0.05, (t, k) => { setScene('town');
+  jtable.visible = jlegs.visible = JAR.visible = true; jtable.position.set(JT[0], 0.82, JT[2]); jlegs.position.set(JT[0], 0.4, JT[2]); JAR.position.set(JT[0], 0.86, JT[2]); JAR.fill(0.12 + 0.12 * k);
+  FOLK.forEach((r, i) => { put(r, JT[0] + FW.x * (1.2 + i * 0.75) + RT.x * 0.2, JT[2] + FW.z * (1.2 + i * 0.75) + RT.z * 0.2, YAW_IN); act(r, t, { beats: i === 0 ? [[Wd('asked') - 0.1, 'reach']] : [], seed: 30 + i, face: { eyes: 'normal', mouth: 'smile' } }); });
+  return { cam: handheld(move(t, { pos: [JT[0] + RT.x * 7 + FW.x * 6, 2.4, JT[2] + RT.z * 7 + FW.z * 6], look: [JT[0] + FW.x * 2.5, 1.0, JT[2] + FW.z * 2.5], fov: 50 }, [Wd('100000') - 0.1, 0.3, { pos: [JT[0] + RT.x * 3.6 + FW.x * 2.4, 1.5, JT[2] + RT.z * 3.6 + FW.z * 2.4], look: [JT[0] + FW.x * 1.2, 1.1, JT[2] + FW.z * 1.2], fov: 46, roll: 0.05 }, 'snap']), t, 1),
+    ov: () => { goalBar((t - Wd('fundraiser')) / 0.3, W / 2, 380, { val: 0, goal: 100000 }); } };
+});
+// 27. "It raised 170,000 in a week." — the bar shoots past the goal; cheers
+shot(Wd('it', 3) - 0.05, S(11) - 0.05, (t, k) => { setScene('town');
+  jtable.visible = jlegs.visible = JAR.visible = true; jtable.position.set(JT[0], 0.82, JT[2]); jlegs.position.set(JT[0], 0.4, JT[2]); JAR.position.set(JT[0], 0.86, JT[2]); const f = ease((t - Wd('raised')) / 1.2); JAR.fill(0.24 + 0.76 * f);
+  FOLK.forEach((r, i) => { put(r, JT[0] + FW.x * 1.4 + RT.x * (i - 2.5) * 0.85, JT[2] + FW.z * 1.4 + RT.z * (i - 2.5) * 0.85, YAW_IN + PI); act(r, t, { beats: [[Wd('170000') + 0.1 + i * 0.05, 'cheer']], base: { drop: f >= 1 ? Math.abs(Math.sin(t * 9 + i)) * 0.06 : 0 }, seed: 40 + i, energy: 1.4, face: { eyes: 'happy', mouth: 'grin', blush: true } }); });
+  return { cam: handheld(move(t, { pos: [JT[0] - FW.x * 4.5, 2.6, JT[2] - FW.z * 4.5], look: [JT[0] + FW.x * 1.4, 1.2, JT[2] + FW.z * 1.4], fov: 52 }, [Wd('week') - 0.1, 0.5, { pos: [JT[0] - FW.x * 5.5 + RT.x * 2, 1.0, JT[2] - FW.z * 5.5 + RT.z * 2], look: [JT[0] + FW.x * 1.4, 1.5, JT[2] + FW.z * 1.4], fov: 50, roll: -0.06 }]), t, 1),
+    ov: () => { const v = 170000 * ease((t - Wd('raised')) / 1.2); goalBar(1, W / 2, 380, { val: v, goal: 100000 }); label(g, 'IN 1 WEEK', W / 2, 1180, { size: 60, bg: '#ffd21f', k: (t - Wd('week')) / 0.3 }); } };
+});
+// 28-30. "For a while, Canadians climbed three flights of stairs, crossed the opera house, and came back down." — the cutaway
+const CAP = I.stairs.ca.pts.map(v3), USP = I.stairs.us.pts.map(v3).slice().reverse();
+const ROUTE = [IX(-I.dims.LW / 2 - 6, 0, -2.6), ...CAP, IX(-I.dims.LW / 2 + 0.5, I.dims.F1 + 0.3, 2.4), IX(I.dims.LW / 2 - 0.5, I.dims.F1 + 0.3, 2.4), ...USP, IX(I.dims.LW / 2 - 1, 0, -2.6), IX(4, 0, -2.6)];
+const routeLen = ROUTE.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - ROUTE[i][0], p[1] - ROUTE[i][1], p[2] - ROUTE[i][2]), 0);
+const RT0 = () => S(11) - 0.05, RT1 = () => E(11);
+shot(S(11) - 0.05, S(12) - 0.05, (t, k) => { setScene('in'); I.cutaway(true);
+  const v = routeLen / Math.max(1, RT1() - RT0() - 0.2); const d = follow(ami, ROUTE, t, RT0(), v); walker(ami, t, d * 1.3, { seed: 50, face: { eyes: t < Wd('crossed') ? 'half' : 'normal', mouth: t < Wd('crossed') ? 'flat' : 'smile', sweat: t < Wd('crossed') } });
+  const p = mid(ami, 1.0); const up = clamp((t - Wd('climbed')) / Math.max(0.5, Wd('crossed') - Wd('climbed')));
+  return { cam: move(t, { pos: [p[0] + 1.5, p[1] + 3.0, IN.z + 22], look: [p[0], p[1] + 0.5, IN.z], fov: 48, roll: 0.03 }, [Wd('crossed') - 0.1, 0.5, { pos: [p[0], p[1] + 2.0, IN.z + 14], look: [p[0], p[1], IN.z], fov: 50 }], [Wd('down') - 0.4, 0.6, { pos: [p[0] - 1.0, p[1] + 3.0, IN.z + 18], look: [p[0], p[1] - 0.5, IN.z], fov: 52, roll: -0.03 }]),
+    ov: () => { const pts = ROUTE.map(q => scr(q)).filter(q => q[2]).map(q => [q[0], q[1]]); dashPath(g, pts, 1, { col: '#ffd21f', width: 10 });
+      const n = Math.min(3, Math.floor(up * 3.2) + (t > Wd('climbed') ? 1 : 0)); if (t > Wd('three') - 0.1 && t < Wd('crossed')) stamp(g, `${Math.max(1, n)}/3`, W / 2, 360, { k: 1, size: 170, sub: 'FLIGHTS UP' });
+      if (t >= Wd('crossed') - 0.05 && t < Wd('came')) label(g, 'THROUGH THE OPERA HOUSE', W / 2, 340, { size: 46, k: (t - Wd('crossed')) / 0.3 });
+      if (t >= Wd('came') - 0.05) label(g, 'AND BACK DOWN', W / 2, 340, { size: 56, k: (t - Wd('came')) / 0.3 }); } };
+});
+// 31. "Now Canadians have a door of their own." — the new Canadian entrance appears on the north side
+const CAD = T.caDoorPos();
+shot(S(12) - 0.05, Wd('one', 2) - 0.05, (t, k) => { setScene('town'); const on = back(clamp((t - Wd('door', 4) + 0.15) / 0.4)); T.caDoor(on > 0.01);
+  const d = (t - S(12)) * 1.4; const p0 = [CAD.x - FW.x * (5 - Math.min(4, d)), CAD.z - FW.z * (5 - Math.min(4, d))]; put(ami, p0[0], p0[1], LIB.rot); walker(ami, t, Math.min(4, d), { beats: [[Wd('own') - 0.05, 'cheer']], seed: 60, face: { eyes: 'happy', mouth: 'grin', blush: true } });
+  return { cam: shake(handheld(move(t, orbit([CAD.x, 1.6, CAD.z], 9, LIB.rot + PI + 0.6, 0.2, 50), [Wd('door', 4) - 0.1, 0.3, orbit([CAD.x, 1.5, CAD.z], 6.0, LIB.rot + PI + 0.3, 0.1, 48, 0.04), 'snap']), t, 1), t, Wd('door', 4) + 0.1, 0.6),
+    ov: () => { label(g, 'CANADIAN ENTRANCE', W / 2, 330, { size: 52, sub: 'OPENED 2026', k: (t - Wd('door', 4)) / 0.3 }); flagBadge(g, 'ca', W / 2, 560, { k: (t - Wd('canadians', 5)) / 0.3, w: 130 }); } };
+});
+// 32. "One library, two countries, two front doors." — the whole building, both doors marked, the kids wave
+shot(Wd('one', 2) - 0.05, E(12) + 1.4, (t, k) => { setScene('town'); T.caDoor(true); T.frontDoor(0.6); ST.look('gold'); ST.sunTo(1.4, 18);
+  const pf = at(DOOR, 5, -1.8), pc = [CAD.x - FW.x * 0.5 + RT.x * 1.5, CAD.z - FW.z * 0.5 + RT.z * 1.5];
+  put(kid, pf[0], pf[2], YAW_IN - PI); act(kid, t, { beats: [[Wd('one', 2), 'wave'], [Wd('doors') + 0.1, 'cheer']], seed: 61, energy: 1.3, face: { eyes: 'happy', mouth: 'grin', blush: true, mouthRest: 'grin' }, talk: true, words: WORDS });
+  put(ami, pc[0], pc[1], LIB.rot + PI); act(ami, t, { beats: [[Wd('countries', 4), 'wave']], seed: 62, energy: 1.2, face: { eyes: 'happy', mouth: 'grin' } });
+  const c = v3(T.libPoint(0, 7, 0));
+  return { cam: move(t, orbit(c, 40, LIB.rot + 0.7, 0.22, 48), [Wd('one', 2), E(12) + 1.4 - Wd('one', 2), orbit(c, 52, LIB.rot + 1.5, 0.3, 48, -0.03), 'lin']),
+    ov: () => { const f = scr(v3(T.libPoint(0, 2, 8.5))), b = scr(v3(T.libPoint(-5.5, 2, -8.5))); dashPath(g, borderPts(LIB.x - 60, LIB.x + 60, 20), 1, { col: '#ffd21f', width: 10 });
+      if (f[2]) label(g, 'USA DOOR', clamp(f[0], 200, W - 200), 1180, { size: 46, k: (t - Wd('front', 3)) / 0.3, px: f[0], py: f[1] }); if (b[2]) label(g, 'CANADA DOOR', clamp(b[0], 220, W - 220), 420, { size: 46, k: (t - Wd('doors')) / 0.3, px: b[0], py: b[1] });
+      fade(g, W, H, (t - E(12) - 0.9) / 0.45); } };
+});
+const DUR = E(12) + 1.4;
+window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]);
+const WHIP = new Map([[1, 1], [4, -1], [6, 1], [9, -1], [11, 1], [13, -1], [17, 1], [19, -1], [21, 1], [25, -1], [27, 1], [30, -1]]);   // shot index -> whip direction into it
+const WW = 0.16, WA = 0.75;
+function camAtT(tt) {
+  let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
+  resetAll(); T.tick(tt); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
+  if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
+  if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
+  return { r, c, idx };
+}
+const blur = makeBlur(ST, W, H);
+window.renderAt = async t => {
+  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt)); const cur = camAtT(t);
+  let v = [0, 0];
+  if (prev.idx === cur.idx) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW); const m = Math.hypot(...v), cap = wh ? 420 : 45; const f = (wh ? 1.4 : 0.6) * Math.min(1, cap / Math.max(1e-6, m * (wh ? 1.4 : 0.6))); v = [v[0] * f, v[1] * f]; }
+  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(v[0], v[1]);
+  g.clearRect(0, 0, W, H); cur.r.ov && cur.r.ov(t); caption(g, W, WORDS, t);
+};
+window.done = true;
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style> html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; } </style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// style check for ep. 3's sets: renderAt(i) shows view i
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { buildTown, buildInside, dress, BZ, LIB, IN } from '/maps/stick/border.js';
+const W = 1080, H = 1920;
+const ST = await makeStage({ W, H, sun: [0.9, 34] });
+const T = await buildTown(ST.world); const I = await buildInside(ST.world);
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' }); ST.cast.add(kid.root);
+const mh = stickman({ name: 'martha', coat: '#5a3a6a', trim: '#e8d8c8' }); dress(mh, 'skirt', '#4a2a5a'); ST.cast.add(mh.root);
+const V = [
+  () => { kid.root.position.set(14, 0.04, BZ - 2); kid.root.rotation.y = 0.3; ST.setShadow(20); return { pos: [18, 2.2, BZ + 3], look: [10, 1.6, BZ - 6], fov: 50 }; },
+  () => { kid.root.position.set(LIB.x + 6, 0.04, LIB.z + 14); kid.root.rotation.y = Math.PI; ST.setShadow(30); return { pos: [LIB.x + 30, 4, LIB.z + 34], look: [LIB.x, 8, LIB.z], fov: 50 }; },
+  () => { ST.setShadow(0); kid.root.position.set(IN.x + 1, 0.04, IN.z + 1); kid.root.rotation.y = 0.5; return { pos: [IN.x + 5, 2.4, IN.z + 6.5], look: [IN.x - 2, 1.0, IN.z - 2], fov: 56 }; },
+  () => { ST.setShadow(0); I.cutaway(true); mh.root.position.set(IN.x - 2, 5.34, IN.z + 1); mh.root.rotation.y = -Math.PI / 2; kid.root.visible = false; return { pos: [IN.x + 2, 8, IN.z + 30], look: [IN.x, 5, IN.z], fov: 50 }; },
+  () => { ST.setShadow(0); I.cutaway(false); mh.root.position.set(IN.x - 1, 5.34, IN.z + 0.5); mh.root.rotation.y = -Math.PI / 2; kid.root.visible = false; return { pos: [IN.x + 8, 7.6, IN.z + 1], look: [IN.x - 9, 7.6, IN.z], fov: 56 }; },
+  () => { T.xray(1); kid.root.visible = false; ST.setShadow(0); return { pos: [24, 34, BZ + 32], look: [26, 0, BZ - 6], fov: 50 }; },
+];
+window.DURATION = V.length;
+window.renderAt = async t => { const i = Math.min(V.length - 1, Math.floor(t)); kid.root.visible = true; I.cutaway(false); T.xray(0); kid.pose(); kid.face({ eyes: 'normal', mouth: 'grin' }); mh.pose(); mh.face({ eyes: 'normal', mouth: 'smile' }); mh.root.position.set(0, -50, 0); T.tick(t);
+  const c = V[i](); ST.aim(c); ST.render(t); };
+window.done = true;
+</script></body></html>
