@@ -1,0 +1,588 @@
+[
+ {
+  "id": "EocJm3Dry4E",
+  "title": "The US-Canada border splits this road down the middle",
+  "views": 18049849,
+  "url": "https://www.youtube.com/shorts/EocJm3Dry4E",
+  "file": "/tmp/claude-0/-home-user-Animate-/98a041f0-4a4e-56eb-966f-299cbe3e5220/scratchpad/ep03refs/EocJm3Dry4E.mp4",
+  "duration": 174.9,
+  "words": 551,
+  "wps": 3.15,
+  "words_first_5s": 19,
+  "hook": "I'm not allowed to cross this road because this is the town of Stansted, Canada.",
+  "hook_ends_at": 4.5,
+  "hook_is_question": false,
+  "cuts": 37,
+  "avg_shot": 4.6,
+  "cuts_first_5s": 0,
+  "twists": [
+   {
+    "t": 60.2,
+    "markers": [
+     "but"
+    ],
+    "text": "Is that this is Canada and that's the USA, but both countries' maps show the road as being entirely in the US just here and entirely in Canada up there."
+   },
+   {
+    "t": 69.0,
+    "markers": [
+     "but"
+    ],
+    "text": "The houses are definitely in separate countries, but the road is not quite as clear."
+   },
+   {
+    "t": 91.8,
+    "markers": [
+     "but"
+    ],
+    "text": "But while I was setting up my camera here, the police turned up, lights flashing, to move along those bikers you saw earlier who were admiring the view from a beach."
+   },
+   {
+    "t": 101.4,
+    "markers": [
+     "but"
+    ],
+    "text": "It all seemed in good spirits, but they have crossed the border."
+   },
+   {
+    "t": 109.2,
+    "markers": [
+     "but"
+    ],
+    "text": "But you stay on the Canadian side, you stay on the sidewalk, and you go through the front door, and it's permitted."
+   },
+   {
+    "t": 131.2,
+    "markers": [
+     "but"
+    ],
+    "text": "I think the rules hasn't changed much but they're more enforced."
+   },
+   {
+    "t": 158.4,
+    "markers": [
+     "but"
+    ],
+    "text": "But as for this specific region, Road."
+   },
+   {
+    "t": 160.6,
+    "markers": [
+     "but"
+    ],
+    "text": "There are local stories about drunk surveyors and pranks, but no one really knows."
+   }
+  ],
+  "ending": "There are local stories about drunk surveyors and pranks, but no one really knows.",
+  "loops_to_hook": 0.0,
+  "sentences": [
+   {
+    "t": 0.0,
+    "text": "I'm not allowed to cross this road because this is the town of Stansted, Canada."
+   },
+   {
+    "t": 4.5,
+    "text": "On the other side of the street is Derby Line, USA, and the border between the two countries runs right down this Rue Canusa."
+   },
+   {
+    "t": 12.6,
+    "text": "For local residents, that can be inconvenient."
+   },
+   {
+    "t": 16.0,
+    "text": "I lived here all my life, so 63 years."
+   },
+   {
+    "t": 18.9,
+    "text": "Today, you cannot cross."
+   },
+   {
+    "t": 20.3,
+    "text": "Over the line and visit your neighbors like years ago."
+   },
+   {
+    "t": 23.2,
+    "text": "If you want to cross, you have to report at custom."
+   },
+   {
+    "t": 25.7,
+    "text": "You know, I used to cross every day, now I probably cross once every week because I come down to the post office over here."
+   },
+   {
+    "t": 33.0,
+    "text": "To go through the border, basically, they ask you a passport, they go inside, I guess they look at if you have a record or not."
+   },
+   {
+    "t": 40.2,
+    "text": "They look at your registration of your car about a couple minutes and you've gone through."
+   },
+   {
+    "t": 44.2,
+    "text": "I'm a dual citizen, so I'm American and Canadian, so it's easier."
+   },
+   {
+    "t": 49.5,
+    "text": "This is a place where the idea of a border as a solid, easy-to-understand line gets a little bit fuzzy."
+   },
+   {
+    "t": 55.6,
+    "text": "The road doesn't run at exactly the same angle as the border, not precisely."
+   },
+   {
+    "t": 59.2,
+    "text": "The official line."
+   },
+   {
+    "t": 60.2,
+    "text": "Is that this is Canada and that's the USA, but both countries' maps show the road as being entirely in the US just here and entirely in Canada up there."
+   },
+   {
+    "t": 69.0,
+    "text": "The houses are definitely in separate countries, but the road is not quite as clear."
+   },
+   {
+    "t": 73.8,
+    "text": "And in practice, if I was driving, I'd be okay."
+   },
+   {
+    "t": 75.8,
+    "text": "Even on that side of the road, I am considered to be still in Canada."
+   },
+   {
+    "t": 80.2,
+    "text": "Long as I don't stop and walk up to an American house."
+   },
+   {
+    "t": 83.2,
+    "text": "It's fair to say there's a little bit of leniency here if you're just nudging the border by a few centimetres or if you're on that side a couple of inches."
+   },
+   {
+    "t": 91.8,
+    "text": "But while I was setting up my camera here, the police turned up, lights flashing, to move along those bikers you saw earlier who were admiring the view from a beach."
+   },
+   {
+    "t": 100.2,
+    "text": "Other side of the road."
+   },
+   {
+    "t": 101.4,
+    "text": "It all seemed in good spirits, but they have crossed the border."
+   },
+   {
+    "t": 105.2,
+    "text": "Well, the library is part on the Canadian side, part on the American side."
+   },
+   {
+    "t": 109.2,
+    "text": "But you stay on the Canadian side, you stay on the sidewalk, and you go through the front door, and it's permitted."
+   },
+   {
+    "t": 114.2,
+    "text": "On Canoosa Street, there's a sidewalk on the Canadian side."
+   },
+   {
+    "t": 117.8,
+    "text": "So back years ago, it was tolerated at people on the American side could cross over and walk on the sidewalk."
+   },
+   {
+    "t": 124.0,
+    "text": "So you know basically it's a little dangerous to walk on the side of the road and now today well it's not tolerated no more."
+   },
+   {
+    "t": 131.2,
+    "text": "I think the rules hasn't changed much but they're more enforced."
+   },
+   {
+    "t": 135.4,
+    "text": "When you cross they ask you more questions than they used to you know years ago."
+   },
+   {
+    "t": 140.3,
+    "text": "Before you went through the border and you knew most of the customer officer names, they used to wave to you, you know."
+   },
+   {
+    "t": 147.5,
+    "text": "In 1783, this section of the Canada-US border was set at the 45th parallel, a line of latitude."
+   },
+   {
+    "t": 153.4,
+    "text": "Slightly inaccurate measurements were accepted by both countries."
+   },
+   {
+    "t": 156.8,
+    "text": "So it was locked in."
+   },
+   {
+    "t": 158.4,
+    "text": "But as for this specific region, Road."
+   },
+   {
+    "t": 160.6,
+    "text": "There are local stories about drunk surveyors and pranks, but no one really knows."
+   }
+  ]
+ },
+ {
+  "id": "0RLbXvUBzaY",
+  "title": "Cat keeps crossing the U.S.-Canada border",
+  "views": 4793920,
+  "url": "https://www.youtube.com/shorts/0RLbXvUBzaY",
+  "file": "/tmp/claude-0/-home-user-Animate-/98a041f0-4a4e-56eb-966f-299cbe3e5220/scratchpad/ep03refs/0RLbXvUBzaY.mp4",
+  "duration": 114.8,
+  "words": 285,
+  "wps": 2.48,
+  "words_first_5s": 10,
+  "hook": "This is Zero Avenue in South Surrey and these picturesque homes sit smack on the border.",
+  "hook_ends_at": 7.4,
+  "hook_is_question": false,
+  "cuts": 32,
+  "avg_shot": 3.48,
+  "cuts_first_5s": 1,
+  "twists": [
+   {
+    "t": 20.0,
+    "markers": [
+     "except"
+    ],
+    "text": "And people follow the rules except for one resident."
+   }
+  ],
+  "ending": "Stein Alexander CTV News, Surrey.",
+  "loops_to_hook": 0.09,
+  "sentences": [
+   {
+    "t": 1.5,
+    "text": "This is Zero Avenue in South Surrey and these picturesque homes sit smack on the border."
+   },
+   {
+    "t": 7.4,
+    "text": "This side is Canada, across the street, the United States."
+   },
+   {
+    "t": 11.5,
+    "text": "No fences or concrete blocks, just a little ditch and signs warning, don't even think about crossing."
+   },
+   {
+    "t": 18.5,
+    "text": "Oh, it's very secure, yeah."
+   },
+   {
+    "t": 20.0,
+    "text": "And people follow the rules except for one resident."
+   },
+   {
+    "t": 23.7,
+    "text": "Him."
+   },
+   {
+    "t": 24.7,
+    "text": "Unfazed by jurisdictional authority, he is the Canadian border jumping kitty cat."
+   },
+   {
+    "t": 31.0,
+    "text": "Illegal."
+   },
+   {
+    "t": 32.5,
+    "text": "What?"
+   },
+   {
+    "t": 33.2,
+    "text": "I think it's because he's got four legs, not two."
+   },
+   {
+    "t": 35.4,
+    "text": "Decidedly confident, ignoring the watchful gaze of border agents and that."
+   },
+   {
+    "t": 40.2,
+    "text": "Machine in the sky that's as useful as the dog, as far as he's concerned."
+   },
+   {
+    "t": 44.6,
+    "text": "Several times a day, almost every day, he shows little interest in international law and carries on his very important work of mousing."
+   },
+   {
+    "t": 53.6,
+    "text": "He's a cool little cat, keeps coming back and forth and says hello to everybody."
+   },
+   {
+    "t": 57.8,
+    "text": "His name?"
+   },
+   {
+    "t": 58.6,
+    "text": "Louie."
+   },
+   {
+    "t": 59.4,
+    "text": "Officially, Louis Vuitton, like the designer, and his styling cross-border feline feats are now so famous."
+   },
+   {
+    "t": 66.6,
+    "text": "I love him."
+   },
+   {
+    "t": 67.7,
+    "text": "He's become a local legend and a social media star."
+   },
+   {
+    "t": 71.1,
+    "text": "It's a bit mind-blowing."
+   },
+   {
+    "t": 73.0,
+    "text": "He kind of flaunts his recklessness for the law."
+   },
+   {
+    "t": 79.4,
+    "text": "Now, Mr."
+   },
+   {
+    "t": 80.2,
+    "text": "Vreton is particularly good at catching all sorts, and he has been known to smuggle the goods across the border and leave them on the doorstep."
+   },
+   {
+    "t": 88.7,
+    "text": "I bet he did not declare them."
+   },
+   {
+    "t": 92.1,
+    "text": "We're not sure whether U.S."
+   },
+   {
+    "t": 93.5,
+    "text": "agents have caught up with him for questioning."
+   },
+   {
+    "t": 96.1,
+    "text": "We do know he had no interest in a TV interview."
+   },
+   {
+    "t": 100.2,
+    "text": "Customers."
+   },
+   {
+    "t": 101.8,
+    "text": "Scott, Hawesport."
+   },
+   {
+    "t": 103.5,
+    "text": "If he did, it would show the cat who turned six on July 1st, Canada Day, will hop back over the line when he's good and ready."
+   },
+   {
+    "t": 112.0,
+    "text": "Stein Alexander CTV News, Surrey."
+   }
+  ]
+ },
+ {
+  "id": "1RWFPOxonaU",
+  "title": "Welcome to the town split by the Canada/U.S. border",
+  "views": 4523539,
+  "url": "https://www.youtube.com/shorts/1RWFPOxonaU",
+  "file": "/tmp/claude-0/-home-user-Animate-/98a041f0-4a4e-56eb-966f-299cbe3e5220/scratchpad/ep03refs/1RWFPOxonaU.mp4",
+  "duration": 177.2,
+  "words": 404,
+  "wps": 2.28,
+  "words_first_5s": 1,
+  "hook": "CAN for Canada, USA for the United States, and the actual border is the center line of that road.",
+  "hook_ends_at": 16.4,
+  "hook_is_question": false,
+  "cuts": 40,
+  "avg_shot": 4.32,
+  "cuts_first_5s": 1,
+  "twists": [
+   {
+    "t": 27.8,
+    "markers": [
+     "but"
+    ],
+    "text": "It's odd that it would slice it right in two but I don't know what the logic was."
+   },
+   {
+    "t": 41.4,
+    "markers": [
+     "actually"
+    ],
+    "text": "They thought the border was going to be on the 45th parallel and it's actually about a half a mile north."
+   },
+   {
+    "t": 61.7,
+    "markers": [
+     "but"
+    ],
+    "text": "My geography teacher said it was alcohol involved, but you know, who knows?"
+   },
+   {
+    "t": 73.8,
+    "markers": [
+     "but"
+    ],
+    "text": "You know, there's things going on, but nothing terribly exciting."
+   },
+   {
+    "t": 103.1,
+    "markers": [
+     "but"
+    ],
+    "text": "People got a little more accustomed to it, but they still did a fair amount of smuggling, and it's not quite as prevalent today, but there still is something that goes on."
+   },
+   {
+    "t": 141.0,
+    "markers": [
+     "but"
+    ],
+    "text": "But since 9/11, it's changed drastically."
+   }
+  ],
+  "ending": "It's like we are at the center of everything.",
+  "loops_to_hook": 0.09,
+  "sentences": [
+   {
+    "t": 5.0,
+    "text": "CAN for Canada, USA for the United States, and the actual border is the center line of that road."
+   },
+   {
+    "t": 16.4,
+    "text": "Well, let me introduce you to the border."
+   },
+   {
+    "t": 18.8,
+    "text": "We have houses that."
+   },
+   {
+    "t": 20.2,
+    "text": "are divided."
+   },
+   {
+    "t": 23.4,
+    "text": "If we were to look around there probably is a hidden camera."
+   },
+   {
+    "t": 26.2,
+    "text": "Uncle Sam is watching us."
+   },
+   {
+    "t": 27.8,
+    "text": "It's odd that it would slice it right in two but I don't know what the logic was."
+   },
+   {
+    "t": 34.1,
+    "text": "I was told the line was supposed to be back probably about a quarter of a mile back."
+   },
+   {
+    "t": 40.1,
+    "text": "Understate."
+   },
+   {
+    "t": 41.4,
+    "text": "They thought the border was going to be on the 45th parallel and it's actually about a half a mile north."
+   },
+   {
+    "t": 47.2,
+    "text": "It's basically that mistake that we have today."
+   },
+   {
+    "t": 56.6,
+    "text": "You can see that line where the border is, and it's not Straight, it curves."
+   },
+   {
+    "t": 61.7,
+    "text": "My geography teacher said it was alcohol involved, but you know, who knows?"
+   },
+   {
+    "t": 69.8,
+    "text": "It's mostly sleepy."
+   },
+   {
+    "t": 71.4,
+    "text": "It's certainly not like the Mexican border."
+   },
+   {
+    "t": 73.8,
+    "text": "You know, there's things going on, but nothing terribly exciting."
+   },
+   {
+    "t": 80.5,
+    "text": "Well, the locals know how to get things crossed."
+   },
+   {
+    "t": 86.2,
+    "text": "The first custom officer described the people in this area as the most lawless people that he'd ever seen and the most disregard for the law that he'd seen."
+   },
+   {
+    "t": 95.8,
+    "text": "Because the people were very accustomed just to crossing back and forth."
+   },
+   {
+    "t": 100.2,
+    "text": "Across the border without any questions being asked."
+   },
+   {
+    "t": 103.1,
+    "text": "People got a little more accustomed to it, but they still did a fair amount of smuggling, and it's not quite as prevalent today, but there still is something that goes on."
+   },
+   {
+    "t": 118.2,
+    "text": "For many, many years, it was sort of a Novelty."
+   },
+   {
+    "t": 120.7,
+    "text": "That novelty sort of worn off in more recent years."
+   },
+   {
+    "t": 124.7,
+    "text": "Well, years ago, it was completely different."
+   },
+   {
+    "t": 126.8,
+    "text": "It was very friendly."
+   },
+   {
+    "t": 127.7,
+    "text": "We say there's the friendliest border in the world."
+   },
+   {
+    "t": 130.2,
+    "text": "As a young boy, I remember we used to pedal across."
+   },
+   {
+    "t": 132.6,
+    "text": "We used to go down to Newport to get milkshakes or freezies."
+   },
+   {
+    "t": 136.6,
+    "text": "And we get on our bikes and pedal across, and we just wave to the custom officer."
+   },
+   {
+    "t": 141.0,
+    "text": "But since 9/11, it's changed drastically."
+   },
+   {
+    "t": 144.8,
+    "text": "Over the years, it had grown in tremendously, and it was hard to even see where the border was."
+   },
+   {
+    "t": 151.0,
+    "text": "And then they have these cement posts every so often that demark the actual border."
+   },
+   {
+    "t": 159.0,
+    "text": "I think the world is."
+   },
+   {
+    "t": 160.2,
+    "text": "Changed and we've had the change with it."
+   },
+   {
+    "t": 164.4,
+    "text": "I think it's a wonderful place to be."
+   },
+   {
+    "t": 166.3,
+    "text": "It's like we are at the center of everything."
+   }
+  ]
+ }
+]

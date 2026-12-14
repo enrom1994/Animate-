@@ -1,0 +1,8 @@
+You can cross a border inside this library. But Canadians lost the front door. Why?
+You cross a border in this library. So why did Canadians lose the door?
+You can cross 2 countries in 1 library. So why did Canadians lose the door?
+You can cross a border in this library. Canadians just lost its front door.
+You can walk between 2 countries in this library. So why did Canadians lose the front door?
+You can read a book in Canada and sit down in America. Same room. Why?
+You stand in 2 countries in this library. But Canadians lost the front door.
+# why: 67 at 5.3 s reads naturally; the 69 ('cross 2 countries in 1 library') is clumsy English and within 5 points.

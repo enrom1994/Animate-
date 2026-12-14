@@ -1,0 +1,10 @@
+hook gate · ep03-border-town · line 1: You can walk between 2 countries in this library. So why did Canadians lose the front door?
+
+ 69 WORKABLE  The Question             SPEC 85  ADDR 76  STAK 62  CURI 59  BREV 100  |  You can cross 2 countries in 1 library. So why did Canadians lose the door?
+ 67 WORKABLE  The Question             SPEC 63  ADDR 76  STAK 62  CURI 59  BREV 100  |  You can walk between 2 countries in this library. So why did Canadians lose the front door?
+ 61 WORKABLE  The Question             SPEC 52  ADDR 76  STAK 48  CURI 76  BREV 100  |  You can cross a border inside this library. But Canadians lost the front door. Why?
+ 58 WORKABLE  Unclassified             SPEC 68  ADDR 76  STAK 62  CURI 41  BREV 100  |  You stand in 2 countries in this library. But Canadians lost the front door.
+ 55 WORKABLE  The Question             SPEC 41  ADDR 76  STAK 48  CURI 59  BREV 100  |  You cross a border in this library. So why did Canadians lose the door?
+ 46 WEAK      The Question             SPEC 52  ADDR 76  STAK 22  CURI 59  BREV 100  |  You can read a book in Canada and sit down in America. Same room. Why?
+ 44 WEAK      Unclassified             SPEC 35  ADDR 76  STAK 48  CURI 24  BREV 100  |  You can cross a border in this library. Canadians just lost its front door.
+# why: 67 at 5.3 s reads naturally; the 69 ('cross 2 countries in 1 library') is clumsy English and within 5 points.
