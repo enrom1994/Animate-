@@ -34,7 +34,7 @@ geography, maps, diomede islands, bering strait, international date line, alaska
 
 ## EDITING.md §5 audit
 - Hook spoken at 0.0 s; line 1 passed the hook gate at 71 (`hooks_report.txt`), 4.4 s spoken.
-- 24 shots in 62.5 s, average 2.6 s. Every shot has motion inside it (camera moves, characters acting, labels, stamps, the barrier, the ice wall rising).
+- 24 shots in 62.5 s, average 2.6 s, with a new framing inside most shots on the key words (about 60 camera set-ups in all, one every ~1 s): punch-ins, orbits, low angles, overheads, tilted horizons, tilt reveals, 8 whip pans with motion blur, a shake on every impact, handheld drift throughout (`stick/camera.js`, rules in `stick/STYLE.md`).
 - Sound: 58 cues, 13 in the first 20 s (target 8–13); wind and sea beds; whooshes on the cuts. Mixed to -14 LUFS.
 - Every number and claim traced in `SOURCES.md`. No logos, insignia or brands: the border post and boats are unmarked; the two national flags appear only as country badges.
 - Real people: Lynne Cox is shown only as a small swimmer in a yellow cap from a distance, with no invented likeness or quote. The Iñupiat families are generic characters, shown with respect.
