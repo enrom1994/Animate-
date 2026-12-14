@@ -49,16 +49,18 @@ export function swing(c, ang, tilt = 0) {
 export function makeBlur(stage, W, H) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.assign(cv.style, { position: 'absolute', left: 0, top: 0, width: stage.canvas.style.width || '720px', height: stage.canvas.style.height || '1280px' });
   stage.canvas.parentNode.appendChild(cv); const g = cv.getContext('2d');
+  // Two passes, so a long smear is a smooth streak and never a row of separate copies: pass 1 draws n samples over 1/n of the
+  // move into a spare canvas, pass 2 draws that n times across the whole move. n*n samples, at most ~1.5 px apart.
+  const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tg = tmp.getContext('2d');
+  const smear = (ctx, src, n, span, mo, over = 1) => { ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < n; i++) { const f = (n > 1 ? i / (n - 1) - 0.5 : 0) * span, k = 1 + f * mo.zoom; ctx.globalAlpha = 1 / (i + 1);
+      ctx.setTransform(1, 0, 0, 1, W / 2 + f * mo.tx, H / 2 + f * mo.ty); ctx.rotate(f * mo.rot); ctx.scale(k * over, k * over); ctx.drawImage(src, -W / 2, -H / 2, W, H); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; };
   const blur = (vx, vy) => {
-    if (typeof vx === 'object') { const mo = vx; g.clearRect(0, 0, W, H); if (mo.len < 2) return 0; const n = Math.min(32, Math.max(3, Math.ceil(mo.len / 4)));
-      for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5, k = 1 + f * mo.zoom; g.globalAlpha = 1 / (i + 1);
-        g.setTransform(1, 0, 0, 1, W / 2 + f * mo.tx, H / 2 + f * mo.ty); g.rotate(f * mo.rot); g.scale(k * 1.01, k * 1.01); g.drawImage(stage.canvas, -W / 2, -H / 2, W, H); }
-      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; return mo.len; }
-    const len = Math.hypot(vx, vy); g.clearRect(0, 0, W, H); if (len < 2) return 0;
-    const n = Math.min(28, Math.max(3, Math.ceil(len / 3))); const s = 1 + Math.min(0.12, (Math.abs(vx) + Math.abs(vy)) / W);
-    for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5; g.globalAlpha = 1 / (i + 1);
-      g.drawImage(stage.canvas, W / 2 - W * s / 2 + f * vx, H / 2 - H * s / 2 + f * vy, W * s, H * s); }
-    g.globalAlpha = 1; return len;
+    const mo = typeof vx === 'object' ? vx : { tx: vx, ty: vy, zoom: 0, rot: 0, len: Math.hypot(vx, vy) };
+    g.clearRect(0, 0, W, H); if (mo.len < 2) return 0;
+    const n = Math.min(14, Math.max(2, Math.ceil(Math.sqrt(mo.len / 1.5))));
+    smear(tg, stage.canvas, n, 1 / n, mo); smear(g, tmp, n, 1 - 1 / n, mo, 1.01); return mo.len;
   };
   return blur;
 }
