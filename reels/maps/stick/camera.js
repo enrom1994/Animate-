@@ -50,6 +50,10 @@ export function makeBlur(stage, W, H) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.assign(cv.style, { position: 'absolute', left: 0, top: 0, width: stage.canvas.style.width || '720px', height: stage.canvas.style.height || '1280px' });
   stage.canvas.parentNode.appendChild(cv); const g = cv.getContext('2d');
   const blur = (vx, vy) => {
+    if (typeof vx === 'object') { const mo = vx; g.clearRect(0, 0, W, H); if (mo.len < 2) return 0; const n = Math.min(32, Math.max(3, Math.ceil(mo.len / 4)));
+      for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5, k = 1 + f * mo.zoom; g.globalAlpha = 1 / (i + 1);
+        g.setTransform(1, 0, 0, 1, W / 2 + f * mo.tx, H / 2 + f * mo.ty); g.rotate(f * mo.rot); g.scale(k * 1.01, k * 1.01); g.drawImage(stage.canvas, -W / 2, -H / 2, W, H); }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; return mo.len; }
     const len = Math.hypot(vx, vy); g.clearRect(0, 0, W, H); if (len < 2) return 0;
     const n = Math.min(28, Math.max(3, Math.ceil(len / 3))); const s = 1 + Math.min(0.12, (Math.abs(vx) + Math.abs(vy)) / W);
     for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5; g.globalAlpha = 1 / (i + 1);
@@ -73,9 +77,17 @@ export const prog = (t, at, dur, e = 'io') => EASE[e](clamp((t - at) / Math.max(
 // the picture's average motion from camera a to camera b, in pixels [x, y]: five points across the frame at the subject's distance,
 // seen by a and then by b. Unlike the look point alone, it moves in an orbit round the subject too.
 export function imageFlow(ST, a, b) {
-  const pts = [], d = Math.hypot(a.look[0] - a.pos[0], a.look[1] - a.pos[1], a.look[2] - a.pos[2]) || 1;
-  ST.aim(a); ST.cam.updateMatrixWorld(); for (const [x, y] of [[0, 0], [-0.55, -0.55], [0.55, -0.55], [-0.55, 0.55], [0.55, 0.55]]) {
-    const v = new THREE.Vector3(x, y, 0.5).unproject(ST.cam).sub(ST.cam.position).normalize().multiplyScalar(d).add(ST.cam.position); pts.push([v, ST.project(v)]); }
-  ST.aim(b); ST.cam.updateMatrixWorld(); let x = 0, y = 0; for (const [v, p] of pts) { const q = ST.project(v); x += q[0] - p[0]; y += q[1] - p[1]; }
-  return [x / pts.length, y / pts.length];
+  // fits the picture's change from a to b as a move, a zoom and a turn about the frame's centre (a punch-in moves the edges a long way
+  // while the centre stays put, so an average shift alone misses it). len is how far the frame's corners travel, in pixels.
+  const W = ST.W, H = ST.H, cx = W / 2, cy = H / 2, d = Math.hypot(a.look[0] - a.pos[0], a.look[1] - a.pos[1], a.look[2] - a.pos[2]) || 1, P = [], Q = [];
+  ST.aim(a); ST.cam.updateMatrixWorld(); const pts = [];
+  for (const x of [-0.6, 0, 0.6]) for (const y of [-0.6, 0, 0.6]) { const v = new THREE.Vector3(x, y, 0.5).unproject(ST.cam).sub(ST.cam.position).normalize().multiplyScalar(d).add(ST.cam.position); pts.push(v); P.push(ST.project(v)); }
+  ST.aim(b); ST.cam.updateMatrixWorld(); for (const v of pts) Q.push(ST.project(v));
+  let mpx = 0, mpy = 0, mqx = 0, mqy = 0; for (let i = 0; i < P.length; i++) { mpx += P[i][0]; mpy += P[i][1]; mqx += Q[i][0]; mqy += Q[i][1]; }
+  mpx /= P.length; mpy /= P.length; mqx /= P.length; mqy /= P.length; let sa = 0, sb = 0, sp = 0;
+  for (let i = 0; i < P.length; i++) { const px = P[i][0] - mpx, py = P[i][1] - mpy, qx = Q[i][0] - mqx, qy = Q[i][1] - mqy; sa += px * qx + py * qy; sb += px * qy - py * qx; sp += px * px + py * py; }
+  const A = sa / (sp || 1), B = sb / (sp || 1), zoom = Math.hypot(A, B) - 1, rot = Math.atan2(B, A);
+  const tx = mqx - cx - (A * (mpx - cx) - B * (mpy - cy)), ty = mqy - cy - (B * (mpx - cx) + A * (mpy - cy));
+  let len = 0; for (const [x, y] of [[-cx, -cy], [cx, -cy], [-cx, cy], [cx, cy], [0, 0]]) len = Math.max(len, Math.hypot(A * x - B * y + tx - x, B * x + A * y + ty - y));
+  return { tx, ty, zoom, rot, len };
 }
