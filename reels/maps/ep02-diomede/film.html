@@ -1,0 +1,241 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Num'; src: url('/maps/look/fonts/Anton.ttf') format('truetype'); }
+  html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Maps pilot 2: "The Island That Can See Tomorrow" (Diomede Islands), in the stick-figure painted-diorama look.
+// Every frame is renderAt(t); shots are cut on the voice (timing.json) and beats on words (words.json).
+import * as THREE from 'three';
+import { makeStage, cloudTexture } from '/maps/stick/stage.js';
+import { stickman, walk } from '/maps/stick/stickman.js';
+import { buildVillage, groundY } from '/maps/stick/village.js';
+import { buildStrait, LITTLE, BIG, DL } from '/maps/stick/aerial.js';
+import { buildPost, plateauY } from '/maps/stick/post.js';
+import { caption, label, calCard, stamp, flagBadge, dashPath, fade, snowfall, ease, back, clamp } from '/maps/stick/overlay.js';
+const W = 1080, H = 1920, PI = Math.PI;
+const TM = await (await fetch('/maps/ep02-diomede/timing.json')).json(), IT = TM.items;
+const WORDS = await (await fetch('/maps/ep02-diomede/words.json')).json();
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const Wd = (w, n = 1) => { let c = 0; for (const x of WORDS) if (norm(x.w) === norm(w) && ++c === n) return x.s; throw new Error('no word ' + w); };
+const ST = await makeStage({ W, H, sun: [1.25, 26] });
+const VG = new THREE.Group(), PG = new THREE.Group(); ST.world.add(VG, PG);
+const V = await buildVillage(VG); const A = buildStrait(ST.world); const P = await buildPost(PG);
+const clouds = new THREE.Group(); ST.world.add(clouds);
+for (let i = 0; i < 12; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTexture(i + 1), fog: false, depthWrite: false, toneMapped: false })); const a = -1.4 + i * 0.25;
+  m.position.set(Math.sin(a) * 2800, 700 + (i % 3) * 220, Math.cos(a) * 2800); m.scale.set(520 + (i % 4) * 140, 260 + (i % 4) * 70, 1); clouds.add(m); }
+const hiClouds = new THREE.Group(); ST.world.add(hiClouds);   // over the strait, for the aerials
+for (let i = 0; i < 16; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTexture(i + 30), fog: false, depthWrite: false, toneMapped: false, transparent: true, opacity: 0.9 })); const h = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  m.position.set((h(i) - 0.5) * 26000, 2600 + h(i + 1) * 900, (h(i + 2) - 0.5) * 26000 - 4000); m.scale.set(3200 + h(i + 3) * 2400, 1500 + h(i + 4) * 900, 1); hiClouds.add(m); }
+// ---- cast ----
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' });
+const elder = stickman({ name: 'elder', coat: '#2f7d8a', hat: 'hood', hoodCol: '#2f7d8a', fur: '#efe3cc' });
+const VC = ['#7a4a8c', '#c97a2a', '#3f6fa8', '#8c3a3a', '#4f7a4a', '#a8607a'].map((c, i) => stickman({ name: 'v' + i, coat: c, hat: 'hood', hoodCol: c, fur: i % 2 ? '#f2ead8' : '#e6d6b8', boot: '#3a2a20' }));
+const official = stickman({ name: 'official', coat: '#5d646c', hat: 'beanie', hatCol: '#4a5056', hatCol2: '#4a5056', boot: '#1e1e22' });
+const swimmer = stickman({ name: 'swimmer', coat: '#1f3a7a', hat: 'beanie', hatCol: '#ffd21f', hatCol2: '#ffd21f', boot: '#1f3a7a' });
+const CAST = [kid, elder, ...VC, official, swimmer]; CAST.forEach(c => ST.cast.add(c.root));
+// props for the cast
+const tm = c => new THREE.MeshToonMaterial({ color: c });
+const binos = new THREE.Group(); for (const s of [1, -1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.16, 12), tm('#202228')); c.rotation.x = PI / 2; c.position.x = 0.055 * s; binos.add(c); } ST.cast.add(binos);
+const binos2 = binos.clone(); ST.cast.add(binos2);
+const bundles = VC.map((v, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), tm(['#b89a6a', '#8a6a4a', '#c8b48a'][i % 3])); b.scale.set(1.2, 0.9, 0.8); b.position.set(0, 0.32, -0.2); v.torso.add(b); return b; });
+const sled = new THREE.Group(); { const wd = tm('#a08460'); for (const s of [1, -1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.07, 1.8), wd); r.position.set(0.28 * s, 0.04, 0); sled.add(r); } for (let i = 0; i < 5; i++) { const sl = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.04, 0.14), wd); sl.position.set(0, 0.24, -0.7 + i * 0.35); sled.add(sl); } const load = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.9), tm('#7a5a3a')); load.position.y = 0.42; sled.add(load); } ST.cast.add(sled);
+const escort = new THREE.Group(); { const hull = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.5, 4), tm('#c0392b')); escort.add(hull); const st = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 3.6), tm('#e8e2d4')); st.position.y = 0.26; escort.add(st); } ST.cast.add(escort);
+// ---- overlay ----
+const ov = document.getElementById('ov'), g = ov.getContext('2d');
+await document.fonts.load('800 80px Cap'); await document.fonts.load('80px Num');
+// ---- helpers ----
+const lerp = (a, b, k) => a + (b - a) * k, L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const camAt = (a, b, k, o = {}) => ({ pos: L3(a.pos, b.pos, ease(k)), look: L3(a.look, b.look, ease(k)), fov: lerp(a.fov ?? 45, b.fov ?? a.fov ?? 45, ease(k)), focus: o.focus, aperture: o.aperture, roll: lerp(a.roll ?? 0, b.roll ?? 0, ease(k)) });
+const scr = p => ST.project(new THREE.Vector3(...p));
+function put(r, x, z, yaw, { set = 'village', y = null } = {}) { r.root.visible = true; const yy = y ?? (set === 'post' ? plateauY(x, z) : V.standY(x, z)); r.root.position.set(x, yy + 0.04, z); r.root.rotation.set(0, yaw, 0); return r; }
+function holdBinos(r, b, up = 1) { r.pose({ aL: [lerp(0.2, 1.55, up), lerp(0.18, 0.35, up), lerp(-0.2, -1.75, up)], aR: [lerp(0.2, 1.55, up), lerp(0.18, 0.35, up), lerp(-0.2, -1.75, up)], nod: -0.05 });
+  ST.S.updateMatrixWorld(true); b.visible = true; const hp = r.head.localToWorld(new THREE.Vector3(0, lerp(-0.55, 0.03, up), lerp(0.3, 0.32, up))); b.position.copy(hp); b.rotation.set(0, r.root.rotation.y, 0); }
+function setScene(which) { VG.visible = which === 'village'; PG.visible = which === 'post'; A.group.visible = which === 'strait'; clouds.visible = which !== 'strait'; hiClouds.visible = false;
+  ST.S.fog.density = which === 'strait' ? 0.000032 : which === 'post' ? 0.00012 : 0.00022; ST.S.fog.color.set(which === 'strait' ? '#a9cbe8' : '#cfe0ee'); ST.setShadow(which === 'strait' ? 0 : which === 'post' ? 30 : 16); }
+function resetAll() { CAST.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.pose(); c.face({}); }); bundles.forEach(b => b.visible = false);
+  [binos, binos2, sled, escort].forEach(o => o.visible = false); V.setWinter(false); V.gate.visible = false; V.boat.visible = false; V.backdrop(1); V.showFlag(true);
+  A.winter(false); A.drawLine(0); A.raise(0); ST.look('day'); ST.sunTo(1.25, 26); }
+// ---- shots: [t0, t1, fn(t, k) -> { cam, ov(t, k) }] ----
+const S = i => IT[i].start, E = i => IT[i].end;
+const SH = [];
+const shot = (t0, t1, fn) => SH.push({ t0, t1, fn });
+const BIGFAR = [-250, 120, 1900];
+// 1. "You can see tomorrow from America" — the kid lowers the binoculars, wide-eyed; tomorrow is behind him
+shot(0, Wd('4') - 0.05, (t, k) => { setScene('village');
+  const turn = ease((t - 0.9) / 0.35); put(kid, 0.1, 4.7, lerp(0.35, PI + 0.25, turn));
+  kid.face(turn < 0.5 ? { eyes: 'half', mouth: 'flat', brow: 'flat' } : { eyes: 'wide', mouth: 'o', brow: 'up' });
+  kid.pose(turn < 0.5 ? { aR: [2.5, 0.3, -1.6], aL: [0, 0.2, -0.2], nod: 0.05 } : { aL: [0.5, 0.25, -1.2], aR: [0.15, 0.2, -0.4], nod: -0.05, cock: 0.12 });
+  put(elder, 2.1, 8.1, 0.15); holdBinos(elder, binos2, 1); elder.face({ eyes: 'closed', mouth: 'flat' });
+  return { cam: camAt({ pos: [-0.7, 0.95, 1.9], look: [0.35, 1.75, 6.5], fov: 50 }, { pos: [-0.6, 1.0, 2.25], look: [0.35, 1.8, 6.5], fov: 48 }, k, { focus: 2.8, aperture: 0.0014 }),
+    ov: () => { const [x, y] = scr([-250, 120, 1900]); label(g, 'TOMORROW', clamp(x, 260, W - 260), Math.max(260, y - 260), { px: x, py: y, size: 62, bg: '#ffd21f', k: (t - Wd('tomorrow')) / 0.3 }); } };
+});
+// 2. "4 km away, but never go there. Why?" — over the shoulder across the strait, then he turns to us
+shot(Wd('4') - 0.05, E(0) + 0.3, (t, k) => { setScene('village');
+  const why = t > Wd('why') - 0.1; put(kid, 0.6, 7.0, why ? PI - 0.4 : 0.1); kid.face(why ? { eyes: 'normal', mouth: 'grin', brow: 'up', px: 0.5 } : { eyes: 'normal', mouth: 'flat', brow: 'flat' });
+  kid.pose(why ? { aL: [0.3, 1.0, -0.9], aR: [0.3, 1.0, -0.9], cock: 0.2 } : { aL: [0, 0.2, -0.2], aR: [0, 0.2, -0.2] });
+  return { cam: camAt({ pos: [0.9, 2.1, 4.7], look: [-0.5, 1.75, 30] , fov: 56 }, { pos: [0.85, 2.25, 4.4], look: [-0.4, 2.0, 30], fov: 54 }, k, { focus: 2.4, aperture: 0.0007 }),
+    ov: () => { const b = scr([-250, 40, 1900 - 470]); const a = [W * 0.52, 1180]; dashPath(g, [a, [b[0], b[1]]], (t - Wd('4')) / 0.6, { col: '#ffd21f' }); label(g, '4 KM', clamp(b[0] - 40, 200, W - 200), b[1] - 110, { size: 66, k: (t - Wd('4') - 0.3) / 0.3 }); } };
+});
+// 3. "These are the Diomede Islands, in the Bering Strait." — up and out over the strait
+shot(E(0) + 0.3, S(2) - 0.05, (t, k) => { setScene('strait');
+  return { cam: camAt({ pos: [LITTLE.x + 2600, 700, 1500], look: [LITTLE.x, 260, LITTLE.z], fov: 48 }, { pos: [LITTLE.x + 9500, 3600, 900], look: [(LITTLE.x + BIG.x) / 2 + 400, 60, -300], fov: 46 }, k),
+    ov: () => { label(g, 'BERING STRAIT', W / 2, 330, { size: 64, sub: 'ALASKA ↔ RUSSIA', k: (t - Wd('bering')) / 0.3 }); const kk = (t - Wd('diomede')) / 0.3; const l = scr([LITTLE.x, LITTLE.h, LITTLE.z]), b = scr([BIG.x, BIG.h, BIG.z]);
+      label(g, 'LITTLE DIOMEDE', clamp(l[0], 230, W - 230), l[1] - 150, { size: 40, k: kk, px: l[0], py: l[1] }); label(g, 'BIG DIOMEDE', clamp(b[0], 230, W - 230), b[1] - 150, { size: 40, k: kk - 0.4, px: b[0], py: b[1] }); } };
+});
+// 4. "One is American."
+shot(S(2) - 0.05, Wd('one', 2) - 0.05, (t, k) => { setScene('strait');
+  return { cam: camAt({ pos: [LITTLE.x + 2600, 1700, 3600], look: [LITTLE.x, 250, LITTLE.z], fov: 42 }, { pos: [LITTLE.x + 2200, 1500, 3100], look: [LITTLE.x, 250, LITTLE.z], fov: 42 }, k),
+    ov: () => { const p = scr([LITTLE.x, LITTLE.h + 80, LITTLE.z]); flagBadge(g, 'us', p[0], p[1] - 230, { k: (t - Wd('american')) / 0.3, name: 'USA' }); } };
+});
+// 5. "One is Russian."
+shot(Wd('one', 2) - 0.05, S(3) - 0.05, (t, k) => { setScene('strait');
+  return { cam: camAt({ pos: [BIG.x - 3400, 2200, 5200], look: [BIG.x, 250, BIG.z], fov: 44 }, { pos: [BIG.x - 3000, 2000, 4600], look: [BIG.x, 250, BIG.z], fov: 44 }, k),
+    ov: () => { const p = scr([BIG.x, BIG.h + 80, BIG.z]); flagBadge(g, 'ru', p[0], p[1] - 250, { k: (t - Wd('russian')) / 0.3, name: 'RUSSIA' }); } };
+});
+// 6. "But the International Date Line runs right between them." — the line draws itself down the gap
+shot(S(3) - 0.05, S(4) - 0.05, (t, k) => { setScene('strait'); A.drawLine(clamp((t - Wd('date')) / 1.6));
+  return { cam: camAt({ pos: [DL + 900, 13500, 7400], look: [DL, 0, -300], fov: 44 }, { pos: [DL + 600, 11800, 6200], look: [DL, 0, -300], fov: 44 }, k),
+    ov: () => { const p = scr([DL, 0, 2600]); label(g, 'INTERNATIONAL DATE LINE', W / 2, 360, { size: 46, bg: '#ffd21f', k: (t - Wd('international')) / 0.3, px: p[0], py: p[1] }); } };
+});
+// 7. "So the Russian one is 21 hours ahead." — two calendars
+shot(S(4) - 0.05, Wd('almost') - 0.05, (t, k) => { setScene('village');
+  put(kid, 0.2, 4.9, PI + 0.1); kid.pose({ aR: [0.2, 1.35, -0.3], aL: [0.25, 0.25, -1.3], turn: -0.25 }); kid.face({ eyes: 'normal', mouth: 'talk', brow: 'up', px: 0.6 });
+  return { cam: camAt({ pos: [0.6, 1.2, 1.9], look: [0.1, 1.4, 4.9], fov: 50 }, { pos: [0.45, 1.25, 2.2], look: [0.1, 1.45, 4.9], fov: 50 }, k, { focus: 3, aperture: 0.0016 }),
+    ov: () => { calCard(g, 300, 520, 'LITTLE DIOMEDE', 'MON', '9:00 AM', { k: (t - S(4)) / 0.35, col: '#2f5fa8', rot: -0.06 }); calCard(g, 790, 560, 'BIG DIOMEDE', 'TUE', '6:00 AM', { k: (t - Wd('russian', 2) + 0.0) / 0.35, col: '#c0392b', rot: 0.06 });
+      stamp(g, '+21 H', 545, 830, { k: (t - Wd('21')) / 0.4, size: 150 }); } };
+});
+// 8. "Almost a whole day." — the kid, stunned
+shot(Wd('almost') - 0.05, S(5) - 0.05, (t, k) => { setScene('village');
+  put(kid, 0.2, 4.9, PI + 0.1); kid.pose({ aL: [0.9, 0.9, -1.9], aR: [0.9, 0.9, -1.9], drop: -0.02 }); kid.face({ eyes: 'wide', mouth: 'open', brow: 'up', sweat: true });
+  return { cam: camAt({ pos: [0.25, 1.62, 3.0], look: [0.15, 1.6, 4.9], fov: 42 }, { pos: [0.2, 1.62, 3.5], look: [0.15, 1.62, 4.9], fov: 40, roll: 0.05 }, k, { focus: 1.6, aperture: 0.002 }),
+    ov: () => { stamp(g, 'ALMOST 24 H', W / 2, 360, { k: (t - Wd('whole')) / 0.35, size: 130, rot: 0.04 }); } };
+});
+// 9. "That's why they're called Yesterday Island and Tomorrow Island." — low over the gap, looking north
+shot(S(5) - 0.05, S(6) - 0.05, (t, k) => { setScene('strait'); A.drawLine(1);
+  return { cam: camAt({ pos: [LITTLE.x + 7200, 2500, 1300], look: [(LITTLE.x + BIG.x) / 2 + 400, 60, -300], fov: 46 }, { pos: [LITTLE.x + 6400, 2200, 1100], look: [(LITTLE.x + BIG.x) / 2 + 400, 60, -300], fov: 46 }, k),
+    ov: () => { const l = scr([LITTLE.x, LITTLE.h, LITTLE.z]), b = scr([BIG.x, BIG.h, BIG.z]);
+      { const d1 = scr([DL, 0, -7000]), d2 = scr([DL, 0, 7000]); dashPath(g, [d1, d2], 1, { col: '#ffd21f', width: 10 }); } label(g, 'YESTERDAY ISLAND', clamp(l[0], 300, W - 300), 1680, { size: 54, sub: 'USA', bg: '#ffffff', k: (t - Wd('yesterday')) / 0.3, px: l[0], py: l[1] - 30 });
+      label(g, 'TOMORROW ISLAND', clamp(b[0], 300, W - 300), b[1] - 260, { size: 54, sub: 'RUSSIA', bg: '#ffd21f', k: (t - Wd('tomorrow', 2)) / 0.3, px: b[0], py: b[1] - 30 }); } };
+});
+// 10. "In some winters, the sea between them freezes" — the strait goes white
+shot(S(6) - 0.05, Wd('into') - 0.05, (t, k) => { setScene('strait'); const fz = t > Wd('freezes'); A.winter(fz); A.drawLine(1);
+  return { cam: camAt({ pos: [DL + 3200, 5200, 9000], look: [DL, 0, -500], fov: 46 }, { pos: [DL + 2600, 4600, 8000], look: [DL, 0, -500], fov: 46 }, k),
+    ov: () => { fade(g, W, H, fz ? 0.9 * (1 - (t - Wd('freezes')) / 0.35) : 0, '235,245,255'); if (fz) snowfall(g, W, H, t, 80); } };
+});
+// 11. "into a bridge of ice." — the kid walks out onto the ice
+shot(Wd('into') - 0.05, S(7) - 0.05, (t, k) => { setScene('village'); V.setWinter(true);
+  const d = (t - Wd('into')) * 1.1; put(kid, 0.5, 8.5 + d, 0.05); kid.pose(walk(d)); kid.face({ eyes: 'happy', mouth: 'smile' });
+  return { cam: camAt({ pos: [2.6, 1.0, 6.4], look: [-0.5, 1.4, 22], fov: 50 }, { pos: [2.4, 1.2, 7.8], look: [-0.5, 1.6, 24], fov: 50 }, k, { focus: 4.2, aperture: 0.0008 }),
+    ov: () => { snowfall(g, W, H, t, 70, 90); label(g, 'ICE BRIDGE', W / 2, 330, { size: 60, k: (t - Wd('bridge')) / 0.3 }); } };
+});
+// 12. "For centuries, the Iñupiat people here crossed it" — a family on the ice with a sled
+shot(S(7) - 0.05, Wd('to', 1) - 0.05, (t, k) => { setScene('village'); V.setWinter(true);
+  const d = (t - S(7)) * 1.15; const grp = [[VC[0], 0, 0], [VC[1], -0.9, 0.6], [VC[2], 0.8, 0.9], [VC[3], -0.2, 1.7]];
+  grp.forEach(([r, ox, oz], i) => { put(r, ox, 26 + oz + d, 0); r.pose(walk(d + i * 0.3)); r.face({ eyes: 'normal', mouth: i % 2 ? 'smile' : 'talk' }); });
+  sled.visible = true; sled.position.set(VC[0].root.position.x, V.standY(0, 24) + 0.02, VC[0].root.position.z - 1.6); VC[0].pose({ ...walk(d), aR: [-0.5, 0.2, -0.2] });
+  return { cam: camAt({ pos: [9, 2.2, 30], look: [0, 1.2, 28.5], fov: 44 }, { pos: [9, 2.0, 32], look: [0, 1.2, 30.5], fov: 44 }, k, { focus: 9, aperture: 0.0006 }),
+    ov: () => { snowfall(g, W, H, t, 60, 80); label(g, 'IÑUPIAT', W / 2, 330, { size: 60, sub: 'THE PEOPLE OF THE ISLANDS', k: (t - Wd('Iñupiat')) / 0.3 }); } };
+});
+// 13. "to visit each other." — two families meet and hug
+shot(Wd('to', 1) - 0.05, S(8) - 0.05, (t, k) => { setScene('village'); V.setWinter(true);
+  const hug = ease((t - Wd('visit')) / 0.4); const z0 = 40;
+  put(VC[1], 0, z0 - 0.24 - (1 - hug) * 0.6, 0); put(VC[4], 0, z0 + 0.24 + (1 - hug) * 0.6, PI);
+  [VC[1], VC[4]].forEach(r => { r.pose({ aL: [lerp(0.3, 1.25, hug), lerp(0.4, 0.7, hug), lerp(-0.3, -1.6, hug)], aR: [lerp(0.3, 1.25, hug), lerp(0.4, 0.7, hug), lerp(-0.3, -1.6, hug)], lean: 0.12 * hug, nod: 0.1 }); r.face({ eyes: 'happy', mouth: hug > 0.5 ? 'grin' : 'open', blush: true }); });
+  put(VC[2], -1.1, z0 - 0.8, 0.6); VC[2].pose({ aL: [0.2, 2.6 + Math.sin(t * 12) * 0.2, -0.2], aR: [0.2, 0.3, -0.3], drop: Math.abs(Math.sin(t * 8)) * 0.08 }); VC[2].face({ eyes: 'happy', mouth: 'grin' });
+  put(VC[5], 1.2, z0 + 0.9, PI - 0.5); VC[5].pose({ aR: [0.2, 2.5 + Math.sin(t * 11) * 0.2, -0.2] }); VC[5].face({ eyes: 'happy', mouth: 'smile' });
+  return { cam: camAt({ pos: [3.9, 1.5, z0 - 0.9], look: [0, 1.3, z0], fov: 46 }, { pos: [3.3, 1.45, z0 - 0.5], look: [0, 1.35, z0], fov: 46 }, k, { focus: 3.4, aperture: 0.0012 }), ov: () => snowfall(g, W, H, t, 60, 80) };
+});
+// 14. "Then, in 1948, the Soviet Union closed the border." — a striped barrier comes down between them
+shot(S(8) - 0.05, Wd('closed') - 0.05, (t, k) => { setScene('village'); V.setWinter(true); const z0 = 40;
+  V.gate.visible = true; V.gate.position.set(0, -1.0, z0); V.gate.rotation.y = 0; V.boom.rotation.z = lerp(1.35, 0, back(clamp((t - Wd('soviet')) / 0.5)));
+  put(VC[1], 0.3, z0 - 1.2, 0); VC[1].face({ eyes: 'wide', mouth: 'o', brow: 'sad' }); VC[1].pose({ aL: [0.6, 0.3, -0.4] });
+  put(VC[4], -0.2, z0 + 1.3, PI); VC[4].face({ eyes: 'wide', mouth: 'o', brow: 'sad' }); VC[4].pose({ aR: [0.6, 0.3, -0.4] });
+  put(official, -2.7, z0 + 0.6, -PI / 2 - 0.3); official.pose({ aR: [1.4, 0.2, 0], aL: [0, 0.15, -0.2] }); official.face({ eyes: 'half', mouth: 'flat', brow: 'angry' });
+  return { cam: camAt({ pos: [2.8, 2.5, z0 - 5.2], look: [-0.6, 0.55, z0 + 0.4], fov: 52 }, { pos: [2.5, 2.3, z0 - 4.7], look: [-0.6, 0.55, z0 + 0.4], fov: 52 }, k, { focus: 5.5, aperture: 0.0008 }),
+    ov: () => { snowfall(g, W, H, t, 60, 80); stamp(g, '1948', W / 2, 360, { k: (t - Wd('1948')) / 0.35, size: 220 }); } };
+});
+// 15. "closed the border." — the near side, left looking across
+shot(Wd('closed') - 0.05, S(9) - 0.05, (t, k) => { setScene('village'); V.setWinter(true); const z0 = 40;
+  V.gate.visible = true; V.gate.position.set(0, -1.0, z0); V.boom.rotation.z = 0;
+  put(VC[1], 0.4, z0 - 1.4, 0.1); VC[1].face({ eyes: 'normal', mouth: 'sad', brow: 'sad', py: -0.3 }); VC[1].pose({ aR: [0.3, 1.9 + Math.sin(t * 5) * 0.15, -0.3], nod: 0.1 });
+  put(VC[2], -0.5, z0 - 1.6, -0.1); VC[2].face({ eyes: 'normal', mouth: 'sad', brow: 'sad' }); VC[2].pose({ nod: 0.15 });
+  put(VC[4], -0.3, z0 + 3.2, PI); VC[4].pose({ aR: [0.3, 1.9 + Math.sin(t * 5 + 1) * 0.15, -0.3] });
+  return { cam: camAt({ pos: [0.6, 1.05, z0 + 2.5], look: [0, 0.85, z0 - 1.5], fov: 48 }, { pos: [0.55, 1.05, z0 + 2.2], look: [0, 0.9, z0 - 1.5], fov: 46 }, k, { focus: 3.9, aperture: 0.0012 }), ov: () => snowfall(g, W, H, t, 60, 80) };
+});
+// 16. "The people of Tomorrow Island were moved to the mainland." — summer, an unmarked boat, families with bundles
+shot(S(9) - 0.05, Wd('they', 1) - 0.05, (t, k) => { setScene('village'); V.backdrop(0.45); V.showFlag(false);
+  V.boat.visible = true; V.boat.position.set(-3, -1.0, 13); V.boat.rotation.y = 0.3;
+  const d = (t - S(9)) * 0.9; [0, 1, 2, 3, 5].forEach((vi, i) => { const r = VC[vi]; bundles[vi].visible = true; put(r, -0.2 + i * 1.1 - d * 0.35, 4 + i * 0.7 + d, -0.35); r.pose(walk(d + i * 0.4, 0.3)); r.face({ eyes: 'normal', mouth: 'sad', brow: 'sad' }); });
+  put(official, -2.0, 9.6, PI - 0.6); official.pose({ aL: [1.3, 0.5, 0], aR: [0, 0.15, -0.2] }); official.face({ eyes: 'half', mouth: 'flat', brow: 'angry' });
+  return { cam: camAt({ pos: [3.0, 4.6, 16.0], look: [-0.3, 0.4, 7.5], fov: 50 }, { pos: [2.8, 4.3, 15.4], look: [-0.3, 0.4, 7.8], fov: 50 }, k, { focus: 7, aperture: 0.0007 }),
+    ov: () => { label(g, 'TO THE MAINLAND →', W / 2, 330, { size: 52, k: (t - Wd('mainland')) / 0.3 }); } };
+});
+// 17. "They called it the Ice Curtain." — a wall of ice rises along the line
+shot(Wd('they', 1) - 0.05, S(10) - 0.05, (t, k) => { setScene('strait'); A.winter(true); A.drawLine(1); A.raise(clamp((t - Wd('they', 1)) / 1.6));
+  return { cam: camAt({ pos: [DL + 950, 40, 700], look: [DL, 300, -150], fov: 56 }, { pos: [DL + 820, 55, 600], look: [DL, 320, -150], fov: 58 }, k),
+    ov: () => { snowfall(g, W, H, t, 50, 60); stamp(g, 'THE ICE CURTAIN', W / 2, 360, { k: (t - Wd('ice', 2)) / 0.4, size: 140, fill: '#bfe6f7' }); } };
+});
+// 18. "In 1987, a swimmer named Lynne Cox crossed it anyway," — at water level
+shot(S(10) - 0.05, Wd('through') - 0.05, (t, k) => { setScene('village'); V.setWinter(false);
+  const z = 70 + (t - S(10)) * 0.9; put(swimmer, 0, z, 0, { y: -1.2 }); swimmer.root.rotation.set(PI / 2 - 0.08, 0, 0, 'YXZ'); const ph = t * 5;
+  swimmer.pose({ aL: [PI * 0.5 + Math.sin(ph) * PI * 0.5, 0.25, -0.1], aR: [PI * 0.5 - Math.sin(ph) * PI * 0.5, 0.25, -0.1], lL: [Math.sin(t * 14) * 0.25, 0.1], lR: [-Math.sin(t * 14) * 0.25, 0.1], nod: -0.9, turn: Math.sin(ph) * 0.5 }); swimmer.face({ eyes: 'closed', mouth: 'o' });
+  escort.visible = true; escort.position.set(4.2, -1.0, z + 1.5); escort.rotation.y = 0.05;
+  return { cam: camAt({ pos: [1.6, -0.45, z - 2.6], look: [-0.2, -0.9, z + 6], fov: 48 }, { pos: [1.4, -0.5, z - 2.2], look: [-0.2, -0.9, z + 6], fov: 48 }, k, { focus: 2.8, aperture: 0.0012 }),
+    ov: () => { stamp(g, '1987', W / 2, 360, { k: (t - Wd('1987')) / 0.35, size: 220 }); label(g, 'LYNNE COX', W / 2, 600, { size: 56, sub: 'LONG-DISTANCE SWIMMER', k: (t - Wd('lynne')) / 0.3 }); } };
+});
+// 19. "through ice-cold water," — her route from the air, across the line
+shot(Wd('through') - 0.05, Wd('in', 5) - 0.05, (t, k) => { setScene('strait'); A.drawLine(1);
+  return { cam: camAt({ pos: [DL + 600, 9800, 6400], look: [DL, 0, -200], fov: 44 }, { pos: [DL + 500, 9000, 5600], look: [DL, 0, -200], fov: 44 }, k),
+    ov: () => { const a = scr([LITTLE.x - LITTLE.rx * 0.95, 0, 0]), b = scr([BIG.x + BIG.rx * 0.9, 0, -200]); const kk = clamp((t - Wd('through')) / 1.6); dashPath(g, [a, b], kk, { col: '#ffffff' });
+      g.save(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#121218'; g.lineWidth = 6; g.beginPath(); g.arc(lerp(a[0], b[0], kk), lerp(a[1], b[1], kk), 16, 0, 7); g.fill(); g.stroke(); g.restore();
+      label(g, 'ICE-COLD WATER', W / 2, 330, { size: 54, bg: '#bfe6f7', k: (t - Wd('icecold')) / 0.3 }); } };
+});
+// 20. "in about two hours." — the clock runs; she makes it
+shot(Wd('in', 5) - 0.05, S(11) - 0.05, (t, k) => { setScene('village');
+  const z = 74; const ph = t * 5; put(swimmer, 0.3, z, 0.2, { y: -1.2 }); swimmer.root.rotation.set(PI / 2 - 0.08, 0.2, 0, 'YXZ');
+  swimmer.pose({ aL: [PI * 0.5 + Math.sin(ph) * PI * 0.5, 0.25, -0.1], aR: [PI * 0.5 - Math.sin(ph) * PI * 0.5, 0.25, -0.1], nod: -0.9, turn: Math.sin(ph) * 0.5 }); swimmer.face({ eyes: 'closed', mouth: 'o' });
+  return { cam: camAt({ pos: [-1.8, 0.4, z - 3], look: [0.3, -1.0, z], fov: 46 }, { pos: [-1.3, 0.7, z - 2.6], look: [0.3, -1.0, z], fov: 46 }, k, { focus: 3, aperture: 0.0012 }),
+    ov: () => { const kk = clamp((t - Wd('about', 1)) / 1.1); const mins = Math.round(kk * 120); stamp(g, `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`, W / 2, 380, { k: (t - Wd('in', 5)) / 0.3, size: 200, rot: 0 });
+      label(g, 'HOURS : MINUTES', W / 2, 540, { size: 44, k: (t - Wd('in', 5)) / 0.3 }); } };
+});
+// 21. "Today, Tomorrow Island has no villagers at all." — the plateau, empty
+shot(S(11) - 0.05, Wd('just') - 0.05, (t, k) => { setScene('post'); ST.sunTo(0.9, 18); P.tick(t);
+  return { cam: camAt({ pos: [18, 3.2, 16], look: [-2, 2.5, -8], fov: 50 }, { pos: [14, 2.6, 14], look: [-3, 2.4, -8], fov: 50 }, k, { focus: 20, aperture: 0.0005 }),
+    ov: () => { snowfall(g, W, H, t, 90, 160); stamp(g, '0', W / 2, 400, { k: (t - Wd('no')) / 0.3, size: 280, rot: 0 }); label(g, 'VILLAGERS', W / 2, 600, { size: 54, k: (t - Wd('villagers')) / 0.3 }); } };
+});
+// 22. "Just a Russian border post and a weather station." — across the hut to the anemometer
+shot(Wd('just') - 0.05, S(12) - 0.05, (t, k) => { setScene('post'); ST.sunTo(0.9, 18); P.tick(t);
+  return { cam: camAt({ pos: [4, 2.2, 8], look: [-6, 2.2, -8], fov: 50 }, { pos: [13, 2.6, 6], look: [8, 3.2, -2], fov: 46 }, k, { focus: 9, aperture: 0.0008 }),
+    ov: () => { snowfall(g, W, H, t, 70, 160); const h = scr([P.anchors.hut.x, P.anchors.hut.y + 3.5, P.anchors.hut.z]), w = scr([P.anchors.ws.x + 1.6, P.anchors.ws.y + 4.6, P.anchors.ws.z]);
+      if (h[2]) label(g, 'BORDER POST', clamp(h[0], 220, W - 220), 420, { size: 50, k: (t - Wd('border', 2)) / 0.3, px: h[0], py: h[1] });
+      if (w[2]) label(g, 'WEATHER STATION', clamp(w[0], 260, W - 260), 560, { size: 46, k: (t - Wd('weather')) / 0.3, px: w[0], py: w[1] }); } };
+});
+// 23. "And about 80 people on Yesterday Island still look at tomorrow" — the village at the shore, evening
+shot(S(12) - 0.05, Wd('every') - 0.05, (t, k) => { setScene('village'); ST.look('gold'); ST.sunTo(-0.6, 9);
+  const row = [[kid, 0.2, 5.4], [elder, 1.4, 6.0], [VC[0], -1.2, 6.2], [VC[1], 2.6, 5.6], [VC[2], -2.5, 5.7], [VC[3], 3.7, 6.3], [VC[4], -3.7, 6.5], [VC[5], 4.8, 5.4]];
+  row.forEach(([r, x, z], i) => { put(r, x, z, (i % 3 - 1) * 0.08); r.pose({ aL: [0, 0.15, -0.2], aR: [0, 0.15, -0.2], nod: -0.1 }); });
+  holdBinos(elder, binos2, 1);
+  return { cam: camAt({ pos: [0.6, 1.8, -1.8], look: [0.2, 2.3, 20], fov: 54 }, { pos: [0.5, 2.1, -3.2], look: [0.2, 2.6, 20], fov: 56 }, k, { focus: 7, aperture: 0.0006 }),
+    ov: () => { stamp(g, '≈ 80', W / 2, 380, { k: (t - Wd('80')) / 0.35, size: 200, rot: 0, sub: 'PEOPLE ON YESTERDAY ISLAND' }); } };
+});
+// 24. "every single day." — the kid turns and waves
+shot(Wd('every') - 0.05, IT[12].end + 1.2, (t, k) => { setScene('village'); ST.look('gold'); ST.sunTo(-0.6, 9);
+  put(kid, 0.2, 5.4, PI - 0.25); kid.pose({ aR: [0.2, 2.6 + Math.sin(t * 10) * 0.25, -0.3], aL: [0, 0.2, -0.3], cock: 0.15 }); kid.face({ eyes: 'happy', mouth: 'grin', blush: true });
+  put(elder, 1.4, 6.0, 0); holdBinos(elder, binos2, 1);
+  return { cam: camAt({ pos: [0.6, 1.5, 3.4], look: [0.2, 1.6, 5.4], fov: 46 }, { pos: [0.9, 2.0, 1.2], look: [0.2, 1.9, 6], fov: 52 }, k, { focus: 3, aperture: 0.0012 }),
+    ov: () => { fade(g, W, H, (t - IT[12].end - 0.7) / 0.45); } };
+});
+const DUR = IT[12].end + 1.2;
+window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]);
+window.renderAt = async t => {
+  const s = SH.find(s => t >= s.t0 && t < s.t1) || SH[SH.length - 1];
+  resetAll(); V.tick(t); A.tick(t); const r = s.fn(t, clamp((t - s.t0) / (s.t1 - s.t0)));
+  if (A.group.visible) { r.cam.near = 5; r.cam.far = 120000; } ST.aim(r.cam); ST.render(t);
+  g.clearRect(0, 0, W, H); r.ov && r.ov(t); caption(g, W, WORDS, t);
+};
+window.done = true;
+</script></body></html>

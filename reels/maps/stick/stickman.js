@@ -24,11 +24,13 @@ function coatTex(col) {
   });
 }
 function knitTex(a, b) {
-  return canvasTex(128, 128, (g, w, h) => { g.fillStyle = a; g.fillRect(0, 0, w, h); g.strokeStyle = b; g.lineWidth = 3;
-    for (let y = 0; y < h; y += 12) for (let x = 0; x < w; x += 12) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 8); g.lineTo(x + 12, y); g.stroke(); }
-    g.fillStyle = b; for (let y = 36; y < h; y += 64) g.fillRect(0, y, w, 10); });
+  // knit: columns of small V stitches, a darker gap between columns, a band in the second colour
+  return canvasTex(128, 128, (g, w, h) => { g.fillStyle = a; g.fillRect(0, 0, w, h);
+    for (let y = 40; y < h; y += 64) { g.fillStyle = b; g.fillRect(0, y, w, 14); }
+    for (let x = 0; x < w; x += 10) { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x, 0, 1.5, h);
+      for (let y = 0; y < h; y += 8) { g.strokeStyle = 'rgba(0,0,0,0.28)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x + 2, y); g.lineTo(x + 5, y + 6); g.lineTo(x + 8, y); g.stroke();
+        g.strokeStyle = 'rgba(255,255,255,0.22)'; g.beginPath(); g.moveTo(x + 2.5, y + 1); g.lineTo(x + 5, y + 4.5); g.stroke(); } } });
 }
-
 // ---------- the face, drawn in ink on the front of the head ----------
 // SphereGeometry puts u = 0.25 on +z (the front); the canvas is 1024 x 512 so a pixel covers the same angle both ways near the eyes.
 function drawFace(g, o) {

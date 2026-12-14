@@ -72,7 +72,7 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   const key = new THREE.DirectionalLight('#fff1dc', 3.6); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
   Object.assign(key.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 400 }); key.shadow.bias = -0.0002; key.shadow.normalBias = 0.03; key.shadow.radius = 4;
   S.add(key, key.target); const hemi = new THREE.HemisphereLight('#bcd6f0', '#6a5a48', 0.55); S.add(hemi);
-  const follow = p => { key.position.copy(p).addScaledVector(toSun, 150); key.target.position.copy(p); key.target.updateMatrixWorld(); };
+  const follow = p => { key.position.copy(p).addScaledVector(toSun, Math.max(150, key.shadow.camera.right * 6)); key.target.position.copy(p); key.target.updateMatrixWorld(); };
   // world finish
   const C = new EffectComposer(R); C.setPixelRatio(1); C.setSize(W, H);
   const rp = new RenderPass(S, cam); C.addPass(rp);
@@ -82,7 +82,7 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   C.addPass(new OutputPass()); const grade = new ShaderPass(GRADE); C.addPass(grade);
   // depth-only copy of the world, so the cast is hidden behind it
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });
-  const aim = A => { cam.position.set(...A.pos); cam.fov = A.fov ?? 40; cam.updateProjectionMatrix(); cam.up.set(0, 1, 0); cam.lookAt(...A.look); if (A.roll) cam.rotateZ(A.roll);
+  const aim = A => { cam.position.set(...A.pos); cam.fov = A.fov ?? 40; cam.near = A.near ?? 0.05; cam.far = A.far ?? 8000; cam.updateProjectionMatrix(); dome.position.copy(cam.position); dome.scale.setScalar((A.far ?? 8000) / 8000); cam.up.set(0, 1, 0); cam.lookAt(...A.look); if (A.roll) cam.rotateZ(A.roll);
     bokeh.uniforms.focus.value = A.focus ?? cam.position.distanceTo(new THREE.Vector3(...A.look)); bokeh.uniforms.aperture.value = A.aperture ?? aperture; follow(new THREE.Vector3(...A.look)); };
   const render = t => {
     grade.uniforms.t.value = t;
@@ -94,5 +94,14 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
     world.visible = false; cast.visible = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure * 1.05; R.render(S, cam);
     world.visible = true; dome.visible = true; S.fog = fogW; R.toneMappingExposure = exposure; R.autoClear = true;
   };
-  return { R, S, cam, world, cast, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
+  // per-shot controls: shadow box size around the aim point, sun direction, sky (day / gold), fog density
+  const setShadow = n => { Object.assign(key.shadow.camera, { left: -n, right: n, top: n, bottom: -n, far: Math.max(400, n * 12) }); key.shadow.camera.updateProjectionMatrix(); key.castShadow = n > 0; };
+  const sunTo = (az, elDeg) => { const e = THREE.MathUtils.degToRad(elDeg); toSun.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); };
+  const skies = { day: domeT, gold: (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 512; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 512);
+    gr.addColorStop(0, '#3a5aa8'); gr.addColorStop(0.3, '#8f86c4'); gr.addColorStop(0.43, '#f4a46a'); gr.addColorStop(0.5, '#ffd9a0'); gr.addColorStop(1, '#ffd9a0'); g.fillStyle = gr; g.fillRect(0, 0, 8, 512);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() };
+  const look = (k = 'day') => { dome.material.map = skies[k]; dome.material.needsUpdate = true; if (k === 'gold') { key.color.set('#ffb070'); key.intensity = 3.0; hemi.color.set('#f0c8b0'); S.fog.color.set('#f2c9a8'); }
+    else { key.color.set('#fff1dc'); key.intensity = 3.6; hemi.color.set('#bcd6f0'); S.fog.color.set(fog[0]); } };
+  const project = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z < 1]; };
+  return { setShadow, sunTo, look, project, toSun, R, S, cam, world, cast, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
 }

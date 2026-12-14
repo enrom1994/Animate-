@@ -1,0 +1,110 @@
+{
+"tempo": 1.12,
+"duration": 62.801,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "You can see tomorrow from America, 4 km away, but never go there. Why?",
+"start": 0.0,
+"end": 5.064,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "These are the Diomede Islands, in the Bering Strait.",
+"start": 5.421,
+"end": 8.768,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "One is American. One is Russian.",
+"start": 9.036,
+"end": 11.658,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "But the International Date Line runs right between them.",
+"start": 11.971,
+"end": 15.037,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "So the Russian one is 21 hours ahead. Almost a whole day.",
+"start": 15.304,
+"end": 19.326,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "That's why they're called Yesterday Island and Tomorrow Island.",
+"start": 19.639,
+"end": 23.521,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "In some winters, the sea between them freezes into a bridge of ice.",
+"start": 23.923,
+"end": 28.228,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "For centuries, the I\u00f1upiat people here crossed it to visit each other.",
+"start": 28.496,
+"end": 32.42,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "Then, in 1948, the Soviet Union closed the border.",
+"start": 32.732,
+"end": 36.695,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "The people of Tomorrow Island were moved to the mainland. They called it the Ice Curtain.",
+"start": 36.963,
+"end": 41.649,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "In 1987, a swimmer named Lynne Cox crossed it anyway, through ice-cold water, in about two hours.",
+"start": 42.05,
+"end": 49.008,
+"voiced": true
+},
+{
+"i": 11,
+"line": 12,
+"text": "Today, Tomorrow Island has no villagers at all. Just a Russian border post and a weather station.",
+"start": 49.365,
+"end": 55.707,
+"voiced": true
+},
+{
+"i": 12,
+"line": 13,
+"text": "And about 80 people on Yesterday Island still look at tomorrow every single day.",
+"start": 56.064,
+"end": 61.265,
+"voiced": true
+}
+]
+}
