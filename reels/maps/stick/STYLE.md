@@ -72,3 +72,11 @@ speed). What that gives on screen:
 
 Planned for this engine (shared code, not per film): a world clock `wt(t)` per shot (freeze, ramp, rewind) that actors, particles
 and water use while the camera keeps `t`; frozen debris (leaves, snow, spray, dust) hung in the air for depth; the shockwave ring.
+
+## Fast moves and flashing (Dec 2026, ep. 3)
+
+A swing inside a shot can move the picture 60 to 3,000 px a frame. With the old 45 px smear cap, bricks, bookshelves and chair legs
+jumped frame to frame and read as flashing. Now the smear is the whole picture's motion over half a frame (`imageFlow` in camera.js,
+a 180-degree shutter), up to 520 px; the gate's STROBE check fails a frame that moves over 60 px with too little smear. Thin parts
+(chair legs, rails) are at least 8 cm thick, or they shimmer as the camera drifts. Averaging extra views of the frame was tried and
+only turned a jump into ghost copies.

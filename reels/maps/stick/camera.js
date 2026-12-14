@@ -49,13 +49,33 @@ export function swing(c, ang, tilt = 0) {
 export function makeBlur(stage, W, H) {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; Object.assign(cv.style, { position: 'absolute', left: 0, top: 0, width: stage.canvas.style.width || '720px', height: stage.canvas.style.height || '1280px' });
   stage.canvas.parentNode.appendChild(cv); const g = cv.getContext('2d');
-  return (vx, vy) => {
+  const blur = (vx, vy) => {
     const len = Math.hypot(vx, vy); g.clearRect(0, 0, W, H); if (len < 2) return 0;
     const n = Math.min(28, Math.max(3, Math.ceil(len / 3))); const s = 1 + Math.min(0.12, (Math.abs(vx) + Math.abs(vy)) / W);
     for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5; g.globalAlpha = 1 / (i + 1);
       g.drawImage(stage.canvas, W / 2 - W * s / 2 + f * vx, H / 2 - H * s / 2 + f * vy, W * s, H * s); }
     g.globalAlpha = 1; return len;
   };
+  return blur;
+}
+// how far the picture moves between cameras a and b, in pixels on an H-tall frame: the turn of the view, the camera's travel over its
+// distance to the subject, the roll and the zoom. A move much over 60 px a frame (outside a whip) strobes on a brick wall or a
+// bookshelf: each frame jumps instead of gliding. Averaging extra views only turns the jump into ghost copies; slow the move.
+export function motionPx(a, b, H) {
+  const d = c => { const v = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]], n = Math.hypot(...v) || 1; return [v.map(x => x / n), n]; };
+  const [da, na] = d(a), [db] = d(b), ang = Math.acos(Math.min(1, da[0] * db[0] + da[1] * db[1] + da[2] * db[2]));
+  const tr = Math.hypot(b.pos[0] - a.pos[0], b.pos[1] - a.pos[1], b.pos[2] - a.pos[2]) / na, fa = a.fov ?? 40, fb = b.fov ?? 40;
+  return (ang + tr) * (H / 2) / Math.tan(fa * Math.PI / 360) + Math.abs((b.roll || 0) - (a.roll || 0)) * H / 2 + Math.abs(fb - fa) / fa * H / 2;
 }
 // eased progress of a beat: 0 before `at`, 1 after `at + dur`
 export const prog = (t, at, dur, e = 'io') => EASE[e](clamp((t - at) / Math.max(dur, 1e-3)));
+
+// the picture's average motion from camera a to camera b, in pixels [x, y]: five points across the frame at the subject's distance,
+// seen by a and then by b. Unlike the look point alone, it moves in an orbit round the subject too.
+export function imageFlow(ST, a, b) {
+  const pts = [], d = Math.hypot(a.look[0] - a.pos[0], a.look[1] - a.pos[1], a.look[2] - a.pos[2]) || 1;
+  ST.aim(a); ST.cam.updateMatrixWorld(); for (const [x, y] of [[0, 0], [-0.55, -0.55], [0.55, -0.55], [-0.55, 0.55], [0.55, 0.55]]) {
+    const v = new THREE.Vector3(x, y, 0.5).unproject(ST.cam).sub(ST.cam.position).normalize().multiplyScalar(d).add(ST.cam.position); pts.push([v, ST.project(v)]); }
+  ST.aim(b); ST.cam.updateMatrixWorld(); let x = 0, y = 0; for (const [v, p] of pts) { const q = ST.project(v); x += q[0] - p[0]; y += q[1] - p[1]; }
+  return [x / pts.length, y / pts.length];
+}

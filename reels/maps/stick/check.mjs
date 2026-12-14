@@ -15,6 +15,8 @@
 //   ON-ROAD     a building standing on a road, pavement or driveway (ep. 3's library stood on the end of Canusa Street)
 //   Z-FIGHT     two surfaces at the same depth (a door on a window, a sign on a wall): which one shows depends on draw order, so it
 //               flickers as the camera moves. Found by drawing the world twice in opposite orders; over 40 px of 270x480 is an error.
+//   STROBE      the picture moves over 60 px in a frame (the page sets window.__mpx, from motionPx in camera.js) but is smeared by
+//               less than a quarter of that, or under 360 px for a swing (window.__smear): bricks and bookshelves jump frame to frame and read as flashing
 //   (a character or prop that is meant to be in the air sets userData.air = true: a swimmer, a jumper, a bird, a cloud)
 //   BLOCKED     (warning) scenery within 2.5 m filling over 30% of the view (a tree crown in front of the lens)
 //   PATH-FACE   (warning) a dashed path or pointer line drawn across a face
@@ -47,6 +49,7 @@ const segHits = (p, q, b) => { for (let i = 0; i <= 20; i++) { const x = p[0] + 
 const faults = [];   // { t, shot, sev, kind, what }
 const add = (f, sev, kind, what) => faults.push({ t: f.t, shot: f.shot, sev, kind, what });
 for (const f of F) {
+  if (f.mpx > 60 && (f.smear ?? 0) < Math.min(0.25 * f.mpx, 360)) add(f, 'error', 'STROBE', `the picture moves ${Math.round(f.mpx)} px this frame, smeared ${Math.round(f.smear ?? 0)} px: it will flash`);
   if (f.zf && f.zf.px > 12) for (const p of f.zf.pairs) if (p.n > 6) add(f, f.zf.px > 40 && p.n > 20 ? 'error' : 'warn', 'Z-FIGHT', `${p.what}: ${p.n} px at ${p.x},${p.y}`);
   const boxes = (f.boxes || []).filter(b => b.kind !== 'path'), paths = (f.boxes || []).filter(b => b.kind === 'path');
   const heads = (f.heads || []).filter(h => h.y1 - h.y0 > 50 && h.x1 > 0 && h.x0 < W && h.y1 > 0 && h.y0 < H);

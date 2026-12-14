@@ -16,7 +16,7 @@ import { buildTown, buildInside, dress, jar, groundLine, BZ, LIB, IN } from '/ma
 import { caption, label, stamp, flagBadge, dashPath, fade, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
 import { installProbe } from '/maps/stick/probe.js';
 import { settle } from '/maps/stick/ground.js';
-import { move, orbit, overhead, handheld, shake, swing, makeBlur, prog } from '/maps/stick/camera.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, motionPx, imageFlow, prog } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const TM = await (await fetch('/maps/ep03-border-town/timing.json')).json(), IT = TM.items;
@@ -360,12 +360,21 @@ function camAtT(tt) {
   return { r, c, idx };
 }
 const blur = makeBlur(ST, W, H);
+// pixels the picture moves in the frame ending at t (0 across a cut or inside a whip, which has its own smear)
+const motionAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), sc = SH[b.idx]; if (a.idx !== b.idx || !sc) return 0;
+  const wf = (WHIP.has(b.idx) && t < sc.t0 + WW) || (WHIP.has(b.idx + 1) && t > sc.t1 - WW); return wf ? 0 : motionPx(a.c, b.c, H); };
+window.__motionAt = motionAt;
 window.renderAt = async t => {
   const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt)); const cur = camAtT(t);
   for (const r of CAST) if (r.root.visible && !r.root.userData.air) settle(r, I.group.visible ? I.group : T.group);   // every foot on what is under it (a typed height is only a hint)
   let v = [0, 0];
-  if (prev.idx === cur.idx) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW); const m = Math.hypot(...v), cap = wh ? 420 : 45; const f = (wh ? 1.4 : 0.6) * Math.min(1, cap / Math.max(1e-6, m * (wh ? 1.4 : 0.6))); v = [v[0] * f, v[1] * f]; }
+  // the smear: the whole picture's motion over half a frame (a 180-degree shutter). Slow moves keep a light smear; a move over 30 px in
+  // the half frame (60 a frame) is smeared by its full motion, so it glides instead of strobing on bricks and bookshelves
+  if (prev.idx === cur.idx) { v = imageFlow(ST, prev.c, cur.c); const s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW); const m = Math.hypot(...v);
+    const k = wh ? 1.4 : m > 30 ? 1.0 : 0.6, cap = wh ? 420 : m > 30 ? 520 : 45, f = k * Math.min(1, cap / Math.max(1e-6, m * k)); v = [v[0] * f, v[1] * f]; }
+  window.__smear = Math.hypot(...v);
   const lo = cur.r.line; if (lo) { const w = clamp(0.02 * cur.c.pos[1] + 0.14, 0.22, 3.2); LINE.set({ ...lo, width: w, dash: w * 4.2 }); } else LINE.set({ on: false });
+  window.__mpx = motionAt(t);   // how far the picture moves this frame, for the gate's STROBE check
   ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(v[0], v[1]);
   g.clearRect(0, 0, W, H); resetBoxes(); cur.r.ov && cur.r.ov(t); caption(g, W, WORDS, t);
 };
