@@ -46,7 +46,8 @@ async function tiles(c) {
 }
 // the satellite map under the camera, darkened toward the edges so the shapes and type carry the frame
 export async function frame(c, { dark = .28 } = {}) {
-  c = { ...c, zoom: Math.max(c.zoom, Math.log2(H / TILE) + .02) }; cam = c;   // never so far out that the world stops short of the frame LABELS.length = 0; const ts = await tiles(c); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#06101f'; g.fillRect(0, 0, W, H);
+  // never so far out that the world stops short of the frame
+  c = { ...c, zoom: Math.max(c.zoom, Math.log2(H / TILE) + .02) }; cam = c; LABELS.length = 0; const ts = await tiles(c); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#06101f'; g.fillRect(0, 0, W, H);
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   for (const { im, z, x, y } of ts) { if (!im) continue; const s = 2 ** z, k = TILE * 2 ** c.zoom, sz = k / s; const px = W / 2 + (x / s - mx(c.lon)) * k, py = H / 2 + (y / s - my(c.lat)) * k; g.drawImage(im, px - .5, py - .5, sz + 1, sz + 1); }
   g.fillStyle = `rgba(4,10,24,${dark})`; g.fillRect(0, 0, W, H);
@@ -55,7 +56,8 @@ export async function frame(c, { dark = .28 } = {}) {
 const feat = name => { const f = C.find(c => c.name === name); if (!f) throw new Error('no country ' + name); return f.type === 'Polygon' ? [f.coords] : f.coords; };
 const centre = poly => { let a = [1e9, 1e9, -1e9, -1e9]; for (const [x, y] of poly[0]) a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)]; return [(a[0] + a[2]) / 2, (a[1] + a[3]) / 2]; };
 export const parts = (name, part) => feat(name).filter(p => !part || part(...centre(p)));
-function path(polys) { const p = new Path2D(); for (const poly of polys) for (const ring of poly.slice(0, 1)) {   // outer rings only: lakes and river holes would scribble the shape ring.forEach(([x, y], i) => { const q = P(x, y); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); }); p.closePath(); } return p; }
+// outer rings only: lakes and river holes would scribble the shape
+function path(polys) { const p = new Path2D(); for (const poly of polys) for (const ring of poly.slice(0, 1)) { ring.forEach(([x, y], i) => { const q = P(x, y); i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); }); p.closePath(); } return p; }
 export function box(name, part) { let a = [1e9, 1e9, -1e9, -1e9]; for (const poly of parts(name, part)) for (const [x, y] of poly[0]) { const q = P(x, y); a = [Math.min(a[0], q[0]), Math.min(a[1], q[1]), Math.max(a[2], q[0]), Math.max(a[3], q[1])]; } return a; }
 // a country as a paper cut-out: white edge, soft shadow under it, lifted by `lift` (0..1); `flag` fills it with vertical bands
 // edge 0: a tint with no paper edge (a neighbour, so its coast and rivers do not clutter the frame); outline: edge only, map visible through

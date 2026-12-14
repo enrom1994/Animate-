@@ -35,7 +35,7 @@ const SHOTS = [
   [S(1), t => drift(C.guiana, u01(t, S(1), S(2)), -.25, .3, -.3), t => {
     shape('Brazil', null, { fill: '#2a8a4c', alpha: .8, edge: 0 }); shape('Suriname', null, { fill: '#5d6470', alpha: .45, edge: 0 });
     shape('France', GUI, { fill: '#5d6470', alpha: .9 }); line(BORDER, ease(u01(t, S(1) + 1.3, E(1) + .6)), { w: 12 });
-    label(-53.5, 0.2, 'BRAZIL', { s: u01(t, S(1) + 1.4, S(1) + 1.8), px: 78 });
+    label(-51.6, 1.9, 'BRAZIL', { s: u01(t, S(1) + 1.4, S(1) + 1.8), px: 78 });
     card(W / 2, 330, "FRANCE'S LONGEST BORDER", 'NOT SPAIN', { s: u01(t, S(1), S(1) + .3), px: 80, col: '#e2453c' });
   }],
   [S(2), t => drift(C.border, u01(t, S(2), S(3)), .15, .5, -.6), t => {
@@ -89,10 +89,10 @@ const SHOTS = [
     const yr = t < S(12) + 0.55 * (E(12) - S(12)) ? '2011' : '2017'; big(yr, W / 2, 360, { s: u01(t, S(12) + 2.0, S(12) + 2.3), px: 220, fill: yr === '2017' ? '#2ecc71' : '#FFD23F' });
     card(W / 2, 570, null, yr === '2011' ? 'FIRST BRIDGE FINISHED' : '6 YEARS CLOSED', { s: u01(t, S(12) + 2.0, S(12) + 2.3), px: 54, col: yr === '2011' ? '#0b0f1a' : '#e2453c' });
   }],
-  [S(13), t => fly(C.bridge, C.atlantic, u01(t, S(13) - .2, E(13) + .4)), t => {
+  [S(13), t => fly(C.bridge, { lon: -24, lat: 21, zoom: 2.95 }, u01(t, S(13) - .2, E(13) + .4)), t => {
     shape('France', FR, { flag: TRI, lift: .6 }); shape('Brazil', null, { fill: '#2a8a4c', alpha: .6, edge: 0 }); shape('France', GUI, { flag: TRI, lift: .8 }); line(BORDER, 1, { w: 10 });
     line(ROUTE, ease(u01(t, S(13) + .4, E(13))), { w: 8, dash: [2, 22] }); dot(...PARIS, 'Paris', { s: 1, side: 'left', px: 46 });
-    card(W / 2, 330, "FRANCE'S LONGEST BORDER", 'FAR FROM HOME', { s: u01(t, S(13), S(13) + .3), px: 82 }); card(W / 2, 540, null, "FOR WHAT HOME CAN'T GIVE", { s: u01(t, S(13) + 1.8, S(13) + 2.1), px: 50, col: '#2a4fb0' });
+    card(W / 2, 250, "FRANCE'S LONGEST BORDER", 'FAR FROM HOME', { s: u01(t, S(13), S(13) + .3), px: 82 }); card(W / 2, 440, null, "FOR WHAT HOME CAN'T GIVE", { s: u01(t, S(13) + 1.8, S(13) + 2.1), px: 50, col: '#2a4fb0' });
   }],
 ];
 const KEY = ['7000', 'france', 'brazil', '730', 'france', '1946', 'euros', 'why', 'home', 'equator', 'five', '460', 'free', 'jungle', '2011', 'six', 'longest'];

@@ -1,118 +1,118 @@
 {
 "tempo": 1.12,
-"duration": 65.539,
+"duration": 67.068,
 "items": [
 {
 "i": 0,
 "line": 1,
 "text": "You can fly 7,000 km from Paris and never leave France. But why?",
 "start": 0.0,
-"end": 4.836,
-"voiced": false
+"end": 5.164,
+"voiced": true
 },
 {
 "i": 1,
 "line": 2,
 "text": "France's longest border isn't with Spain. It's with Brazil.",
-"start": 5.149,
-"end": 8.497,
-"voiced": false
+"start": 5.476,
+"end": 9.009,
+"voiced": true
 },
 {
 "i": 2,
 "line": 3,
 "text": "730 kilometres of it, through the rainforest.",
-"start": 8.765,
-"end": 11.369,
-"voiced": false
+"start": 9.277,
+"end": 12.785,
+"voiced": true
 },
 {
 "i": 3,
 "line": 4,
 "text": "Because this isn't a neighbour of France. It is France.",
-"start": 11.682,
-"end": 15.402,
-"voiced": false
+"start": 13.098,
+"end": 17.156,
+"voiced": true
 },
 {
 "i": 4,
 "line": 5,
 "text": "French Guiana. Not a colony. Part of the country since 1946.",
-"start": 15.714,
-"end": 19.807,
-"voiced": false
+"start": 17.468,
+"end": 23.148,
+"voiced": true
 },
 {
 "i": 5,
 "line": 6,
 "text": "Same passport, same president, and they pay in euros.",
-"start": 20.074,
-"end": 23.423,
-"voiced": false
+"start": 23.416,
+"end": 27.534,
+"voiced": true
 },
 {
 "i": 6,
 "line": 7,
 "text": "So why keep a rainforest 7,000 kilometres from Paris?",
-"start": 23.78,
-"end": 27.128,
-"voiced": false
+"start": 27.891,
+"end": 31.488,
+"voiced": true
 },
 {
 "i": 7,
 "line": 8,
 "text": "Our rule of thumb: when a country holds land far from home, ask what it can do there that it can't at home.",
-"start": 27.44,
-"end": 35.997,
-"voiced": false
+"start": 31.801,
+"end": 38.512,
+"voiced": true
 },
 {
 "i": 8,
 "line": 9,
 "text": "Here, it's the equator. Kourou sits just five degrees north of it.",
-"start": 36.354,
-"end": 40.818,
-"voiced": false
+"start": 38.869,
+"end": 43.211,
+"voiced": true
 },
 {
 "i": 9,
 "line": 10,
 "text": "The Earth spins fastest there, about 460 metres a second,",
-"start": 41.042,
-"end": 44.762,
-"voiced": false
+"start": 43.435,
+"end": 47.72,
+"voiced": true
 },
 {
 "i": 10,
 "line": 11,
 "text": "and a rocket launched east gets that speed for free.",
-"start": 44.896,
-"end": 48.616,
-"voiced": false
+"start": 47.854,
+"end": 50.844,
+"voiced": true
 },
 {
 "i": 11,
 "line": 12,
 "text": "That's why Europe launches its rockets from the jungle.",
-"start": 48.884,
-"end": 52.232,
-"voiced": false
+"start": 51.112,
+"end": 53.978,
+"voiced": true
 },
 {
 "i": 12,
 "line": 13,
 "text": "And the border? The first bridge across it was finished in 2011, then sat closed for six years.",
-"start": 52.634,
-"end": 59.33,
-"voiced": false
+"start": 54.38,
+"end": 60.741,
+"voiced": true
 },
 {
 "i": 13,
 "line": 14,
 "text": "France's longest border: far from home, for something home can't give.",
-"start": 59.732,
-"end": 63.824,
-"voiced": false
+"start": 61.143,
+"end": 65.354,
+"voiced": true
 }
 ]
 }

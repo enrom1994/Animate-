@@ -32,3 +32,4 @@ reels/**/silent.mp4
 reels/**/out/
 reels/opuscar/**/voices/*.wav
 reels/**/review/
+reels/maps/toon/kit/node_modules/
