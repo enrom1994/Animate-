@@ -39,6 +39,21 @@ function maple(seed, s = 1) {
     const a = hash(seed + i * 3) * Math.PI * 2, rr = hash(seed + i * 5) * 1.9 * s; m.position.set(Math.cos(a) * rr, (3.8 + hash(seed + i * 7) * 2.6) * s, Math.sin(a) * rr); g.add(m); }
   return sh(g);
 }
+// Maples where they fit: street trees in the front yards between houses, big ones in the back yards, a few at the row ends.
+// Each is tried at full size, then smaller, and kept only if its box clears every solid (houses with their porches, the well house,
+// the library) by 0.4 m; the trunk never stands on the street, the pavement or a driveway. check.mjs tests the same rule every frame.
+function placeTrees(W, T, solids) {
+  W.updateMatrixWorld(true); const boxes = solids.map(o => new THREE.Box3().setFromObject(o).expandByScalar(0.4)), tb = new THREE.Box3();
+  const xs = h => h.map(o => o.position.x).sort((a, b) => a - b), mids = v => v.slice(1).map((x, i) => (x + v[i]) / 2);
+  const ca = xs(T.caHouses), us = xs(T.usHouses), C = [];
+  mids(us).forEach(x => C.push([x, BZ + 2.9, 0.75])); mids(ca).forEach(x => C.push([x, BZ - 11.6, 0.75]));
+  us.forEach((x, i) => C.push([x + (i % 2 ? 2 : -2), BZ + 22, 1.15])); ca.forEach((x, i) => C.push([x + (i % 2 ? -2 : 2), BZ - 29, 1.15]));
+  [[-34, BZ - 13], [74, BZ - 13], [-30, BZ + 9], [80, BZ + 10]].forEach(([x, z]) => C.push([x, z, 1.0]));
+  const onHard = (x, z) => (z > BZ - 10.2 && z < BZ + 0.6) || T.drives.some(d => Math.abs(x - d[0]) < 2.2 && z > BZ - 0.2 && z < BZ + 9.6);
+  C.forEach(([x, z, s0], i) => { if (onHard(x, z)) return;
+    for (const s of [s0, s0 * 0.85, s0 * 0.72, s0 * 0.6]) { const t = maple(i * 13 + 2, s); t.position.set(x, 0, z); t.rotation.y = hash(i) * 6; t.updateMatrixWorld(true);
+      tb.setFromObject(t); if (boxes.some(b => b.intersectsBox(tb))) continue; t.name = `maple ${T.trees.length}`; t.userData.solid = 'tree'; W.add(t); T.trees.push(t); return; } });
+}
 // a New England house: clapboard walls, a steep gable roof, a porch, white trim, a chimney
 function house(siding, roofM, col, seed, { w = 8, d = 7, h = 5.2, porch = true } = {}) {
   const g = new THREE.Group(); const ct = clapTex(col, seed); ct.repeat.set(w / 3, h / 2.6); const wallM = std({ map: ct, normalMap: rep(siding, w / 3, h / 3).n, normalScale: new THREE.Vector2(0.4, 0.4), roughness: 0.8 });
@@ -88,24 +103,24 @@ export async function buildTown(world) {
   const roofM = texMat(slate, 3, 2, { color: '#7a7f88' });
   const cols = ['#f2efe6', '#efe3b8', '#c9d9e6', '#d8e0c8', '#f0d8c8', '#e6e6e6'];
   const drive = texMat(conc, 1.2, 4, { color: '#cfcac0' });
-  T.usHouses = []; T.caHouses = [];
+  T.usHouses = []; T.caHouses = []; T.drives = [];
   for (let i = 0; i < 6; i++) { const x = -18 + i * 13;
-    const ca = house(siding, roofM, cols[(i + 2) % 6], i * 7 + 1); ca.position.set(x + hash(i) * 2, 0, BZ - 18); W.add(ca); T.caHouses.push(ca);
-    const us = house(siding, roofM, cols[i], i * 7 + 3, { porch: i % 2 === 0 }); us.position.set(x + 4 + hash(i + 9) * 2, 0, BZ + 11.5); us.rotation.y = Math.PI; W.add(us); T.usHouses.push(us);
-    const dw = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 9.2), drive); dw.rotation.x = -Math.PI / 2; dw.position.set(x + 10.2 + hash(i + 9) * 2, 0.045, BZ + 4.6 - 0.05); dw.receiveShadow = true; W.add(dw); }
+    const ca = house(siding, roofM, cols[(i + 2) % 6], i * 7 + 1); ca.position.set(x + hash(i) * 2, 0, BZ - 18); ca.name = `house CA ${i}`; ca.userData.solid = true; W.add(ca); T.caHouses.push(ca);
+    const us = house(siding, roofM, cols[i], i * 7 + 3, { porch: i % 2 === 0 }); us.position.set(x + 4 + hash(i + 9) * 2, 0, BZ + 11.5); us.rotation.y = Math.PI; us.name = `house US ${i}`; us.userData.solid = true; W.add(us); T.usHouses.push(us);
+    T.drives.push([x + 10.2 + hash(i + 9) * 2, BZ + 4.6]); const dw = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 9.2), drive); dw.rotation.x = -Math.PI / 2; dw.position.set(x + 10.2 + hash(i + 9) * 2, 0.045, BZ + 4.6 - 0.05); dw.receiveShadow = true; W.add(dw); }
   T.drive0 = [-18 + 10.2 + hash(9) * 2, BZ + 4.6];
   // granite markers along the line (outside the library they are blocks and boulders)
   const grT = graniteTex(5); const grM = std({ map: grT, roughness: 0.9 });
   T.markers = []; for (let x = -40; x <= 90; x += 26) { const m = marker(grM); m.position.set(x, 0, BZ + 0.35); W.add(m); T.markers.push(m); }
   // maples, lamps, a fence, mailboxes
-  [[-25, BZ - 12], [-6, BZ - 11.5], [21, BZ - 12.5], [47, BZ - 11.8], [-12, BZ + 7.4], [14, BZ + 7.2], [40, BZ + 7.6], [62, BZ + 7.0], [-44, BZ - 14], [70, BZ - 13]].forEach(([x, z], i) => { const t = maple(i * 13 + 2, 0.85 + hash(i + 3) * 0.3); t.position.set(x, 0, z); t.rotation.y = hash(i) * 6; W.add(t); T.trees.push(t); });
+  // (the maples are placed at the end, clear of every house, porch and building: placeTrees)
   const lampM = std({ color: '#2a2c30', metalness: 0.5, roughness: 0.5 });
   for (let x = -30; x < 90; x += 22) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 4.5, 8), lampM); p.position.set(x, 2.25, BZ - 8.0); W.add(sh(p)); const hd = box(0.5, 0.25, 0.3, lampM); hd.position.set(x, 4.5, BZ - 7.7); W.add(sh(hd)); }
   // the well house on the Canadian side, and the water main to the US (an x-ray line, shown when asked)
   { const g = new THREE.Group(); const wt = clapTex('#e8e0d0', 77); const b = box(3.4, 2.6, 3.0, std({ map: wt })); b.position.y = 1.3; g.add(b);
     const r = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.5, 4), roofM); r.rotation.y = Math.PI / 4; r.position.y = 3.35; g.add(r);
     const d = box(0.9, 1.8, 0.1, std({ color: '#3a5a7a' })); d.position.set(0, 0.95, 1.52); g.add(d);
-    g.position.set(32, 0, BZ - 26); W.add(sh(g)); T.well = g; }
+    g.position.set(32, 0, BZ - 26); g.name = 'well house'; g.userData.solid = true; W.add(sh(g)); T.well = g; }
   const pipeM = new THREE.MeshBasicMaterial({ color: '#3fa9ff', transparent: true, opacity: 0.0, depthTest: false, fog: false });
   const flowT = canvasTex(256, 16, (g, w, h) => { g.fillStyle = '#2a8de0'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 64) { g.fillStyle = '#bfe6ff'; g.fillRect(x, 4, 26, h - 8); } }, [12, 1]);
   const flowM = new THREE.MeshBasicMaterial({ map: flowT, transparent: true, opacity: 0, depthTest: false, fog: false, toneMapped: false });
@@ -149,6 +164,7 @@ export async function buildTown(world) {
   const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 19, 0.03, BZ + 5); side.receiveShadow = true; W.add(side);
   T.tick = t => { flowT.offset.x = -t * 0.8; };
   // eras: 'old' = open land before the town; 'now' = today. The library can rise from the ground (k 0..1)
+  L.name = 'library'; L.userData.solid = true; placeTrees(W, T, [...T.caHouses, ...T.usHouses, T.well, L]);
   const keep = new Set([lawn, ...T.trees, L]); T.modern = new THREE.Group(); [...W.children].forEach(c => { if (!keep.has(c)) T.modern.add(c); }); W.add(T.modern);
   T.era = (e, lib = 1) => { T.modern.visible = e !== 'old'; L.visible = lib > 0.001; L.scale.set(1, Math.max(0.001, lib), 1); };
   T.era('now'); T.frontDoor(0); T.caDoor(false);

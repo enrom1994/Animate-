@@ -4,6 +4,7 @@
 //   OFF-FRAME   a label, stamp, flag or caption cut by the frame edge, or a pointer line that points off the frame
 //   ON-FACE     a label, stamp or flag over a character's head; a caption over a big head
 //   OVERLAP     two overlay boxes on top of each other
+//   CLASH       two pieces of scenery inside each other (a tree in a house or on its porch), from the solids a set tags (userData.solid)
 //   IN-SOLID    the camera inside a mesh (a tree crown, a wall), or pressed against one (over 25% of the view within 0.9 m)
 //   HEAD-CUT    a big face (head over 160 px; the hat may be cut) cut by the frame edge: under 80% in frame is an error, under 92% a warning.
 //               Not during a whip pan (the page's window.WHIPS), where faces are meant to swing out.
@@ -36,6 +37,7 @@ for (const f of F) {
     if (c > 0.06) add(f, 'error', 'OVERLAP', `${a.kind} "${a.text}" and ${b.kind} "${b.text}" (${Math.round(c * 100)}%)`); }
   for (const p of paths) { if (p.tip && (p.tip[0] < 0 || p.tip[0] > W || p.tip[1] < 0 || p.tip[1] > H)) add(f, 'error', 'OFF-FRAME', `pointer of "${p.text}" points off the frame`);
     for (const h of heads) for (let i = 1; i < p.pts.length; i++) if (segHits(p.pts[i - 1], p.pts[i], h)) { add(f, 'warn', 'PATH-FACE', `${p.text === 'dash' ? 'dashed path' : `pointer of "${p.text}"`} across ${h.name}'s head`); break; } }
+  for (const c of (f.clash || [])) add(f, 'error', 'CLASH', `scenery inside scenery: ${c}`);
   if (f.inside?.length) add(f, 'error', 'IN-SOLID', `camera inside ${f.inside.join(', ')}`);
   if (f.near?.frac > 0.25) add(f, 'error', 'IN-SOLID', `${Math.round(f.near.frac * 100)}% of the view within 0.9 m (${f.near.what.join(', ')})`);
   if (f.block?.frac > 0.3) add(f, 'warn', 'BLOCKED', `${Math.round(f.block.frac * 100)}% of the view is scenery within 2.5 m (${f.block.what.join(', ')})`);

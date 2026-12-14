@@ -40,3 +40,4 @@ A character on screen is never frozen. Every rig in a shot goes through `act()`,
   caption band, and flags go to the sides.
 - Lines on the ground are 3D, so characters stand on them and walls hide them.
 - The camera never sits inside a tree crown, a wall or a balcony; hide or move scenery within a few metres of the lens instead.
+- Trees and props are placed by a clearance test against the houses and buildings (with their porches and steps), not by hand.

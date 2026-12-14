@@ -3,6 +3,7 @@
 // heads / bodies: each visible character's head (hat included) and whole body as a screen box (canvas px).
 // inside: meshes whose bounding box holds the camera (the camera is inside a tree, a wall, a table).
 // near: the share of a 9 x 16 grid of view rays that hit something within NEAR metres (the camera is pressed against it).
+// clash: pairs of scenery objects (userData.solid) whose boxes overlap: a tree in a house, a house in the library.
 // block: the share that hit scenery (not a character) within BLOCK metres (a tree crown or wall filling the foreground).
 import * as THREE from 'three';
 const NEAR = 0.9, BLOCK = 2.5;   // pressed against: within 0.9 m; blocked: scenery (not people) within 2.5 m
@@ -30,6 +31,10 @@ export function installProbe(ST, cast) {
       const h0 = hs[0]; if (h0.face) { nm.copy(h0.face.normal).transformDirection(h0.object.matrixWorld); if (nm.y > 0.8) continue; }
       if (h0.distance < NEAR) { hit++; near.add(label(h0.object)); }
       if (!cast.some(r => { for (let p = h0.object; p; p = p.parent) if (p === r.root) return true; return false; })) { blk++; bw.add(label(h0.object)); } }
-    return { heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    // scenery inside scenery: any two visible solids (houses, trees, the library...) whose boxes overlap; trees may touch each other
+    const sol = []; ST.world.traverseVisible(o => { if (o.userData.solid) sol.push([o, new THREE.Box3().setFromObject(o).expandByScalar(-0.2)]); });
+    const clash = []; for (let i = 0; i < sol.length; i++) for (let j = i + 1; j < sol.length; j++) { const [a, A] = sol[i], [b, B] = sol[j];
+      if (a.userData.solid === 'tree' && b.userData.solid === 'tree') continue; if (A.intersectsBox(B)) clash.push(`${a.name} / ${b.name}`); }
+    return { clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }

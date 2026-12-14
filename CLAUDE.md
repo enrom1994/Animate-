@@ -46,7 +46,10 @@ No AI image or video generators anywhere in the pipeline.
 - **The gate:** `GL=swiftshader node reels/maps/stick/check.mjs /maps/<film>/film.html` must report **0 errors** before a full render
   (it takes about 15 minutes at 4 fps). It catches what ep. 3 shipped with: labels, flags or stamps on a face or off the frame,
   overlay boxes on top of each other or of the caption, pointers aimed off the frame, the camera inside or pressed against a solid,
-  faces cut by the frame. Open a still of every warning and judge it.
+  faces cut by the frame, and scenery inside scenery (ep. 3's maples stood in the houses' porches). Open a still of every warning
+  and judge it.
+- **Scenery is placed by rule, never by typed coordinates:** a set tags its solids (`userData.solid`: houses, buildings, trees) and
+  places trees and props with a clearance test against them (`placeTrees` in `stick/border.js`); the gate tests the same boxes every frame.
 - The page calls `installProbe(ST, CAST)` (`stick/probe.js`) and `resetBoxes()` (`stick/overlay.js`) before drawing the overlay; any
   overlay drawn outside overlay.js registers its box with `markBox()`.
 - Lines that lie on the ground (a border, a parallel) are 3D (`groundLine` in `stick/border.js`), never painted on the overlay, so
