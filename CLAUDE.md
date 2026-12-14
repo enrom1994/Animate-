@@ -14,6 +14,13 @@ line 1 of `<film>/script.json`, and run `python3 reels/hookgate.py <film>`. It m
 within 5 points of it) and its `hooks_report.txt` stays with the film. Write the hook and the title as a pair: line 1 confirms
 what the title promises. Finished films are not reopened for their hooks; the gate exists so they never need to be.
 
+**The research gate, for every new Short (before the hooks and the script).** Run
+`python3 reels/maps/tools_research.py find <film> "<query>" ...` and pick at least three reference Shorts with over 1,000,000 views.
+Fetch them as files (YouTube refuses downloads from cloud machines, so this is done on the user's computer or by upload, never by
+working round the block), then run `tools_research.py analyze <film> <files>`. `<film>/REFERENCES.md` must say "Enough to write the
+script" before any script is written. The script takes their structure (hook, pacing, turns, ending), never their words.
+No AI image or video generators anywhere in the pipeline.
+
 ## "Now What, Sam?" films (`reels/howto/`)
 
 - **The gate.** Before any full render, run `GL=swiftshader node reels/howto/engine/check.mjs <film>` from the repo root. It
