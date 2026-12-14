@@ -2,7 +2,7 @@
 
 **Look:** the stick-figure style, made entirely in code (three.js 3D sets, our own characters, a painterly filter on the world, no AI images).
 **File:** `ep03_border_town.mp4`: 1080×1920, 30 fps, 2,399 frames, 80.0 s, mixed to -14 LUFS. Not in git (re-render with the commands at the bottom).
-**Cover frame:** 0:01.8 (the kid smiling under the CANADA and USA flags, caption "BETWEEN 2 COUNTRIES"); `cover.png` is that frame. Pick it in the Shorts cover picker. Final file: 1080×1920, 2,399 frames, 80.0 s, 129.9 MB, -14.1 LUFS (third re-cut: flicker, street and blur fixes).
+**Cover frame:** 0:01.8 (the kid smiling under the CANADA and USA flags, caption "BETWEEN 2 COUNTRIES"); `cover.png` is that frame. Pick it in the Shorts cover picker. Final file: 1080×1920, 2,399 frames, 80.0 s, 129.9 MB, -14.1 LUFS (fourth cut: arms kept out of heads and bodies, Canadian door brown).
 **Captions:** upload `subtitles.srt` as English (40 cues, the script's spelling on the voice's timing).
 
 ## Title
