@@ -15,6 +15,7 @@ import { stickman, walk } from '/maps/stick/stickman.js';
 import { buildTown, buildInside, dress, jar, groundLine, BZ, LIB, IN } from '/maps/stick/border.js';
 import { caption, label, stamp, flagBadge, dashPath, fade, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
 import { installProbe } from '/maps/stick/probe.js';
+import { settle } from '/maps/stick/ground.js';
 import { move, orbit, overhead, handheld, shake, swing, makeBlur, prog } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
@@ -118,7 +119,7 @@ shot(Wd('in', 1) - 0.05, Wd('so', 1) - 0.05, (t, k) => { setScene('town');
 // 3. "So why did Canadians lose the front door?" — the doors swing shut in front of the Canadian kid
 shot(Wd('so', 1) - 0.05, S(1) - 0.05, (t, k) => { setScene('town');
   const shut = back(clamp((t - Wd('lose') + 0.05) / 0.35)); T.frontDoor(1 - shut);
-  put(ami, ...at(DOOR, 0.6, -1.5).filter((_, i) => i !== 1), YAW_IN, 0.22); act(ami, t, { beats: [[0, 'reach'], [Wd('lose') + 0.15, 'shock'], [Wd('door', 1), 'headGrab']], seed: 3, energy: 1.3, face: t < Wd('lose') + 0.1 ? { eyes: 'happy', mouth: 'grin' } : { eyes: 'wide', mouth: 'o', brow: 'sad', sweat: true } });
+  put(ami, ...at(DOOR, 0.6, -1.5).filter((_, i) => i !== 1), YAW_IN); act(ami, t, { beats: [[0, 'reach'], [Wd('lose') + 0.15, 'shock'], [Wd('door', 1), 'headGrab']], seed: 3, energy: 1.3, face: t < Wd('lose') + 0.1 ? { eyes: 'happy', mouth: 'grin' } : { eyes: 'wide', mouth: 'o', brow: 'sad', sweat: true } }); settle(ami, T.group);
   put(kid, ...at(DOOR, 3.2, 2.0).filter((_, i) => i !== 1), YAW_IN - PI + 0.6); act(kid, t, { beats: [[Wd('why') - 0.12, 'shrug'], [Wd('canadians') - 0.05, 'pointL']], seed: 4, face: { eyes: 'normal', brow: 'up', mouthRest: 'o' }, talk: true, words: WORDS });
   const back3 = at(DOOR, 5.5, -2.5);
   const dA = v3(T.libPoint(0, 2.0, 7.5)), mA = L3(dA, head(ami), 0.5);
@@ -302,11 +303,21 @@ shot(Wd('it', 3) - 0.05, S(11) - 0.05, (t, k) => { setScene('town');
 });
 // 28-30. "For a while, Canadians climbed three flights of stairs, crossed the opera house, and came back down." — the cutaway
 const CAP = I.stairs.ca.pts.map(v3), USP = I.stairs.us.pts.map(v3).slice().reverse();
-const ROUTE = [IX(-I.dims.LW / 2 - 6, 0, -2.6), ...CAP, IX(-I.dims.LW / 2 + 0.5, I.dims.F1 + 0.3, 2.4), IX(I.dims.LW / 2 - 0.5, I.dims.F1 + 0.3, 2.4), ...USP, IX(I.dims.LW / 2 - 1, 0, -2.6), IX(4, 0, -2.6)];
+// up the Canadian stair to stage level, in at the west door behind the curtain, along the stage's side, down its corner steps,
+// along the side aisle, out at the east door and down the main stair, in at the ground-floor door (doors and steps: stick/border.js)
+const { LW: LW_, F1: F1_ } = I.dims, STG = F1_ + 1.3, FL = F1_ + 0.3;
+const ROUTE = [IX(-LW_ / 2 - 2.8, 0, -3.5), ...CAP, IX(-LW_ / 2 - 0.4, STG, 2.9), IX(-LW_ / 2 + 0.7, STG, 2.9), IX(-LW_ / 2 + 0.7, STG, 6.6), IX(-LW_ / 2 + 5.4, STG, 6.6),
+  IX(-LW_ / 2 + 6.7, FL, 6.6), IX(LW_ / 2 - 0.7, FL, 6.6), IX(LW_ / 2 - 0.7, FL, 2.9), IX(LW_ / 2 + 0.4, FL, 2.9), ...USP, IX(LW_ / 2 + 0.5, 0, -2.6), IX(LW_ / 2 - 1, 0, -2.6), IX(4, 0, -2.6)];
 const routeLen = ROUTE.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - ROUTE[i][0], p[1] - ROUTE[i][1], p[2] - ROUTE[i][2]), 0);
+// the route in three legs, each timed to its words: the climb ("climbed three flights of stairs"), the hall ("crossed the opera house"),
+// the way down ("and came back down")
+const plen = P => P.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - P[i][0], p[1] - P[i][1], p[2] - P[i][2]), 0);
+const nA = 1 + CAP.length, nB = nA + 8;   // ROUTE[0..nA-1]: up the Canadian stair; [nA-1..nB-1]: in, across the hall, out east; the rest: down
+const LEGS = [ROUTE.slice(0, nA), ROUTE.slice(nA - 1, nB), ROUTE.slice(nB - 1)].map(P => ({ P, L: plen(P) }));
 const RT0 = () => S(11) - 0.05, RT1 = () => E(11);
 shot(S(11) - 0.05, S(12) - 0.05, (t, k) => { setScene('in'); I.cutaway(true);
-  const v = routeLen / Math.max(1, RT1() - RT0() - 0.2); const d = follow(ami, ROUTE, t, RT0(), v); walker(ami, t, d * 1.3, { seed: 50, face: { eyes: t < Wd('crossed') ? 'half' : 'normal', mouth: t < Wd('crossed') ? 'flat' : 'smile', sweat: t < Wd('crossed') } });
+  const T3 = [RT0(), Wd('crossed') - 0.1, Wd('came') - 0.1, RT1() - 0.2]; let d = 0;
+  for (let i = 0; i < 3; i++) { const { P, L } = LEGS[i]; if (t < T3[i + 1] || i === 2) { d += follow(ami, P, t, T3[i], L / Math.max(0.3, T3[i + 1] - T3[i])); break; } d += L; } settle(ami, I.group);   // feet on the treads, not on the slope walker(ami, t, d * 1.3, { seed: 50, face: { eyes: t < Wd('crossed') ? 'half' : 'normal', mouth: t < Wd('crossed') ? 'flat' : 'smile', sweat: t < Wd('crossed') } });
   const p = mid(ami, 1.0); const up = clamp((t - Wd('climbed')) / Math.max(0.5, Wd('crossed') - Wd('climbed')));
   return { cam: move(t, { pos: [p[0] + 1.5, p[1] + 3.0, IN.z + 22], look: [p[0], p[1] + 0.5, IN.z], fov: 48, roll: 0.03 }, [Wd('crossed') - 0.1, 0.5, { pos: [p[0], p[1] + 2.0, IN.z + 14], look: [p[0], p[1], IN.z], fov: 50 }], [Wd('down') - 0.4, 0.6, { pos: [p[0] - 1.0, p[1] + 3.0, IN.z + 18], look: [p[0], p[1] - 0.5, IN.z], fov: 52, roll: -0.03 }]),
     ov: () => { const pts = ROUTE.map(q => scr(q)).filter(q => q[2]).map(q => [q[0], q[1]]); dashPath(g, pts, 1, { col: '#ffd21f', width: 10 });
@@ -347,6 +358,7 @@ function camAtT(tt) {
 const blur = makeBlur(ST, W, H);
 window.renderAt = async t => {
   const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt)); const cur = camAtT(t);
+  for (const r of CAST) if (r.root.visible && !r.root.userData.air) settle(r, I.group.visible ? I.group : T.group);   // every foot on what is under it (a typed height is only a hint)
   let v = [0, 0];
   if (prev.idx === cur.idx) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW); const m = Math.hypot(...v), cap = wh ? 420 : 45; const f = (wh ? 1.4 : 0.6) * Math.min(1, cap / Math.max(1e-6, m * (wh ? 1.4 : 0.6))); v = [v[0] * f, v[1] * f]; }
   const lo = cur.r.line; if (lo) { const w = clamp(0.02 * cur.c.pos[1] + 0.14, 0.22, 3.2); LINE.set({ ...lo, width: w, dash: w * 4.2 }); } else LINE.set({ on: false });

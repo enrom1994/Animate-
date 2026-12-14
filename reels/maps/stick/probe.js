@@ -46,9 +46,11 @@ export function installProbe(ST, cast) {
     // people: feet on what is under them (not floating, not sunk), and no body inside a wall, a step or a trunk
     const feet = [], personIn = [];
     // each mesh tested in its own frame (a rotated building's world box is far bigger than the building)
-    const solMesh = []; for (const [o] of sol) o.traverseVisible(m => { if (m.isMesh && !m.isSprite && m.material?.colorWrite !== false) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    // every visible piece of the set, not only tagged solids (seats, a stage, a wall, a curtain's frame); not ground or terrain over 40 m
+    const nameOf = m => { for (let p = m; p && p !== ST.world; p = p.parent) if (p.name) return p.name; return null; };
+    const solMesh = []; for (const m of worldMeshes) { { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       const lb = m.geometry.boundingBox.clone(), sc = m.getWorldScale(new THREE.Vector3()); lb.min.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), 0.05); lb.max.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), -0.05);
-      if (!lb.isEmpty()) solMesh.push([m, lb, o, new THREE.Box3().setFromObject(m)]); } });
+      const wb = new THREE.Box3().setFromObject(m), ws = wb.getSize(new THREE.Vector3()); if (!lb.isEmpty() && Math.max(ws.x, ws.z) < 40 && !m.userData.ground) solMesh.push([m, lb, m, wb]); } }
     const inMesh = (m, lb, wb, core) => { if (!wb.intersectsBox(core)) return false; inv.copy(m.matrixWorld).invert(); const q = new THREE.Box3();
       for (let i = 0; i < 8; i++) q.expandByPoint(v.set(i & 1 ? core.max.x : core.min.x, i & 2 ? core.max.y : core.min.y, i & 4 ? core.max.z : core.min.z).applyMatrix4(inv)); return lb.intersectsBox(q); };
     for (const r of cast) { if (!shown(r.root) || r.root.userData.air) continue;
@@ -56,11 +58,12 @@ export function installProbe(ST, cast) {
       const sb = soles.map(m => new THREE.Box3().setFromObject(m)); const low = sb.reduce((a, b) => (b.min.y < a.min.y ? b : a));
       const fc = low.getCenter(new THREE.Vector3()), nm = r.root.name || r.name, bb = new THREE.Box3().setFromObject(r.root), c = bb.getCenter(new THREE.Vector3());
       if (!fr.intersectsBox(bb)) continue;   // off screen: nobody sees it
-      if (fr.containsPoint(fc)) { const h = under(fc.x, low.min.y + 0.6, fc.z);   // only feet that are on screen
-        if (!h) feet.push({ name: nm, gap: 9, on: 'nothing' });
-        else { const gap = low.min.y - h.point.y; if (gap > 0.1 || gap < -0.08) feet.push({ name: nm, gap: +gap.toFixed(2), on: label(h.object) }); } }
+      if (fr.containsPoint(fc)) {   // only feet on screen. Standing: at least one sole on its surface, no sole inside its surface
+        const gs = sb.map(b => { const h = under((b.min.x + b.max.x) / 2, b.min.y + 0.6, (b.min.z + b.max.z) / 2); return h ? { gap: b.min.y - h.point.y, on: label(h.object) } : { gap: 9, on: 'nothing' }; });
+        const sunk = gs.reduce((a, b) => (b.gap < a.gap ? b : a)), best = gs.reduce((a, b) => (Math.abs(b.gap) < Math.abs(a.gap) ? b : a));
+        if (sunk.gap < -0.08) feet.push({ name: nm, gap: +sunk.gap.toFixed(2), on: sunk.on }); else if (best.gap > 0.1) feet.push({ name: nm, gap: +best.gap.toFixed(2), on: best.on }); }
       const core = new THREE.Box3(new THREE.Vector3(c.x - 0.1, low.min.y + 0.2, c.z - 0.1), new THREE.Vector3(c.x + 0.1, bb.max.y - 0.05, c.z + 0.1));
-      for (const [m, mb, o, wb] of solMesh) if (inMesh(m, mb, wb, core)) { personIn.push(`${nm} in ${o.name}`); break; } }
+      for (const [m, mb, o, wb] of solMesh) if (inMesh(m, mb, wb, core)) { personIn.push(`${nm} in ${nameOf(m) || label(m)}`); break; } }
     // scenery: no piece floating above the ground, no tree on a road, pavement or driveway
     const floating = [], treeHard = [];
     const props = new Set(ST.world.children.filter(o => o.visible && !o.userData.air)); for (const [o] of sol) props.add(o);

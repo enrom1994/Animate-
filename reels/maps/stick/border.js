@@ -203,9 +203,13 @@ export async function buildInside(world) {
   const wallM = texMat(plaster, 4, 1.4, { color: '#efe2c8' }); const woodM = std({ color: '#6a3e22', roughness: 0.55 }); const panelM = std({ color: '#7a4a28', roughness: 0.5 });
   I.walls = {};
   const wall = (name, w, h, x, y, z, ry) => { const m = box(w, h, 0.3, wallM); m.position.set(x, y, z); m.rotation.y = ry; m.receiveShadow = true; G.add(m); I.walls[name] = (I.walls[name] || []).concat(m); return m; };
-  wall('n', LW, F1, 0, F1 / 2, -LD / 2, 0); wall('s', LW, F1, 0, F1 / 2, LD / 2, 0); wall('w', LD, F1, -LW / 2, F1 / 2, 0, Math.PI / 2); wall('e', LD, F1, LW / 2, F1 / 2, 0, Math.PI / 2);
+  wall('n', LW, F1, 0, F1 / 2, -LD / 2, 0); wall('s', LW, F1, 0, F1 / 2, LD / 2, 0); wall('w', LD, F1, -LW / 2, F1 / 2, 0, Math.PI / 2);
+  // a wall along z at x, with a door (centre dz, width dw, from base b0 up to b0 + dh): two side pieces, a lintel and a sill
+  const doorWallZ = (mk, x, h, dz, dw, dh, b0 = 0) => { const z0 = -LD / 2, z1 = LD / 2, a0 = dz - dw / 2, a1 = dz + dw / 2;
+    mk(a0 - z0, h, x, h / 2, (z0 + a0) / 2); mk(z1 - a1, h, x, h / 2, (a1 + z1) / 2); mk(dw, h - b0 - dh, x, (b0 + dh + h) / 2, dz); if (b0 > 0) mk(dw, b0, x, b0 / 2, dz); };
+  doorWallZ((w, h, x, y, z) => wall('e', w, h, x, y, z, Math.PI / 2), LW / 2, F1, -2.6, 1.6, 2.6);
   // wainscot
-  for (const [x, z, ry, w] of [[0, -LD / 2 + 0.17, 0, LW], [-LW / 2 + 0.17, 0, Math.PI / 2, LD], [LW / 2 - 0.17, 0, Math.PI / 2, LD]]) { const p = box(w, 1.0, 0.05, panelM); p.position.set(x, 0.5, z); p.rotation.y = ry; G.add(p); }
+  for (const [x, z, ry, w] of [[0, -LD / 2 + 0.17, 0, LW], [-LW / 2 + 0.17, 0, Math.PI / 2, LD], [LW / 2 - 0.17, (-LD / 2 - 3.4) / 2, Math.PI / 2, LD / 2 - 3.4], [LW / 2 - 0.17, (LD / 2 - 1.8) / 2, Math.PI / 2, LD / 2 + 1.8]]) { const p = box(w, 1.0, 0.05, panelM); p.position.set(x, 0.5, z); p.rotation.y = ry; G.add(p); }
   const ceil = box(LW, 0.3, LD, std({ color: '#e8dcc4' })); ceil.position.y = F1 + 0.15; G.add(ceil); I.ceil = ceil;
   // bookshelves along the north and west walls, and freestanding stacks on the Canadian side
   const shelf = (w, h, seed) => { const g = new THREE.Group(); const c = box(w, h, 0.45, woodM); c.position.y = h / 2; g.add(c); const front = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.16, h - 0.25), std({ map: spinesTex(seed), roughness: 0.8 })); front.position.set(0, h / 2, 0.235); g.add(front); return sh(g); };
@@ -231,8 +235,12 @@ export async function buildInside(world) {
   const uwM = std({ color: '#b89a78', roughness: 0.85 });
   I.upWalls = {};
   const uwall = (name, w, x, z, ry) => { const m = box(w, F2H, 0.3, uwM); m.position.set(x, F2H / 2, z); m.rotation.y = ry; U.add(m); I.upWalls[name] = m; };
-  uwall('n', LW, 0, -LD / 2, 0); uwall('s', LW, 0, LD / 2, 0); uwall('w', LD, -LW / 2, 0, Math.PI / 2); uwall('e', LD, LW / 2, 0, Math.PI / 2);
+  uwall('n', LW, 0, -LD / 2, 0); uwall('s', LW, 0, LD / 2, 0);
+  const upPiece = (w, h, x, y, z) => { const m = box(w, h, 0.3, uwM); m.position.set(x, y, z); m.rotation.y = Math.PI / 2; U.add(m); };
+  doorWallZ(upPiece, -LW / 2, F2H, 2.9, 1.6, 2.6, 1.0); doorWallZ(upPiece, LW / 2, F2H, 2.9, 1.6, 2.6);
   const stage = box(5.5, 1.0, LD - 1, std({ map: plankTex('#8a6a4a', 91) })); stage.position.set(-LW / 2 + 2.75, 0.5, 0); U.add(sh(stage));
+  // steps down from the stage's front corner (the route the Canadians took through the hall)
+  const ssG = new THREE.Group(); for (let k = 0; k < 3; k++) { const top = 0.75 - 0.25 * k, st = box(0.35, top, 1.4, std({ map: plankTex('#8a6a4a', 93) })); st.position.set(-LW / 2 + 5.5 + 0.175 + 0.35 * k, top / 2, 6.6); ssG.add(st); } U.add(sh(ssG)); I.stageSteps = ssG;
   const pros = new THREE.Group(); const gold = std({ color: '#c8a040', metalness: 0.6, roughness: 0.35 });
   const pl = box(0.6, 6.5, 1.2, gold); pl.position.set(-LW / 2 + 5.4, 3.25, -LD / 2 + 1.8); pros.add(pl); const pr2 = pl.clone(); pr2.position.z = LD / 2 - 1.8; pros.add(pr2); const top = box(0.6, 1.0, LD - 2.4, gold); top.position.set(-LW / 2 + 5.4, 6.8, 0); pros.add(top); U.add(sh(pros));
   const curtain = new THREE.Mesh(new THREE.PlaneGeometry(LD - 4.2, 5.4), std({ map: veniceTex(), roughness: 0.9 })); curtain.rotation.y = Math.PI / 2; curtain.position.set(-LW / 2 + 4.6, 3.7, 0); U.add(curtain); I.curtain = curtain;
@@ -244,12 +252,15 @@ export async function buildInside(world) {
   // ---- two stairwells at the ends, three flights each: the Canadian emergency stair (west) and the main stair (east) ----
   const stairM = std({ map: plankTex('#7a5a3a', 55) });
   I.stairs = {};
-  const stairwell = (name, x, dir) => { const g = new THREE.Group(); g.position.set(x, 0, 0); const rise = (F1 + 0.3) / 3; const pts = [];
-    for (let f = 0; f < 3; f++) { const sz = f % 2 ? -1 : 1; for (let k = 0; k < 9; k++) { const st = box(1.4, 0.2, 0.42, stairM); st.position.set(dir * (f % 2 ? 0.8 : -0.8), f * rise + (k + 1) * rise / 9 - 0.1, sz * (-2.2 + k * 0.5)); g.add(st); }
-      const land = box(3.2, 0.2, 1.4, stairM); land.position.set(0, (f + 1) * rise - 0.1, sz * 2.9); g.add(land);
+  const stairwell = (name, x, dir, top) => { const g = new THREE.Group(); g.position.set(x, 0, 0); const rise = top / 3; const pts = [];
+    const slab = box(3.6, 0.1, 7.6, stairM); slab.position.set(0, -0.05, 0); slab.userData.hard = true; g.add(slab);
+    for (let f = 0; f < 3; f++) { const sz = f % 2 ? -1 : 1; for (let k = 0; k < 9; k++) { const st = box(1.4, 0.2, 0.5, stairM); st.position.set(dir * (f % 2 ? 0.8 : -0.8), f * rise + (k + 1) * rise / 9 - 0.1, sz * (-2.2 + k * 0.5)); g.add(st); }
+      const land = box(f === 2 ? 3.6 : 3.2, 0.2, 1.4, stairM); land.position.set(f === 2 ? dir * 0.2 : 0, (f + 1) * rise - 0.1, sz * 2.9); g.add(land);
       pts.push([dir * (f % 2 ? 0.8 : -0.8), f * rise, sz * -2.6], [dir * (f % 2 ? 0.8 : -0.8), (f + 1) * rise, sz * 2.4]); }
-    G.add(sh(g)); I.stairs[name] = { g, pts: pts.map(([a, b, c]) => new THREE.Vector3(IN.x + x + a, b, IN.z + c)) }; };
-  stairwell('ca', -LW / 2 - 2.0, 1); stairwell('us', LW / 2 + 2.0, -1);
+    G.add(sh(g)); I.stairs[name] = { g, top, pts: pts.map(([a, b, c]) => new THREE.Vector3(IN.x + x + a, b, IN.z + c)) }; };
+  stairwell('ca', -LW / 2 - 2.0, 1, F1 + 1.3); stairwell('us', LW / 2 + 2.0, -1, F1 + 0.3);   // the Canadian stair comes up at stage level
+  I.stairY = (() => { const rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), o = new THREE.Vector3();   // the tread under a point (null off the stairs)
+    return (x, y, z) => { o.set(x, y + 0.45, z); rc.set(o, dn); rc.far = 0.9; const h = rc.intersectObjects([I.stairs.ca.g, I.stairs.us.g, I.stageSteps], true)[0]; return h ? h.point.y : null; }; })();
   // the stair towers' outer shells (hidden in the cutaway)
   // the new Canadian door, on the north (Canada) wall west of the line
   const cdoor = box(1.8, 2.7, 0.2, std({ color: '#2a5a7a', roughness: 0.5 })); cdoor.position.set(-7.5, 1.35, -LD / 2 + 0.05); G.add(cdoor); I.caDoor = cdoor; cdoor.visible = false;

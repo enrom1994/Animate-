@@ -31,7 +31,7 @@ const runs = parts.map((rg, i) => new Promise(res => { const tmp = path.join(os.
 const F = [];
 for (const { tmp, log } of await Promise.all(runs)) { for (const l of log.split('\n')) if (l.includes('[pageerror]')) console.log(l);
   if (!fs.existsSync(tmp)) { console.log(log); process.exit(2); } F.push(...JSON.parse(fs.readFileSync(tmp, 'utf8'))); fs.unlinkSync(tmp); }
-F.sort((a, b) => a.t - b.t);
+F.sort((a, b) => a.t - b.t); for (let i = F.length - 1; i >= 0; i--) if (F[i].shot < 0) F.splice(i, 1);   // past the last shot: not in the film
 const W = 1080, H = 1920, ar = b => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
 const inter = (a, b) => ar({ x0: Math.max(a.x0, b.x0), y0: Math.max(a.y0, b.y0), x1: Math.min(a.x1, b.x1), y1: Math.min(a.y1, b.y1) });
 const segHits = (p, q, b) => { for (let i = 0; i <= 20; i++) { const x = p[0] + (q[0] - p[0]) * i / 20, y = p[1] + (q[1] - p[1]) * i / 20; if (x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1) return true; } return false; };
