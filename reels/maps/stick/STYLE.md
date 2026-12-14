@@ -42,6 +42,14 @@ A character on screen is never frozen. Every rig in a shot goes through `act()`,
 - The camera never sits inside a tree crown, a wall or a balcony; hide or move scenery within a few metres of the lens instead.
 - Trees and props are placed by a clearance test against the houses and buildings (with their porches and steps), not by hand.
 
+## Scenery checks (every gate run)
+
+The gate (`check.mjs`) tests every frame for: scenery inside scenery (CLASH), a person inside scenery (PERSON-IN, tested in each
+mesh's own frame so a rotated building is not over-sized), the lowest foot more than 0.1 m above or 0.08 m into the surface under it
+(FLOAT / SUNK), a set piece hanging over 0.15 m above what is under it (FLOATING), and a tree on a surface tagged `userData.hard`
+(TREE-ROAD). A pass writes `gate_pass.json`; render2d refuses a video without a matching one. Each check was proved by sabotage
+(the kid lifted 0.5 m, a maple lifted 1 m, a maple moved onto Canusa Street, the kid put inside a house): each one fired.
+
 ## Time control (from reference ad 2, 37 s, studied 2026-12-14)
 
 The ad's one big device is that **the scene's clock and the camera's clock are separate**. The voice and the camera run in real

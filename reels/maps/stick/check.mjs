@@ -8,6 +8,11 @@
 //   IN-SOLID    the camera inside a mesh (a tree crown, a wall), or pressed against one (over 25% of the view within 0.9 m)
 //   HEAD-CUT    a big face (head over 160 px; the hat may be cut) cut by the frame edge: under 80% in frame is an error, under 92% a warning.
 //               Not during a whip pan (the page's window.WHIPS), where faces are meant to swing out.
+//   PERSON-IN   a character's body inside a piece of scenery (a wall, a step, a tree trunk)
+//   FLOAT/SUNK  a character's lowest foot above or below the surface under it (ground, floor, step, porch) by over 0.1 / 0.08 m
+//   FLOATING    a piece of scenery (a top-level object of the set, or a solid) hanging over 0.15 m above what is under it
+//   TREE-ROAD   a tree standing on a road, pavement or driveway (meshes a set tags userData.hard)
+//   (a character or prop that is meant to be in the air sets userData.air = true: a swimmer, a jumper, a bird, a cloud)
 //   BLOCKED     (warning) scenery within 2.5 m filling over 30% of the view (a tree crown in front of the lens)
 //   PATH-FACE   (warning) a dashed path or pointer line drawn across a face
 // Faults are merged into time ranges per shot. Exit code 1 if any error.
@@ -15,11 +20,18 @@ import { spawnSync } from 'node:child_process'; import fs from 'node:fs'; import
 const [page, fpsArg] = process.argv.slice(2); const fps = Number(fpsArg || 4);
 if (!page) { console.log('usage: GL=swiftshader node reels/maps/stick/check.mjs /maps/<film>/film.html [fps]'); process.exit(2); }
 const R2D = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../howto/moneylook/render2d.mjs');
-const tmp = path.join(os.tmpdir(), `probe_${process.pid}.json`);
-const r = spawnSync('node', [R2D, page, 'probe', String(fps), tmp], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, SIZE: '1080x1920', GL: process.env.GL || 'swiftshader' }, maxBuffer: 1 << 26 });
-const log = String(r.stdout); if (!fs.existsSync(tmp)) { console.log(log); process.exit(2); }
-for (const l of log.split('\n')) if (l.includes('[pageerror]')) console.log(l);
-const F = JSON.parse(fs.readFileSync(tmp, 'utf8')); fs.unlinkSync(tmp);
+// the frames are probed in JOBS parallel parts (default 4); the film's length comes from its timing.json
+const { spawn } = await import('node:child_process'); const JOBS = Number(process.env.JOBS || 4);
+const tj = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, '')), 'timing.json');
+const total = fs.existsSync(tj) ? Math.ceil(JSON.parse(fs.readFileSync(tj, 'utf8')).duration * fps) + 1 : 0;
+const parts = total && JOBS > 1 ? [...Array(JOBS)].map((_, i) => [Math.floor(total * i / JOBS), Math.floor(total * (i + 1) / JOBS)]) : [null];
+const runs = parts.map((rg, i) => new Promise(res => { const tmp = path.join(os.tmpdir(), `probe_${process.pid}_${i}.json`); let log = '';
+  const p = spawn('node', [R2D, page, 'probe', String(fps), tmp], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, SIZE: '1080x1920', GL: process.env.GL || 'swiftshader', ...(rg ? { RANGE: rg.join(':') } : {}) } });
+  p.stdout.on('data', d => log += d); p.on('close', () => res({ tmp, log })); }));
+const F = [];
+for (const { tmp, log } of await Promise.all(runs)) { for (const l of log.split('\n')) if (l.includes('[pageerror]')) console.log(l);
+  if (!fs.existsSync(tmp)) { console.log(log); process.exit(2); } F.push(...JSON.parse(fs.readFileSync(tmp, 'utf8'))); fs.unlinkSync(tmp); }
+F.sort((a, b) => a.t - b.t);
 const W = 1080, H = 1920, ar = b => Math.max(0, b.x1 - b.x0) * Math.max(0, b.y1 - b.y0);
 const inter = (a, b) => ar({ x0: Math.max(a.x0, b.x0), y0: Math.max(a.y0, b.y0), x1: Math.min(a.x1, b.x1), y1: Math.min(a.y1, b.y1) });
 const segHits = (p, q, b) => { for (let i = 0; i <= 20; i++) { const x = p[0] + (q[0] - p[0]) * i / 20, y = p[1] + (q[1] - p[1]) * i / 20; if (x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1) return true; } return false; };
@@ -38,6 +50,10 @@ for (const f of F) {
   for (const p of paths) { if (p.tip && (p.tip[0] < 0 || p.tip[0] > W || p.tip[1] < 0 || p.tip[1] > H)) add(f, 'error', 'OFF-FRAME', `pointer of "${p.text}" points off the frame`);
     for (const h of heads) for (let i = 1; i < p.pts.length; i++) if (segHits(p.pts[i - 1], p.pts[i], h)) { add(f, 'warn', 'PATH-FACE', `${p.text === 'dash' ? 'dashed path' : `pointer of "${p.text}"`} across ${h.name}'s head`); break; } }
   for (const c of (f.clash || [])) add(f, 'error', 'CLASH', `scenery inside scenery: ${c}`);
+  for (const c of (f.personIn || [])) add(f, 'error', 'PERSON-IN', `person inside scenery: ${c}`);
+  for (const c of (f.feet || [])) add(f, 'error', c.gap > 0 ? 'FLOAT' : 'SUNK', `${c.name}'s feet ${c.gap > 0 ? 'above' : 'below'} the ${c.on} by ${Math.abs(c.gap)} m`);
+  for (const c of (f.floating || [])) add(f, 'error', 'FLOATING', `scenery in the air: ${c}`);
+  for (const c of (f.treeHard || [])) add(f, 'error', 'TREE-ROAD', `tree on a hard surface: ${c}`);
   if (f.inside?.length) add(f, 'error', 'IN-SOLID', `camera inside ${f.inside.join(', ')}`);
   if (f.near?.frac > 0.25) add(f, 'error', 'IN-SOLID', `${Math.round(f.near.frac * 100)}% of the view within 0.9 m (${f.near.what.join(', ')})`);
   if (f.block?.frac > 0.3) add(f, 'warn', 'BLOCKED', `${Math.round(f.block.frac * 100)}% of the view is scenery within 2.5 m (${f.block.what.join(', ')})`);
@@ -54,4 +70,8 @@ for (const x of list) if (x.kind === 'HEAD-CUT' && x.sev === 'error' && x.n === 
 const err = list.filter(x => x.sev === 'error'), warn = list.filter(x => x.sev === 'warn');
 for (const x of list) console.log(`${x.sev === 'error' ? 'ERROR' : 'warn '} shot ${String(x.shot + 1).padStart(2)}  ${x.t0.toFixed(2)}-${(x.t1 + 1 / fps).toFixed(2)} s  ${x.kind.padEnd(9)} ${x.what}`);
 console.log(`\n${F.length} frames at ${fps} fps: ${err.length} errors, ${warn.length} warnings`);
+// the pass stamp: render2d.mjs refuses a video of this film unless the stamp's fingerprint matches the files as they are now
+const filmDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, ''))), stamp = path.join(filmDir, 'gate_pass.json');
+if (err.length) { if (fs.existsSync(stamp)) fs.unlinkSync(stamp); console.log('gate FAILED: no video can be rendered until it reports 0 errors'); }
+else { const { filmHash } = await import('./gatehash.mjs'); fs.writeFileSync(stamp, JSON.stringify({ hash: filmHash(filmDir), when: new Date().toISOString(), fps, frames: F.length, warnings: warn.length }, null, 1) + '\n'); console.log(`gate passed: ${path.relative(process.cwd(), stamp)} written`); }
 process.exit(err.length ? 1 : 0);

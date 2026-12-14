@@ -8,6 +8,9 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/
 const MONEY = path.resolve(ROOT, '../money'), WHY = path.resolve(ROOT, '../why'), STORY = path.resolve(ROOT, '../story'), MAPS = path.resolve(ROOT, '../maps');
 const server = http.createServer((req, res) => { const u = decodeURIComponent(req.url.split('?')[0]), p = u.startsWith('/money/') ? path.join(MONEY, u.slice(7)) : u.startsWith('/why/') ? path.join(WHY, u.slice(5)) : u.startsWith('/story/') ? path.join(STORY, u.slice(7)) : u.startsWith('/maps/') ? path.join(MAPS, u.slice(6)) : path.join(u.startsWith('/node_modules/') ? KIT : ROOT, u); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); }).listen(0);
 const [page, mode, a, b] = process.argv.slice(2);
+// a stick-figure geography film (reels/maps, uses stick/probe.js) may only be rendered to video after its current version passed the gate
+if (mode === 'video' && page?.startsWith('/maps/')) { const fd = path.join(MAPS, path.dirname(page.slice(6))), G = await import(path.join(MAPS, 'stick/gatehash.mjs'));
+  if (G.isStickFilm(fd)) { const st = G.gateStatus(fd); if (!st.ok) { console.error(`REFUSED: ${page} ${st.why}. Run: GL=swiftshader node reels/maps/stick/check.mjs ${page}`); process.exit(3); } } }
 // SIZE=1920x1080: a landscape film (long-form); the page shows its canvases at 960 x 540 CSS px. Default: a vertical Short.
 // SIZE=1080x1920: a vertical Short captured at device scale 1.5, so it is drawn at a true 1080 x 1920 instead of upscaled from 720 x 1280.
 const LAND = process.env.SIZE === '1920x1080', SHARP = process.env.SIZE === '1080x1920', DPR = LAND ? 2 : SHARP ? 1.5 : 1, [VW, VH, OW, OH] = LAND ? [960, 540, 1920, 1080] : [720, 1280, 1080, 1920];   // landscape is captured at device scale 2: true 1920 x 1080

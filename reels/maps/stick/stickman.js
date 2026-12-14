@@ -100,7 +100,7 @@ export function stickman(o = {}) {
     const bg = new THREE.CapsuleGeometry(0.055, 0.12, 4, 10); bg.rotateX(Math.PI / 2); bg.scale(1, 0.85, 1); bg.translate(0, -0.02, 0.04);
     const boot = mesh(bg, bootM, 0.01); ank.add(boot);
     const cuffB = mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.07, 10), bootM, 0.008); cuffB.position.y = 0.03; ank.add(cuffB);
-    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 0.215).translate(0, -0.06, 0.035), blackM); ank.add(sole);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 0.215).translate(0, -0.06, 0.035), blackM); sole.userData.sole = true; ank.add(sole);
     legs.push({ hip, knee, ank });
   }
   // torso: a coat, wider at the hem

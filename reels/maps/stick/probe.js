@@ -15,6 +15,7 @@ export function installProbe(ST, cast) {
     return behind ? null : { x0, y0, x1, y1 }; };
   const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
   const label = o => { for (let p = o; p; p = p.parent) if (p.name) return p.name; const q = o.getWorldPosition(new THREE.Vector3()); return `${o.geometry?.type || o.type}@${q.x.toFixed(1)},${q.y.toFixed(1)},${q.z.toFixed(1)}`; };
+  window.__probeCtx = { ST, cast }; window.__V = THREE.Vector3;   // for the self-test (check.mjs --selftest)
   window.__probe = () => {
     cam.updateMatrixWorld(); const heads = [], bodies = [];
     for (const r of cast) { if (!shown(r.root)) continue; const h = screenBox(r.head), b = screenBox(r.root); if (h) heads.push({ name: r.root.name || r.name, ...h }); if (b) bodies.push({ name: r.root.name || r.name, ...b }); }
@@ -35,6 +36,39 @@ export function installProbe(ST, cast) {
     const sol = []; ST.world.traverseVisible(o => { if (o.userData.solid) sol.push([o, new THREE.Box3().setFromObject(o).expandByScalar(-0.2)]); });
     const clash = []; for (let i = 0; i < sol.length; i++) for (let j = i + 1; j < sol.length; j++) { const [a, A] = sol[i], [b, B] = sol[j];
       if (a.userData.solid === 'tree' && b.userData.solid === 'tree') continue; if (A.intersectsBox(B)) clash.push(`${a.name} / ${b.name}`); }
-    return { clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    // ---- scenery checks (every frame) ----
+    const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    const worldMeshes = []; ST.world.traverseVisible(o => { if (o.isMesh && !o.isSprite && o !== ST.dome && o.material?.colorWrite !== false && o.material?.side !== THREE.BackSide && !o.userData.noFloor) worldMeshes.push(o); });
+    const under = (x, y, z, skip) => { rc.set(new THREE.Vector3(x, y, z), new THREE.Vector3(0, -1, 0)); rc.far = 60;
+      const hs = rc.intersectObjects(worldMeshes, false); for (const h of hs) { if (skip && skip(h.object)) continue; return h; } return null; };
+    const within = (o, root) => { for (let p = o; p; p = p.parent) if (p === root) return true; return false; };
+    const hardOf = o => { for (let p = o; p; p = p.parent) if (p.userData.hard) return p.name || 'hard surface'; return null; };
+    // people: feet on what is under them (not floating, not sunk), and no body inside a wall, a step or a trunk
+    const feet = [], personIn = [];
+    // each mesh tested in its own frame (a rotated building's world box is far bigger than the building)
+    const solMesh = []; for (const [o] of sol) o.traverseVisible(m => { if (m.isMesh && !m.isSprite && m.material?.colorWrite !== false) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      const lb = m.geometry.boundingBox.clone(), sc = m.getWorldScale(new THREE.Vector3()); lb.min.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), 0.05); lb.max.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), -0.05);
+      if (!lb.isEmpty()) solMesh.push([m, lb, o, new THREE.Box3().setFromObject(m)]); } });
+    const inMesh = (m, lb, wb, core) => { if (!wb.intersectsBox(core)) return false; inv.copy(m.matrixWorld).invert(); const q = new THREE.Box3();
+      for (let i = 0; i < 8; i++) q.expandByPoint(v.set(i & 1 ? core.max.x : core.min.x, i & 2 ? core.max.y : core.min.y, i & 4 ? core.max.z : core.min.z).applyMatrix4(inv)); return lb.intersectsBox(q); };
+    for (const r of cast) { if (!shown(r.root) || r.root.userData.air) continue;
+      const soles = []; r.root.traverseVisible(m => { if (m.userData.sole) soles.push(m); }); if (!soles.length) continue;
+      const sb = soles.map(m => new THREE.Box3().setFromObject(m)); const low = sb.reduce((a, b) => (b.min.y < a.min.y ? b : a));
+      const fc = low.getCenter(new THREE.Vector3()), nm = r.root.name || r.name, bb = new THREE.Box3().setFromObject(r.root), c = bb.getCenter(new THREE.Vector3());
+      if (!fr.intersectsBox(bb)) continue;   // off screen: nobody sees it
+      if (fr.containsPoint(fc)) { const h = under(fc.x, low.min.y + 0.6, fc.z);   // only feet that are on screen
+        if (!h) feet.push({ name: nm, gap: 9, on: 'nothing' });
+        else { const gap = low.min.y - h.point.y; if (gap > 0.1 || gap < -0.08) feet.push({ name: nm, gap: +gap.toFixed(2), on: label(h.object) }); } }
+      const core = new THREE.Box3(new THREE.Vector3(c.x - 0.1, low.min.y + 0.2, c.z - 0.1), new THREE.Vector3(c.x + 0.1, bb.max.y - 0.05, c.z + 0.1));
+      for (const [m, mb, o, wb] of solMesh) if (inMesh(m, mb, wb, core)) { personIn.push(`${nm} in ${o.name}`); break; } }
+    // scenery: no piece floating above the ground, no tree on a road, pavement or driveway
+    const floating = [], treeHard = [];
+    const props = new Set(ST.world.children.filter(o => o.visible && !o.userData.air)); for (const [o] of sol) props.add(o);
+    for (const o of props) { if (o === ST.dome || o.isLight || o.isSprite) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue;
+      const sz = bb.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.z) > 30 || bb.min.y > 6) continue; if (!fr.intersectsBox(bb)) continue;
+      const c = bb.getCenter(new THREE.Vector3()), h = under(c.x, bb.min.y + 0.3, c.z, m => within(m, o));
+      const gap = h ? bb.min.y - h.point.y : bb.min.y; if (gap > 0.15) floating.push(`${o.name || label(o)} ${gap.toFixed(2)} m up`); }
+    for (const [o] of sol) if (o.userData.solid === 'tree') { const p = o.getWorldPosition(new THREE.Vector3()); const h = under(p.x, p.y + 0.4, p.z, m => within(m, o)); const hd = h && hardOf(h.object); if (hd) treeHard.push(`${o.name} on the ${hd}`); }
+    return { feet, personIn: [...new Set(personIn)], floating, treeHard, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }

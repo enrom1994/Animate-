@@ -95,10 +95,10 @@ export async function buildTown(world) {
   // ground: lawns
   T.trees = []; const lawn = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), texMat(grass, 70, 52, { color: '#b8c890' })); lawn.rotation.x = -Math.PI / 2; lawn.receiveShadow = true; W.add(lawn);
   // Canusa Street, along the line, entirely on the Canadian side
-  const road = new THREE.Mesh(new THREE.PlaneGeometry(150, 7.6), texMat(asph, 30, 1.6, { color: '#9a9a9a' })); road.rotation.x = -Math.PI / 2; road.position.set(20, 0.03, BZ - 3.8); road.receiveShadow = true; W.add(road);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(150, 7.6), texMat(asph, 30, 1.6, { color: '#9a9a9a' })); road.name = 'Canusa Street'; road.userData.hard = true; road.rotation.x = -Math.PI / 2; road.position.set(20, 0.03, BZ - 3.8); road.receiveShadow = true; W.add(road);
   const kerbM = std({ color: '#b9b4aa' });
-  for (const z of [BZ - 7.6, BZ]) { const k = box(150, 0.16, 0.22, kerbM); k.position.set(20, 0.08, z); W.add(sh(k)); }
-  const walk = new THREE.Mesh(new THREE.PlaneGeometry(150, 2.2), texMat(conc, 40, 0.6, { color: '#d8d4cc' })); walk.rotation.x = -Math.PI / 2; walk.position.set(20, 0.06, BZ - 9.0); walk.receiveShadow = true; W.add(walk);
+  for (const z of [BZ - 7.6, BZ]) { const k = box(150, 0.16, 0.22, kerbM); k.name = 'kerb'; k.userData.hard = true; k.position.set(20, 0.08, z); W.add(sh(k)); }
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(150, 2.2), texMat(conc, 40, 0.6, { color: '#d8d4cc' })); walk.name = 'pavement'; walk.userData.hard = true; walk.rotation.x = -Math.PI / 2; walk.position.set(20, 0.06, BZ - 9.0); walk.receiveShadow = true; W.add(walk);
   // houses: Canadian side faces south (+z), US side faces north (-z); US driveways cross the line onto the street
   const roofM = texMat(slate, 3, 2, { color: '#7a7f88' });
   const cols = ['#f2efe6', '#efe3b8', '#c9d9e6', '#d8e0c8', '#f0d8c8', '#e6e6e6'];
@@ -107,7 +107,7 @@ export async function buildTown(world) {
   for (let i = 0; i < 6; i++) { const x = -18 + i * 13;
     const ca = house(siding, roofM, cols[(i + 2) % 6], i * 7 + 1); ca.position.set(x + hash(i) * 2, 0, BZ - 18); ca.name = `house CA ${i}`; ca.userData.solid = true; W.add(ca); T.caHouses.push(ca);
     const us = house(siding, roofM, cols[i], i * 7 + 3, { porch: i % 2 === 0 }); us.position.set(x + 4 + hash(i + 9) * 2, 0, BZ + 11.5); us.rotation.y = Math.PI; us.name = `house US ${i}`; us.userData.solid = true; W.add(us); T.usHouses.push(us);
-    T.drives.push([x + 10.2 + hash(i + 9) * 2, BZ + 4.6]); const dw = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 9.2), drive); dw.rotation.x = -Math.PI / 2; dw.position.set(x + 10.2 + hash(i + 9) * 2, 0.045, BZ + 4.6 - 0.05); dw.receiveShadow = true; W.add(dw); }
+    T.drives.push([x + 10.2 + hash(i + 9) * 2, BZ + 4.6]); const dw = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 9.2), drive); dw.name = 'driveway'; dw.userData.hard = true; dw.rotation.x = -Math.PI / 2; dw.position.set(x + 10.2 + hash(i + 9) * 2, 0.045, BZ + 4.6 - 0.05); dw.receiveShadow = true; W.add(dw); }
   T.drive0 = [-18 + 10.2 + hash(9) * 2, BZ + 4.6];
   // granite markers along the line (outside the library they are blocks and boulders)
   const grT = graniteTex(5); const grM = std({ map: grT, roughness: 0.9 });
@@ -161,7 +161,7 @@ export async function buildTown(world) {
   // granite blocks along the line by the library
   for (let i = -3; i <= 3; i++) { if (Math.abs(i) < 1) continue; const b = box(0.9, 0.7, 0.9, grM); b.position.set(LIB.x + i * 9 * Math.sign(i) * 0.5 + i * 2.5, 0.35, BZ + 0.2); b.rotation.y = hash(i + 30); W.add(sh(b)); }
   // the side street the library stands on, through the town
-  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 19, 0.03, BZ + 5); side.receiveShadow = true; W.add(side);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 70), texMat(asph, 2, 14, { color: '#9a9a9a' })); side.name = 'side street'; side.userData.hard = true; side.rotation.x = -Math.PI / 2; side.position.set(LIB.x + 19, 0.03, BZ + 5); side.receiveShadow = true; W.add(side);
   T.tick = t => { flowT.offset.x = -t * 0.8; };
   // eras: 'old' = open land before the town; 'now' = today. The library can rise from the ground (k 0..1)
   L.name = 'library'; L.userData.solid = true; placeTrees(W, T, [...T.caHouses, ...T.usHouses, T.well, L]);

@@ -48,6 +48,11 @@ No AI image or video generators anywhere in the pipeline.
   overlay boxes on top of each other or of the caption, pointers aimed off the frame, the camera inside or pressed against a solid,
   faces cut by the frame, and scenery inside scenery (ep. 3's maples stood in the houses' porches). Open a still of every warning
   and judge it.
+- **Scenery checks run on every frame, always:** scenery inside scenery, a person inside scenery (a wall, a step, a trunk), feet
+  floating above or sunk into the ground, floor, step or porch under them, scenery hanging in the air, a tree on a road, pavement or
+  driveway. A set tags its hard surfaces `userData.hard`; anything meant to be in the air (a swimmer, a jumper, a bird) sets `userData.air`.
+- **The renderer enforces the gate.** A pass writes `<film>/gate_pass.json` with a fingerprint of the film's files and `stick/*.js`;
+  `render2d.mjs` refuses `video` for a stick film whose fingerprint no longer matches. Change anything it uses and it must pass again.
 - **Scenery is placed by rule, never by typed coordinates:** a set tags its solids (`userData.solid`: houses, buildings, trees) and
   places trees and props with a clearance test against them (`placeTrees` in `stick/border.js`); the gate tests the same boxes every frame.
 - The page calls `installProbe(ST, CAST)` (`stick/probe.js`) and `resetBoxes()` (`stick/overlay.js`) before drawing the overlay; any
