@@ -225,7 +225,7 @@ shot(Wd('so', 2) - 0.05, S(7) - 0.05, (t, k) => { setScene('town');
   const d = (t - Wd('so', 2)) * 1.1;
   FOLK.forEach((r, i) => { const side = i < 3 ? -1 : 1; const st = at(DOOR, 5 + (i % 3) * 1.3, side * (0.9 + Math.max(0, 3.2 - d) + (i % 3) * 0.45)); put(r, st[0], st[2], side < 0 ? LIB.rot + PI / 2 : LIB.rot - PI / 2); walker(r, t, Math.min(d, 3.2) + i * 0.3, { seed: 20 + i, face: { eyes: 'happy', mouth: i % 2 ? 'smile' : 'grin' } }); });
   const c = at(DOOR, 22, 0);
-  return { cam: handheld(move(t, { pos: [c[0], 16, c[2]], look: at(DOOR, 6, 0).map((v, i) => i === 1 ? 0.6 : v), fov: 50 }, [Wd('share') - 0.1, 0.8, { pos: [c[0] - FW.x * 6, 6.5, c[2] - FW.z * 6], look: at(DOOR, 4.5, 0).map((v, i) => i === 1 ? 1.0 : v), fov: 50, roll: 0.04 }]), t, 1),
+  return { cam: handheld(move(t, { pos: [c[0], 16, c[2]], look: at(DOOR, 6, 0).map((v, i) => i === 1 ? 0.6 : v), fov: 50 }, [Wd('share') - 0.1, 0.8, { pos: [c[0] - FW.x * 3, 7.5, c[2] - FW.z * 3], look: at(DOOR, 5.5, 0).map((v, i) => i === 1 ? 0.8 : v), fov: 52, roll: 0.04 }]), t, 1),
     ov: () => { const a = scr(v3(new THREE.Vector3(...at(DOOR, 9, -7)).setY(2))), b = scr(v3(new THREE.Vector3(...at(DOOR, 9, 7)).setY(2)));
       flagBadge(g, 'ca', W * 0.28, 420, { k: (t - Wd('both', 2)) / 0.3, w: 140, name: 'CANADA' }); flagBadge(g, 'us', W * 0.72, 420, { k: (t - Wd('countries', 3)) / 0.3, w: 140, name: 'USA' }); } };
 });

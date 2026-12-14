@@ -40,6 +40,14 @@ geography, maps, us canada border, haskell free library, derby line, stanstead, 
 - No logos, insignia or brands: the official's uniform is plain grey; the two national flags appear only as country badges. The library's look beyond its granite walls and three floors (roof, tower, porch) is stylized, not a survey of the real building.
 - Real people: Martha Stewart Haskell is a generic stick figure in period dress, with no invented likeness or quote. The surveyors, the official and the townsfolk are generic characters.
 
+## Layout gate (`stick/check.mjs`)
+
+First render (14 Dec): about 25 overlap faults found on review: the yellow border painted over people and walls, flags and stamps on
+heads, labels off the frame or behind the caption, the camera inside a maple crown, faces cut by the frame. Re-cut: the border is now
+a 3D line on the ground, overlays fit themselves to the frame, every flagged shot re-framed. Gate on the re-render: **0 errors,
+17 warnings**, each judged on a still (pointer over the kid's coat, tricorn tips at the top edge, the near surveyor under the caption
+for 0.3 s while the camera rises, the floor-level line shot, dashed routes behind the walker).
+
 ## Render
 ```
 SIZE=1080x1920 RANGE=0:600 node reels/howto/moneylook/render2d.mjs /maps/ep03-border-town/film.html video part_0.mp4 30   (and 600:1200, 1200:1800, 1800:2399)

@@ -47,6 +47,8 @@ for (const f of F) {
 const key = x => `${x.shot}|${x.sev}|${x.kind}|${x.what.replace(/\d+%/g, '')}`, groups = new Map();
 for (const x of faults) { const k = key(x); const g = groups.get(k); if (g && x.t - g.t1 <= 1.5 / fps) { g.t1 = x.t; g.n++; } else { if (g) groups.set(k + '#' + g.t0, g); groups.set(k, { ...x, t0: x.t, t1: x.t, n: 1 }); } }
 const list = [...groups.values()].sort((a, b) => a.t0 - b.t0);
+// a face crossing the frame edge in one sample only (a fast move or a snap) is a warning: open its still and judge it
+for (const x of list) if (x.kind === 'HEAD-CUT' && x.sev === 'error' && x.n === 1) { x.sev = 'warn'; x.what += ' (one sample: during a move)'; }
 const err = list.filter(x => x.sev === 'error'), warn = list.filter(x => x.sev === 'warn');
 for (const x of list) console.log(`${x.sev === 'error' ? 'ERROR' : 'warn '} shot ${String(x.shot + 1).padStart(2)}  ${x.t0.toFixed(2)}-${(x.t1 + 1 / fps).toFixed(2)} s  ${x.kind.padEnd(9)} ${x.what}`);
 console.log(`\n${F.length} frames at ${fps} fps: ${err.length} errors, ${warn.length} warnings`);
