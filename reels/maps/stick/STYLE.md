@@ -41,3 +41,26 @@ A character on screen is never frozen. Every rig in a shot goes through `act()`,
 - Lines on the ground are 3D, so characters stand on them and walls hide them.
 - The camera never sits inside a tree crown, a wall or a balcony; hide or move scenery within a few metres of the lens instead.
 - Trees and props are placed by a clearance test against the houses and buildings (with their porches and steps), not by hand.
+
+## Time control (from reference ad 2, 37 s, studied 2026-12-14)
+
+The ad's one big device is that **the scene's clock and the camera's clock are separate**. The voice and the camera run in real
+time; the world (people, smoke, debris, leaves) runs on its own clock that the film can stop, slow, rewind or switch off gravity on.
+Its on-screen chip shows the world clock: RUNNING 0.00-0.62 s in the first 0.75 s, then STOPPED at 0.68 s for 6 s while the camera
+keeps moving, REWIND 0.70 -> 0.08 in 0.75 s, gravity off for 2 s, and at the end SLIPPING 0.58 -> 0.64 s across 3.5 s (about 1/60
+speed). What that gives on screen:
+
+- **Freeze with the camera still moving (bullet time).** An explosion, smoke and flying leaves and stones hang in the air while
+  the camera orbits, pushes in and whips between set-ups. The frozen debris in the foreground gives depth to every move.
+- **A shockwave on the freeze:** a clear ring that sweeps out from the character on the word that stops time.
+- **Slow motion as a ramp,** never a constant: full speed, then a near-stop on the key moment, then a snap back.
+- **Rewind:** the world plays backwards quickly (an explosion sucks back into the shell) while the camera keeps going forward.
+- **One world, many set-ups:** about 30 framings in 37 s, 4 hard cuts. Low, wide-lens angles from the ground with the character
+  filling half the frame, the background soft (strong depth of field); whip pans with heavy directional blur join the set-ups.
+- **The character acts on every word:** a new face (smirk, shock, grin) and gesture every second or so.
+- **Captions:** one or two words at a time, mid-frame, white with a black outline; the key word in yellow.
+- **Numbers as objects:** huge numbers counting up (164 -> 200+), with cards flying through the frame.
+- **The script loops:** it opens on "Freeze!" and ends on "before time starts again", then a white flash.
+
+Planned for this engine (shared code, not per film): a world clock `wt(t)` per shot (freeze, ramp, rewind) that actors, particles
+and water use while the camera keeps `t`; frozen debris (leaves, snow, spray, dust) hung in the air for depth; the shockwave ring.
