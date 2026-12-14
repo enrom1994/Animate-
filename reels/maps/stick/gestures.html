@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style> html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; } </style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// gestures.html: every gesture in acting.js on the kid, front and three-quarter, one per second (t = index). A check sheet.
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { act, G } from '/maps/stick/acting.js';
+const W = 1080, H = 1920; const ST = await makeStage({ W, H, sun: [1.25, 30] });
+const gr = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: '#c9b79a', roughness: 1 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; ST.world.add(gr);
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' }); ST.cast.add(kid.root);
+const NAMES = Object.keys(G); const g = document.getElementById('ov').getContext('2d');
+window.DURATION = NAMES.length * 2; ST.setShadow(4);
+window.renderAt = async t => { const i = Math.floor(t / 2) % NAMES.length, side = Math.floor(t) % 2;
+  kid.root.position.set(0, 0.04, 0); kid.root.rotation.set(0, side ? 0.7 : 0, 0);
+  act(kid, 5, { beats: [[0, NAMES[i]]], energy: 0, face: { eyes: 'normal', mouth: 'smile' } });
+  ST.aim({ pos: [0, 1.2, 4.2], look: [0, 1.0, 0], fov: 44 }); ST.cam.updateMatrixWorld(); ST.render(t);
+  g.clearRect(0, 0, W, H); g.font = '800 90px sans-serif'; g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 10; g.strokeText(NAMES[i], 40, 140); g.fillText(NAMES[i], 40, 140); };
+window.done = true;
+</script></body></html>

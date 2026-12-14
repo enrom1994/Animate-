@@ -17,6 +17,7 @@ import { buildStrait, LITTLE, BIG, DL } from '/maps/stick/aerial.js';
 import { buildPost, plateauY } from '/maps/stick/post.js';
 import { caption, label, calCard, stamp, flagBadge, dashPath, fade, snowfall, ease, back, clamp } from '/maps/stick/overlay.js';
 import { move, orbit, overhead, handheld, shake, swing, makeBlur, prog, EASE } from '/maps/stick/camera.js';
+import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const TM = await (await fetch('/maps/ep02-diomede/timing.json')).json(), IT = TM.items;
 const WORDS = await (await fetch('/maps/ep02-diomede/words.json')).json();
@@ -69,16 +70,16 @@ const BIGFAR = [-250, 120, 1900];
 // 1. "You can see tomorrow from America" — the kid lowers the binoculars, wide-eyed; tomorrow is behind him
 shot(0, Wd('4') - 0.05, (t, k) => { setScene('village');
   const turn = ease((t - 0.9) / 0.35); put(kid, 0.1, 4.7, lerp(0.35, PI + 0.25, turn));
-  kid.face(turn < 0.5 ? { eyes: 'half', mouth: 'flat', brow: 'flat' } : { eyes: 'wide', mouth: 'o', brow: 'up' });
-  kid.pose(turn < 0.5 ? { aR: [2.5, 0.3, -1.6], aL: [0, 0.2, -0.2], nod: 0.05 } : { aL: [0.5, 0.25, -1.2], aR: [0.15, 0.2, -0.4], nod: -0.05, cock: 0.12 });
-  put(elder, 2.1, 8.1, 0.15); holdBinos(elder, binos2, 1); elder.face({ eyes: 'closed', mouth: 'flat' });
+  act(kid, t, { beats: [[0, { aR: [2.5, 0.3, -1.6], aL: [0.05, 0.2, -0.3], nod: 0.05 }], [0.95, 'shock'], [Wd('america') - 0.08, 'thumb']], seed: 1,
+    face: turn < 0.5 ? { eyes: 'half', mouth: 'flat', brow: 'flat' } : { eyes: 'wide', mouth: 'o', brow: 'up', mouthRest: 'o' }, talk: turn >= 0.5, words: WORDS });
+  put(elder, 2.1, 8.1, 0.15 + Math.sin(t * 0.8) * 0.08); holdBinos(elder, binos2, 1); elder.face({ eyes: 'closed', mouth: 'flat' });
   return { cam: handheld(move(t, { pos: [-0.7, 0.95, 1.9], look: [0.35, 1.75, 6.5], fov: 50 }, [0.1, 0.8, { pos: [-0.55, 1.0, 2.4], look: [0.35, 1.8, 6.5], fov: 47 }], [0.95, 0.22, orbit(head(kid), 2.0, PI + 0.25, -0.18, 44, 0.1), 'snap'], [Wd('america') - 0.05, 0.5, orbit(head(kid), 1.7, PI + 0.42, -0.1, 42, 0.05)]), t, 1),
     ov: () => { const [x, y, f] = scr([-250, 120, 1900]); if (t < 0.95 && f) label(g, 'TOMORROW', clamp(x, 260, W - 260), Math.max(260, y - 260), { px: x, py: y, size: 62, bg: '#ffd21f', k: (t - Wd('tomorrow')) / 0.3 }); } };
 });
 // 2. "4 km away, but never go there. Why?" — over the shoulder across the strait, then he turns to us
 shot(Wd('4') - 0.05, E(0) + 0.3, (t, k) => { setScene('village');
-  const why = t > Wd('why') - 0.1; put(kid, 0.6, 7.0, why ? PI - 0.4 : 0.1); kid.face(why ? { eyes: 'normal', mouth: 'grin', brow: 'up', px: 0.5 } : { eyes: 'normal', mouth: 'flat', brow: 'flat' });
-  kid.pose(why ? { aL: [0.3, 1.0, -0.9], aR: [0.3, 1.0, -0.9], cock: 0.2 } : { aL: [0, 0.2, -0.2], aR: [0, 0.2, -0.2] });
+  const why = t > Wd('why') - 0.1; put(kid, 0.6, 7.0, lerp(0.1, PI - 0.4, ease((t - Wd('why') + 0.18) / 0.28)));
+  act(kid, t, { beats: [[Wd('4') - 0.1, 'point'], [Wd('never') - 0.05, 'stop'], [Wd('why') - 0.12, 'shrug']], seed: 2, face: why ? { eyes: 'normal', mouth: 'grin', brow: 'up', px: 0.5, mouthRest: 'grin' } : { eyes: 'normal', mouth: 'flat', brow: 'flat' }, talk: true, words: WORDS });
   return { cam: handheld(move(t, { pos: [0.9, 2.1, 4.7], look: [-0.5, 1.75, 30], fov: 56 }, [Wd('4'), 1.3, { pos: [0.8, 2.6, 5.3], look: [-0.5, 1.5, 30], fov: 52 }], [Wd('but') - 0.05, 0.35, orbit(head(kid), 2.6, 0.1 + 1.45, 0.05, 46), 'out'], [Wd('why') - 0.1, 0.22, orbit(head(kid), 1.45, PI - 0.4, -0.06, 40, -0.14), 'snap']), t, 1),
     ov: () => { if (t > Wd('but') - 0.05) return; const b = scr([-250, 40, 1900 - 470]); const a = [W * 0.52, 1180]; dashPath(g, [a, [b[0], b[1]]], (t - Wd('4')) / 0.6, { col: '#ffd21f' }); label(g, '4 KM', clamp(b[0] - 40, 200, W - 200), b[1] - 110, { size: 66, k: (t - Wd('4') - 0.3) / 0.3 }); } };
 });
@@ -105,14 +106,14 @@ shot(S(3) - 0.05, S(4) - 0.05, (t, k) => { setScene('strait'); A.drawLine(clamp(
 });
 // 7. "So the Russian one is 21 hours ahead." — two calendars
 shot(S(4) - 0.05, Wd('almost') - 0.05, (t, k) => { setScene('village');
-  put(kid, 0.2, 4.9, PI + 0.1); kid.pose({ aR: [0.2, 1.35, -0.3], aL: [0.25, 0.25, -1.3], turn: -0.25 }); kid.face({ eyes: 'normal', mouth: 'talk', brow: 'up', px: 0.6 });
+  put(kid, 0.2, 4.9, PI + 0.1); act(kid, t, { beats: [[S(4) - 0.05, 'present'], [Wd('russian', 2) - 0.05, 'pointOut'], [Wd('21') - 0.05, 'emph'], [Wd('hours') + 0.15, 'count']], seed: 3, energy: 1.2, face: { eyes: 'normal', brow: 'up', px: 0.6, mouthRest: 'smile' }, talk: true, words: WORDS });
   return { cam: handheld(shake(move(t, orbit(head(kid), 3.6, PI + 0.45, -0.02, 50), [Wd('russian', 2) - 0.05, 0.25, orbit(head(kid), 3.1, PI - 0.2, 0.0, 48, -0.04), 'snap'], [Wd('21') - 0.05, 0.22, orbit(head(kid), 2.5, PI + 0.1, -0.1, 46, 0.08), 'snap']), t, Wd('21') + 0.15, 0.6), t, 1),
-    ov: () => { calCard(g, 300, 400, 'LITTLE DIOMEDE', 'MON', '9:00 AM', { k: (t - S(4)) / 0.35, col: '#2f5fa8', rot: -0.06 }); calCard(g, 790, 440, 'BIG DIOMEDE', 'TUE', '6:00 AM', { k: (t - Wd('russian', 2) + 0.0) / 0.35, col: '#c0392b', rot: 0.06 });
-      stamp(g, '+21 H', 545, 1180, { k: (t - Wd('21')) / 0.4, size: 150 }); } };
+    ov: () => { calCard(g, 260, 330, 'LITTLE DIOMEDE', 'MON', '9:00 AM', { k: (t - S(4)) / 0.35, col: '#2f5fa8', rot: -0.06 }); calCard(g, 830, 360, 'BIG DIOMEDE', 'TUE', '6:00 AM', { k: (t - Wd('russian', 2) + 0.0) / 0.35, col: '#c0392b', rot: 0.06 });
+      stamp(g, '+21 H', 545, 360, { k: (t - Wd('21')) / 0.4, size: 112 }); } };
 });
 // 8. "Almost a whole day." — the kid, stunned
 shot(Wd('almost') - 0.05, S(5) - 0.05, (t, k) => { setScene('village');
-  put(kid, 0.2, 4.9, PI + 0.1); kid.pose({ aL: [0.9, 0.9, -1.9], aR: [0.9, 0.9, -1.9], drop: -0.02 }); kid.face({ eyes: 'wide', mouth: 'open', brow: 'up', sweat: true });
+  put(kid, 0.2, 4.9, PI + 0.1); act(kid, t, { beats: [[Wd('almost') - 0.1, 'shock'], [Wd('whole') - 0.05, 'headGrab']], seed: 4, energy: 1.5, face: { eyes: 'wide', brow: 'up', sweat: true, mouthRest: 'open' }, talk: true, words: WORDS });
   return { cam: handheld(shake(move(t, orbit(head(kid), 2.1, PI + 0.1, 0.02, 42, 0.18), [Wd('almost'), 0.6, orbit(head(kid), 1.9, PI + 0.15, 0.0, 42, 0.16), 'lin'], [Wd('whole') - 0.05, 0.22, orbit(head(kid), 1.45, PI + 0.05, -0.06, 40, -0.12), 'snap']), t, Wd('whole') + 0.12, 0.5), t, 1),
     ov: () => { stamp(g, 'ALMOST 24 H', W / 2, 360, { k: (t - Wd('whole')) / 0.35, size: 130, rot: 0.04 }); } };
 });
@@ -130,15 +131,15 @@ shot(S(6) - 0.05, Wd('into') - 0.05, (t, k) => { setScene('strait'); const fz = 
 });
 // 11. "into a bridge of ice." — the kid walks out onto the ice
 shot(Wd('into') - 0.05, S(7) - 0.05, (t, k) => { setScene('village'); V.setWinter(true);
-  const d = (t - Wd('into')) * 1.1; put(kid, 0.5, 8.5 + d, 0.05); kid.pose(walk(d)); kid.face({ eyes: 'happy', mouth: 'smile' });
+  const d = (t - Wd('into')) * 1.1; put(kid, 0.5, 8.5 + d, 0.05); const wk = walk(d); act(kid, t, { beats: [[0, 'balance'], [Wd('ice') - 0.05, 'cheer']], base: { lL: wk.lL, lR: wk.lR, drop: wk.drop, tilt: Math.sin(d * 5) * 0.08 }, seed: 5, energy: 1.3, face: { eyes: 'happy', mouth: 'grin' } });
   return { cam: handheld(move(t, orbit([kid.root.position.x, kid.root.position.y + 0.95, kid.root.position.z], 2.6, 0.05, -0.14, 52), [Wd('bridge') - 0.1, 0.8, orbit(head(kid), 3.4, 0.05 + 2.5, 0.18, 50)]), t, 1),
     ov: () => { snowfall(g, W, H, t, 70, 90); label(g, 'ICE BRIDGE', W / 2, 330, { size: 60, k: (t - Wd('bridge')) / 0.3 }); } };
 });
 // 12. "For centuries, the Iñupiat people here crossed it" — a family on the ice with a sled
 shot(S(7) - 0.05, Wd('to', 1) - 0.05, (t, k) => { setScene('village'); V.setWinter(true);
   const d = (t - S(7)) * 1.15; const grp = [[VC[0], 0, 0], [VC[1], -0.9, 0.6], [VC[2], 0.8, 0.9], [VC[3], -0.2, 1.7]];
-  grp.forEach(([r, ox, oz], i) => { put(r, ox, 26 + oz + d, 0); r.pose(walk(d + i * 0.3)); r.face({ eyes: 'normal', mouth: i % 2 ? 'smile' : 'talk' }); });
-  sled.visible = true; sled.position.set(VC[0].root.position.x, V.standY(0, 24) + 0.02, VC[0].root.position.z - 1.6); VC[0].pose({ ...walk(d), aR: [-0.5, 0.2, -0.2] });
+  grp.forEach(([r, ox, oz], i) => { put(r, ox, 26 + oz + d, 0); const wk = walk(d + i * 0.3); act(r, t, { beats: i === 1 ? [[Wd('crossed') - 0.1, 'wave']] : i === 2 ? [[Wd('people') - 0.1, 'point']] : [], base: { ...wk, mix: 0.6, turn: Math.sin(t * 1.6 + i) * 0.45 }, seed: 10 + i, face: { eyes: 'normal', mouth: i % 2 ? 'smile' : 'grin' } }); });
+  sled.visible = true; sled.position.set(VC[0].root.position.x, V.standY(0, 24) + 0.02, VC[0].root.position.z - 1.6); { const wk = walk(d); act(VC[0], t, { base: { ...wk, mix: 0.6, turn: Math.sin(t * 1.3) * 0.4 }, hold: { aR: [-0.5, 0.2, -0.2] }, seed: 10, face: { eyes: 'normal', mouth: 'grin' } }); }
   return { cam: handheld(move(t, { pos: [7.5, 1.2, 29.2 + (t - S(7)) * 1.15], look: [0, 1.0, 26.8 + (t - S(7)) * 1.15], fov: 46 }, [S(7), Wd('to', 1) - S(7), { pos: [5.0, 3.0, 26.0 + (t - S(7)) * 1.15], look: [0, 0.9, 27.6 + (t - S(7)) * 1.15], fov: 46 }], [Wd('crossed') - 0.05, 0.25, { pos: [5.0, 3.0, 26.0 + (t - S(7)) * 1.15], look: [0, 1.0, 27.6 + (t - S(7)) * 1.15], fov: 36 }, 'snap']), t, 1),
     ov: () => { snowfall(g, W, H, t, 60, 80); label(g, 'IÑUPIAT', W / 2, 330, { size: 60, sub: 'THE PEOPLE OF THE ISLANDS', k: (t - Wd('Iñupiat')) / 0.3 }); } };
 });
@@ -154,25 +155,25 @@ shot(Wd('to', 1) - 0.05, S(8) - 0.05, (t, k) => { setScene('village'); V.setWint
 // 14. "Then, in 1948, the Soviet Union closed the border." — a striped barrier comes down between them
 shot(S(8) - 0.05, Wd('closed') - 0.05, (t, k) => { setScene('village'); V.setWinter(true); const z0 = 40;
   V.gate.visible = true; V.gate.position.set(0, -1.0, z0); V.gate.rotation.y = 0; V.boom.rotation.z = lerp(1.35, 0, back(clamp((t - Wd('soviet')) / 0.5)));
-  put(VC[1], 0.3, z0 - 1.2, 0); VC[1].face({ eyes: 'wide', mouth: 'o', brow: 'sad' }); VC[1].pose({ aL: [0.6, 0.3, -0.4] });
-  put(VC[4], -0.2, z0 + 1.3, PI); VC[4].face({ eyes: 'wide', mouth: 'o', brow: 'sad' }); VC[4].pose({ aR: [0.6, 0.3, -0.4] });
-  put(official, -2.7, z0 + 0.6, -PI / 2 - 0.3); official.pose({ aR: [1.4, 0.2, 0], aL: [0, 0.15, -0.2] }); official.face({ eyes: 'half', mouth: 'flat', brow: 'angry' });
+  put(VC[1], 0.3, z0 - 1.2, 0); act(VC[1], t, { beats: [[S(8), 'reach'], [Wd('soviet') + 0.4, 'shock'], [Wd('union') + 0.2, 'headGrab']], seed: 20, energy: 1.3, face: { eyes: 'wide', mouth: 'o', brow: 'sad' } });
+  put(VC[4], -0.2, z0 + 1.3, PI); act(VC[4], t, { beats: [[S(8), 'reach'], [Wd('soviet') + 0.45, 'shock']], seed: 21, energy: 1.3, face: { eyes: 'wide', mouth: 'o', brow: 'sad' } });
+  put(official, -2.7, z0 + 0.6, -PI / 2 - 0.3); act(official, t, { beats: [[S(8), 'cross'], [Wd('soviet') - 0.1, 'stop']], seed: 22, energy: 0.6, face: { eyes: 'half', mouth: 'flat', brow: 'angry' } });
   return { cam: handheld(shake(move(t, overhead([0, V.standY(0, 40), 40], 7.5, 0.6, 52), [Wd('soviet') - 0.25, 0.65, { pos: [2.8, 2.5, 40 - 5.2], look: [-0.6, 0.55, 40 + 0.4], fov: 52 }], [Wd('union'), 0.8, { pos: [2.4, 2.1, 40 - 4.5], look: [-0.6, 0.55, 40 + 0.4], fov: 50, roll: 0.05 }]), t, Wd('soviet') + 0.36, 0.8), t, 1),
     ov: () => { snowfall(g, W, H, t, 60, 80); stamp(g, '1948', W / 2, 360, { k: (t - Wd('1948')) / 0.35, size: 220 }); } };
 });
 // 15. "closed the border." — the near side, left looking across
 shot(Wd('closed') - 0.05, S(9) - 0.05, (t, k) => { setScene('village'); V.setWinter(true); const z0 = 40;
   V.gate.visible = true; V.gate.position.set(0, -1.0, z0); V.boom.rotation.z = 0;
-  put(VC[1], 0.4, z0 - 1.4, 0.1); VC[1].face({ eyes: 'normal', mouth: 'sad', brow: 'sad', py: -0.3 }); VC[1].pose({ aR: [0.3, 1.9 + Math.sin(t * 5) * 0.15, -0.3], nod: 0.1 });
-  put(VC[2], -0.5, z0 - 1.6, -0.1); VC[2].face({ eyes: 'normal', mouth: 'sad', brow: 'sad' }); VC[2].pose({ nod: 0.15 });
-  put(VC[4], -0.3, z0 + 3.2, PI); VC[4].pose({ aR: [0.3, 1.9 + Math.sin(t * 5 + 1) * 0.15, -0.3] });
+  put(VC[1], 0.4, z0 - 1.4, 0.1); act(VC[1], t, { beats: [[0, { aR: [2.3, 0.45 + Math.sin(t * 4) * 0.25, -0.4], nod: 0.15, lean: 0.06 }]], seed: 23, energy: 0.6, face: { eyes: 'normal', mouth: 'sad', brow: 'sad', py: -0.3 } });
+  put(VC[2], -0.5, z0 - 1.6, -0.1); act(VC[2], t, { beats: [[0, 'sad'], [Wd('border') - 0.1, 'cold']], seed: 24, energy: 0.5, face: { eyes: 'normal', mouth: 'sad', brow: 'sad' } });
+  put(VC[4], -0.3, z0 + 3.2, PI); act(VC[4], t, { beats: [[0, { aR: [2.3, 0.45 + Math.sin(t * 4 + 1) * 0.25, -0.4] }]], seed: 25, energy: 0.6 });
   return { cam: handheld(move(t, { pos: [0.6, 1.05, 40 + 2.5], look: [0, 0.85, 40 - 1.5], fov: 48 }, [Wd('closed'), S(9) - Wd('closed'), { pos: [0.42, 0.95, 40 + 1.6], look: [0, 0.95, 40 - 1.5], fov: 44, roll: 0.06 }, 'lin']), t, 1), ov: () => snowfall(g, W, H, t, 60, 80) };
 });
 // 16. "The people of Tomorrow Island were moved to the mainland." — summer, an unmarked boat, families with bundles
 shot(S(9) - 0.05, Wd('they', 1) - 0.05, (t, k) => { setScene('village'); V.backdrop(0.45); V.showFlag(false);
   V.boat.visible = true; V.boat.position.set(-3, -1.0, 13); V.boat.rotation.y = 0.3;
-  const d = (t - S(9)) * 0.9; [0, 1, 2, 3, 5].forEach((vi, i) => { const r = VC[vi]; bundles[vi].visible = true; put(r, -0.2 + i * 1.1 - d * 0.35, 4 + i * 0.7 + d, -0.35); r.pose(walk(d + i * 0.4, 0.3)); r.face({ eyes: 'normal', mouth: 'sad', brow: 'sad' }); });
-  put(official, -2.0, 9.6, PI - 0.6); official.pose({ aL: [1.3, 0.5, 0], aR: [0, 0.15, -0.2] }); official.face({ eyes: 'half', mouth: 'flat', brow: 'angry' });
+  const d = (t - S(9)) * 0.9; [0, 1, 2, 3, 5].forEach((vi, i) => { const r = VC[vi]; bundles[vi].visible = true; put(r, -0.2 + i * 1.1 - d * 0.35, 4 + i * 0.7 + d, -0.35); const wk = walk(d + i * 0.4, 0.3); act(r, t, { beats: [[0, 'sad']], base: { ...wk, mix: 0.4, turn: i === 2 ? 1.1 * ease((t - S(9) - 0.8) / 0.6) : 0 }, seed: 30 + i, energy: 0.6, face: { eyes: 'normal', mouth: 'sad', brow: 'sad' } }); });
+  put(official, -2.0, 9.6, PI - 0.6); act(official, t, { beats: [[S(9), 'cross'], [Wd('moved') - 0.1, 'pointL']], seed: 36, energy: 0.6, face: { eyes: 'half', mouth: 'flat', brow: 'angry' } });
   return { cam: handheld(move(t, { pos: [3.0, 7.5, 17.5], look: [-0.3, 0.4, 8], fov: 50 }, [S(9), 1.3, { pos: [2.6, 3.2, 14.6], look: [-0.5, 0.7, 8.2], fov: 50 }], [Wd('mainland') - 0.1, 0.7, { pos: [1.2, 1.4, 12.4], look: [-0.6, 1.0, 7.5], fov: 46 }]), t, 1),
     ov: () => { label(g, 'TO THE MAINLAND →', W / 2, 330, { size: 52, k: (t - Wd('mainland')) / 0.3 }); } };
 });
@@ -219,14 +220,14 @@ shot(Wd('just') - 0.05, S(12) - 0.05, (t, k) => { setScene('post'); ST.sunTo(0.9
 // 23. "And about 80 people on Yesterday Island still look at tomorrow" — the village at the shore, evening
 shot(S(12) - 0.05, Wd('every') - 0.05, (t, k) => { setScene('village'); ST.look('gold'); ST.sunTo(-0.6, 9);
   const row = [[kid, 0.2, 5.4], [elder, 1.4, 6.0], [VC[0], -1.2, 6.2], [VC[1], 2.6, 5.6], [VC[2], -2.5, 5.7], [VC[3], 3.7, 6.3], [VC[4], -3.7, 6.5], [VC[5], 4.8, 5.4]];
-  row.forEach(([r, x, z], i) => { put(r, x, z, (i % 3 - 1) * 0.08); r.pose({ aL: [0, 0.15, -0.2], aR: [0, 0.15, -0.2], nod: -0.1 }); });
+  row.forEach(([r, x, z], i) => { put(r, x, z, (i % 3 - 1) * 0.08); act(r, t, { beats: i === 3 ? [[Wd('tomorrow', 5) - 0.1, 'point']] : i === 5 ? [[Wd('look') - 0.1, 'wave']] : i === 0 ? [[Wd('80') - 0.1, 'present']] : [], base: { nod: -0.1 }, seed: 40 + i, energy: 0.8 }); });
   holdBinos(elder, binos2, 1);
   return { cam: handheld(shake(move(t, { pos: [-2.5, 1.0, -1.5], look: [-1, 2.2, 20], fov: 54 }, [S(12), Wd('every') - S(12), { pos: [2.5, 1.35, -2.2], look: [1.5, 2.5, 20], fov: 54 }, 'lin']), t, Wd('80'), 0.3), t, 1),
     ov: () => { stamp(g, '≈ 80', W / 2, 380, { k: (t - Wd('80')) / 0.35, size: 200, rot: 0, sub: 'PEOPLE ON YESTERDAY ISLAND' }); } };
 });
 // 24. "every single day." — the kid turns and waves
 shot(Wd('every') - 0.05, IT[12].end + 1.2, (t, k) => { setScene('village'); ST.look('gold'); ST.sunTo(-0.6, 9);
-  put(kid, 0.2, 5.4, PI - 0.25); kid.pose({ aR: [0.2, 2.6 + Math.sin(t * 10) * 0.25, -0.3], aL: [0, 0.2, -0.3], cock: 0.15 }); kid.face({ eyes: 'happy', mouth: 'grin', blush: true });
+  put(kid, 0.2, 5.4, PI - 0.25); act(kid, t, { beats: [[0, 'wave'], [Wd('day', 2) + 0.1, 'cheer']], base: { drop: Math.abs(Math.sin(t * 6.5)) * 0.03 }, seed: 6, energy: 1.4, face: { eyes: 'happy', mouth: 'grin', blush: true, mouthRest: 'grin' }, talk: true, words: WORDS });
   put(elder, 1.4, 6.0, 0); holdBinos(elder, binos2, 1);
   return { cam: handheld(move(t, { pos: [0.6, 1.5, 3.4], look: [0.2, 1.6, 5.4], fov: 46 }, [Wd('single') - 0.1, 1.7, { pos: [1.4, 3.8, -0.8], look: [0.2, 2.2, 8], fov: 54, roll: -0.04 }]), t, 1),
     ov: () => { fade(g, W, H, (t - IT[12].end - 0.7) / 0.45); } };
