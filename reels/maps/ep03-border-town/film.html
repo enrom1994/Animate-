@@ -37,7 +37,7 @@ const surv = [stickman({ name: 's1', coat: '#3a4a6a', mitt: '#e8e0d0' }), stickm
 const off = stickman({ name: 'official', coat: '#4a5560', hat: 'beanie', hatCol: '#3a4048', hatCol2: '#3a4048', boot: '#1e1e22', mitt: '#1e1e22' });
 const nb = stickman({ name: 'neighbour', coat: '#c97a2a', mitt: '#e8d8c0' });
 const FOLK = ['#7a4a8c', '#3f6fa8', '#8c3a3a', '#4f7a4a', '#a8607a', '#c9a23a'].map((c, i) => stickman({ name: 'f' + i, coat: c, hat: i % 2 ? 'beanie' : null, hatCol: ['#2f5fa8', '#c0392b', '#3a3a3a'][i % 3], hatCol2: '#f3e7c8' }));
-const CAST = [kid, ami, martha, ...surv, off, nb, ...FOLK]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST);
+const CAST = [kid, ami, martha, ...surv, off, nb, ...FOLK]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST;
 // props
 const tm = c => new THREE.MeshToonMaterial({ color: c });
 const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 12), new THREE.MeshToonMaterial({ color: '#bfe6ff' })); glass.position.y = -0.09; nb.arms[1].wrist.add(glass);

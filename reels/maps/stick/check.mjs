@@ -9,6 +9,7 @@
 //   HEAD-CUT    a big face (head over 160 px; the hat may be cut) cut by the frame edge: under 80% in frame is an error, under 92% a warning.
 //               Not during a whip pan (the page's window.WHIPS), where faces are meant to swing out.
 //   PERSON-IN   a character's body inside a piece of scenery (a wall, a step, a tree trunk)
+//   ARM-IN-BODY a forearm or mitt inside the character's own head or coat that the rig's resolver (stickman.js) could not clear
 //   FLOAT/SUNK  a character's lowest foot above or below the surface under it (ground, floor, step, porch) by over 0.1 / 0.08 m
 //   FLOATING    a piece of scenery (a top-level object of the set, or a solid) hanging over 0.15 m above what is under it
 //   TREE-ROAD   a tree standing on a road, pavement or driveway (meshes a set tags userData.hard)
@@ -64,6 +65,7 @@ for (const f of F) {
     for (const h of heads) for (let i = 1; i < p.pts.length; i++) if (segHits(p.pts[i - 1], p.pts[i], h)) { add(f, 'warn', 'PATH-FACE', `${p.text === 'dash' ? 'dashed path' : `pointer of "${p.text}"`} across ${h.name}'s head`); break; } }
   for (const c of (f.clash || [])) add(f, 'error', 'CLASH', `scenery inside scenery: ${c}`);
   for (const c of (f.personIn || [])) add(f, 'error', 'PERSON-IN', `person inside scenery: ${c}`);
+  for (const c of (f.armIn || [])) add(f, 'error', 'ARM-IN-BODY', `an arm passes through its own head or body: ${c}`);
   for (const c of (f.feet || [])) add(f, 'error', c.gap > 0 ? 'FLOAT' : 'SUNK', `${c.name}'s feet ${c.gap > 0 ? 'above' : 'below'} the ${c.on} by ${Math.abs(c.gap)} m`);
   for (const c of (f.floating || [])) add(f, 'error', 'FLOATING', `scenery in the air: ${c}`);
   for (const c of (f.treeHard || [])) add(f, 'error', 'TREE-ROAD', `tree on a hard surface: ${c}`);

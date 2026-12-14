@@ -141,10 +141,29 @@ export function stickman(o = {}) {
   const rig = { root, hips, torso, head, neck, arms, legs, hm, hat };
   let lastFace = '';
   rig.face = (f = {}) => { const k = JSON.stringify(f); if (k === lastFace) return; lastFace = k; drawFace(fc.getContext('2d'), f); ftex.needsUpdate = true; };
+  // how far an arm's forearm and mitt sit inside the head or the coat (metres, summed over sample points; 0 = clear). Works in the
+  // torso's own frame, so it holds whatever the lean, twist or the root's placement. Touching is fine (a hand on the head, a sip).
+  const prA = prof.map(v => [v.y - 0.05, v.x]);
+  const coatR = y => { for (let i = 1; i < prA.length; i++) if (y <= prA[i][0]) { const [y0, r0] = prA[i - 1], [y1, r1] = prA[i]; return r0 + (r1 - r0) * (y - y0) / Math.max(1e-6, y1 - y0); } return 0; };
+  const HC = new THREE.Vector3(0, 0.8, 0), _p = new THREE.Vector3(), _m = new THREE.Matrix4();
+  const armInBody = a => { a.shoulder.updateMatrix(); a.elbow.updateMatrix(); _m.multiplyMatrices(a.shoulder.matrix, a.elbow.matrix); let pen = 0;
+    for (const y of [-0.06, -0.12, -0.18, -0.24, -0.28]) { _p.set(0, y, 0).applyMatrix4(_m);
+      pen += Math.max(0, 0.27 - _p.distanceTo(HC));
+      if (_p.y > prA[0][0] && _p.y < 0.4) { const r = coatR(_p.y) - 0.03; if (r > 0) { const d = Math.hypot(_p.x / r, _p.z / (0.74 * r)); if (d < 1) pen += (1 - d) * r; } } }
+    return pen; };
   // pose: angles in radians. arms: [sx, sz, ex] per side (shoulder forward/out, elbow bend); legs: [hx, kx] (hip forward, knee bend)
   rig.pose = (p = {}) => {
     const A = [p.aL || [0, 0.18, -0.2], p.aR || [0, 0.18, -0.2]];
-    arms.forEach((a, i) => { const s = i ? -1 : 1, [sx, sz, ex] = A[i]; a.shoulder.rotation.set(-sx, 0, sz * s); a.elbow.rotation.set(ex, 0, 0); });
+    arms.forEach((a, i) => { const s = i ? -1 : 1; let [sx, sz, ex] = A[i];
+      // no arm through its own head or coat: if the forearm or mitt is inside, nudge the shoulder and elbow to the nearest pose
+      // that clears (a few small steps), so every gesture in every film is safe by rule, not by typed angles
+      const set = (x, z, e) => { a.shoulder.rotation.set(-x, 0, z * s); a.elbow.rotation.set(e, 0, 0); return armInBody(a); };
+      let pen = set(sx, sz, ex); a.pen0 = pen;
+      for (let it = 0; it < 12 && pen > 0; it++) { let best = null;
+        for (const [dx, dz, de] of [[0, 0.1, 0], [0.1, 0, 0], [-0.1, 0, 0], [0, 0, 0.12], [0, 0, -0.12], [0.07, 0.07, 0], [-0.07, 0.07, 0]]) {
+          const q = set(sx + dx, sz + dz, ex + de); if (!best || q < best[0]) best = [q, sx + dx, sz + dz, ex + de]; }
+        [pen, sx, sz, ex] = best; set(sx, sz, ex); }
+      a.pen = pen; });
     const L = [p.lL || [0, 0], p.lR || [0, 0]];
     legs.forEach((l, i) => { const [hx, kx] = L[i]; l.hip.rotation.set(-hx, 0, (p.spread ?? 0.03) * (i ? -1 : 1)); l.knee.rotation.set(kx, 0, 0); l.ank.rotation.set(hx - kx, 0, 0); });
     torso.rotation.set(p.lean ?? 0, p.twist ?? 0, p.tilt ?? 0); head.rotation.set(p.nod ?? 0, p.turn ?? 0, p.cock ?? 0);

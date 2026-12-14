@@ -160,7 +160,7 @@ export async function buildTown(world) {
   const leaves = [1, -1].map(s => { const hg = new THREE.Group(); hg.position.set(s * 1.2, 0, 0.1); const lf = box(1.2, 3.2, 0.12, doorM); lf.position.set(-s * 0.6, 2.5, 0); hg.add(lf); const kn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), std({ color: '#c8a040', metalness: 0.7 })); kn.position.set(-s * 1.05, 2.4, 0.1); hg.add(kn); ent.add(hg); return [hg, s]; });
   T.frontDoor = k => leaves.forEach(([hg, s]) => hg.rotation.y = s * k * 1.4);
   const back = new THREE.Group(); back.position.set(-LW / 2 + 2.6 + 3.9, 0, -LD / 2); back.rotation.y = Math.PI; L.add(back);
-  { const st = box(3.0, 0.44, 1.6, grM); st.position.set(0, 0.22, 0.8); back.add(st); const bd = box(1.8, 2.8, 0.14, std({ color: '#2a5a7a', roughness: 0.5 })); bd.position.set(0, 1.85, 0.0); back.add(bd);
+  { const st = box(3.0, 0.44, 1.6, grM); st.position.set(0, 0.22, 0.8); back.add(st); const bd = box(1.8, 2.8, 0.14, std({ color: '#5a3520', roughness: 0.6 })); bd.position.set(0, 1.85, 0.0); back.add(bd);
     for (const [w, h, x, y] of [[2.2, 0.2, 0, 3.35], [0.2, 2.8, -1.0, 1.85], [0.2, 2.8, 1.0, 1.85]]) { const f = box(w, h, 0.24, grM); f.position.set(x, y, 0.0); back.add(f); }
     const can = box(2.8, 0.14, 1.4, texMat(slate, 1, 1, { color: '#5d6068' })); can.position.set(0, 3.5, 0.6); can.rotation.x = -0.15; back.add(can); }
   T.caDoor = on => back.visible = on; T.caDoorPos = () => { const v = new THREE.Vector3(-LW / 2 + 2.6 + 3.9, 0, -LD / 2 - 2.0); L.localToWorld(v); return v; };
@@ -278,7 +278,7 @@ export async function buildInside(world) {
     return (x, y, z) => { o.set(x, y + 0.45, z); rc.set(o, dn); rc.far = 0.9; const h = rc.intersectObjects([I.stairs.ca.g, I.stairs.us.g, I.stageSteps], true)[0]; return h ? h.point.y : null; }; })();
   // the stair towers' outer shells (hidden in the cutaway)
   // the new Canadian door, on the north (Canada) wall west of the line
-  const cdoor = box(1.8, 2.7, 0.2, std({ color: '#2a5a7a', roughness: 0.5 })); cdoor.position.set(-7.5, 1.35, -LD / 2 + 0.05); G.add(cdoor); I.caDoor = cdoor; cdoor.visible = false;
+  const cdoor = box(1.8, 2.7, 0.2, std({ color: '#5a3520', roughness: 0.6 })); cdoor.position.set(-7.5, 1.35, -LD / 2 + 0.05); G.add(cdoor); I.caDoor = cdoor; cdoor.visible = false;
   I.cutaway = on => { ['s'].forEach(n => I.walls[n].forEach(m => m.visible = !on)); I.upWalls.s.visible = !on; I.ceil.visible = true; };
   return I;
 }

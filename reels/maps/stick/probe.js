@@ -106,6 +106,8 @@ export function installProbe(ST, cast) {
       if (n) onRoad.push(`${o.name || 'a building'} stands on the ${[...what].join(', ')} (${n} footprint points)`); }
     for (const [o] of sol) if (o.userData.solid === 'tree') { const p = o.getWorldPosition(new THREE.Vector3()); const h = under(p.x, p.y + 0.4, p.z, m => within(m, o)); const hd = h && hardOf(h.object); if (hd) treeHard.push(`${o.name} on the ${hd}`); }
     const zf = zfight();
-    return { mpx: globalThis.__mpx ?? null, smear: globalThis.__smear ?? null, zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    // an arm still inside its own head or coat after the rig's resolver (stickman.js rig.pose): the resolver could not clear it
+    const armIn = []; for (const r of cast) { if (!shown(r.root)) continue; (r.arms || []).forEach((a, i) => { if ((a.pen ?? 0) > 0.01) armIn.push(`${r.root.name || 'stick'} ${i ? 'right' : 'left'} arm ${Math.round(a.pen * 100)} cm in`); }); }
+    return { armIn, mpx: globalThis.__mpx ?? null, smear: globalThis.__smear ?? null, zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }
