@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Num'; src: url('/maps/look/fonts/Anton.ttf') format('truetype'); }
+  html, body { margin: 0; background: #000; } canvas { width: 720px; height: 1280px; display: block; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+// Maps pilot, ep. 1: "Why Does France Border Brazil?" Every frame is renderAt(t). Lines are timed from timing.json
+// (tools_assemble.py); words for the captions from words.json when the voice exists.
+import * as M from '/maps/look/map.js';
+const { P, shape, line, dot, label, big, card, caption, rocket, fly, arc, shared, ease, out, back, lerp, clamp, W, H } = M;
+const T = await (await fetch('/maps/ep01-france-brazil/timing.json')).json(), IT = T.items;
+let WORDS = []; try { WORDS = await (await fetch('/maps/ep01-france-brazil/words.json')).json(); } catch (e) {}
+const S = i => IT[i].start, E = i => IT[i].end, u01 = (t, a, b) => clamp((t - a) / (b - a));
+const g = await M.setup(document.getElementById('c')); await document.fonts.load('800 40px Cap'); await document.fonts.load('40px Num');
+// places
+const PARIS = [2.352, 48.857], CAYENNE = [-52.326, 4.937], KOUROU = [-52.768, 5.236], STGEORGES = [-51.80, 3.89];
+const FR = (x, y) => x > -10 && y > 40, GUI = (x, y) => x < -45 && x > -60 && y < 8;   // metropolitan France; French Guiana
+const TRI = ['#2a4fb0', '#ffffff', '#e2453c'];
+const BORDER = shared('France', GUI, 'Brazil', null), SPAIN = shared('France', FR, 'Spain', null), ROUTE = arc(PARIS, CAYENNE);
+// cameras
+const C = { france: { lon: 1.2, lat: 46.0, zoom: 5.75 }, guiana: { lon: -53.1, lat: 3.9, zoom: 7.55 }, border: { lon: -52.6, lat: 2.9, zoom: 8.0 },
+  atlantic: { lon: -26, lat: 25, zoom: 2.75 }, equator: { lon: -52.6, lat: 2.6, zoom: 6.6 }, globe: { lon: -35, lat: 2, zoom: 2.35 },
+  kourou: { lon: -52.75, lat: 5.05, zoom: 8.4 }, bridge: { lon: -51.85, lat: 3.85, zoom: 8.6 } };
+const drift = (c, u, dz = .12, dlon = 0, dlat = 0) => ({ lon: c.lon + dlon * u, lat: c.lat + dlat * u, zoom: c.zoom + dz * u });
+// the shot list: [start, camera(t), draw(t)]; a shot runs to the next one's start
+const SHOTS = [
+  [0, t => t < 1.1 ? drift(C.france, t / 1.1, .1) : fly(drift(C.france, 1, .1), C.guiana, u01(t, 1.1, E(0) + .2), 1.5), t => {
+    shape('France', FR, { flag: TRI, lift: 1 }); dot(...PARIS, 'Paris', { s: 1, side: 'left' });
+    const u = u01(t, 1.0, E(0) + .1), tip = line(ROUTE, ease(u), { col: '#FFD23F', w: 10 }); if (u > 0 && u < 1) { g.fillStyle = '#FFD23F'; g.beginPath(); g.arc(tip[0], tip[1], 16, 0, 7); g.fill(); }
+    if (u >= 1) dot(...CAYENNE, '?', { s: u01(t, E(0) - .1, E(0) + .3) });
+    if (u > .04 && u < 1) { const n = Math.round(7078 * ease(u)).toLocaleString('en-US') + ' km'; g.font = '800 44px Cap'; g.textAlign = 'left'; g.lineWidth = 10; g.strokeStyle = '#0b0f1a'; g.strokeText(n, tip[0] + 30, tip[1] - 30); g.fillStyle = '#FFD23F'; g.fillText(n, tip[0] + 30, tip[1] - 30); }
+    big('7,000 KM', W / 2, 330, { px: 200 }); card(W / 2, 530, 'FROM PARIS', 'STILL FRANCE?', { px: 70 });
+  }],
+  [S(1), t => drift(C.guiana, u01(t, S(1), S(2)), -.25, .3, -.3), t => {
+    shape('Brazil', null, { fill: '#2a8a4c', alpha: .8, edge: 0 }); shape('Suriname', null, { fill: '#5d6470', alpha: .45, edge: 0 });
+    shape('France', GUI, { fill: '#5d6470', alpha: .9 }); line(BORDER, ease(u01(t, S(1) + 1.3, E(1) + .6)), { w: 12 });
+    label(-53.5, 0.2, 'BRAZIL', { s: u01(t, S(1) + 1.4, S(1) + 1.8), px: 78 });
+    card(W / 2, 330, "FRANCE'S LONGEST BORDER", 'NOT SPAIN', { s: u01(t, S(1), S(1) + .3), px: 80, col: '#e2453c' });
+  }],
+  [S(2), t => drift(C.border, u01(t, S(2), S(3)), .15, .5, -.6), t => {
+    shape('Brazil', null, { fill: '#2a8a4c', alpha: .8, edge: 0 }); shape('France', GUI, { fill: '#5d6470', alpha: .9 }); line(BORDER, 1, { w: 14 });
+    big(Math.round(730 * out(u01(t, S(2), E(2) - .4))) + ' KM', W / 2, 360, { px: 230, fill: '#FFD23F' }); card(W / 2, 560, null, 'THROUGH THE RAINFOREST', { s: u01(t, S(2) + 1.2, S(2) + 1.5), px: 56 });
+  }],
+  [S(3), t => drift(C.guiana, u01(t, S(3), S(5)), .2), t => {
+    const k = u01(t, S(3) + .9 * (E(3) - S(3)), E(3)); shape('Brazil', null, { fill: '#2a8a4c', alpha: .7, edge: 0 }); shape('Suriname', null, { fill: '#5d6470', alpha: .45, edge: 0 });
+    shape('France', GUI, k > 0 ? { flag: TRI, lift: back(k), glow: .5 * (1 - k) } : { fill: '#5d6470', lift: ease(u01(t, S(3), S(3) + .6)) });
+    if (t < S(4)) card(W / 2, 330, k > 0 ? 'NOT A NEIGHBOUR' : "FRANCE'S NEIGHBOUR?", k > 0 ? 'IT IS FRANCE' : '?', { s: 1, px: 100, col: k > 0 ? '#2a4fb0' : '#0b0f1a' });
+    else { label(-53.1, 3.9, 'FRENCH GUIANA', { s: u01(t, S(4), S(4) + .3), px: 64, dy: -30 }); big('1946', W / 2, 360, { s: u01(t, S(4) + 1.6, S(4) + 1.9), px: 220, fill: '#FFD23F' }); card(W / 2, 560, null, 'PART OF FRANCE SINCE', { s: u01(t, S(4) + 1.6, S(4) + 1.9), px: 50 }); }
+  }],
+  [S(5), t => drift(C.guiana, u01(t, S(5), S(6)), .3, .4, .2), t => {
+    shape('Brazil', null, { fill: '#2a8a4c', alpha: .6, edge: 0 }); shape('France', GUI, { flag: TRI, lift: 1 });
+    const d = (E(5) - S(5)) / 3; ['SAME PASSPORT', 'SAME PRESIDENT', 'PAYS IN EUROS'].forEach((x, i) => card(W / 2, 290 + i * 150, null, x + ' ✓', { s: u01(t, S(5) + i * d, S(5) + i * d + .25), px: 58, col: i === 2 ? '#2a4fb0' : '#0b0f1a' }));
+  }],
+  [S(6), t => fly(C.guiana, C.atlantic, u01(t, S(6) - .3, E(6) - .4)), t => {
+    shape('France', FR, { flag: TRI, lift: .6 }); shape('France', GUI, { flag: TRI, lift: .6 }); dot(...PARIS, 'Paris', { s: 1, side: 'left', px: 46 });
+    line(ROUTE, 1, { w: 8, dash: [2, 22] }); big('7,000 KM', W / 2, 330, { s: u01(t, S(6) + .8, S(6) + 1.1), px: 170 }); big('WHY?', W / 2, 1180, { s: u01(t, E(6) - .5, E(6) - .2), px: 150, fill: '#FFD23F', num: false });
+  }],
+  [S(7), t => drift(C.atlantic, u01(t, S(7), S(8)), .25, -4, -3), t => {
+    shape('France', FR, { flag: TRI, lift: .6 }); shape('France', GUI, { flag: TRI, lift: .6 }); line(ROUTE, 1, { w: 8, dash: [2, 22] });
+    card(W / 2, 300, 'OUR RULE OF THUMB', 'FAR FROM HOME?', { s: u01(t, S(7), S(7) + .3), px: 78 });
+    card(W / 2, 520, null, 'ASK WHAT IT CAN DO THERE', { s: u01(t, S(7) + 1.6, S(7) + 1.9), px: 50 }); card(W / 2, 640, null, "THAT HOME CAN'T", { s: u01(t, S(7) + 3.0, S(7) + 3.3), px: 50, col: '#e2453c' });
+  }],
+  [S(8), t => fly(drift(C.atlantic, 1, .25, -4, -3), C.equator, u01(t, S(8) - .2, S(8) + 1.6)), t => {
+    shape('France', GUI, { flag: TRI, lift: .5 }); const u = u01(t, S(8) + .6, S(8) + 1.8); line([[-80, 0], [-20, 0]], ease(u), { col: '#ffffff', w: 7, dash: [26, 18], glow: .3 });
+    label(-49.6, 0, 'EQUATOR', { s: u01(t, S(8) + 1.2, S(8) + 1.5), px: 52, dy: 52 }); dot(...KOUROU, 'Kourou', { s: u01(t, S(8) + 1.6, S(8) + 1.9), side: 'left' });
+    const b = u01(t, S(8) + 2.2, S(8) + 2.8); if (b > 0) { line([[-51.3, 0], [-51.3, 5.236 * ease(b)]], 1, { col: '#FFD23F', w: 8 }); big('5°', P(-50.2, 2.6)[0], P(-50.2, 2.6)[1], { s: b, px: 120, fill: '#FFD23F' }); }
+  }],
+  [S(9), t => fly(C.equator, C.globe, u01(t, S(9) - .2, S(9) + 1.4)), t => {
+    shape('France', GUI, { flag: TRI, lift: .4 }); line([[-170, 0], [100, 0]], 1, { col: '#ffffff', w: 6, dash: [26, 18], glow: .3 });
+    for (let i = 0; i < 9; i++) { const lon = -140 + ((i * 30 + (t - S(9)) * 18) % 270); const [x, y] = P(lon, 0); g.save(); g.translate(x, y); g.strokeStyle = '#FFD23F'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(-14, -20); g.lineTo(8, 0); g.lineTo(-14, 20); g.stroke(); g.restore(); }
+    big(Math.round(460 * out(u01(t, S(9) + .6, E(9)))) + ' M/S', W / 2, 360, { px: 210, fill: '#FFD23F' }); card(W / 2, 560, null, 'EARTH SPINNING EAST', { s: u01(t, S(9) + .4, S(9) + .7), px: 52 });
+  }],
+  [S(10), t => drift(C.globe, u01(t, S(10), S(11)), .4, 6, 0), t => {
+    shape('France', GUI, { flag: TRI, lift: .4 }); line([[-170, 0], [100, 0]], 1, { col: '#ffffff', w: 6, dash: [26, 18], glow: .3 });
+    const u = u01(t, S(10) + .3, E(10) + .3), path = arc(KOUROU, [-20, 8], 40), k = Math.floor(ease(u) * 40), p = P(...path[k]), q = P(...path[Math.min(40, k + 1)]);
+    line(path, ease(u), { col: 'rgba(255,255,255,.85)', w: 6, glow: .2 }); rocket(p[0], p[1], Math.atan2(q[0] - p[0], -(q[1] - p[1])), { s: 1.1 });
+    big('+460 M/S', W / 2, 360, { s: u01(t, S(10) + 1.2, S(10) + 1.5), px: 170, fill: '#FFD23F' }); card(W / 2, 540, null, 'FOR FREE', { s: u01(t, E(10) - .6, E(10) - .3), px: 70 });
+  }],
+  [S(11), t => drift(C.kourou, u01(t, S(11), S(12)), .3, .02, .05), t => {
+    shape('France', GUI, { fill: '#2a4fb0', outline: true, edge: 8 }); dot(...KOUROU, 'Kourou', { s: 1, side: 'left' });
+    const u = u01(t, S(11) + .2, E(11) + .4), [x, y] = P(...KOUROU); rocket(x + 40 * u * u, y - 900 * u * u - 60, .05 + .25 * u, { s: 1.4, flame: u > 0 ? 1 : 0 });
+    card(W / 2, 330, "EUROPE'S SPACEPORT", 'IN THE JUNGLE', { s: u01(t, S(11) + .3, S(11) + .6), px: 76 });
+  }],
+  [S(12), t => t < S(12) + 1.3 ? fly(C.kourou, C.bridge, u01(t, S(12) - .2, S(12) + 1.3)) : drift(C.bridge, u01(t, S(12) + 1.3, S(13)), .3), t => {
+    shape('Brazil', null, { fill: '#2a8a4c', alpha: .45, edge: 0 }); shape('France', GUI, { fill: '#2a4fb0', outline: true, edge: 8 }); line(BORDER, 1, { w: 10 });
+    label(-51.2, 3.2, 'BRAZIL', { px: 64 }); label(-52.6, 4.4, 'FRANCE', { px: 64 });
+    const [x, y] = P(...STGEORGES), b = u01(t, S(12) + 1.6, S(12) + 2.1); if (b > 0) { g.save(); g.translate(x, y); g.scale(back(b), back(b)); g.strokeStyle = '#ffffff'; g.lineWidth = 12; g.beginPath(); g.moveTo(-90, 20); g.lineTo(90, 20); g.stroke(); [-40, 40].forEach(px => { g.beginPath(); g.moveTo(px, 20); g.lineTo(px, -60); g.stroke(); g.lineWidth = 4; for (let k = -1; k <= 1; k += 2) { g.beginPath(); g.moveTo(px, -55); g.lineTo(px + k * 45, 20); g.stroke(); } g.lineWidth = 12; }); g.restore(); }
+    const yr = t < S(12) + 0.55 * (E(12) - S(12)) ? '2011' : '2017'; big(yr, W / 2, 360, { s: u01(t, S(12) + 2.0, S(12) + 2.3), px: 220, fill: yr === '2017' ? '#2ecc71' : '#FFD23F' });
+    card(W / 2, 570, null, yr === '2011' ? 'FIRST BRIDGE FINISHED' : '6 YEARS CLOSED', { s: u01(t, S(12) + 2.0, S(12) + 2.3), px: 54, col: yr === '2011' ? '#0b0f1a' : '#e2453c' });
+  }],
+  [S(13), t => fly(C.bridge, C.atlantic, u01(t, S(13) - .2, E(13) + .4)), t => {
+    shape('France', FR, { flag: TRI, lift: .6 }); shape('Brazil', null, { fill: '#2a8a4c', alpha: .6, edge: 0 }); shape('France', GUI, { flag: TRI, lift: .8 }); line(BORDER, 1, { w: 10 });
+    line(ROUTE, ease(u01(t, S(13) + .4, E(13))), { w: 8, dash: [2, 22] }); dot(...PARIS, 'Paris', { s: 1, side: 'left', px: 46 });
+    card(W / 2, 330, "FRANCE'S LONGEST BORDER", 'FAR FROM HOME', { s: u01(t, S(13), S(13) + .3), px: 82 }); card(W / 2, 540, null, "FOR WHAT HOME CAN'T GIVE", { s: u01(t, S(13) + 1.8, S(13) + 2.1), px: 50, col: '#2a4fb0' });
+  }],
+];
+const KEY = ['7000', 'france', 'brazil', '730', 'france', '1946', 'euros', 'why', 'home', 'equator', 'five', '460', 'free', 'jungle', '2011', 'six', 'longest'];
+window.DURATION = T.duration;
+window.SHOTS = SHOTS.map((s, k) => [s[0], k + 1 < SHOTS.length ? SHOTS[k + 1][0] : T.duration]);
+window.renderAt = async t => {
+  let k = 0; while (k + 1 < SHOTS.length && t >= SHOTS[k + 1][0]) k++;
+  await M.frame(SHOTS[k][1](t)); SHOTS[k][2](t);
+  caption(WORDS, t, { key: KEY }); window.LABELS = M.LABELS;
+};
+window.done = true;
+</script></body></html>

@@ -1,0 +1,8 @@
+hook gate · ep01-france-brazil · line 1: You can fly 7,000 km from Paris and never leave France. But why?
+
+ 71 WORKABLE  The Question             SPEC 74  ADDR 76  STAK 62  CURI 76  BREV 100  |  You can fly 7,000 km from Paris and never leave France. But why?
+ 58 WORKABLE  The Impossible Claim     SPEC 47  ADDR 76  STAK 48  CURI 58  BREV 100  |  You'd never guess why France borders Brazil. It's actually about rockets.
+ 57 WORKABLE  Unclassified             SPEC 68  ADDR 76  STAK 36  CURI 75  BREV 100  |  You can drive from France into Brazil, but nobody could until 2017.
+ 54 WEAK      The Impossible Claim     SPEC 52  ADDR 76  STAK 48  CURI 41  BREV 100  |  You can fly from Paris to the Amazon and never leave France. Here's why.
+ 38 WEAK      The Question             SPEC 46  ADDR 26  STAK 22  CURI 59  BREV 89  |  Why does France share a border with Brazil?
+ 36 WEAK      Unclassified             SPEC 52  ADDR 26  STAK 22  CURI 24  BREV 100  |  France's longest border isn't with Spain. It's with Brazil.

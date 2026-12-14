@@ -3,18 +3,19 @@
 import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), KIT = path.resolve(ROOT, '../../.claude/kit');
 let chromium; try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { ({ chromium } = createRequire(KIT + '/')('playwright')); }
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.glb': 'model/gltf-binary', '.hdr': 'application/octet-stream' };
-// the channels' films: reels/money under /money/, reels/why under /why/, reels/story (One Bad Day) under /story/
-const MONEY = path.resolve(ROOT, '../money'), WHY = path.resolve(ROOT, '../why'), STORY = path.resolve(ROOT, '../story');
-const server = http.createServer((req, res) => { const u = decodeURIComponent(req.url.split('?')[0]), p = u.startsWith('/money/') ? path.join(MONEY, u.slice(7)) : u.startsWith('/why/') ? path.join(WHY, u.slice(5)) : u.startsWith('/story/') ? path.join(STORY, u.slice(7)) : path.join(u.startsWith('/node_modules/') ? KIT : ROOT, u); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); }).listen(0);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.glb': 'model/gltf-binary', '.hdr': 'application/octet-stream' };
+// the channels' films: reels/money under /money/, reels/why under /why/, reels/story (One Bad Day) under /story/, reels/maps under /maps/
+const MONEY = path.resolve(ROOT, '../money'), WHY = path.resolve(ROOT, '../why'), STORY = path.resolve(ROOT, '../story'), MAPS = path.resolve(ROOT, '../maps');
+const server = http.createServer((req, res) => { const u = decodeURIComponent(req.url.split('?')[0]), p = u.startsWith('/money/') ? path.join(MONEY, u.slice(7)) : u.startsWith('/why/') ? path.join(WHY, u.slice(5)) : u.startsWith('/story/') ? path.join(STORY, u.slice(7)) : u.startsWith('/maps/') ? path.join(MAPS, u.slice(6)) : path.join(u.startsWith('/node_modules/') ? KIT : ROOT, u); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream' }); res.end(d); }); }).listen(0);
 const [page, mode, a, b] = process.argv.slice(2);
 // SIZE=1920x1080: a landscape film (long-form); the page shows its canvases at 960 x 540 CSS px. Default: a vertical Short.
-const LAND = process.env.SIZE === '1920x1080', [VW, VH, OW, OH] = LAND ? [960, 540, 1920, 1080] : [720, 1280, 1080, 1920];   // landscape is captured at device scale 2: true 1920 x 1080
+// SIZE=1080x1920: a vertical Short captured at device scale 1.5, so it is drawn at a true 1080 x 1920 instead of upscaled from 720 x 1280.
+const LAND = process.env.SIZE === '1920x1080', SHARP = process.env.SIZE === '1080x1920', DPR = LAND ? 2 : SHARP ? 1.5 : 1, [VW, VH, OW, OH] = LAND ? [960, 540, 1920, 1080] : [720, 1280, 1080, 1920];   // landscape is captured at device scale 2: true 1920 x 1080
 // GL=swiftshader: for pages that draw with WebGL (no GPU here)
-const br = await chromium.launch({ args: process.env.GL === 'swiftshader' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }), pg = await br.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: LAND ? 2 : 1 }); pg.on('pageerror', e => console.log('[pageerror]', e.message));
+const br = await chromium.launch({ args: process.env.GL === 'swiftshader' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [] }), pg = await br.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR }); pg.on('pageerror', e => console.log('[pageerror]', e.message));
 await pg.goto(`http://localhost:${server.address().port}${page.startsWith('/') ? page : '/moneylook/' + page}`);   // a path from the root, or a page in moneylook/
 await pg.waitForFunction(() => window.done && window.renderAt, null, { timeout: 30000 });   // (this wait once sat behind the comment above, so it never ran)
-const shot = () => pg.screenshot({ clip: { x: 0, y: 0, width: VW, height: VH }, type: 'png', scale: LAND ? 'device' : 'css' });
+const shot = () => pg.screenshot({ clip: { x: 0, y: 0, width: VW, height: VH }, type: 'png', scale: DPR > 1 ? 'device' : 'css' });
 if (mode === 'stills') { fs.mkdirSync(b, { recursive: true }); for (const t of a.split(',').map(Number)) { await pg.evaluate(t => window.renderAt(t), t); fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot()); } }
 else { const fps = Number(b || 30), dur = await pg.evaluate(() => window.DURATION), T0 = Date.now();
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-vf', `scale=${OW}:${OH}:flags=lanczos`, '-c:v', 'libx264', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a], { stdio: ['pipe', 'inherit', 'inherit'] });
