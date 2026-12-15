@@ -73,13 +73,15 @@ export function motionPx(a, b, H) {
   const tr = Math.hypot(b.pos[0] - a.pos[0], b.pos[1] - a.pos[1], b.pos[2] - a.pos[2]) / na, fa = a.fov ?? 40, fb = b.fov ?? 40;
   return (ang + tr) * (H / 2) / Math.tan(fa * Math.PI / 360) + Math.abs((b.roll || 0) - (a.roll || 0)) * H / 2 + Math.abs(fb - fa) / fa * H / 2;
 }
-// the smear a real camera records on the frame at t: the picture's motion (shift, zoom and turn) while the shutter is open, half a
-// frame at 30 fps (a 180-degree shutter), centred on t. Both ends come from the shot this frame belongs to, so a whip is smeared by
-// its own speed on every frame, the fast frames next to the cut most, and a hard cut never borrows the other shot's camera.
+// the smear a real camera records on the frame at t: the picture's motion (shift, zoom and turn) while the shutter is open, three
+// quarters of a frame at 30 fps (a 270-degree shutter) ending at t, so a frame carries the motion that brought it there. Both ends come from the shot
+// this frame belongs to, so a whip is smeared by its own speed on every frame, and a hard cut never borrows the other shot's camera.
+// (A shutter centred on t, or a 180-degree one, under-smears the frame where a fast move or a whip stops: it moved 65-136 px but
+// only the stop was exposed, and the gate's STROBE check fails it.)
 // camAt(t, idx) must return { c, idx } and may pose the world: call this before posing the frame that is drawn.
-export function shutterFlow(ST, camAt, t, { fps = 30, shutter = 0.5 } = {}) {
-  const idx = camAt(t).idx, h = shutter / fps / 2;
-  return imageFlow(ST, camAt(Math.max(0, t - h), idx).c, camAt(t + h, idx).c);
+export function shutterFlow(ST, camAt, t, { fps = 30, shutter = 0.75 } = {}) {
+  const idx = camAt(t).idx;
+  return imageFlow(ST, camAt(Math.max(0, t - shutter / fps), idx).c, camAt(t, idx).c);
 }
 // eased progress of a beat: 0 before `at`, 1 after `at + dur`
 export const prog = (t, at, dur, e = 'io') => EASE[e](clamp((t - at) / Math.max(dur, 1e-3)));
