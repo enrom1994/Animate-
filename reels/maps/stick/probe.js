@@ -40,6 +40,33 @@ export function installProbe(ST, cast) {
     const nm = id => { const o = ms[id - 1]; if (!o) return id ? `#${id}` : 'sky'; const q = o.getWorldPosition(new THREE.Vector3()); return `${label(o)} (${o.geometry.type.replace('Geometry', '')} ${q.x.toFixed(1)},${q.y.toFixed(1)},${q.z.toFixed(1)})`; };
     return { px: n, pairs: [...pairs.values()].sort((p, q) => q.n - p.n).slice(0, 3).map(e => ({ n: e.n, what: `${nm(e.a)} / ${nm(e.c)}`, x: Math.round(e.x / e.n * W / ZW), y: Math.round(H - e.y / e.n * H / ZH) })) };
   };
+  // LIFE: what moves in the world between this probed frame and the one before (the camera's own motion does not count). Every
+  // visible mesh or sprite at least 12 px on screen is grouped into an actor: its character, or its nearest named ancestor, or itself.
+  // An actor moved if any of its parts moved over 1.5 cm or turned over 0.03 rad. PROPS: the set dressing on screen (meshes under an
+  // ancestor tagged userData.prop), each with its distance from the camera, so the gate can see the depth layers.
+  const prevSig = new Map(); const _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _c = new THREE.Vector3();
+  const castOf = o => { for (let p = o; p; p = p.parent) for (const r of cast) if (p === r.root) return r; return null; };
+  const actorOf = o => { const r = castOf(o); if (r) return [r.root.uuid, r.root.name || 'stick', true];
+    for (let p = o; p && p !== ST.world && p !== ST.cast; p = p.parent) if (p.name || p.userData.prop || p.userData.actor) return [p.uuid, p.userData.prop || p.userData.actor || p.name, false];
+    return [o.uuid, label(o), false]; };
+  const propOf = o => { for (let p = o; p && p !== ST.world; p = p.parent) if (p.userData.prop) return p; return null; };
+  const life = () => { const moved = new Map(), props = new Map(), sig = new Map(), first = prevSig.size === 0;
+    const visit = o => { if (!(o.isMesh || o.isSprite) || o === ST.dome || !shown(o)) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const bs = o.geometry.boundingSphere;
+      o.matrixWorld.decompose(_c, _q, _s); const c = bs.center.clone().applyMatrix4(o.matrixWorld), r = bs.radius * Math.max(_s.x, _s.y, _s.z);
+      const d = c.distanceTo(cam.position); if (d < 0.05) return; v.copy(c).project(cam); if (v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05) return;
+      const px = r / (d * Math.tan(cam.fov * Math.PI / 360)) * H / 2; if (px < 6) return;
+      const s0 = [c.x, c.y, c.z, _q.x, _q.y, _q.z, _q.w]; sig.set(o.uuid, s0); const p0 = prevSig.get(o.uuid);
+      if (p0 && (Math.hypot(s0[0] - p0[0], s0[1] - p0[1], s0[2] - p0[2]) > 0.015 || 2 * Math.acos(Math.min(1, Math.abs(s0[3] * p0[3] + s0[4] * p0[4] + s0[5] * p0[5] + s0[6] * p0[6]))) > 0.03)) {
+        const [k, name, isCast] = actorOf(o); moved.set(k, { name, cast: isCast }); }
+      const pr = propOf(o); if (pr && !props.has(pr.uuid)) props.set(pr.uuid, { name: pr.userData.prop, d: +d.toFixed(1), px: Math.round(px) }); };
+    ST.world.traverse(visit); ST.cast.traverse(visit);
+    prevSig.clear(); for (const [k, x] of sig) prevSig.set(k, x);
+    // the subject: the biggest head on screen, its distance from the camera
+    let subj = null; for (const r of cast) { if (!shown(r.root)) continue; const hb = screenBox(r.head); if (!hb || hb.x1 < 0 || hb.x0 > W || hb.y1 < 0 || hb.y0 > H) continue;
+      const hh = hb.y1 - hb.y0; if (!subj || hh > subj.hh) subj = { name: r.root.name, hh: Math.round(hh), d: +r.head.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position).toFixed(1) }; }
+    const dir = new THREE.Vector3(); cam.getWorldDirection(dir);
+    return { first, moved: [...moved.values()], props: [...props.values()], subj, cam: { pos: cam.position.toArray().map(x => +x.toFixed(2)), pitch: +Math.asin(dir.y).toFixed(3), yaw: +Math.atan2(dir.x, dir.z).toFixed(3), fov: cam.fov } }; };
   window.__probe = () => {
     cam.updateMatrixWorld(); const heads = [], bodies = [];
     for (const r of cast) { if (!shown(r.root)) continue; const h = screenBox(r.head), b = screenBox(r.root); if (h) heads.push({ name: r.root.name || r.name, ...h }); if (b) bodies.push({ name: r.root.name || r.name, ...b }); }
@@ -108,6 +135,7 @@ export function installProbe(ST, cast) {
     const zf = zfight();
     // an arm still inside its own head or coat after the rig's resolver (stickman.js rig.pose): the resolver could not clear it
     const armIn = []; for (const r of cast) { if (!shown(r.root)) continue; (r.arms || []).forEach((a, i) => { if ((a.pen ?? 0) > 0.01) armIn.push(`${r.root.name || 'stick'} ${i ? 'right' : 'left'} arm ${Math.round(a.pen * 100)} cm in`); }); }
-    return { armIn, mpx: globalThis.__mpx ?? null, smear: globalThis.__smear ?? null, zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    const lf = life();
+    return { life: lf, armIn, mpx: globalThis.__mpx ?? null, smear: globalThis.__smear ?? null, zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }

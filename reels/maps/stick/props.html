@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style> html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 540px; height: 960px; display: block; position: absolute; left: 0; top: 0; } </style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// props.html: every prop in stick/props.js beside a 1.75 m person, from the front, three-quarter and side (t = 3 * index + angle).
+// The check sheet a new prop passes before a film uses it: render stills at 0.5, 1.5, 2.5, 3.5 ... and look at each at full size.
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { act } from '/maps/stick/acting.js';
+import { P } from '/maps/stick/props.js';
+const W = 1080, H = 1920; const ST = await makeStage({ W, H, sun: [1.0, 35] });
+const gr = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: '#b9b08f', roughness: 1 })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; ST.world.add(gr);
+// the person, scaled so the top of the head is at 1.75 m
+const man = stickman({ name: 'man', coat: '#5a6a7a', hat: 'beanie', hatCol: '#3a3a3a', hatCol2: '#bdbdbd' }); ST.cast.add(man.root);
+act(man, 5, { energy: 0, face: { eyes: 'normal', mouth: 'smile' } }); man.root.updateMatrixWorld(true);
+const hb = new THREE.Box3().setFromObject(man.head), top = hb.max.y; man.root.scale.setScalar(1.75 / top);
+const rule = new THREE.Group(); ST.world.add(rule); for (let m = 0; m < 4; m++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.05), new THREE.MeshBasicMaterial({ color: m % 2 ? '#ffffff' : '#d8473b' })); s.position.y = m + 0.5; rule.add(s); }
+const NAMES = Object.keys(P), built = NAMES.map(k => { const o = P[k](); o.visible = false; ST.world.add(o); return o; });
+const g = document.getElementById('ov').getContext('2d');
+window.DURATION = NAMES.length * 3; ST.setShadow(6);
+window.renderAt = async t => { const i = Math.floor(t / 3) % NAMES.length, k = Math.floor(t) % 3; built.forEach((o, j) => o.visible = j === i);
+  const o = built[i]; o.position.set(0, 0, 0); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3());
+  man.root.position.set(b.max.x + 0.7, 0.04, 0); man.root.rotation.set(0, -0.4, 0); rule.position.set(b.min.x - 0.5, 0, 0);
+  const span = Math.max(sz.x + 2.2, sz.y * 0.75, 2.4), yaw = [0, 0.8, Math.PI / 2][k], c = [(b.max.x + 0.7 + b.min.x - 0.5) / 2, Math.max(1, sz.y / 2), 0];
+  ST.aim({ pos: [c[0] + Math.sin(yaw) * span * 1.6, c[1] + span * 0.35, c[2] + Math.cos(yaw) * span * 1.6], look: c, fov: 40 }); ST.cam.updateMatrixWorld(); ST.render(t);
+  g.clearRect(0, 0, W, H); g.font = '800 80px sans-serif'; g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 10;
+  const txt = `${NAMES[i]}  ${sz.x.toFixed(2)} x ${sz.y.toFixed(2)} x ${sz.z.toFixed(2)} m`; g.font = '800 54px sans-serif'; g.strokeText(txt, 30, 120); g.fillText(txt, 30, 120); };
+window.done = true;
+</script></body></html>

@@ -18,6 +18,10 @@
 //               flickers as the camera moves. Found by drawing the world twice in opposite orders; over 40 px of 270x480 is an error.
 //   STROBE      the picture moves over 60 px in a frame (the page sets window.__mpx, from motionPx in camera.js) but is smeared by
 //               less than a quarter of that, or under 360 px for a swing (window.__smear): bricks and bookshelves jump frame to frame and read as flashing
+//   LIFELESS    (pipeline) under 3 things moving in the world in a second of a shot (the camera's motion does not count)
+//   BARE-SET    (pipeline) under 3 props (userData.prop) on screen, or all in one depth layer round the subject
+//   SAME-SHOT   (pipeline) two shots in a row with the same size, angle and direction: a jump cut
+//               These three are errors for a film with SHOTLIST.md (made through reels/maps/PIPELINE.md), warnings for older ones.
 //   (a character or prop that is meant to be in the air sets userData.air = true: a swimmer, a jumper, a bird, a cloud)
 //   BLOCKED     (warning) scenery within 2.5 m filling over 30% of the view (a tree crown in front of the lens)
 //   PATH-FACE   (warning) a dashed path or pointer line drawn across a face
@@ -77,6 +81,31 @@ for (const f of F) {
     const vis = inter(h, { x0: 0, y0: 0, x1: W, y1: H }) / ar(h);
     if (!f.whip && vis > 0.02 && vis < 0.92) add(f, vis < 0.8 ? 'error' : 'warn', 'HEAD-CUT', `${h.name}'s head cut by the frame (${Math.round(vis * 100)}% in frame)`); }
 }
+// THE PIPELINE CHECKS (reels/maps/PIPELINE.md). Errors for a film made through the pipeline (its folder has SHOTLIST.md), warnings
+// for older films. The page may say what each shot is in window.SHOTMETA[i].kind: 'map', 'card' or 'aerial' shots are not set-dressed.
+const filmDir0 = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, '')));
+const PIPE = fs.existsSync(path.join(filmDir0, 'SHOTLIST.md')), psev = PIPE ? 'error' : 'warn';
+const meta = F.find(f => f.meta)?.meta || [];
+const byShot = new Map(); for (const f of F) { if (!byShot.has(f.shot)) byShot.set(f.shot, []); byShot.get(f.shot).push(f); }
+for (const [shot, fs0] of byShot) { const kind = meta[shot]?.kind || 'scene';
+  // LIFELESS: in every second of a shot at least 3 things move in the world (the speaker, and 2 more: an extra, a car, a flag, a bird,
+  // smoke, a listener's reaction). The camera's own motion does not count. A shot of under a second needs 2.
+  const ok = fs0.filter((f, i) => f.life && !f.life.first && i > 0);
+  const need = fs0.length >= 4 ? 3 : 2, win = Math.min(4, ok.length);
+  if (kind === 'scene') for (let i = 0; i + win <= ok.length; i++) { const names = new Set(); for (let j = i; j < i + win; j++) for (const m of ok[j].life.moved) names.add(m.name);
+    if (names.size < need) add(ok[i], psev, 'LIFELESS', `only ${names.size} thing${names.size === 1 ? '' : 's'} move${names.size === 1 ? 's' : ''} in this second${names.size ? ` (${[...names].join(', ')})` : ''}: add life (extras, wind, traffic, birds, reactions)`); }
+  // BARE-SET: every frame of a scene shows at least 3 pieces of set dressing (userData.prop) in at least 2 depth layers around the subject
+  if (kind === 'scene') for (const f of fs0) { if (!f.life || f.whip) continue; const pr = f.life.props.filter(p => p.px >= 20), d = f.life.subj?.d;
+    const layers = new Set(pr.map(p => !d ? 'any' : p.d < 0.8 * d ? 'front' : p.d > 1.6 * d ? 'back' : 'middle'));
+    if (pr.length < 3 || (d && layers.size < 2)) add(f, psev, 'BARE-SET', `${pr.length} prop${pr.length === 1 ? '' : 's'} on screen${d ? ` in ${layers.size} depth layer${layers.size === 1 ? '' : 's'}` : ''}: dress the set in front of and behind the subject`); }
+}
+// SAME-SHOT: two shots in a row with the same size (close / medium / wide), the same angle (high / eye / low) and nearly the same
+// direction read as a jump cut. Measured at each shot's middle sample.
+{ const mid = [...byShot.entries()].sort((a, b) => a[0] - b[0]).map(([shot, fs0]) => ({ shot, f: fs0[Math.floor(fs0.length / 2)] })).filter(x => x.f?.life);
+  const cls = f => { const hh = f.life.subj?.hh || 0, p = f.life.cam.pitch; return { size: hh > 0.18 * H ? 'close' : hh > 0.06 * H ? 'medium' : 'wide', ang: p < -0.35 ? 'high' : p > 0.12 ? 'low' : 'eye', yaw: f.life.cam.yaw }; };
+  for (let i = 1; i < mid.length; i++) { if (mid[i].shot !== mid[i - 1].shot + 1) continue; const a = cls(mid[i - 1].f), b = cls(mid[i].f);
+    const dy = Math.abs(Math.atan2(Math.sin(a.yaw - b.yaw), Math.cos(a.yaw - b.yaw)));
+    if (a.size === b.size && a.ang === b.ang && dy < 0.45) add(mid[i].f, psev, 'SAME-SHOT', `shot ${mid[i].shot + 1} repeats shot ${mid[i].shot}: both ${a.size}, ${a.ang} angle, ${Math.round(dy * 57)} deg apart. Change the size, the angle or the side`); } }
 // merge into ranges: same shot, kind and text, within 1.5 samples of each other
 const key = x => `${x.shot}|${x.sev}|${x.kind}|${x.what.replace(/\d+%/g, '')}`, groups = new Map();
 for (const x of faults) { const k = key(x); const g = groups.get(k); if (g && x.t - g.t1 <= 1.5 / fps) { g.t1 = x.t; g.n++; } else { if (g) groups.set(k + '#' + g.t0, g); groups.set(k, { ...x, t0: x.t, t1: x.t, n: 1 }); } }
