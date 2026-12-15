@@ -298,6 +298,18 @@ export function dress(rig, kind, col = '#3a2a4a') {
       const tr = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.025, 0.045), trim); tr.position.set(0, 0.145, 0.225); tr.rotation.x = -0.35; wall.add(tr); }
     h.traverse(o => { if (o.isMesh) { o.layers.set(1); o.layers.enable(0); o.castShadow = true; } }); }
 }
+// more hats and dress (ep. 4): flat cap, peaked band cap, bonnet, bowler, straw hat, baker's cap, a bride's veil. Returns the hat group.
+export function hatOn(rig, kind, col = '#3a3a3a', col2 = '#c9a23a') {
+  const tm = c => new THREE.MeshToonMaterial({ color: c }), h = new THREE.Group(); h.position.y = 0.2; rig.head.add(h); const add = (geo, c, x, y, z, rx = 0) => { const m = new THREE.Mesh(geo, tm(c)); m.position.set(x, y, z); m.rotation.x = rx; h.add(m); return m; };
+  if (kind === 'cap') { const c = add(new THREE.SphereGeometry(0.27, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), col, 0, 0, 0); c.scale.set(1, 0.42, 1.05); add(new THREE.BoxGeometry(0.34, 0.025, 0.16), col, 0, 0.0, 0.3, 0.15); }
+  if (kind === 'band') { add(new THREE.CylinderGeometry(0.25, 0.25, 0.16, 20), col, 0, 0.06, 0); add(new THREE.CylinderGeometry(0.255, 0.255, 0.04, 20), col2, 0, 0.03, 0); add(new THREE.BoxGeometry(0.3, 0.025, 0.14), '#141414', 0, -0.01, 0.28, 0.25); }
+  if (kind === 'bowler') { const c = add(new THREE.SphereGeometry(0.23, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), col, 0, 0.02, 0); c.scale.y = 0.85; add(new THREE.CylinderGeometry(0.34, 0.34, 0.025, 24), col, 0, 0.02, 0); }
+  if (kind === 'straw') { add(new THREE.CylinderGeometry(0.2, 0.22, 0.14, 20), '#e0c070', 0, 0.08, 0); add(new THREE.CylinderGeometry(0.46, 0.46, 0.025, 24), '#e0c070', 0, 0.02, 0); add(new THREE.CylinderGeometry(0.205, 0.205, 0.04, 20), col, 0, 0.05, 0); }
+  if (kind === 'baker') { add(new THREE.CylinderGeometry(0.26, 0.22, 0.22, 20), '#f6f4ee', 0, 0.1, 0); const p = add(new THREE.SphereGeometry(0.28, 16, 10), '#f6f4ee', 0, 0.24, 0); p.scale.y = 0.45; }
+  if (kind === 'bonnet') { const c = add(new THREE.SphereGeometry(0.3, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), col, 0, -0.08, -0.03); c.rotation.x = -0.35; }
+  if (kind === 'veil') { add(new THREE.TorusGeometry(0.2, 0.03, 6, 20), '#f6c0d0', 0, 0.03, 0, Math.PI / 2); const v = add(new THREE.CylinderGeometry(0.22, 0.42, 0.8, 20, 1, true), '#ffffff', 0, -0.35, -0.08); v.material.side = THREE.DoubleSide; v.material.transparent = true; v.material.opacity = 0.75; }
+  h.traverse(o => { if (o.isMesh) { o.layers.set(1); o.layers.enable(0); o.castShadow = true; } }); rig.hat = h; return h;
+}
 // a fundraising jar with coins
 export function jar() { const g = new THREE.Group(); const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.28, 0.75, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#cfe8f0', transparent: true, opacity: 0.35, roughness: 0.05, side: THREE.DoubleSide })); glass.position.y = 0.375; g.add(glass);
   const coins = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 1, 24), new THREE.MeshStandardMaterial({ color: '#d8b040', metalness: 0.8, roughness: 0.35 })); coins.position.y = 0.01; g.add(coins);

@@ -1,0 +1,495 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Num'; src: url('/maps/look/fonts/Anton.ttf') format('truetype'); }
+  html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Maps ep. 4: "This Village Has No Roads" (Giethoorn), stick-figure look, made through the crew pipeline (SHOTLIST.md, SETS.md, CAST.md).
+// Every frame is renderAt(t); shots are cut on the voice (timing.json) and beats on words (words.json).
+import * as THREE from 'three';
+import { makeStage, cloudTexture } from '/maps/stick/stage.js';
+import { stickman, walk } from '/maps/stick/stickman.js';
+import { buildCanal, buildPast, WL, CZ, PATH, ISL } from '/maps/stick/canal.js';
+import { makeLife } from '/maps/stick/life.js';
+import { P as PR, H as HELD, placeProps } from '/maps/stick/props.js';
+import { dress, hatOn } from '/maps/stick/border.js';
+import { caption, label, stamp, calCard, fade, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
+import { installProbe } from '/maps/stick/probe.js';
+import { settle } from '/maps/stick/ground.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, imageFlow } from '/maps/stick/camera.js';
+import { act } from '/maps/stick/acting.js';
+import * as M from '/maps/look/map.js';
+const W = 1080, H = 1920, PI = Math.PI;
+const TM = await (await fetch('/maps/ep04-giethoorn/timing.json')).json(), IT = TM.items;
+const WORDS = await (await fetch('/maps/ep04-giethoorn/words.json')).json();
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const S = i => IT[i].start, E = i => IT[i].end;
+// a word inside line i (the first match), its start / end
+const Wl = (w, i, n = 1) => { let c = 0; for (const x of WORDS) if (x.s >= S(i) - 0.15 && x.s < E(i) + 0.15 && norm(x.w) === norm(w) && ++c === n) return x.s; throw new Error(`no word ${w} in line ${i + 1}`); };
+const We = (w, i, n = 1) => { let c = 0; for (const x of WORDS) if (x.s >= S(i) - 0.15 && x.s < E(i) + 0.15 && norm(x.w) === norm(w) && ++c === n) return x.e; throw new Error(`no word ${w} in line ${i + 1}`); };
+const F = (i, f) => S(i) + (E(i) - S(i)) * f;   // a fraction through line i (for words the speech check may spell as digits)
+// ---- the world ----
+const ST = await makeStage({ W, H, sun: [0.75, 38] });
+const C = await buildCanal(ST.world); const PA = buildPast(ST.world, C);
+const clouds = new THREE.Group(); ST.world.add(clouds);
+for (let i = 0; i < 12; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTexture(i + 3), fog: false, depthWrite: false, toneMapped: false })); const a = i * 0.52;
+  m.position.set(Math.sin(a) * 1600, 420 + (i % 3) * 140, Math.cos(a) * 1600); m.scale.set(420 + (i % 4) * 120, 210 + (i % 4) * 60, 1); clouds.add(m); }
+const B0 = C.bridges.find(b => b.name === 'bridge 0'), B1 = C.bridges.find(b => b.name === 'bridge 1'), Bm1 = C.bridges.find(b => b.name === 'bridge -1');
+const F0 = C.farms.find(f => f.name === 'farm 0'), F1 = C.farms.find(f => f.name === 'farm 1');
+const bx = B0.position.x, fx = F0.position.x, FRONT = 11.8;   // farm 0's front gable faces the canal at z 11.8
+const J0 = C.jetties.find(j => j.name === 'jetty 0'), jx = J0.position.x;
+// props by rule, in front of, around and behind the subjects (SETS.md)
+const onBankN = (x, z) => z < PATH.z1 - 0.4, onIsl = (x, z) => z > CZ + 1.4 && Math.abs(((x % ISL) + ISL) % ISL - ISL / 2) > 1.8;
+const DRESS = placeProps(ST.world, [
+  { kind: 'bench', near: [bx - 4, PATH.z1 - 1.2], r: 2, yaw: [bx - 4, 0], ok: onBankN }, { kind: 'bike', near: [bx + 2.5, PATH.z1 - 1.2], r: 2, yaw: PI / 2, ok: onBankN },
+  { kind: 'lamp', near: [bx - 9, PATH.z1 - 0.8], r: 1.5, ok: onBankN }, { kind: 'planter', near: [bx + 6, PATH.z1 - 1.4], r: 2, ok: onBankN },
+  { kind: 'bin', near: [bx - 1.8, PATH.z1 - 0.8], r: 1.2, ok: onBankN }, { kind: 'lamp', near: [bx + 14, PATH.z1 - 0.8], r: 1.5, ok: onBankN },
+  { kind: 'bench', near: [bx + 18, PATH.z1 - 1.3], r: 2, yaw: [bx + 18, 0], ok: onBankN }, { kind: 'planter', near: [bx - 16, PATH.z1 - 1.4], r: 2, ok: onBankN },
+  { kind: 'bike', near: [bx - 12, PATH.z1 - 1.3], r: 2, yaw: PI / 2, ok: onBankN }, { kind: 'mailbox', near: [bx + 1.6, CZ + 7.4], r: 1.5, ok: onIsl },
+  { kind: 'crate', near: [fx + 4, CZ + 8], r: 3, n: 2, ok: onIsl }, { kind: 'bush', near: [fx - 6, CZ + 9], r: 4, n: 3, ok: onIsl },
+  { kind: 'bike', near: [fx + 3, CZ + 5], r: 3, ok: onIsl }, { kind: 'fence', near: [fx - 9, CZ + 12], r: 3, yaw: PI / 2, ok: onIsl },
+  { kind: 'planter', near: [fx + 2.5, FRONT - 1.2], r: 1.5, ok: onIsl }, { kind: 'barrel', near: [jx + 2, CZ + 1.8], r: 1.5, ok: onIsl },
+  { kind: 'mailbox', near: [B1.position.x + 1.6, CZ + 7.4], r: 1.5, ok: onIsl }, { kind: 'crate', near: [B1.position.x - 3, CZ + 3], r: 2, ok: onIsl },
+], C.solids, { seed: 11 });
+const laundry = placeProps(ST.world, [{ kind: 'laundry', near: [fx - 7, CZ + 6], r: 3, yaw: 0.2, ok: onIsl }], [...C.solids, ...DRESS], { seed: 5 })[0];
+const cat = PR.cat('#3a3a3a'); cat.position.set(jx, 0, CZ - 1.6); cat.rotation.y = PI * 0.9; ST.world.add(cat); cat.userData.air = true;   // on the jetty deck (placed below)
+const NOWSET = [...DRESS, laundry, cat];
+// ---- life (SHOTLIST "Life" column) ----
+const L = makeLife(ST.world, { seed: 4 });
+const punt1 = PR.punt('#2f4f7a', 3), punt2 = PR.punt('#8a3a2f', 5), canoe = PR.canoe('#c8502e');
+[punt1, punt2, canoe].forEach(b => { b.userData.air = true; });
+const b1 = L.mover(punt1, [[-90, 1.3], [90, 1.3]], { loop: false, speed: 1.2, offset: 88, y: WL - 0.15, bob: 0.015, label: 'punt' });
+const b2 = L.mover(punt2, [[90, -1.6], [-90, -1.6]], { loop: false, speed: 1.0, offset: 82, y: WL - 0.15, bob: 0.015, label: 'punt' });
+const b3 = L.mover(canoe, [[fx - 13, 2.8], [fx + 13, 2.8], [fx + 13.5, 30], [fx - 13.5, 30]], { loop: true, speed: 0.9, offset: 0, y: WL - 0.28, bob: 0.01, label: 'canoe' });
+const ducks = [L.ducks(5, { center: [bx - 3, 0.4], r: 3.2, y: WL }), L.ducks(4, { center: [bx + 14, -0.8], r: 2.5, y: WL, seed: 2 }), L.ducks(3, { center: [bx - 20, 0.6], r: 2.2, y: WL, seed: 3 })];
+L.birds(5, { center: [bx, 6], r: 24, y: 16 });
+C.chimneys.forEach(p => L.smoke([p.x, p.y, p.z], { rise: 3.5, drift: [0.9, 0.2] }));
+L.reeds(C.reedSpots, { h: 1.5 });
+C.trees.forEach((t, i) => L.sway(t, { amp: 0.02, freq: 0.4 + (i % 5) * 0.05, seed: i }));
+laundry.userData.cloths.forEach((c, i) => L.sway(c, { amp: 0.25, freq: 0.7 + i * 0.07, seed: 40 + i }));
+L.sway(cat.userData.tail, { amp: 0.5, freq: 0.5, seed: 77 });
+const NOWLIFE = L.group.children.slice();   // everything life made so far is the village today
+// ---- cast (CAST.md) ----
+const sm = (name, o) => stickman({ name, ...o });
+const kid = sm('kid', { coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' });
+const boatman = sm('boatman', { coat: '#2b3a5a' }); hatOn(boatman, 'cap', '#1e1e22');
+const boatman2 = sm('boatman 2', { coat: '#4f7a4a' }); hatOn(boatman2, 'cap', '#3a3020');
+const paddler = sm('paddler', { coat: '#3a8a8a' });
+const resident = sm('resident', { coat: '#5a7a3a', mitt: '#e8d8c0' }); dress(resident, 'skirt', '#3a4a2a');
+const sweeper = sm('sweeper', { coat: '#6a3a6a' }), fisher = sm('fisherman', { coat: '#6a5a3a', hat: 'beanie', hatCol: '#4a5a3a', hatCol2: '#4a5a3a' }), feeder = sm('duck feeder', { coat: '#2f8a8a' });
+const cyclist = sm('cyclist', { coat: '#3f6fa8' }), dogwalker = sm('dog walker', { coat: '#d8892a' });
+const walkers = [sm('walker 1', { coat: '#7a4a8c' }), sm('walker 2', { coat: '#3f6fa8', hat: 'beanie', hatCol: '#3a3a3a', hatCol2: '#3a3a3a' })];
+const diggers = ['#6a4a2a', '#5a5a5a', '#8a4a2a', '#4a5a7a', '#6a5a3a', '#5a4a3a'].map((c, i) => { const d = sm('digger ' + (i + 1), { coat: c, boot: '#2a1e16' }); hatOn(d, 'cap', ['#3a3030', '#2a2a2a', '#4a3a2a'][i % 3]); return d; });
+const mother = sm('mother', { coat: '#6a4a3a' }); dress(mother, 'skirt', '#4a3a2a'); hatOn(mother, 'bonnet', '#e8e0d0');
+const father = sm('father', { coat: '#4a3a2a' }), child = sm('child', { coat: '#8a5a3a' }); child.root.scale.setScalar(0.72);
+const baker = sm('baker', { coat: '#e8e4dc' }); hatOn(baker, 'baker');
+const hayman = sm('hayman', { coat: '#4f7a34' }); hatOn(hayman, 'straw', '#8a3a2a');
+const bride = sm('bride', { coat: '#f6f4ee', mitt: '#f6f4ee' }); dress(bride, 'skirt', '#f6f4ee'); hatOn(bride, 'veil');
+const groom = sm('groom', { coat: '#2a2a32' }); hatOn(groom, 'bowler', '#1e1e22');
+const mourners = [sm('mourner 1', { coat: '#1e1e24' }), sm('mourner 2', { coat: '#24242a' })]; mourners.forEach(m => hatOn(m, 'bowler', '#141418'));
+const funeralman = sm('funeral boatman', { coat: '#1e1e24' }); hatOn(funeralman, 'cap', '#141418');
+const onlookers = ['#5a6a7a', '#8a5a4a', '#4a6a4a'].map((c, i) => { const o = sm('onlooker ' + (i + 1), { coat: c }); hatOn(o, i === 1 ? 'bowler' : 'cap', '#2a2a2a'); return o; });
+const crew = [sm('camera operator', { coat: '#8a7a5a' }), sm('sound man', { coat: '#6a6a6a' }), sm('clapper', { coat: '#e8e4dc' })]; hatOn(crew[0], 'cap', '#4a3a2a'); hatOn(crew[1], 'cap', '#2a2a2a');
+const bandA = [0, 1, 2, 3].map(i => { const b = sm('band A ' + (i + 1), { coat: '#b03a2e' }); hatOn(b, 'band', '#b03a2e', '#e0b040'); return b; });
+const bandB = [0, 1, 2, 3].map(i => { const b = sm('band B ' + (i + 1), { coat: '#2f4f8a' }); hatOn(b, 'band', '#2f4f8a', '#e0e0e0'); return b; });
+const VCOL = ['#e05a5a', '#3f8ad0', '#f0b030', '#6ab04a', '#a060c0', '#e07a30', '#30a0a0', '#d06090', '#8a8a3a', '#5a5ad0', '#c04040', '#40a070'];
+const visitors = [...Array(30)].map((_, i) => { const v = sm('visitor ' + (i + 1), { coat: VCOL[i % 12], ...(i % 3 === 1 ? { hat: 'beanie', hatCol: VCOL[(i + 5) % 12], hatCol2: '#f3e7c8' } : {}) });
+  if (i % 3 === 2) hatOn(v, i % 2 ? 'straw' : 'cap', VCOL[(i + 3) % 12]); v.root.scale.setScalar(0.92 + ((i * 7) % 5) * 0.035); return v; });
+const CAST = [kid, boatman, boatman2, paddler, resident, sweeper, fisher, feeder, cyclist, dogwalker, ...walkers, ...diggers, mother, father, child, baker, hayman, bride, groom, ...mourners, funeralman, ...onlookers, ...crew, ...bandA, ...bandB, ...visitors];
+CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST;
+// held things (HELD from props.js; userData.held keeps them out of heads)
+const hold = (r, i, o) => { r.arms[i].wrist.add(o); return o; };
+const key = hold(kid, 1, new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.01), new THREE.MeshStandardMaterial({ color: '#c9a23a', metalness: 0.6, roughness: 0.3 }))); key.position.y = -0.08;
+hold(boatman, 0, HELD.pole()); hold(boatman2, 0, HELD.pole()); hold(hayman, 0, HELD.pole()); hold(funeralman, 0, HELD.pole());
+{ const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 3.0, 6), new THREE.MeshStandardMaterial({ color: '#3a2a1a' })); rod.position.y = -0.05; rod.rotation.x = 1.1; rod.translateY(1.4); rod.userData.held = false; hold(fisher, 0, rod); }
+hold(sweeper, 1, HELD.broom()); const cup = hold(resident, 1, HELD.cup()); const feedbag = hold(feeder, 0, HELD.bag());
+const spades = diggers.map((d, i) => i === 4 ? null : hold(d, 0, HELD.spade()));
+const recLoaf = hold(resident, 0, HELD.loaf()); const bakerLoaf = hold(baker, 1, HELD.loaf());
+hold(bride, 1, HELD.flowers()); const boom = hold(crew[1], 0, HELD.boom()); const clap = hold(crew[2], 1, HELD.clapper());
+[...bandA, ...bandB].forEach((b, i) => hold(b, 0, i % 4 === 0 ? HELD.tuba() : HELD.trumpet()));
+visitors.forEach((v, i) => { if (i % 3 === 0) hold(v, 1, HELD.selfie()); else if (i % 3 === 1) hold(v, 1, HELD.camera()); });
+const hatInHand = onlookers.map((o, i) => { const h = o.hat.clone(true); h.position.set(0, -0.12, 0.05); h.rotation.set(PI / 2, 0, 0); h.scale.setScalar(0.9); h.traverse(m => { if (m.isMesh) m.userData.held = false; }); o.arms[1].wrist.add(h); h.visible = false; return h; });
+// boats with cargo, the 1958 kit, the tourist boats, the bus, the car (each shown by the shots that need it)
+const bakerBoat = PR.punt('#6a5a3a', 7), bread = PR.breadbasket(); bread.position.set(0, 0.18, 1.2); bakerBoat.add(bread);
+const hayBoat = PR.punt('#4a5a3a', 8), hay = PR.hay(); hay.position.set(0, 0.18, 0.4); hayBoat.add(hay);
+const wedBoat = PR.punt('#f2efe8', 9), garland = PR.garland(); garland.position.set(0, 0.3, 2.85); wedBoat.add(garland);
+const funBoat = PR.punt('#1e1e24', 10), coffin = PR.coffin(); coffin.position.set(0, 0.18, 0.6); funBoat.add(coffin);
+const peatBoat = PR.peatboat(); const filmcam = PR.filmcam(); const bus = PR.bus('#f2efe8'); const car = PR.car('#c0392b');
+const tourBoats = [...Array(7)].map((_, i) => { const b = PR.punt(['#2f6a8a', '#8a3a2f', '#3a6a3a', '#7a5a2a', '#5a3a7a', '#2a5a5a', '#8a6a2a'][i], 20 + i); b.userData.air = true;
+  const mo = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.5, 0.3), new THREE.MeshStandardMaterial({ color: '#2a2a2a' })); mo.position.set(0, 0.55, -2.95); b.add(mo); return b; });   // an outboard at the stern: boats are motor-driven now (NL)
+[bakerBoat, hayBoat, wedBoat, funBoat, peatBoat, filmcam, bus, car, ...tourBoats].forEach(o => { o.visible = false; ST.world.add(o); });
+[bakerBoat, hayBoat, wedBoat, funBoat, peatBoat].forEach(o => { o.userData.air = true; });
+// extras with jobs in the village today
+L.extra(boatman, { job: 'pole', ride: b1, rideAt: [0, 0.18, -2.1] });
+L.extra(boatman2, { job: 'pole', ride: b2, rideAt: [0, 0.18, -2.1] });
+L.extra(paddler, { job: 'sit', ride: b3, rideAt: [0, -0.12, 0], seed: 31 });
+L.extra(walkers[0], { job: 'walk', route: [[bx - 40, PATH.z1 + 0.6], [bx + 40, PATH.z1 + 0.6]], speed: 1.2, offset: 34, at: [0, 0.06, 0] });
+L.extra(walkers[1], { job: 'walk', route: [[bx + 40, PATH.z0 - 0.6], [bx - 40, PATH.z0 - 0.6]], speed: 1.0, offset: 30, at: [0, 0.06, 0] });
+L.extra(fisher, { job: 'fish', at: [bx + 9, 0.06, PATH.z0 - 0.4], toward: [bx + 9, 3] });
+L.extra(sweeper, { job: 'sweep', at: [bx - 7, 0.06, PATH.z0 - 1.2], yaw: PI / 2 });
+const LIFEJOBS = [boatman, boatman2, paddler, ...walkers, fisher, sweeper];
+// the dog walker and the dog, the cyclist on a bicycle, moved here (each a function of t)
+const dog = PR.dog('#b07a3a'); dog.userData.air = true; L.group.add(dog); L.sway(dog.userData.tail, { amp: 0.6, freq: 1.6, seed: 9 });
+const cbike = PR.bike('#2f5fa8'); cbike.userData.air = true; L.group.add(cbike); cyclist.root.userData.air = true;
+const dogRoute = t => { const x = bx + 26 - ((t * 1.05 + 10) % 60); return [x, PATH.z1 + 0.5]; };
+function villageLife(t) {
+  const [dx, dz] = dogRoute(t); put(dogwalker, dx, dz, -PI / 2, 0.06); act(dogwalker, t, { base: { ...walk(t * 1.05), mix: 0.7, aL: [0.6, 0.2, -0.2] }, seed: 12, face: { eyes: 'normal', mouth: 'smile' }, energy: 0.8 });
+  dog.position.set(dx - 1.5, 0.06, dz + 0.3); dog.rotation.y = -PI / 2; dog.position.y = 0.06 + Math.abs(Math.sin(t * 9)) * 0.03;
+  const cx = bx - 30 + ((t * 4.2) % 70); cbike.position.set(cx, 0.06, PATH.z0 - 0.9); cbike.rotation.y = PI / 2;
+  put(cyclist, cx - 0.1, PATH.z0 - 0.9, PI / 2, 0.36); const ph = t * 7; act(cyclist, t, { base: { lL: [1.1 + Math.sin(ph) * 0.45, 1.0 + Math.sin(ph) * 0.4], lR: [1.1 - Math.sin(ph) * 0.45, 1.0 - Math.sin(ph) * 0.4], aL: [1.2, 0.15, -0.3], aR: [1.2, 0.15, -0.3], mix: 0.95, lean: 0.25 }, seed: 13, energy: 0.4 });
+  put(feeder, bx - 13, PATH.z0 - 0.5, 0.15, 0.06); act(feeder, t, { base: { aL: [0.9 + Math.max(0, Math.sin(t * 2.2)) * 0.9, 0.2, -0.3], mix: 0.85 }, seed: 14, face: { eyes: 'happy', mouth: 'smile' } });
+  cat.position.set(jx, J0.position.y + 0.48, CZ - 1.4);
+}
+// ---- overlay ----
+const ov = document.getElementById('ov'), g = ov.getContext('2d');
+await document.fonts.load('800 80px Cap'); await document.fonts.load('80px Num');
+await M.setup(ov);   // the map card draws on the overlay (shot 5)
+// ---- helpers ----
+const lerp = (a, b, k) => a + (b - a) * k, L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const scr = p => ST.project(new THREE.Vector3(...p));
+const head = (r, dy = 1.52) => { const p = r.root.position, s = r.root.scale.y; return [p.x, p.y + dy * s, p.z]; };
+function put(r, x, z, yaw, y = 0.06) { r.root.visible = true; r.root.position.set(x, y, z); r.root.rotation.set(0, yaw, 0); return r; }
+function walker(r, t, d, o = {}) { act(r, t, { base: { ...walk(d), mix: 0.7, ...(o.base || {}) }, beats: o.beats || [], seed: o.seed || 0, face: o.face || { eyes: 'normal', mouth: 'smile' }, energy: o.energy ?? 0.8 }); }
+const onBoat = (r, boat, at, yaw = 0) => { boat.updateMatrixWorld(true); const v = new THREE.Vector3(...at).applyMatrix4(boat.matrixWorld); r.root.visible = true; r.root.position.copy(v); r.root.rotation.set(0, boat.rotation.y + yaw, 0); return r; };
+const SIT = { lL: [1.45, 1.45], lR: [1.45, 1.45], drop: -0.22 };
+const boatAt = (b, x, z, yaw, y = WL - 0.15) => { b.visible = true; b.position.set(x, y, z); b.rotation.set(0, yaw, 0); b.updateMatrixWorld(true); return b; };
+// the eras: 'now' (the village today), 'past' (sepia: the village lifted away, bog and trenches), 'kitchen', '1958' (a film look)
+let ERA = 'now';
+function era(name, { lift = 0, crowd = false } = {}) { ERA = name; const now = name === 'now' || name === '1958';
+  C.lift(name === 'past' ? lift : 0); C.group.visible = name !== 'kitchen'; PA.show(name === 'past' || name === 'kitchen');
+  PA.bog.visible = name === 'past' && lift > 0.55; PA.room.visible = name === 'kitchen'; PA.trenches.forEach(tr => tr.dig(0)); PA.flood(0);
+  for (const o of NOWLIFE) o.visible = now || (name === 'past' && lift < 0.5 && o.name?.startsWith('bird')) || (name === 'past' && o.name?.startsWith('bird'));
+  for (const o of NOWSET) o.visible = now; clouds.visible = name !== 'kitchen';
+  ST.tint(name === 'past' || name === 'kitchen' ? { sepia: 0.85, sat: 0.9, contrast: 1.04 } : name === '1958' ? { sat: 0.5, contrast: 1.08, bright: 0.98, grain: 0.07 } : {});
+  ST.S.fog.density = name === 'kitchen' ? 0.003 : 0.0016; ST.setShadow(name === 'kitchen' ? 0 : 30); }
+function resetAll() { CAST.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.pose(); c.face({}); });
+  [bakerBoat, hayBoat, wedBoat, funBoat, peatBoat, filmcam, bus, car, ...tourBoats].forEach(o => o.visible = false); dog.visible = true; cbike.visible = true;
+  hatInHand.forEach(h => h.visible = false); onlookers.forEach(o => o.hat.visible = true); recLoaf.visible = false; bakerLoaf.visible = true; key.visible = true; cup.visible = true;
+  ST.sunTo(0.75, 38); }
+// a counter in the Num font with an ink outline
+function bigNum(text, x, y, k, { size = 220, fill = '#ffd21f', sub = null } = {}) { stamp(g, text, x, y, { k, size, fill, sub, rot: -0.04 }); }
+// a dashed yellow measure between two screen points, with a word beside it
+function measure(a, b, k, word) { if (k <= 0) return; g.save(); g.strokeStyle = '#141414'; g.lineWidth = 16; g.lineCap = 'round'; g.setLineDash([22, 16]); const e = [lerp(a[0], b[0], ease(k)), lerp(a[1], b[1], ease(k))];
+  g.beginPath(); g.moveTo(...a); g.lineTo(...e); g.stroke(); g.strokeStyle = '#ffd21f'; g.lineWidth = 9; g.stroke(); g.restore(); if (word && k > 0.6) label(g, word, Math.min(W - 200, Math.max(200, b[0] + 220)), (a[1] + b[1]) / 2, { size: 54, bg: '#ffd21f', k: (k - 0.6) / 0.4 }); }
+// ---- shots (SHOTLIST.md) ----
+const SH = []; const shot = (t0, t1, fn, meta = {}) => SH.push({ t0, t1, fn, meta });
+const KP = [bx - 4.6, PATH.z0 - 0.7];    // the kid's spot on the path, clear of bridge 0's rails
+const hide = (...rs) => rs.forEach(r => { (r.root || r).visible = false; });
+const PASSERS = () => hide(...walkers, cyclist, cbike, dogwalker, dog);
+const BTOP = [bx, 1.95, 0];                // the top of bridge 0
+const kidTalk = (t, beats, face = { eyes: 'normal', mouth: 'smile' }) => act(kid, t, { beats, seed: 2, face, talk: true, words: WORDS });
+// Scene 1 ---------------------------------------------------------------------------------------------------------------------
+// 1. "You could never drive" — the kid jangles a car key by the canal
+shot(0, Wl('to', 0) - 0.05, (t, k) => { era('now'); villageLife(t);
+  put(kid, ...KP, PI * 0.82); kidTalk(t, [[0, { ...{}, aR: [1.3, 0.3, -1.2], aL: [0.2, 0.2, -0.3] }], [Wl('drive', 0) - 0.1, 'shrug']], { eyes: 'normal', mouth: 'smile', brow: 'up' });
+  key.rotation.z = Math.sin(t * 14) * 0.5;
+  return { cam: handheld(move(t, orbit(head(kid, 1.3), 3.2, PI * 0.82 - 0.35, 0.05, 44), [0.2, 1.4, orbit(head(kid, 1.35), 2.4, PI * 0.82 - 0.2, 0.02, 42)]), t, 1) };
+});
+// 2. "to your house here" — over his shoulder to a farm on its island, no road to it
+shot(Wl('to', 0) - 0.05, We('here', 0) + 0.1, (t, k) => { era('now'); villageLife(t);
+  put(kid, ...KP, Math.atan2(fx - KP[0], FRONT - KP[1])); kidTalk(t, [[0, 'pointOut']]);
+  const sh = head(kid, 1.45), door = [fx, 2.2, FRONT];
+  return { cam: handheld(move(t, { pos: [sh[0] - 1.3, sh[1] + 0.35, sh[2] - 2.6], look: L3(sh, door, 0.35), fov: 46 }, [S(0) + 0.3, 1.0, { pos: [sh[0] - 1.0, sh[1] + 0.45, sh[2] - 2.2], look: door, fov: 36 }]), t, 1) };
+});
+// 3. "176 bridges" — high over the canal, bridge after bridge, the number counts
+shot(We('here', 0) + 0.1, F(0, 0.72), (t, k) => { era('now'); villageLife(t);
+  const t0 = We('here', 0) + 0.1;
+  return { cam: move(t, { pos: [bx - 34, 9, -16], look: [bx + 10, 0.5, 2], fov: 46, roll: 0.03 }, [t0, 1.2, { pos: [bx - 42, 20, -20], look: [bx + 20, 0, 3], fov: 48, roll: -0.02 }]),
+    ov: () => { const n = Math.round(176 * ease(clamp((t - t0 - 0.1) / 0.9))); bigNum(String(n), W / 2, 360, (t - t0) / 0.25, { size: 240, sub: 'BRIDGES' }); } };
+});
+// 4. "and no roads. Why?" — straight down on the islands; NO ROADS lands; the kid looks up
+shot(F(0, 0.72), E(0) + 0.25, (t, k) => { era('now'); villageLife(t);
+  put(kid, ...KP, PI * 0.8); act(kid, t, { beats: [[0, 'shrug']], seed: 2, face: { eyes: 'wide', mouth: 'o' }, base: { nod: -0.5 } });
+  const t0 = F(0, 0.72), no = Wl('no', 0);
+  return { cam: shake(move(t, overhead([bx - 1, 0, 3], 26, 0.35, 50), [t0, 1.6, overhead([bx - 1, 0, 2], 20, 0.15, 50)]), t, no + 0.15, 0.6),
+    ov: () => { stamp(g, 'NO ROADS', W / 2, 1060, { k: (t - no) / 0.25, size: 190, fill: '#e23b2e', rot: -0.08 }); } };
+});
+// Scene 2 ---------------------------------------------------------------------------------------------------------------------
+// 5. "This is Giethoorn" — the map: the Netherlands, the pin in Overijssel
+shot(E(0) + 0.25, Wl('in', 1) - 0.05, (t, k) => { era('now');
+  const t0 = E(0) + 0.25, u = ease(clamp((t - t0) / 1.6));
+  return { cam: { pos: [bx, 400, 0.4], look: [bx, 0, 0], fov: 20 }, map: { lon: lerp(5.3, 5.7, u), lat: lerp(52.25, 52.55, u), zoom: lerp(7.6, 8.6, u) },
+    ov: async () => { await M.frame({ lon: lerp(5.3, 5.7, u), lat: lerp(52.25, 52.55, u), zoom: lerp(7.6, 8.6, u) }, { dark: 0.15 });
+      M.shape('Netherlands', null, { fill: '#f08a24', alpha: 0.55, lift: 6, edge: 8 });
+      const ams = M.P(4.90, 52.37), gie = M.P(6.08, 52.74); M.line([[4.90, 52.37], [6.08, 52.74]], clamp((t - t0 - 0.4) / 0.8), { dash: [18, 14], w: 9 });
+      M.dot(4.90, 52.37, 'Amsterdam', { s: clamp((t - t0) / 0.3), px: 44 }); M.dot(6.08, 52.74, 'GIETHOORN', { s: back(clamp((t - t0 - 0.7) / 0.35)), px: 62, side: 'left' });
+      markBox('label', 'GIETHOORN', gie[0] - 240, gie[1], 420, 90); } };
+}, { kind: 'map' });
+// 6. "in the Netherlands" — the kid on top of bridge 0, arms out; the camera rises past the rail
+shot(Wl('in', 1) - 0.05, Wl('fewer', 1) - 0.05, (t, k) => { era('now'); villageLife(t);
+  put(kid, BTOP[0], BTOP[2] + 0.2, -PI / 2 + 0.25, BTOP[1]); kidTalk(t, [[0, 'present'], [Wl('netherlands', 1) - 0.1, 'cheer']], { eyes: 'happy', mouth: 'grin' });
+  const hd = head(kid);
+  return { cam: handheld(move(t, { pos: [bx - 5.5, 0.6, 2.4], look: [hd[0], hd[1] - 0.2, hd[2]], fov: 48 }, [Wl('in', 1), 1.2, { pos: [bx - 4.6, 2.4, 2.0], look: hd, fov: 44 }]), t, 1) };
+});
+// 7. "Fewer than 3,000 people live here." — residents along the path at their jobs; the counter ticks
+shot(Wl('fewer', 1) - 0.05, E(1) + 0.15, (t, k) => { era('now'); villageLife(t);
+  put(resident, jx + 0.2, CZ - 1.8, PI + 0.2, J0.position.y + 0.48); act(resident, t, { base: { aR: [1.1, 0.3, -1.4], mix: 0.8 }, seed: 21, face: { eyes: 'happy', mouth: 'smile' } });
+  const t0 = Wl('fewer', 1);
+  return { cam: handheld(move(t, { pos: [bx - 22, 3.4, PATH.z1 - 3.2], look: [bx - 13, 1.0, PATH.z0 + 2], fov: 46 }, [t0, 2.4, { pos: [bx - 10, 3.4, PATH.z1 - 3.2], look: [bx - 2, 1.0, PATH.z0 + 2], fov: 46 }, 'lin']), t, 0.8),
+    ov: () => { const n = Math.round(2999 * ease(clamp((t - t0 - 0.3) / 1.0)) / 10) * 10; bigNum('< 3,000', W / 2, 360, (t - t0 - 0.1) / 0.3, { size: 200, sub: 'PEOPLE LIVE HERE', fill: '#ffffff' }); } };
+});
+// 8. "Through the old village there is no road." — a car noses onto the bike path, stops, backs out
+shot(S(2) - 0.05, Wl('just', 2) - 0.05, (t, k) => { era('now'); villageLife(t);
+  PASSERS(); put(kid, bx - 8.2, PATH.z1 + 0.5, PI + 0.35); kidTalk(t, [[0, 'present'], [Wl('no', 2) - 0.1, 'stop']]);
+  const t0 = S(2), nose = Math.min(1, clamp((t - t0) / 0.9)) - clamp((t - Wl('road', 2) - 0.2) / 0.8);
+  car.visible = true; car.position.set(bx - 9.6, 0.02, PATH.z1 - 4.6 + nose * 2.2); car.rotation.y = 0;
+  return { cam: handheld(move(t, { pos: [bx - 4.6, 1.3, PATH.z0 + 0.1], look: [bx - 9, 0.9, PATH.z1 - 1.6], fov: 46 }, [t0, 2.0, { pos: [bx - 5.0, 1.2, PATH.z0 - 0.2], look: [bx - 9.2, 0.9, PATH.z1 - 1.8], fov: 42 }]), t, 1) };
+});
+// 9. "Just one footpath, and the water." — pull back fast along the path beside the canal
+shot(Wl('just', 2) - 0.05, E(2) + 0.15, (t, k) => { era('now'); villageLife(t);
+  const t0 = Wl('just', 2);
+  PASSERS(); return { cam: move(t, { pos: [bx - 6, 3.4, PATH.z1 - 1.2], look: [bx - 22, 0.5, -1], fov: 50 }, [t0, 2.0, { pos: [bx + 12, 6.0, PATH.z1 - 1.8], look: [bx - 22, 0.3, -1], fov: 52 }, 'out']),
+    ov: () => { const a = scr([bx - 14, 0.1, (PATH.z0 + PATH.z1) / 2]), b = scr([bx - 14, WL, 0]); if (a[2] && t > Wl('footpath', 2)) label(g, 'FOOTPATH', W * 0.3, 360, { size: 52, k: (t - Wl('footpath', 2)) / 0.3, px: a[0], py: a[1] });
+      if (b[2] && t > Wl('water', 2) - 0.1) label(g, 'WATER', W * 0.72, 520, { size: 52, bg: '#bfe6f0', k: (t - Wl('water', 2) + 0.1) / 0.3, px: b[0], py: b[1] }); } };
+});
+// 10. "Houses sit on little islands," — straight down on farm 0's island; the outline draws itself
+shot(S(3) - 0.05, Wl('many', 3) - 0.15, (t, k) => { era('now'); villageLife(t);
+  const t0 = S(3);
+  return { cam: move(t, overhead([fx, 0, 18], 78, 0.5, 46), [t0, 2.4, overhead([fx, 0, 18], 66, 0.3, 46)]),
+    ov: () => { const c = [[fx - 11.5, CZ], [fx + 11.5, CZ], [fx + 11.5, 34], [fx - 11.5, 34]].map(([x, z]) => scr([x, 0.1, z])); const u = clamp((t - Wl('islands', 3) + 0.2) / 0.8);
+      g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 12; g.lineJoin = 'round'; g.setLineDash([]); g.beginPath(); const per = [...c, c[0]]; let tot = 0; for (let i = 1; i < per.length; i++) tot += Math.hypot(per[i][0] - per[i - 1][0], per[i][1] - per[i - 1][1]);
+      let rem = tot * u; g.moveTo(...per[0]); for (let i = 1; i < per.length && rem > 0; i++) { const l = Math.hypot(per[i][0] - per[i - 1][0], per[i][1] - per[i - 1][1]), f = Math.min(1, rem / l); g.lineTo(lerp(per[i - 1][0], per[i][0], f), lerp(per[i - 1][1], per[i][1], f)); rem -= l; } g.stroke(); g.restore();
+      if (u > 0.95) label(g, 'ISLAND', W / 2, 340, { size: 64, k: (u - 0.95) / 0.05 * 0.3 + (t - Wl('islands', 3) - 0.6) / 0.3 }); } };
+});
+// 11. "and many can only be reached" — at the island's edge, the farm's door across the water; the kid walks onto the bridge
+shot(Wl('many', 3) - 0.15, Wl('across', 3) - 0.05, (t, k) => { era('now'); villageLife(t);
+  PASSERS(); const t0 = Wl('many', 3) - 0.15, d = (t - t0) * 1.1, kx = bx - 6.5 + d; put(kid, kx, PATH.z0 - 0.6, PI / 2); walker(kid, t, d, { seed: 2 });
+  return { cam: handheld({ pos: [kx - 3.2, 1.4, PATH.z1 - 0.4], look: L3([kx, 1.1, PATH.z0 - 0.6], [bx, 1.8, 7], 0.45), fov: 50 }, t, 1) };
+});
+// 12. "across a bridge." — up on the bridge, low, orbiting: he reaches the top and points at the door
+shot(Wl('across', 3) - 0.05, E(3) + 0.2, (t, k) => { era('now'); villageLife(t);
+  PASSERS(); const t0 = Wl('across', 3) - 0.05; put(kid, BTOP[0], BTOP[2], 0.15, BTOP[1]); kidTalk(t, [[0, 'pointOut']], { eyes: 'happy', mouth: 'grin' });
+  const hd = head(kid);
+  return { cam: handheld(move(t, orbit([hd[0], hd[1] - 0.5, hd[2]], 3.4, 0.55, 0.05, 48), [t0, 1.4, orbit([hd[0], hd[1] - 0.4, hd[2]], 3.0, 0.95, 0.1, 46)]), t, 1) };
+});
+// Scene 3 ---------------------------------------------------------------------------------------------------------------------
+// the boatman's punt for scene 3: poled along under bridge 0 on its own clock
+const punt3 = PR.punt('#2f4f7a', 3); punt3.userData.air = true; punt3.visible = false; ST.world.add(punt3);
+const p3x = t => bx - 9 + (t - S(4)) * 1.6;   // the punt passes under bridge 0 about 5.6 s into line 5
+function scene3(t) { era('now'); villageLife(t); PASSERS(); hide(punt1, punt2, canoe, boatman2, paddler);
+  boatAt(punt3, p3x(t), 0.6, PI / 2); onBoat(boatman, punt3, [0, 0.18, -2.0]); const ph = (t * 0.6) % 1, push = Math.sin(ph * PI * 2);
+  act(boatman, t, { base: { aL: [1.2 + push * 0.5, 0.35, -0.9 - push * 0.4], aR: [1.5 + push * 0.5, 0.3, -0.7 - push * 0.4], lean: 0.12 + push * 0.14, mix: 0.92 }, seed: 6, face: { eyes: 'normal', mouth: 'smile' }, energy: 0.5 });
+  return push; }
+// 13. "The bridges are built high," — from the water, the arch huge over the lens, gliding toward it
+shot(S(4) - 0.05, Wl('so', 4) - 0.05, (t, k) => { scene3(t);
+  return { cam: move(t, { pos: [bx + 9, WL + 0.35, -0.8], look: [bx, 1.6, 0], fov: 56, roll: 0.04 }, [S(4), 2.0, { pos: [bx + 4.5, WL + 0.5, -0.5], look: [bx, 2.0, 0], fov: 60, roll: -0.03 }]) };
+});
+// 14. "so a man standing in a boat," — beside the punt, the boatman leans into his pole
+shot(Wl('so', 4) - 0.05, Wl('pushing', 4) - 0.05, (t, k) => { scene3(t); const hd = head(boatman);
+  return { cam: handheld(move(t, { pos: [hd[0] + 2.4, WL + 1.6, hd[2] - 4.8], look: [hd[0], hd[1] - 0.6, hd[2]], fov: 46 }, [Wl('man', 4) - 0.1, 0.5, { pos: [hd[0] + 1.8, WL + 1.6, hd[2] - 3.9], look: [hd[0], hd[1] - 0.5, hd[2]], fov: 44 }, 'snap']), t, 1) };
+});
+// 15. "pushing a pole," — the pole's foot biting the water
+shot(Wl('pushing', 4) - 0.05, Wl('can', 4) - 0.05, (t, k) => { scene3(t); const bp = punt3.position;
+  return { cam: handheld({ pos: [bp.x + 1.2, WL + 0.35, -3.4], look: [bp.x - 1.8, 0.5, 0.6], fov: 50 }, t, 1.0) };
+});
+// 16. "can pass right under." — under bridge 0: his cap clears the deck by a hand; the kid leans over the rail
+shot(Wl('can', 4) - 0.05, E(4) + 0.2, (t, k) => { scene3(t);
+  const hd = head(boatman, 1.72), top = [hd[0], 1.78, hd[2]];
+  return { cam: handheld(move(t, { pos: [bx - 5.5, WL + 1.0, 2.8], look: [bx, 1.2, 0.5], fov: 48 }, [Wl('under', 4) - 0.3, 0.8, { pos: [bx - 4.6, WL + 1.1, 2.4], look: [bx, 1.4, 0.5], fov: 44 }]), t, 0.8),
+    ov: () => { const a = scr(hd), b = scr(top); if (a[2] && b[2] && Math.abs(hd[0] - bx) < 3) measure(a, b, (t - Wl('under', 4) + 0.3) / 0.4, 'CLEAR!'); } };
+});
+// Scene 4 (the past) --------------------------------------------------------------------------------------------------------
+// 17. "But nobody planned" — the kid holds up a hand; the world freezes and drains to sepia
+const FREEZE = S(5);
+shot(S(5) - 0.05, Wl('pretty', 5) - 0.1, (t, k) => { const tf = Math.min(t, FREEZE + 0.15); era('now'); villageLife(tf); L.update(tf);
+  put(kid, ...KP, PI * 0.85); kidTalk(t, [[0, 'stop']], { eyes: 'normal', mouth: 'smile', brow: 'down' });
+  const s = clamp((t - FREEZE - 0.15) / 0.6); ST.tint({ sepia: 0.85 * s, sat: 1 - 0.1 * s });
+  return { cam: move(t, orbit(head(kid, 1.4), 3.0, PI * 0.85 + 0.25, 0.04, 46), [S(5), 0.25, orbit(head(kid, 1.45), 1.9, PI * 0.85 + 0.15, 0.02, 40), 'snap']), freeze: tf };
+});
+// 18. "a pretty water village." — farms, bridges and trees lift away like a stage set, leaving bog
+shot(Wl('pretty', 5) - 0.1, E(5) + 0.2, (t, k) => { const t0 = Wl('pretty', 5) - 0.1, lift = clamp((t - t0) / Math.max(0.8, E(5) + 0.2 - t0));
+  era('past', { lift }); L.update(t);
+  return { cam: move(t, { pos: [bx - 30, 14, -22], look: [bx + 6, 1, 6], fov: 48 }, [t0, 1.8, { pos: [bx - 40, 22, -30], look: [bx + 10, 0, 8], fov: 50 }, 'out']) };
+});
+// the diggers: cutting along trench 0 (where the canal is today), each with a job
+const DIGX = t => -4 + (t - S(6)) * 0.35;   // the end of trench 0 moves toward the camera as they dig
+function digScene(t, { all = true } = {}) { era('past', { lift: 1 }); L.update(t);
+  const end = DIGX(t), T0 = PA.trenches[0]; T0.dig((end - T0.x0) / (T0.x1 - T0.x0));
+  diggers.forEach((d, i) => { const side = i % 2 ? 1 : -1, x = end - 1.2 - Math.floor(i / 2) * 2.6, z = side * (T0.w / 2 + 0.55);
+    if (i === 4) { put(d, x - 1, z + side * 1.4, PI / 2, 0.08); const dd = t * 1.0; act(d, t, { base: { ...walk(dd), mix: 0.6, aL: [0.8, 0.2, -0.3], aR: [0.8, 0.2, -0.3] }, seed: 30 }); return; }
+    put(d, x, z, side > 0 ? PI : 0, 0.08); const ph = ((t * 0.9 + i * 0.37) % 1), dig = Math.sin(ph * PI * 2);
+    act(d, t, { base: { aL: [0.9 + dig * 0.5, 0.25, -0.4 - dig * 0.3], aR: [1.1 + dig * 0.5, 0.2, -0.6], lean: 0.35 + dig * 0.15, nod: -0.25, mix: 0.92 }, seed: 31 + i, face: { eyes: 'normal', mouth: 'flat' }, energy: 0.6 }); });
+  return end; }
+// 19. "These canals were dug" — low along the trench: spades in rhythm, the trench grows toward the camera
+shot(S(6) - 0.05, Wl('carry', 6) - 0.1, (t, k) => { const end = digScene(t);
+  return { cam: handheld(move(t, { pos: [end + 9, 1.4, -1.6], look: [end - 5, 1.0, 0], fov: 50 }, [S(6), 1.6, { pos: [end + 7.5, 1.3, -1.2], look: [end - 5, 1.0, 0], fov: 46 }]), t, 1) };
+});
+// 20. "to carry away peat," — a flat boat in the trench being loaded, then poled away
+shot(Wl('carry', 6) - 0.1, Wl('boggy', 6) - 0.2, (t, k) => { const end = digScene(t); const t0 = Wl('carry', 6) - 0.1;
+  const bxp = end - 10 - Math.max(0, t - t0 - 0.8) * 1.4; peatBoat.visible = true; peatBoat.position.set(bxp, 0.04, 0); peatBoat.rotation.y = -PI / 2;
+  const n = Math.floor(clamp((t - t0) / 1.2) * 432); peatBoat.userData.cargo.children.forEach(b => b.visible = b.userData.order < 200 + n);
+  onBoat(diggers[4], peatBoat, [0, 0.18, -3.0]); act(diggers[4], t, { base: { aL: [1.3, 0.35, -0.9], aR: [1.5, 0.3, -0.7], lean: 0.15, mix: 0.9 }, seed: 34 });
+  return { cam: handheld(move(t, { pos: [bxp + 4, 4.0, 7.0], look: [bxp, 0.3, 0], fov: 46 }, [t0 + 0.8, 1.6, { pos: [bxp + 2, 4.4, 7.5], look: [bxp - 2, 0.3, 0], fov: 48 }]), t, 1) };
+}, {});
+// 21. "the boggy soil people dug up" — close on a spade lifting a dripping block of peat
+const blk = PR.peat(); blk.visible = false; spades[1].add(blk); blk.position.set(0, -1.02, 0.08); blk.traverse(o => { if (o.isMesh) o.userData.held = true; });
+shot(Wl('boggy', 6) - 0.2, Wl('burned', 6) - 0.2, (t, k) => { digScene(t); const d = diggers[1], u = ease(clamp((t - (Wl('boggy', 6) - 0.2)) / 0.8)); blk.visible = true;
+  act(d, t, { base: { aL: [0.9 + u * 0.7, 0.25, -0.6 - u * 0.3], aR: [1.0 + u * 0.7, 0.2, -0.7 - u * 0.2], lean: 0.25 - u * 0.2, nod: -0.2, mix: 0.95 }, seed: 32, face: { eyes: 'normal', mouth: 'flat' }, energy: 0.4 });
+  const hd = head(d, 1.15);
+  return { cam: handheld(move(t, orbit(hd, 2.6, PI + 0.6, 0.05, 44), [Wl('boggy', 6), 1.2, orbit(hd, 2.2, PI + 0.4, 0.08, 42)]), t, 0.8) };
+});
+// 22. "and burned for heat." — inside a farm: peat glowing in the hearth, a family warming their hands
+shot(Wl('burned', 6) - 0.2, E(6) + 0.2, (t, k) => { era('kitchen'); PA.fire(t); const R0 = PA.roomAt;
+  put(mother, R0[0] - 0.6, -1.0, 0.25, 0); put(father, R0[0] + 0.6, -1.0, -0.25, 0); put(child, R0[0], -1.25, 0, 0);
+  for (const [r, s] of [[mother, 40], [father, 41], [child, 42]]) act(r, t, { base: { aL: [1.1, 0.3, -1.2], aR: [1.1, 0.3, -1.2], mix: 0.85 }, seed: s, face: { eyes: 'happy', mouth: 'smile' } });
+  return { cam: handheld(move(t, { pos: [R0[0] + 0.25, 1.4, 2.1], look: [R0[0], 0.9, -2.0], fov: 58 }, [Wl('burned', 6), 1.6, { pos: [R0[0] + 0.1, 1.3, 1.7], look: [R0[0], 0.85, -2.2], fov: 56 }]), t, 0.8) };
+});
+// 23. "They dug so much" — high: trench after trench across the land (time-lapse)
+shot(S(7) - 0.05, Wl('whole', 7) - 0.1, (t, k) => { era('past', { lift: 1 }); L.update(t); const u = clamp((t - S(7)) / (Wl('whole', 7) - S(7)));
+  PA.trenches.forEach((tr, i) => tr.dig(clamp(u * 1.6 - i * 0.07 + (i === 0 ? 1 : 0.2))));
+  return { cam: move(t, { pos: [-20, 26, -60], look: [0, 0, 0], fov: 50 }, [S(7), 2.0, { pos: [-30, 48, -74], look: [0, 0, 6], fov: 52 }]) };
+});
+// 24. "whole lakes were left behind." — the trenches flood and join into a lake; colour returns as it reaches the camera
+shot(Wl('whole', 7) - 0.1, E(7) + 0.25, (t, k) => { era('past', { lift: 1 }); L.update(t); PA.trenches.forEach(tr => tr.dig(1)); const t0 = Wl('whole', 7) - 0.1, u = clamp((t - t0) / (E(7) + 0.25 - t0));
+  PA.flood(ease(u)); ST.tint({ sepia: 0.85 * (1 - clamp((u - 0.55) / 0.45)), sat: 0.9 + 0.1 * u });
+  return { cam: move(t, overhead([0, 0, 0], 90, 0.2, 52), [t0, 2.2, overhead([0, 0, 0], 120, 0.6, 52)]) };
+});
+// Scene 5 ---------------------------------------------------------------------------------------------------------------------
+// the parade route: each boat glides along the canal at z -0.4 past bridge 0
+const paradeX = (t, t0) => bx + 10 - (t - t0) * 1.6;
+// 25. "Boats carried everything." — the first boats slide in on the beat
+shot(S(8) - 0.05, Wl('bread', 8) - 0.15, (t, k) => { era('now'); villageLife(t); const t0 = S(8);
+  boatAt(bakerBoat, paradeX(t, t0 - 2.5), -0.4, -PI / 2); boatAt(hayBoat, paradeX(t, t0 - 6.5), -0.4, -PI / 2);
+  onBoat(baker, bakerBoat, [0, 0.18, -2.0]); act(baker, t, { base: { aL: [1.3, 0.35, -0.9], aR: [1.5, 0.3, -0.7], lean: 0.15, mix: 0.9 }, seed: 50 });
+  PASSERS(); return { cam: handheld(move(t, { pos: [bx - 11, 2.6, PATH.z0 + 0.3], look: [bx + 5, 0.2, 0], fov: 50 }, [t0, 1.0, { pos: [bx - 11.5, 2.8, PATH.z0 + 0.5], look: [bx + 4, 0.2, 0], fov: 48 }]), t, 0.8) };
+});
+// 26. "The bread," — the baker hands a loaf up to the woman on her jetty
+shot(Wl('bread', 8) - 0.15, Wl('hay', 8) - 0.12, (t, k) => { era('now'); villageLife(t); const t0 = Wl('bread', 8) - 0.15;
+  boatAt(bakerBoat, jx + 2.2 - (t - t0) * 0.5, CZ - 1.6, -PI / 2); onBoat(baker, bakerBoat, [0, 0.18, 0.2], -PI / 2);
+  const hand = clamp((t - t0 - 0.25) / 0.5); act(baker, t, { base: { aR: [1.6 - hand * 0.3, 0.2, -0.3], mix: 0.95 }, seed: 51, face: { eyes: 'happy', mouth: 'grin' } });
+  put(resident, jx - 0.3, CZ - 1.4, PI, J0.position.y + 0.48); act(resident, t, { base: { aL: [1.3 + (1 - hand) * 0.2, 0.2, -0.4], mix: 0.95 }, seed: 52, face: { eyes: 'happy', mouth: 'smile' } });
+  bakerLoaf.visible = hand < 0.6; recLoaf.visible = hand >= 0.6; cup.visible = false;
+  const m = L3(head(baker, 1.2), head(resident, 1.2), 0.5);
+  PASSERS(); return { cam: handheld(move(t, orbit(m, 4.4, PI + 0.45, 0.15, 44), [t0, 1.0, orbit(m, 4.0, PI + 0.25, 0.12, 42)]), t, 1) };
+});
+// 27. "the hay," — a hay stack taller than the boatman scrapes under bridge 0
+shot(Wl('hay', 8) - 0.12, Wl('even', 8) - 0.05, (t, k) => { era('now'); villageLife(t); const t0 = Wl('hay', 8) - 0.12;
+  boatAt(hayBoat, bx + 3.2 - (t - t0) * 1.6, -0.3, -PI / 2); onBoat(hayman, hayBoat, [0, 0.18, -2.4]); act(hayman, t, { base: { aL: [1.3, 0.35, -0.9], aR: [1.5, 0.3, -0.7], lean: 0.2, mix: 0.9 }, seed: 53, face: { eyes: 'wide', mouth: 'o' } });
+  hay.rotation.z = Math.abs(hayBoat.position.x - bx) < 1.8 ? Math.sin(t * 30) * 0.02 : 0;
+  PASSERS(); return { cam: handheld({ pos: [bx - 2.5, 0.55, -7.4], look: [bx, 1.1, -0.3], fov: 52, roll: -0.04 }, t, 1) };
+});
+// 28. "even weddings" — the wedding boat, petals falling from the bridge
+shot(Wl('even', 8) - 0.05, F(8, 0.86), (t, k) => { era('now'); villageLife(t); const t0 = Wl('even', 8) - 0.05;
+  boatAt(wedBoat, bx + 1.5 - (t - t0) * 1.2, 0.4, -PI / 2); onBoat(bride, wedBoat, [0, 0.16, 0.2], PI / 2); onBoat(groom, wedBoat, [0, 0.16, -1.2], PI / 2);
+  act(bride, t, { base: SIT, beats: [[0, 'wave']], seed: 54, face: { eyes: 'happy', mouth: 'grin' } }); act(groom, t, { base: SIT, seed: 55, face: { eyes: 'happy', mouth: 'grin' } });
+  bride.root.userData.seated = groom.root.userData.seated = true;
+  PASSERS(); onlookers.forEach((o, i) => { put(o, bx, -0.9 + i * 0.9, PI / 2, 1.9); act(o, t, { beats: [[0, 'cheer'], [t0 + 0.4 + i * 0.2, 'wave']], seed: 56 + i, face: { eyes: 'happy', mouth: 'grin' } }); });
+  const hd = head(bride, 0.9);
+  return { cam: handheld(move(t, { pos: [bx + 5.5, 1.9, -4.7], look: [bx + 0.5, 1.0, 0.4], fov: 48 }, [t0, 1.4, { pos: [bx + 4.8, 1.9, -4.7], look: [bx, 1.1, 0.4], fov: 46 }]), t, 1),
+    ov: () => petals(t, t0) };
+});
+// 29. "and funerals." — the funeral boat, slow; people on the path take off their hats
+shot(F(8, 0.86), E(8) + 0.35, (t, k) => { era('now'); villageLife(t); const t0 = F(8, 0.86);
+  PASSERS(); boatAt(funBoat, bx - 2.5 - (t - t0) * 0.6, -1.0, -PI / 2); onBoat(funeralman, funBoat, [0, 0.18, -2.3]); act(funeralman, t, { base: { aL: [1.2, 0.35, -0.9], aR: [1.4, 0.3, -0.7], lean: 0.1, nod: -0.25, mix: 0.9 }, seed: 60, face: { eyes: 'half', mouth: 'flat' }, energy: 0.3 });
+  mourners.forEach((m, i) => { onBoat(m, funBoat, [0, 0.18, -1.1 + i * 2.6], 0); act(m, t, { base: { nod: -0.35, aL: [0.3, 0.1, -1.4], aR: [0.3, 0.1, -1.4], mix: 0.9 }, seed: 61 + i, face: { eyes: 'half', mouth: 'flat' }, energy: 0.2 }); });
+  onlookers.forEach((o, i) => { put(o, bx - 3 + i * 1.4, PATH.z0 - 0.9, PI * 0.95); const off = t > t0 + 0.3 + i * 0.25; o.hat.visible = !off; hatInHand[i].visible = off;
+    act(o, t, { base: { nod: -0.3, ...(off ? { aR: [0.6, 0.15, -1.7] } : {}), mix: 0.95 }, seed: 64 + i, face: { eyes: 'half', mouth: 'flat' }, energy: 0.2 }); });
+  return { cam: move(t, { pos: [bx - 7, 1.7, PATH.z1 - 3.8], look: [bx - 1, 0.7, -0.5], fov: 42 }, [t0, 3.0, { pos: [bx - 7.6, 1.7, PATH.z1 - 3.6], look: [bx - 2, 0.7, -0.6], fov: 42 }, 'lin']) };
+});
+// petals: pink and white flecks drifting down over the wedding boat (drawn in 3D-free screen space, light)
+function petals(t, t0) { if (t < t0) return; g.save(); for (let i = 0; i < 40; i++) { const h = Math.sin(i * 127.1) * 43758.5453 % 1, x = (Math.abs(h) * W + Math.sin(t * 1.3 + i) * 40) % W, y = ((t - t0) * (180 + i * 4) + i * 53) % 1300;
+  g.fillStyle = i % 3 ? '#f6c0d0' : '#ffffff'; g.beginPath(); g.ellipse(x, y + 80, 9, 5, t * 2 + i, 0, 7); g.fill(); } g.restore(); }
+// Scene 6 ---------------------------------------------------------------------------------------------------------------------
+// 30. "Then, in 1958, a film crew" — 1958 card; the crew on the path; the clapper snaps
+shot(S(9) - 0.05, Wl('shoot', 9) - 0.2, (t, k) => { era('1958'); villageLife(t); const t0 = S(9), snap = Wl('crew', 9);
+  filmcam.visible = true; filmcam.position.set(bx - 6, 0.06, PATH.z0 - 0.9); filmcam.rotation.y = PI * 0.9;
+  put(crew[0], bx - 6.4, PATH.z0 - 1.6, PI * 0.9); act(crew[0], t, { base: { aL: [1.3, 0.3, -1.2], aR: [1.2, 0.3, -1.3], nod: -0.1, mix: 0.9 }, seed: 70 });
+  put(crew[1], bx - 4.4, PATH.z1 + 0.9, PI * 0.85); act(crew[1], t, { base: { aL: [2.2, 0.2, -0.2], aR: [2.0, 0.2, -0.3], mix: 0.9 }, seed: 71 });
+  put(crew[2], bx - 5.0, PATH.z0 - 0.4, -PI * 0.2); clap.userData.arm.rotation.z = t < snap ? 0.5 : Math.max(0, 0.5 - (t - snap) * 8); act(crew[2], t, { base: { aR: [1.5, 0.2, -0.6], mix: 0.95 }, seed: 72, face: { eyes: 'normal', mouth: 'o' } });
+  return { cam: shake(handheld(move(t, { pos: [bx - 2.0, 0.5, PATH.z1 - 1.6], look: [bx - 5.6, 1.3, PATH.z0 - 0.8], fov: 48 }, [t0, 1.4, { pos: [bx - 2.6, 0.45, PATH.z1 - 1.2], look: [bx - 5.6, 1.4, PATH.z0 - 0.8], fov: 44 }]), t, 1), t, snap, 0.5),
+    ov: () => { calCard(g, W / 2, 400, 'SUMMER', '1958', '', { k: (t - Wl('in', 9)) / 0.3 }); } };
+});
+// 31. "to shoot a comedy here. It was called Fanfare." — two brass bands blowing at each other across the canal; the title card
+shot(Wl('shoot', 9) - 0.2, E(9) + 0.2, (t, k) => { era('1958'); villageLife(t); const t0 = Wl('shoot', 9) - 0.2;
+  PASSERS(); boatAt(punt3, bx - 9 - (t - t0) * 0.3, 0.6, PI / 2); onBoat(boatman, punt3, [0, 0.18, -2.4]); act(boatman, t, { base: { aL: [1.2, 0.35, -0.9], aR: [1.4, 0.3, -0.7], mix: 0.9 }, seed: 6 });
+  bandA.forEach((b, i) => { onBoat(b, punt3, [0, 0.18, -1.0 + i * 0.9], -PI / 2); act(b, t, { base: { aL: [1.5, 0.2, -1.4], aR: [1.3, 0.25, -1.2], nod: Math.sin(t * 6 + i) * 0.08, mix: 0.95 }, seed: 80 + i, face: { eyes: 'closed', mouth: 'o' }, energy: 1.2 }); });
+  bandB.forEach((b, i) => { put(b, bx - 11 + i * 1.1, PATH.z0 - 0.6, PI); act(b, t, { base: { aL: [1.5, 0.2, -1.4], aR: [1.3, 0.25, -1.2], nod: Math.sin(t * 6 + i + 2) * 0.08, mix: 0.95 }, seed: 90 + i, face: { eyes: 'closed', mouth: 'o' }, energy: 1.2 }); });
+  const c = [bx - 9.5, 1.4, -1.6];
+  return { cam: handheld(move(t, orbit(c, 8, -2.4, 0.18, 46), [t0, 3.0, orbit(c, 7.5, -1.9, 0.14, 46), 'lin']), t, 1),
+    ov: () => { const tt = Wl('fanfare', 9) - 0.1; if (t > tt) titleCard(t, tt); } };
+});
+function titleCard(t, t0) { const k = back(clamp((t - t0) / 0.35)); g.save(); g.translate(W / 2, 400); g.scale(k, k); markBox('label', 'FANFARE', W / 2, 400, 700 * k, 300 * k);
+  g.fillStyle = '#0d0d0d'; g.fillRect(-350, -150, 700, 300); g.fillStyle = '#f2efe8'; for (let i = 0; i < 9; i++) { g.fillRect(-330 + i * 78, -140, 36, 22); g.fillRect(-330 + i * 78, 118, 36, 22); }
+  g.font = '130px Num'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FANFARE', 0, -8); g.font = '800 40px Cap'; g.fillText('(1958)', 0, 80); g.restore(); }
+// 32. "After it came out, the visitors came too." — colour returns; a coach at the village edge empties its visitors
+shot(S(10) - 0.05, E(10) + 0.2, (t, k) => { era('now'); villageLife(t); const t0 = S(10), c0 = clamp((t - t0) / 0.6); ST.tint({ sat: 0.5 + 0.5 * c0, contrast: 1.08 - 0.08 * c0, grain: 0.07 - 0.045 * c0 });
+  PASSERS(); bus.visible = true; bus.position.set(bx - 30, 0, PATH.z1 - 8); bus.rotation.y = PI / 2;
+  visitors.slice(0, 14).forEach((v, i) => { const d = Math.max(0, (t - t0 - 0.2 - i * 0.18)) * 1.2; if (d <= 0) return; const ex = bx - 26.5, ez = PATH.z1 - 6.6;
+    const x = ex + d * 0.95, z = Math.min(PATH.z1 - 0.6 - (i % 3) * 0.6, ez + d * 0.6); put(v, x, z, Math.atan2(0.95, 0.6) - (z >= PATH.z1 - 2 ? 0.5 : 0)); walker(v, t, d, { seed: 100 + i, beats: i % 3 === 0 ? [[t0 + 1, 'pointUp']] : [], face: { eyes: 'happy', mouth: 'grin' } }); });
+  return { cam: handheld(move(t, { pos: [bx - 14, 7, PATH.z1 + 6], look: [bx - 26, 1.2, PATH.z1 - 5], fov: 48 }, [t0, 2.2, { pos: [bx - 15, 4, PATH.z1 + 4], look: [bx - 22, 1.2, PATH.z1 - 3], fov: 46 }]), t, 0.8) };
+});
+// the crowd today: tourist motor boats jammed on the canal, people on every bridge and along the path
+const TB = tourBoats.map((b, i) => ({ b, z: i % 2 ? 1.6 : -1.5, x0: bx - 24 + i * 7.5, dir: i % 2 ? 1 : -1 }));
+function crowd(t, { onPath = true } = {}) { TB.forEach(({ b, z, x0, dir }, i) => { boatAt(b, x0 + dir * ((t * 0.4) % 6), z, dir > 0 ? PI / 2 : -PI / 2);
+    visitors.slice(14 + i * 2, 16 + i * 2).forEach((v, j) => { onBoat(v, b, [0, 0.16, -0.6 + j * 1.4], j ? -PI / 2 : PI / 2); v.root.userData.seated = true; act(v, t, { base: SIT, beats: [[0, j ? 'wave' : 'point']], seed: 120 + i * 2 + j, face: { eyes: 'happy', mouth: 'grin' } }); }); });
+  if (onPath) visitors.slice(0, 14).forEach((v, i) => { const on = i < 7; const x = on ? C.bridges[i % C.bridges.length].position.x + (i % 2 ? 0.3 : -0.3) : bx - 16 + (i - 7) * 4.2;
+    put(v, x, on ? (i % 2 ? 0.4 : -0.4) : PATH.z0 - 0.9 - (i % 2) * 0.7, on ? PI / 2 : PI * 0.9, on ? 1.9 : 0.06); v.root.userData.seated = false; act(v, t, { beats: [[0, ['wave', 'point', 'cheer', 'thumb'][i % 4]]], seed: 140 + i, face: { eyes: 'happy', mouth: 'grin' } }); }); }
+// 33. "Today, an estimated 1 to 1.5 million" — the canal jammed; the counter rises with the camera
+shot(S(11) - 0.05, E(11) + 0.2, (t, k) => { era('now'); villageLife(t); crowd(t); const t0 = S(11);
+  return { cam: move(t, { pos: [bx - 9, 3, -9], look: [bx + 4, 0.8, 0], fov: 50 }, [t0, 3.2, { pos: [bx - 16, 16, -20], look: [bx + 6, 0, 2], fov: 50 }]),
+    ov: () => { bigNum('1-1.5 MILLION', W / 2, 360, (t - F(11, 0.35)) / 0.3, { size: 150, sub: 'VISITORS A YEAR (2020 ESTIMATE)' }); } };
+});
+// Scene 7 ---------------------------------------------------------------------------------------------------------------------
+// the ranks behind the resident: rows of visitors appear one after another
+function ranks(t, t0) { const rows = [[0, 6], [6, 6], [12, 7], [19, 8]]; rows.forEach(([a, n], r) => visitors.slice(a, a + n).forEach((v, i) => { if (t < t0 + r * 0.35) return; v.root.userData.seated = false;
+  put(v, jx - (n - 1) * 0.55 + i * 1.1 + (r % 2) * 0.4, CZ + 2.0 + r * 1.5, PI, 0.06); act(v, t, { beats: [[0, ['wave', 'cheer', 'point', 'thumb'][(i + r) % 4]]], seed: 160 + a + i, face: { eyes: 'happy', mouth: 'grin' } }); })); }
+// 34. "That's hundreds of visitors" — the resident on her jetty with a cup; ranks of visitors fill the frame behind her
+shot(S(12) - 0.05, Wl('person', 12) - 0.35, (t, k) => { era('now'); villageLife(t); const t0 = S(12);
+  put(resident, jx, CZ - 1.2, PI, J0.position.y + 0.48); act(resident, t, { base: { aR: [1.0, 0.3, -1.5], mix: 0.85 }, seed: 21, face: { eyes: 'normal', mouth: 'smile' } }); ranks(t, t0 + 0.2);
+  const hd = head(resident);
+  return { cam: handheld(move(t, { pos: [hd[0] + 0.3, hd[1] + 0.1, hd[2] - 3.2], look: [hd[0], hd[1] - 0.1, hd[2] + 2], fov: 42 }, [t0, 2.2, { pos: [hd[0] + 0.4, hd[1] + 0.6, hd[2] - 6.5], look: [hd[0], hd[1] + 0.2, hd[2] + 3], fov: 46 }]), t, 0.8) };
+});
+// 35. "for every person who lives here." — close on her: a sip, a look to the camera, an eyebrow
+shot(Wl('person', 12) - 0.35, E(12) + 0.2, (t, k) => { era('now'); villageLife(t); ranks(t, 0);
+  put(resident, jx, CZ - 1.2, PI, J0.position.y + 0.48); const sip = clamp((t - Wl('person', 12)) / 0.4) - clamp((t - Wl('lives', 12)) / 0.4);
+  act(resident, t, { base: { aR: [1.0 + sip * 1.0, 0.3 + sip * 0.05, -1.5 - sip * 0.4], nod: -sip * 0.15, mix: 0.9 }, seed: 21, face: t > Wl('lives', 12) ? { eyes: 'half', mouth: 'flat', brow: 'up' } : { eyes: 'closed', mouth: 'flat' } });
+  const hd = head(resident);
+  return { cam: handheld({ pos: [hd[0] + 0.2, hd[1] + 0.05, hd[2] - 1.9], look: [hd[0], hd[1] - 0.1, hd[2]], fov: 40 }, t, 0.6) };
+});
+// 36. "No roads. Just bridges, boats" — the opening's framing: the kid pockets the key and grins; boats pass
+shot(S(13) - 0.05, Wl('strangers', 13) - 0.7, (t, k) => { era('now'); villageLife(t); crowd(t, { onPath: false });
+  put(kid, ...KP, PI * 0.82); kidTalk(t, [[0, 'shrug'], [Wl('bridges', 13) - 0.1, 'present'], [Wl('boats', 13) - 0.1, 'thumb']], { eyes: 'happy', mouth: 'grin' }); key.visible = t < Wl('bridges', 13);
+  return { cam: handheld(orbit(head(kid, 1.35), 2.4, PI * 0.82 - 0.2, 0.02, 42), t, 1) };
+});
+// 37. "and a million strangers floating past your door." — rise and pull back over the village, boats full of waving visitors
+shot(Wl('strangers', 13) - 0.7, E(13) + 1.6, (t, k) => { era('now'); villageLife(t); crowd(t); const t0 = Wl('strangers', 13) - 0.7;
+  put(kid, ...KP, PI * 0.82); act(kid, t, { beats: [[0, 'wave']], seed: 2, face: { eyes: 'happy', mouth: 'grin' } });
+  return { cam: move(t, orbit(head(kid, 1.35), 2.6, PI * 0.82 - 0.2, 0.05, 44), [t0, 2.6, { pos: [bx - 42, 20, -20], look: [bx + 20, 0, 3], fov: 48 }, 'io']),
+    ov: () => { fade(g, W, H, (t - (E(13) + 1.0)) / 0.6); } };
+});
+const DUR = E(13) + 1.6;
+window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]); window.SHOTMETA = SH.map(s => s.meta);
+const WHIP = new Map([[2, 1], [4, -1], [5, 1], [8, -1], [12, 1], [16, -1], [18, 1], [21, -1], [22, 1], [24, 1], [25, -1], [26, 1], [27, -1], [29, 1], [31, -1], [33, 1], [35, -1]]);   // shot index -> whip direction into it
+const WW = 0.16, WA = 0.75;
+window.WHIPS = [...WHIP.keys()].filter(i => i > 0 && i < SH.length).flatMap(i => [[SH[i].t0, SH[i].t0 + WW], [SH[i - 1].t1 - WW, SH[i - 1].t1]]);
+function camAtT(tt) {
+  let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
+  resetAll(); L.update(tt); C.tick(tt); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
+  if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
+  if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
+  return { r, c, idx };
+}
+const blur = makeBlur(ST, W, H);
+const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), sc = SH[b.idx]; if (a.idx !== b.idx || !sc) return null;
+  const wf = (WHIP.has(b.idx) && t < sc.t0 + WW) || (WHIP.has(b.idx + 1) && t > sc.t1 - WW); return wf ? null : imageFlow(ST, a.c, b.c); };
+window.__motionAt = t => flowAt(t)?.len ?? 0;
+window.renderAt = async t => {
+  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt));
+  const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);   // the shot poses the cast; settle after it
+  if (cur.r.freeze != null) { L.update(cur.r.freeze); cur.r.fn2 && cur.r.fn2(); }
+  const scope = ERA === 'kitchen' ? [PA.room] : ERA === 'past' ? [PA.group] : [C.group, L.group, ...tourBoats, bakerBoat, hayBoat, wedBoat, funBoat, punt3];
+  for (const r of CAST) if (r.root.visible && !r.root.userData.air && !r.root.userData.seated) settle(r, scope);
+  let v = [0, 0], mo = null;
+  if (prev.idx === cur.idx) { const fl = imageFlow(ST, prev.c, cur.c), s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW);
+    if (wh) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const m = Math.hypot(...v), f = 1.4 * Math.min(1, 420 / Math.max(1e-6, m)); v = [v[0] * f, v[1] * f]; }
+    else if (FL && FL.len > 60) { const f = Math.min(0.5, 520 / FL.len); mo = { tx: FL.tx * f, ty: FL.ty * f, zoom: FL.zoom * f, rot: FL.rot * f, len: FL.len * f }; }
+    else { const f = 0.6 * Math.min(1, 45 / Math.max(1e-6, fl.len * 0.6)); v = [fl.tx * f, fl.ty * f]; } }
+  window.__smear = mo ? mo.len : Math.hypot(...v);
+  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); mo ? blur(mo) : blur(v[0], v[1]);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); resetBoxes(); if (cur.r.ov) await cur.r.ov(t); g.setTransform(1, 0, 0, 1, 0, 0); caption(g, W, WORDS, t);
+};
+window.done = true;
+</script></body></html>

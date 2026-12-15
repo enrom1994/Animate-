@@ -108,3 +108,58 @@ export async function buildCanal(world, { islands = [-3, -2, -1, 0, 1, 2, 3], se
   C.tick = t => { rip.offset.set(t * 0.012, t * 0.02); };
   return C;
 }
+
+// ---- the past (ep. 4 scene 4): the village lifted away, the bog, peat trenches being dug, the trenches flooding into lakes ----
+// C.lift(k): farms, bridges, jetties and willows rise out of the frame one after another (k 0..1), the bog covers the land (k > 0.6)
+// P.trench(i).dig(p): trench i dug to fraction p;  P.flood(k): the lakes spread over the trenches;  P.room: a farm kitchen with a peat fire
+export function buildPast(world, C, { seed = 3 } = {}) {
+  const P = { group: new THREE.Group(), trenches: [] }; world.add(P.group); const G = P.group;
+  const bogTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6f6a3e'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5000; i++) { const v = hash(i * 1.7 + seed); g.fillStyle = v > 0.66 ? 'rgba(120,110,60,0.5)' : v > 0.33 ? 'rgba(70,58,34,0.45)' : 'rgba(140,130,80,0.35)'; g.fillRect(hash(i * 3.3) * w, hash(i * 5.9) * h, 2 + v * 6, 1 + v * 2); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(60,70,50,0.35)'; g.beginPath(); g.ellipse(hash(i * 7) * w, hash(i * 11) * h, 10 + hash(i) * 30, 5 + hash(i + 1) * 12, 0, 0, 6.3); g.fill(); } }, [70, 50]);
+  // the bog: one sheet over everything (the canal, the path, the islands) 8 cm up, faded in as the village lifts away
+  const bogM = std({ map: bogTex, roughness: 1, transparent: true, opacity: 0 });
+  P.bog = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), bogM); P.bog.rotation.x = -Math.PI / 2; P.bog.position.y = 0.08; P.bog.name = 'bog'; P.bog.userData.ground = true; P.bog.receiveShadow = true; P.bog.visible = false; G.add(P.bog);
+  const lifted = [...C.farms, ...C.bridges, ...C.jetties, ...C.trees].map(o => [o, o.position.y, hash(o.position.x * 0.37 + o.position.z) * 0.5]);
+  C.lift = k => { for (const [o, y0, d] of lifted) { const q = Math.min(1, Math.max(0, (k - d) / 0.5)); o.position.y = y0 + q * q * 70; o.visible = q < 1; }
+    const b = Math.min(1, Math.max(0, (k - 0.55) / 0.35)); P.bog.visible = b > 0; bogM.opacity = b; bogM.transparent = b < 1; bogM.depthWrite = b >= 1; };
+  // trenches: dark water cut into the bog with low ridges of spoil on both sides; trench 0 runs where the canal is today
+  const wM = new THREE.MeshLambertMaterial({ color: '#2f3a30' }), spoilM = std({ color: '#3a2a1e', roughness: 1 });
+  const TR = [[0, 2.6, -90, 90], [-14, 2.2, -80, 70], [12, 2.2, -70, 85], [-26, 2.0, -60, 60], [24, 2.0, -85, 50], [-38, 1.8, -70, 80], [36, 1.8, -50, 75], [-50, 1.8, -80, 40], [48, 1.8, -60, 60]];
+  TR.forEach(([z, w, x0, x1], i) => { const t = new THREE.Group(); t.name = `trench ${i}`; G.add(t);
+    const wtr = new THREE.Mesh(new THREE.BoxGeometry(1, 0.04, w), wM); wtr.position.y = 0.1; t.add(wtr);
+    const sp = [1, -1].map(s => { const r = new THREE.Mesh(new THREE.BoxGeometry(1, 0.16, 0.5), spoilM); r.position.set(0, 0.16, s * (w / 2 + 0.3)); t.add(r); return r; });
+    t.userData.noFloor = false; t.position.z = z; t.visible = false;
+    const dig = p => { p = Math.min(1, Math.max(0, p)); t.visible = p > 0.001; const len = (x1 - x0) * p; for (const m of [wtr, ...sp]) { m.scale.x = Math.max(0.01, len); m.position.x = x0 + len / 2; } t.userData.end = x0 + len; };
+    P.trenches.push({ group: t, z, w, x0, x1, dig }); });
+  // lakes: water spreading from the trenches until it joins into one sheet (y 0.14, above the trenches and the bog)
+  const lakeM = new THREE.MeshLambertMaterial({ color: '#4d7f7c', transparent: true, opacity: 0 });
+  P.lake = new THREE.Mesh(new THREE.CircleGeometry(1, 64), lakeM); P.lake.rotation.x = -Math.PI / 2; P.lake.position.set(0, 0.14, 0); P.lake.name = 'lake'; P.lake.userData.ground = true; P.lake.visible = false; G.add(P.lake);
+  P.flood = k => { P.lake.visible = k > 0; const r = 4 + k * k * 95; P.lake.scale.set(r * 1.25, r, 1); lakeM.opacity = Math.min(1, k * 3); lakeM.depthWrite = k > 0.34; };
+  P.show = on => { G.visible = on; };
+  // the farm kitchen (shot 22), built far from the village so its light is its own: brick walls, a beamed ceiling, the hearth
+  const R0 = new THREE.Group(); R0.position.set(900, 0, 0); R0.name = 'kitchen'; G.add(R0); P.room = R0; P.roomAt = [900, 0, 0];
+  const brickM = std({ map: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#7a4a36'; g.fillRect(0, 0, w, h); for (let r = 0; r < 16; r++) for (let c = 0; c < 8; c++) { g.fillStyle = `rgb(${120 + hash(r * 9 + c) * 40},${70 + hash(r + c * 3) * 20},${50 + hash(r * c) * 15})`; g.fillRect(c * 32 + (r % 2) * 16 + 1, r * 16 + 1, 30, 14); } }, [4, 3]) });
+  const floorM = std({ map: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#6a5038'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, i * 32, w, 2); } }, [3, 3]) });
+  const fl = box(6, 0.1, 5, floorM); fl.position.y = -0.05; fl.name = 'kitchen floor'; R0.add(fl);
+  const wl = (w, h, d, x, y, z) => { const m = box(w, h, d, brickM); m.position.set(x, y, z); m.userData.solid = 'wall'; m.name = 'kitchen wall'; R0.add(m); return m; };
+  wl(6, 3, 0.2, 0, 1.5, -2.6); wl(0.2, 3, 5, -3.1, 1.5, 0); wl(0.2, 3, 5, 3.1, 1.5, 0);
+  const ceil = box(6.4, 0.1, 5.4, std({ color: '#4a3626' })); ceil.position.y = 3.05; R0.add(ceil); for (let i = 0; i < 4; i++) { const bm = box(0.18, 0.22, 5.2, std({ color: '#3a2a1e' })); bm.position.set(-2.2 + i * 1.5, 2.88, 0); R0.add(bm); }
+  // the hearth: a brick surround and mantel, a fire of peat blocks that glows and flickers (P.fire(t))
+  const hs = new THREE.Group(); hs.position.set(0, 0, -2.45); R0.add(hs); hs.name = 'hearth';
+  for (const s of [1, -1]) { const j = box(0.4, 1.2, 0.5, brickM); j.position.set(s * 0.9, 0.6, 0.1); hs.add(j); } const mt = box(2.4, 0.18, 0.6, std({ color: '#5a3e28' })); mt.position.set(0, 1.3, 0.12); hs.add(mt);
+  const back = box(1.4, 1.1, 0.06, std({ color: '#1e1612' })); back.position.set(0, 0.55, -0.1); hs.add(back);
+  const embers = [], glowM = std({ color: '#3a1a0e', emissive: '#ff6a20', emissiveIntensity: 1.2, roughness: 1 });
+  for (let i = 0; i < 9; i++) { const b = box(0.25, 0.12, 0.12, i % 3 ? glowM : std({ color: '#2a1a12', roughness: 1 })); b.position.set(-0.4 + (i % 3) * 0.32, 0.08 + Math.floor(i / 3) * 0.12, 0.1 + (hash(i) - 0.5) * 0.1); b.rotation.y = (hash(i + 4) - 0.5) * 0.6; hs.add(b); embers.push(b); }
+  const flames = [...Array(5)].map((_, i) => { const f = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.45, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffb030' : '#ff7a20', transparent: true, opacity: 0.85, depthWrite: false })); f.position.set(-0.3 + i * 0.15, 0.55, 0.12); f.userData.air = true; hs.add(f); return f; });
+  const fireL = new THREE.PointLight('#ff9a50', 6, 9, 1.6); fireL.position.set(0, 0.8, -1.6); R0.add(fireL);
+  const lampL = new THREE.PointLight('#ffe0b0', 3, 10, 1.5); lampL.position.set(1.5, 2.5, 1); R0.add(lampL);
+  P.fire = t => { flames.forEach((f, i) => { const n = Math.sin(t * 9 + i * 2.1) * 0.5 + Math.sin(t * 13.7 + i) * 0.3; f.scale.set(1, 0.8 + n * 0.35, 1); f.position.y = 0.45 + n * 0.04; });
+    glowM.emissiveIntensity = 1.1 + Math.sin(t * 7) * 0.2 + Math.sin(t * 17) * 0.1; fireL.intensity = 6 + Math.sin(t * 8) * 1.2 + Math.sin(t * 19) * 0.6; };
+  // a table, a bench, a kettle hanging over the fire
+  const tb = box(1.6, 0.06, 0.8, std({ color: '#7a5a3a' })); tb.position.set(1.6, 0.75, 0.6); R0.add(tb); for (const [x, z] of [[0.95, 0.3], [2.25, 0.3], [0.95, 0.9], [2.25, 0.9]]) { const l = box(0.06, 0.72, 0.06, std({ color: '#5a3e28' })); l.position.set(x, 0.36, z); R0.add(l); }
+  const ket = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 10), std({ color: '#2a2a2a', metalness: 0.5, roughness: 0.4 })); ket.scale.y = 0.8; ket.position.set(0, 0.95, -2.3); R0.add(ket); P.kettle = [900, 1.1, -2.3];
+  const win = windowMesh(0.9, 1.1); win.position.set(-3.0, 1.6, 0.5); win.rotation.y = Math.PI / 2; R0.add(win);
+  sh(R0);
+  return P;
+}

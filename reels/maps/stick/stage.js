@@ -95,6 +95,9 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
     world.visible = false; cast.visible = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure * 1.05; R.render(S, cam);
     world.visible = true; dome.visible = true; S.fog = fogW; R.toneMappingExposure = exposure; R.autoClear = true;
   };
+  // a whole-frame tint, cast included (a CSS filter on the canvas, which the frame capture keeps): sepia for the past, a 1958 film look
+  const tint = (o = {}) => { const f = []; if (o.sepia) f.push(`sepia(${o.sepia})`); if (o.sat != null) f.push(`saturate(${o.sat})`); if (o.contrast != null) f.push(`contrast(${o.contrast})`); if (o.bright != null) f.push(`brightness(${o.bright})`);
+    R.domElement.style.filter = f.length ? f.join(' ') : 'none'; grade.uniforms.grain.value = o.grain ?? 0.025; };
   // per-shot controls: shadow box size around the aim point, sun direction, sky (day / gold), fog density
   const setShadow = n => { Object.assign(key.shadow.camera, { left: -n, right: n, top: n, bottom: -n, far: Math.max(400, n * 12) }); key.shadow.camera.updateProjectionMatrix(); key.castShadow = n > 0; };
   const sunTo = (az, elDeg) => { const e = THREE.MathUtils.degToRad(elDeg); toSun.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); };
@@ -104,5 +107,5 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   const look = (k = 'day') => { dome.material.map = skies[k]; dome.material.needsUpdate = true; if (k === 'gold') { key.color.set('#ffb070'); key.intensity = 3.0; hemi.color.set('#f0c8b0'); S.fog.color.set('#f2c9a8'); }
     else { key.color.set('#fff1dc'); key.intensity = 3.6; hemi.color.set('#bcd6f0'); S.fog.color.set(fog[0]); } };
   const project = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z < 1]; };
-  return { setShadow, sunTo, look, project, toSun, R, S, cam, world, cast, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
+  return { tint, setShadow, sunTo, look, project, toSun, R, S, cam, world, cast, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
 }

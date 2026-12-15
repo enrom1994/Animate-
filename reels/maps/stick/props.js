@@ -111,3 +111,87 @@ export function placeProps(parent, specs, solids = [], { seed = 1, gap = 0.3 } =
       parent.add(o); o.updateMatrixWorld(true); boxes.push(new THREE.Box3().setFromObject(o)); out.push(o); break; } } });
   return out;
 }
+
+// ---- ep. 4 additions (Giethoorn). Sizes in real metres from the real thing. ----
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const sph = (r, m, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m); o.scale.set(sx, sy, sz); return o; };
+// an animal body: a capsule body, a head, four legs, a tail on a pivot (userData.tail: sway it with life.js)
+function beast({ len, h, col, ear = 'point', tailLen = 0.3, head = 0.12, snout = 0 }) { const g = new THREE.Group(), m = std({ color: col }), ink = std({ color: '#141414' });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(h * 0.22, len * 0.55, 4, 10), m); body.rotation.x = Math.PI / 2; body.position.y = h * 0.62; g.add(body);
+  for (const [x, z] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const l = cyl(h * 0.05, h * 0.045, h * 0.5, m, 6); l.position.set(x * h * 0.13, h * 0.25, z * len * 0.3); g.add(l); }
+  const hd = sph(head, m); hd.position.set(0, h * 0.86, len * 0.45); g.add(hd);
+  if (snout) { const sn = sph(head * 0.6, m, 0.8, 0.7, 1.2); sn.position.set(0, h * 0.8, len * 0.45 + head * 0.9); g.add(sn); const no = sph(head * 0.18, ink); no.position.set(0, h * 0.84, len * 0.45 + head * 1.6); g.add(no); }
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.ConeGeometry(head * 0.38, head * (ear === 'point' ? 0.8 : 0.6), 4), m); e.position.set(s * head * 0.55, h * 0.86 + head * 0.85, len * 0.45); if (ear !== 'point') e.rotation.z = s * 1.1; g.add(e);
+    const ey = sph(head * 0.13, ink); ey.position.set(s * head * 0.4, h * 0.9, len * 0.45 + head * 0.88); g.add(ey); }
+  const tp = new THREE.Group(); tp.position.set(0, h * 0.7, -len * 0.48); g.add(tp); const tl = cyl(h * 0.035, h * 0.02, tailLen, m, 6); tl.position.y = tailLen / 2; tp.add(tl); tp.rotation.x = -0.6; g.userData.tail = tp;
+  return g; }
+export const H = {   // things a person holds: attach to rig.arms[i].wrist (userData.held true by default, so the arm check keeps them out of heads)
+  // a punt pole 4.2 m, a fishing rod 3 m, a narrow peat spade 1.3 m, a broom 1.4 m
+  pole() { const p = cyl(0.025, 0.025, 4.2, std({ color: '#8a6a40' }), 6); p.rotation.x = 0.35; p.position.y = -0.4; return p; },
+  spade() { const g = new THREE.Group(), w = std({ color: '#8a6a40' }); const s = cyl(0.02, 0.02, 1.1, w, 6); s.position.y = -0.35; g.add(s);
+    const bl = box(0.14, 0.32, 0.02, std({ color: '#7a7a78', metalness: 0.4, roughness: 0.5 })); bl.position.y = -1.0; g.add(bl); const hd = box(0.16, 0.03, 0.03, w); hd.position.y = 0.2; g.add(hd); return g; },
+  broom() { const g = new THREE.Group(), s = cyl(0.018, 0.018, 1.3, std({ color: '#a07848' }), 6); s.position.y = -0.45; g.add(s); const b = box(0.32, 0.12, 0.08, std({ color: '#c8a060' })); b.position.y = -1.12; g.add(b); return g; },
+  cup() { const g = new THREE.Group(), c = cyl(0.045, 0.04, 0.1, std({ color: '#f2efe8' }), 14); c.position.y = -0.08; g.add(c); const hn = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.009, 6, 12), std({ color: '#f2efe8' })); hn.position.set(0.05, -0.08, 0); g.add(hn); return g; },
+  loaf() { const l = sph(0.1, std({ color: '#c48a42' }), 1.5, 0.7, 0.8); l.position.y = -0.08; return l; },
+  boom() { const g = new THREE.Group(), p = cyl(0.015, 0.015, 3.0, std({ color: '#5a5a5a' }), 6); p.rotation.x = 1.0; p.translateY(1.2); g.add(p);
+    const mic = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.25, 4, 8), std({ color: '#8a8a7a', roughness: 1 })); mic.position.set(0, 1.3, 2.4); mic.rotation.x = Math.PI / 2; g.add(mic); return g; },
+  clapper() { const g = new THREE.Group(), slate = box(0.3, 0.22, 0.02, std({ map: tex(256, 192, (x, w, h) => { x.fillStyle = '#1a1a1a'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = 'bold 36px sans-serif'; x.fillText('FANFARE', 20, 90); x.font = '28px sans-serif'; x.fillText('1958', 20, 150); }) }));
+    slate.position.y = -0.14; g.add(slate); const arm = new THREE.Group(); arm.position.set(-0.15, -0.02, 0); g.add(arm); const st = box(0.3, 0.05, 0.022, std({ map: tex(128, 16, (x, w, h) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#fff' : '#111'; x.fillRect(i * 16, 0, 16, h); } }) })); st.position.x = 0.15; arm.add(st); g.userData.arm = arm; return g; },
+  trumpet() { const g = new THREE.Group(), br = std({ color: '#d8a83a', metalness: 0.6, roughness: 0.3 }); const t = cyl(0.012, 0.012, 0.45, br, 8); t.rotation.x = Math.PI / 2; t.position.set(0, -0.05, 0.12); g.add(t);
+    const bell = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.14, 14, 1, true), br); bell.rotation.x = -Math.PI / 2; bell.position.set(0, -0.05, 0.4); g.add(bell); return g; },
+  tuba() { const g = new THREE.Group(), br = std({ color: '#d8a83a', metalness: 0.6, roughness: 0.3, side: THREE.DoubleSide }); const b = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 8, 18), br); b.position.set(0, -0.15, 0.1); g.add(b);
+    const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.06, 0.4, 16, 1, true), br); bell.position.set(0.05, 0.2, 0.1); g.add(bell); return g; },
+  selfie() { const g = new THREE.Group(), s = cyl(0.012, 0.012, 0.9, std({ color: '#2a2a2a' }), 6); s.rotation.x = -0.9; s.translateY(0.4); g.add(s); const ph = box(0.08, 0.15, 0.01, std({ color: '#1a1a1a' })); ph.position.set(0, 0.55, 0.62); g.add(ph); return g; },
+  camera() { const c = box(0.12, 0.08, 0.06, std({ color: '#2a2a2a' })); c.position.y = -0.04; return c; },
+  flowers() { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const f = sph(0.04, std({ color: ['#ffffff', '#f6c0d0', '#f0e060'][i % 3] })); f.position.set((hash(i) - 0.5) * 0.12, -0.02 + hash(i + 3) * 0.08, (hash(i + 5) - 0.5) * 0.12); g.add(f); } return g; },
+  bag() { const b = box(0.2, 0.25, 0.08, std({ color: '#c8b088' })); b.position.y = -0.18; return b; },
+};
+Object.assign(P, {
+  // a house cat, 0.45 m long, 0.25 m to the back; a dog, 0.7 m long, 0.5 m high
+  cat(col = '#3a3a3a') { return fin(beast({ len: 0.45, h: 0.28, col, tailLen: 0.28, head: 0.08 }), 'cat', false); },
+  dog(col = '#b07a3a') { return fin(beast({ len: 0.7, h: 0.5, col, ear: 'flop', tailLen: 0.25, head: 0.11, snout: 1 }), 'dog', false); },
+  // a laundry line: two posts 1.9 m, 3 m of line, four cloths on pivots (userData.cloths: sway them in the wind)
+  laundry() { const g = new THREE.Group(), w = std({ color: '#e8e4dc' }); for (const x of [-1.5, 1.5]) { const p = box(0.08, 1.9, 0.08, w); p.position.set(x, 0.95, 0); g.add(p); }
+    const ln = cyl(0.006, 0.006, 3, std({ color: '#ddd' }), 4); ln.rotation.z = Math.PI / 2; ln.position.y = 1.85; g.add(ln); g.userData.cloths = [];
+    ['#e8e4dc', '#6a9ad0', '#e07070', '#f0d060'].forEach((c, i) => { const pv = new THREE.Group(); pv.position.set(-1.05 + i * 0.7, 1.85, 0); g.add(pv); const cl = box(0.5, 0.6 + (i % 2) * 0.2, 0.01, std({ color: c, side: THREE.DoubleSide })); cl.position.y = -0.35 - (i % 2) * 0.1; pv.add(cl); g.userData.cloths.push(pv); });
+    return fin(g, 'laundry line'); },
+  // a coach: 12 m x 2.55 m x 3.3 m, no names or logos
+  bus(col = '#e8e4dc') { const g = new THREE.Group(), b = box(2.55, 2.8, 12, std({ color: col })); b.position.y = 1.85; g.add(b); const gl = std({ color: '#2b3e52', roughness: 0.2 });
+    for (const s of [1, -1]) { const w = box(0.02, 1.0, 10.4, gl); w.position.set(s * 1.29, 2.4, -0.4); g.add(w); } const ws = box(2.3, 1.4, 0.02, gl); ws.position.set(0, 2.3, 6.01); g.add(ws);
+    const st = box(2.6, 0.35, 12.05, std({ color: '#2f5fa8' })); st.position.y = 1.0; g.add(st);
+    for (const z of [-4, 3.8]) for (const s of [1, -1]) { const wh = cyl(0.5, 0.5, 0.3, std({ color: '#1a1a1a' }), 16); wh.rotation.z = Math.PI / 2; wh.position.set(s * 1.15, 0.5, z); g.add(wh); }
+    const door = box(0.03, 2.1, 1.1, gl); door.position.set(1.29, 1.5, 4.6); g.add(door); return fin(g, 'bus', false); },
+  // a small car, 3.9 x 1.7 x 1.45 m (shot 8 shows only its front), no names
+  car(col = '#c0392b') { const g = new THREE.Group(), b = box(1.7, 0.7, 3.9, std({ color: col, roughness: 0.4 })); b.position.y = 0.6; g.add(b);
+    const top = box(1.5, 0.55, 2.0, std({ color: col, roughness: 0.4 })); top.position.set(0, 1.2, -0.2); g.add(top); const gl = std({ color: '#2b3e52', roughness: 0.2 });
+    const ws = box(1.4, 0.45, 0.02, gl); ws.position.set(0, 1.2, 0.81); ws.rotation.x = -0.35; g.add(ws);
+    for (const z of [-1.3, 1.3]) for (const s of [1, -1]) { const wh = cyl(0.31, 0.31, 0.2, std({ color: '#1a1a1a' }), 14); wh.rotation.z = Math.PI / 2; wh.position.set(s * 0.8, 0.31, z); g.add(wh); }
+    for (const s of [1, -1]) { const l = sph(0.1, std({ color: '#fff6d0', emissive: '#fff0b0', emissiveIntensity: 0.3 })); l.position.set(s * 0.6, 0.72, 1.95); g.add(l); } return fin(g, 'car', false); },
+  // a film camera of the 1950s on a wooden tripod, lens 1.45 m high
+  filmcam() { const g = new THREE.Group(), wd = std({ color: '#6a4a2a' }); for (let i = 0; i < 3; i++) { const l = cyl(0.02, 0.025, 1.45, wd, 6); const a = i * 2.1; l.position.set(Math.sin(a) * 0.25, 0.68, Math.cos(a) * 0.25); l.rotation.set(Math.cos(a) * 0.2, 0, -Math.sin(a) * 0.2); g.add(l); }
+    const bd = box(0.3, 0.3, 0.45, std({ color: '#2a2a2a' })); bd.position.y = 1.5; g.add(bd); const ln = cyl(0.07, 0.08, 0.2, std({ color: '#1a1a1a' }), 12); ln.rotation.x = Math.PI / 2; ln.position.set(0, 1.5, 0.32); g.add(ln);
+    for (const z of [-0.12, 0.14]) { const r = cyl(0.16, 0.16, 0.05, std({ color: '#3a3a3a' }), 18); r.rotation.z = Math.PI / 2; r.position.set(0, 1.82, z); g.add(r); } return fin(g, 'film camera'); },
+  // cargo for a punt (stand it on the deck, y 0.18): a hay stack 1.3 x 2.0 x 3.6 m, a bread basket, a covered coffin 2.0 x 0.6 x 0.55 m, a flower garland
+  hay() { const g = new THREE.Group(), m = std({ map: tex(256, 256, (x, w, h) => { x.fillStyle = '#d8b860'; x.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { x.strokeStyle = hash(i) > 0.5 ? 'rgba(150,120,50,0.5)' : 'rgba(250,230,150,0.5)'; x.beginPath(); const a = hash(i * 3) * w, b = hash(i * 5) * h; x.moveTo(a, b); x.lineTo(a + (hash(i * 7) - 0.5) * 30, b + 12); x.stroke(); } }) });
+    const s = new THREE.Mesh(new THREE.CapsuleGeometry(0.65, 2.3, 6, 12), m); s.rotation.x = Math.PI / 2; s.scale.set(1, 1, 1.5); s.position.y = 0.9; g.add(s); return fin(g, 'hay', false); },
+  breadbasket() { const g = new THREE.Group(), b = box(0.7, 0.3, 0.5, wood('#a07848', 7, 3)); b.position.y = 0.15; g.add(b);
+    for (let i = 0; i < 6; i++) { const l = sph(0.1, std({ color: '#c48a42' }), 1.5, 0.7, 0.8); l.position.set(-0.2 + (i % 3) * 0.2, 0.33, (i < 3 ? -0.1 : 0.1)); l.rotation.y = 0.3; g.add(l); } return fin(g, 'bread basket', false); },
+  coffin() { const g = new THREE.Group(), b = box(0.6, 0.45, 2.0, wood('#4a3020', 3, 3)); b.position.y = 0.23; g.add(b);
+    const cl = box(0.72, 0.06, 2.1, std({ color: '#1e1e24' })); cl.position.y = 0.48; g.add(cl); for (const s of [1, -1]) { const d = box(0.02, 0.3, 2.1, std({ color: '#1e1e24' })); d.position.set(s * 0.36, 0.33, 0); g.add(d); }
+    const wr = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.05, 6, 14), std({ color: '#f2efe8' })); wr.rotation.x = Math.PI / 2; wr.position.set(0, 0.52, 0.4); g.add(wr); return fin(g, 'coffin', false); },
+  garland() { const g = new THREE.Group(); for (let i = 0; i < 16; i++) { const a = i / 15 * Math.PI, f = sph(0.07, std({ color: ['#ffffff', '#f6c0d0', '#f0e060', '#e07090'][i % 4] })); f.position.set(Math.cos(a) * 0.65, 0.55 - Math.sin(a) * 0.25, 0); g.add(f); } return fin(g, 'garland', false); },
+  // peat: a block 0.25 x 0.12 x 0.12 m (turf), a drying stack ~1 m (blocks crossed in layers), a wheelbarrow, a flat peat boat 7 x 1.8 m
+  peat() { const b = box(0.25, 0.12, 0.12, std({ color: '#3a2a1e', roughness: 1 })); b.position.y = 0.06; const g = new THREE.Group(); g.add(b); return fin(g, 'peat block', false); },
+  peatstack(s = 1) { const g = new THREE.Group(), m = std({ color: '#3a2a1e', roughness: 1 }), m2 = std({ color: '#4a3626', roughness: 1 });
+    for (let l = 0; l < 7; l++) { const n = 6 - Math.floor(l / 2); for (let i = 0; i < n; i++) { const b = box(0.25, 0.12, 0.12, (i + l) % 2 ? m : m2); const off = (i - (n - 1) / 2) * 0.16;
+      if (l % 2) b.position.set(off, 0.06 + l * 0.125, 0); else { b.rotation.y = Math.PI / 2; b.position.set(0, 0.06 + l * 0.125, off); } b.position.x += (hash(s + l * 7 + i) - 0.5) * 0.03; g.add(b); } } return fin(g, 'peat stack'); },
+  barrow() { const g = new THREE.Group(), w = wood('#8a6a40', 5, 4); const tr = box(0.6, 0.3, 0.8, w); tr.position.set(0, 0.45, 0); g.add(tr);
+    const wh = cyl(0.2, 0.2, 0.06, std({ color: '#3a2a1a' }), 14); wh.rotation.z = Math.PI / 2; wh.position.set(0, 0.2, 0.55); g.add(wh);
+    for (const s of [1, -1]) { const h = box(0.04, 0.04, 1.2, w); h.position.set(s * 0.25, 0.5, -0.4); h.rotation.x = -0.2; g.add(h); const lg = box(0.04, 0.35, 0.04, w); lg.position.set(s * 0.25, 0.17, -0.3); g.add(lg); } return fin(g, 'wheelbarrow'); },
+  peatboat(load = 1) { const g = new THREE.Group(), w = wood('#6a5038', 9, 8); const fl = box(1.8, 0.08, 7, w); fl.position.y = 0.14; g.add(fl); fl.userData.deck = true;
+    for (const s of [1, -1]) { const sd = box(0.08, 0.4, 7, w); sd.position.set(s * 0.88, 0.3, 0); g.add(sd); } for (const z of [-3.5, 3.5]) { const e = box(1.8, 0.4, 0.08, w); e.position.set(0, 0.3, z); g.add(e); }
+    const cargo = new THREE.Group(); g.add(cargo); g.userData.cargo = cargo; const m = std({ color: '#3a2a1e', roughness: 1 }), m2 = std({ color: '#4a3626', roughness: 1 });
+    for (let l = 0; l < 4; l++) for (let i = 0; i < 6; i++) for (let j = 0; j < 18; j++) { if (hash(l * 97 + i * 13 + j) > 0.92) continue; const b = box(0.24, 0.11, 0.11, (i + j + l) % 2 ? m : m2); b.position.set(-0.6 + i * 0.24, 0.24 + l * 0.12, -2.9 + j * 0.33 + (l % 2) * 0.1); b.userData.order = l * 108 + j * 6 + i; cargo.add(b); }
+    return fin(g, 'peat boat'); },
+});
+Object.assign(R, { cat: 0.3, dog: 0.45, laundry: 1.6, bus: 6.2, car: 2.0, filmcam: 0.45, hay: 1.9, breadbasket: 0.45, coffin: 1.05, garland: 0.7, peat: 0.15, peatstack: 0.55, barrow: 0.75, peatboat: 3.6 });

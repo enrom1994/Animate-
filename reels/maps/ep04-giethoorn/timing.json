@@ -1,0 +1,118 @@
+{
+"tempo": 1.12,
+"duration": 68.102,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "You could never drive to your house here. 176 bridges and no roads. Why?",
+"start": 0.0,
+"end": 6.4,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "This is Giethoorn, in the Netherlands. Fewer than 3,000 people live here.",
+"start": 6.802,
+"end": 11.862,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "Through the old village there is no road. Just one footpath, and the water.",
+"start": 12.13,
+"end": 16.486,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "Houses sit on little islands, and many can only be reached across a bridge.",
+"start": 16.754,
+"end": 21.172,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "The bridges are built high, so a man standing in a boat, pushing a pole, can pass right under.",
+"start": 21.44,
+"end": 27.044,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "But nobody planned a pretty water village.",
+"start": 27.312,
+"end": 29.582,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "These canals were dug to carry away peat, the boggy soil people dug up and burned for heat.",
+"start": 29.895,
+"end": 35.689,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "They dug so much that whole lakes were left behind.",
+"start": 35.956,
+"end": 38.95,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "Boats carried everything. The bread, the hay, even weddings and funerals.",
+"start": 39.307,
+"end": 43.981,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "Then, in 1958, a film crew came to shoot a comedy here. It was called Fanfare.",
+"start": 44.339,
+"end": 49.884,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "After it came out, the visitors came too.",
+"start": 50.152,
+"end": 52.647,
+"voiced": true
+},
+{
+"i": 11,
+"line": 12,
+"text": "Today, an estimated 1 to 1.5 million tourists come every year.",
+"start": 52.959,
+"end": 57.849,
+"voiced": true
+},
+{
+"i": 12,
+"line": 13,
+"text": "That's hundreds of visitors for every person who lives here.",
+"start": 58.117,
+"end": 61.701,
+"voiced": true
+},
+{
+"i": 13,
+"line": 14,
+"text": "No roads. Just bridges, boats, and a million strangers floating past your door.",
+"start": 62.058,
+"end": 66.834,
+"voiced": true
+}
+]
+}
