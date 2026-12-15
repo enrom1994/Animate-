@@ -117,3 +117,17 @@ ep. 3's neighbour drank with the hand and glass inside his head because the sip 
 - **Bridges** carry `userData.span`: the gate checks that both ends rest on a bank instead of testing the middle (which is over water),
   and does not count a bridge landing on a path as a building on a road.
 - **Water is matte** (Lambert): a shiny sheet mirrors the bright sky and reads white at low camera angles.
+
+## Explosions, fire and smoke (`boom.js`, Dec 2026)
+
+- **Use `boom(ST, [x, y, z], { seed, scale, ground, smoke })`**, or `blast(parent, P, { ST, seed, scale })` for the full kit (boom's
+  fire and smoke plus rocks, leaves and the shock ring). Then call `.at(a, { grav })` every frame with `a` = seconds since the burst on
+  the WORLD clock, so freeze, rewind and gravity-off work for free. Hide the whole effect with `.group.visible = false`.
+- **What it does:** a white-yellow flash and core, fire billows that race out and stop, cool yellow → orange → red and turn into
+  grey-brown smoke (never a dark red ball), a rising smoke column, a dust skirt along the ground, sparks, a fading point light.
+- **How it is drawn:** soft billboard cards in the stage's fx pass (after the painted world and the cast). Each card is depth-tested
+  as the front of a ball, so billows behind a wall go behind it without a straight cut line. Edges are a fixed pixel width, so a
+  billow stays crisp when the camera is close.
+- **Tune it in `boomlab.html`** (three views: low front, over the shoulder, high side): stills at 0.15, 0.35, 0.7, 1.2, 2, 3.2, 5 s.
+- **Known limit:** fire is shaded but flat-coloured inside a billow; no flame tongues or licks. The old faceted puffs remain in
+  `blast()` without `ST`, for films made before this.
