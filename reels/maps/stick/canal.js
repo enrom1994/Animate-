@@ -48,17 +48,17 @@ function farm(seed, M) {
   const roofH = thatchRoof(wH, 5.2, dH, M.thatch, M.cap, { hip: 1.6 }); roofH.position.set(0, eH, dB / 2 + dH / 2 - 0.3); g.add(roofH);
   const roofB = thatchRoof(wB, 6.6, dB, M.thatch, M.cap); roofB.position.set(0, eB, 0); g.add(roofB);
   // the front gable: painted boards under the hip, a white window; the gable wall's triangle closes the house under its thatch
-  const fz = dB / 2 + dH - 0.3, gab = new THREE.Shape([new THREE.Vector2(-wH / 2, 0), new THREE.Vector2(wH / 2, 0), new THREE.Vector2(0, 3.6)]);
+  const fz = dB / 2 + dH - 0.3, gab = new THREE.Shape([new THREE.Vector2(-wH / 2, 0), new THREE.Vector2(wH / 2, 0), new THREE.Vector2(0, 5.2 - 0.45 * 1.3 + 0.05)]);   // up into the thatch: no gap under the roof
   const gm = new THREE.Mesh(new THREE.ShapeGeometry(gab), M.board); gm.position.set(0, eH, fz + 0.03); g.add(gm);
   const gw = windowMesh(0.8, 1.0); gw.position.set(0, eH + 1.1, fz + 0.03); g.add(gw);
   for (const x of [-1.6, 1.6]) { const wi = windowMesh(1.0, 1.3); wi.position.set(x, 1.3, fz); g.add(wi); }
   // the back gable of the barn, the house's side windows, a green and white door on the side
-  const bg = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-wB / 2, 0), new THREE.Vector2(wB / 2, 0), new THREE.Vector2(0, 5.6)])), M.board); bg.rotation.y = Math.PI; bg.position.set(0, eB, -dB / 2 - 0.03); g.add(bg);
+  const bg = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-wB / 2, 0), new THREE.Vector2(wB / 2, 0), new THREE.Vector2(0, 6.6 - 0.45 * 1.3 + 0.05)])), M.board); bg.rotation.y = Math.PI; bg.position.set(0, eB, -dB / 2 - 0.03); g.add(bg);
   for (const s of [1, -1]) { const wi = windowMesh(0.9, 1.1); wi.rotation.y = s * Math.PI / 2; wi.position.set(s * (wH / 2 + 0.02), 1.3, fz - 2.2); g.add(wi); }
   const door = box(0.12, 2.0, 1.0, M.door); door.position.set(wH / 2 + 0.06, 1.0, fz - 4.4); g.add(door);
-  const ch = box(0.6, 1.6, 0.6, M.brick(0.6, 1.6)); ch.position.set(0, eH + 5.0, fz - 2.6); g.add(ch);
+  const ch = box(0.6, 2.2, 0.6, M.brick(0.6, 2.2)); ch.position.set(0, eH + 5.3, fz - 2.6); g.add(ch);
   const ground = box(Math.max(wH, wB) + 0.6, 0.3, dB + dH + 0.4, std({ color: '#6e6a62' })); ground.position.set(0, 0.1, (dH - 0.3) / 2); g.add(ground);
-  g.userData.chimney = new THREE.Vector3(0, eH + 5.85, fz - 2.6);
+  g.userData.chimney = new THREE.Vector3(0, eH + 6.45, fz - 2.6);
   return sh(g);
 }
 

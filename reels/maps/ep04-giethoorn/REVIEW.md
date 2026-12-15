@@ -167,3 +167,50 @@ Times are the sheet stamps. Most serious first.
 **The three faults a viewer would notice first:** the past flashing between sepia and colour (shots 17-29), the punter's
 pole through his head in the slow-motion close-up (shot 15), and a red car on screen as the narrator says "there is no
 road" (shot 8).
+
+## Maker's answers (2026-12-15)
+
+Checked against a fresh set of 114 stills (`review/sheet_1..5.png`) and full-size frames; the gate reports 0 errors.
+
+1. **Past grade flashing — fixed at the root.** The tint was a CSS filter on the canvas, which the frame capture did not
+   keep reliably, so sepia came and went between frames. The tint is now drawn into the frame itself (`stage.js`, an
+   in-frame grade pass). One grade per era: sepia from the REWIND to the lakes, old-photo sepia for the boats, the 1958 look,
+   colour for today. Checked frame by frame across shots 17-29.
+2. **Pole through the head — fixed by rule.** Every punter's pole is now aimed each frame from a point in the water on the
+   far side of his hull, up through both hands and past them (`aimPole`/`poleFoot` in `ground.js`), so it can never cross
+   his head. The boatman also floated 0.23 m: a duck under the punt was lifting him; `settle()` now ignores ducks and held things.
+3. **Car on "no road" — changed.** The car now stops at a no-cars sign (no motor vehicles) at the village edge, and the kid
+   points at the sign.
+4. **Shot 18 — fixed.** Chimneys and smoke now lift with their houses (the smoke only shows while the houses stand), lifted
+   things stop casting shadows, the bog reaches the horizon (2.4 km) and the haze thickens as the village goes. The kid
+   stays small on purpose: it is a 1.2 s wide of the whole village lifting away.
+5. **Film crew and "SUMMER" — fixed.** "SUMMER" is gone (the card reads FILMING / 1958). The shot is re-blocked from the
+   water side: the clapper with the slate in front, the cine camera on its tripod at the left, the sound man with the boom
+   up behind, two neighbours watching. No heads cut.
+6. **Bodies inside bodies:** the cat now sits at the resident's feet; the horns are held at the mouth (trumpet) and chest
+   (tuba); the spade is held in the hands and lifts the peat block forward (shot 21, also re-framed so his head is in);
+   the second digger is moved apart; the loaf in 26 is the thrown loaf in slow motion (intended); the "fisherman" in 4 is
+   the boatman seen from directly above with his pole.
+7. **Lake — fixed.** The water rises as the trenches flood, and every peat stack and trench rim it reaches goes under.
+8. **Peat past:** the trenches hold dark water with a soft sheen (no black slab, no white mirror), diggers dig in rhythm,
+   and the fire is now glowing layered flames over embers with a halo and firelight.
+9. **Text and graphics:** the bridge count eases up from the start of its line; the NO ROADS stamp hides the caption while
+   it shows; the WATER and FOOTPATH pointers aim only at water or path that is on screen (and hide otherwise); the ISLAND
+   outline follows the real island edge.
+10. **"Cigarette" — fixed.** It is now a brass house key with a red fob, shown only where the story uses it (shots 1 and 37).
+11. **Clones — fixed.** Band faces vary per player; tourists wear straw hats, caps, bowlers and hoods, not the kid's hat;
+    faces vary across the crowd.
+12. **Ducks — fixed.** Fewer and further apart, with necks, eyes, a white ring on drakes and bigger bills.
+13. **Funeral:** white flowers on the coffin, the cheerful sweeper is gone from the bank, the mourners hold their hats.
+    The coffin stays low in the boat; it reads at full size, less so at phone size. Accepted.
+14. **Hay — fixed.** The load is lower and rounder than the bridge deck. One caption size (the long line is set smaller by
+    the shrink-to-fit rule so it stays inside the frame).
+15. **Roofs — fixed.** The gables now rise into the underside of the thatch (no gap, no lid look) and the chimney stands
+    clear of the ridge, so the smoke visibly starts from it.
+16. **Edge of the world — fixed** with the 2.4 km bog and the past's thicker haze.
+17. **Subject too small:** accepted for 18 and 23 (short wides that show the whole village / the dug land); in 25a he is
+   pointed at by the fire's glow.
+18. **Smaller faults:** the lifebuoy is moved out of shots 2, 8 and 30. Shot 15's empty water, shot 11's quay walk, the
+   tree trunks and the missing door at the end are left as they are: none breaks the story, and the ending loops back
+   to the opening frame as planned. Head cuts that remain are crowd extras at the frame edge (gate warnings, judged).
+   Shots 26-28 stay short: they are the quick "bread, hay, weddings" rhythm, and the grade no longer flips inside them.

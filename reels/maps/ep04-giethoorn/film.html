@@ -67,7 +67,7 @@ const b2 = L.mover(punt2, [[90, -1.6], [-90, -1.6]], { loop: false, speed: 1.0, 
 const b3 = L.mover(canoe, [[fx - 13, 2.1], [fx + 13, 2.1], [fx + 13.5, 30], [fx - 13.5, 30]], { loop: true, speed: 0.9, offset: 0, y: WL - 0.28, bob: 0.01, label: 'canoe' });
 // ducks keep to the quay side of the canal, clear of the punt and canoe lanes (a duck swam through the punt in shot 4)
 const D0 = L.group.children.length;
-const ducks = [L.ducks(5, { center: [bx - 3, -2.75], r: 1.0, y: WL }), L.ducks(4, { center: [bx + 14, -2.75], r: 1.0, y: WL, seed: 2 }), L.ducks(3, { center: [bx - 20, -2.75], r: 0.9, y: WL, seed: 3 })];
+const ducks = [L.ducks(3, { center: [bx - 3, -2.75], r: 1.0, y: WL }), L.ducks(2, { center: [bx + 14, -2.75], r: 1.0, y: WL, seed: 2 }), L.ducks(2, { center: [bx - 20, -2.75], r: 0.9, y: WL, seed: 3 })];   // few and apart, so each reads as a duck
 const DUCKS = L.group.children.slice(D0).filter(o => /duck/.test(o.name));   // hidden when the canal is jammed with boats
 L.birds(5, { center: [bx, 6], r: 24, y: 16 });
 const CS0 = L.group.children.length; C.chimneys.forEach(p => L.smoke([p.x, p.y, p.z], { rise: 3.5, drift: [0.9, 0.2] })); const CHSMOKE = L.group.children.slice(CS0);   // chimney smoke: hidden while the houses are lifted away
