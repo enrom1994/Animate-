@@ -5,7 +5,7 @@ One set (the canal at the first bridge, the kid's mark on the quay); the camera 
 village lifts away to the peat bog of the past, the trenches flood into lakes, the old boats pass under the bridge, a 1958 film crew
 sets up beside him, and the tourists arrive. Slow motion only on the action beats: the punt clearing the bridge, the bread throw, the
 wedding petals.
-**File:** `ep04_giethoorn.mp4`: 1080×1920, 30 fps, 2,047 frames, 68.2 s, mixed to -14 LUFS. Not in git (re-render with the commands at the bottom).
+**File:** `ep04_giethoorn.mp4`: 1080×1920, 30 fps, 2,047 frames, 68.2 s, 159.8 MB, -14.2 LUFS (render of 15 Dec, joins checked). Not in git (re-render with the commands at the bottom).
 **Cover frame:** 0:07.6 (the kid smiling under the GIETHOORN title); `cover.png` is that frame. Pick it in the Shorts cover picker.
 **Captions:** upload `subtitles.srt` as English (the script's spelling on the voice's timing).
 
