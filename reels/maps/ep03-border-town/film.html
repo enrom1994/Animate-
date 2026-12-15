@@ -358,8 +358,8 @@ window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]);
 const WHIP = new Map([[1, 1], [4, -1], [6, 1], [9, -1], [11, 1], [13, -1], [17, 1], [19, -1], [21, 1], [25, -1], [27, 1], [30, -1]]);   // shot index -> whip direction into it
 const WW = 0.16, WA = 0.75;
 window.WHIPS = [...WHIP.keys()].filter(i => i > 0 && i < SH.length).flatMap(i => [[SH[i].t0, SH[i].t0 + WW], [SH[i - 1].t1 - WW, SH[i - 1].t1]]);   // whip-pan windows (check.mjs lets faces leave the frame there)
-function camAtT(tt) {
-  let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
+function camAtT(tt, force = -1) {
+  let idx = force >= 0 ? force : SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
   resetAll(); T.tick(tt); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
   if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
   if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
@@ -373,7 +373,7 @@ const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), 
 const motionAt = t => flowAt(t)?.len ?? 0;
 window.__motionAt = motionAt;
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt)); const cur = camAtT(t);
+  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt), camAtT(t).idx);   // same shot a moment earlier: across a whip cut the old shot gave no blur and one sharp frame mid-whip const cur = camAtT(t);
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; camAtT(t);   // how far the picture moves this frame (gate: STROBE); it poses the cast, so before settling
   for (const r of CAST) if (r.root.visible && !r.root.userData.air) settle(r, I.group.visible ? I.group : T.group);   // every foot on what is under it (a typed height is only a hint)
   let v = [0, 0];

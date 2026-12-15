@@ -595,8 +595,8 @@ window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]); window.SHOTMETA
 const WHIP = new Map([[2, 1], [4, -1], [5, 1], [7, -1], [9, -1], [11, 1], [12, -1], [16, 1], [18, -1], [20, 1], [21, -1], [25, 1], [26, -1], [27, 1], [29, -1], [30, 1], [32, -1], [34, 1], [36, -1]]);   // shot index -> whip direction into it
 const WW = 0.16, WA = 0.75;
 window.WHIPS = [...WHIP.keys()].filter(i => i > 0 && i < SH.length).flatMap(i => [[SH[i].t0, SH[i].t0 + WW], [SH[i - 1].t1 - WW, SH[i - 1].t1]]);
-function camAtT(tt) {
-  let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
+function camAtT(tt, force = -1) {
+  let idx = force >= 0 ? force : SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
   resetAll(); const tw = TW(tt); L.update(tw); C.tick(tw); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
   if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
   if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
@@ -607,7 +607,7 @@ const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), 
   const wf = (WHIP.has(b.idx) && t < sc.t0 + WW) || (WHIP.has(b.idx + 1) && t > sc.t1 - WW); return wf ? null : imageFlow(ST, a.c, b.c); };
 window.__motionAt = t => flowAt(t)?.len ?? 0;
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt));
+  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt), camAtT(t).idx);   // same shot a moment earlier: across a whip cut the old shot gave no blur and one sharp frame mid-whip
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);   // the shot poses the cast; settle after it
   ST.world.updateMatrixWorld(true);   // the set may have moved this frame (the rewind lifts and drops it): settle on where it is now, not where it was drawn last
   const scope = ERA === 'past' ? [PA.group, ...PASTSET, peatBoat] : [C.group, L.group, ...tourBoats, bakerBoat, hayBoat, wedBoat, funBoat, punt3];

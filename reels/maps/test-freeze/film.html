@@ -143,7 +143,7 @@ shot(S(3) + 1.05, E(3) + 0.12, (t, k) => { put(kid, KR[0], KR[1], -PI / 2 + 0.15
 // 7. "Even on top of a wave." — the same stopped instant, far out at sea: he stands on the crest, the spray hangs
 const onWave = () => { put(kid, WV.top.x - 0.15, WV.top.z, PI / 2 + 0.35, WV.top.y - 0.2); };
 shot(E(3) + 0.12, E(4) + 0.3, (t, k) => { onWave(); talk(t, [[0, 'balance'], [S(4) + 0.9, 'present']], { eyes: 'happy', mouth: 'grin' });
-  const P = WV.top; return { cam: handheld(move(t, { pos: [P.x + 7.0, 2.6, P.z + 4.6], look: [P.x, P.y + 0.8, P.z], fov: 54 }, [E(3) + 0.2, E(4) - E(3), { pos: [P.x + 3.9, 4.2, P.z + 2.4], look: [P.x, P.y + 1.0, P.z], fov: 50 }, 'io']), t, 0.7), sea: true };
+  const P = WV.top; return { cam: handheld(move(t, { pos: [P.x + 7.5, P.y + 0.4, P.z + 9.0], look: [P.x + 0.6, P.y + 0.7, P.z - 2.5], fov: 56 }, [E(3) + 0.2, E(4) - E(3), { pos: [P.x + 5.6, P.y + 1.2, P.z + 5.5], look: [P.x + 0.4, P.y + 1.0, P.z - 1.5], fov: 52 }, 'io']), t, 0.7), sea: true };
 });
 // 8. "I can run it backwards." — down the street: the fireball shrinks, the shell flies back into the barrel, the turret turns away
 shot(E(4) + 0.3, S(6) - 0.05, (t, k) => { put(kid, 10.6, 3.2, PI / 2 - 0.45); talk(t, [[0, 'pointOut']], { eyes: 'normal', mouth: 'grin' });
@@ -178,8 +178,8 @@ window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]);
 const WHIP = new Map([[1, 1], [3, -1], [5, 1], [6, 1], [7, -1], [8, 1], [10, -1], [11, 1], [12, -1]]);
 const WW = 0.16, WA = 0.75;
 window.WHIPS = [...WHIP.keys()].filter(i => i > 0 && i < SH.length).flatMap(i => [[SH[i].t0, SH[i].t0 + WW], [SH[i - 1].t1 - WW, SH[i - 1].t1]]);
-function camAtT(tt) {
-  let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
+function camAtT(tt, force = -1) {
+  let idx = force >= 0 ? force : SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
   kid.root.visible = false; kid.pose(); kid.face({}); world(tt);
   const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
   T.group.visible = !r.sea; [tankA, tankB, bar, L.group, ...LEAVES].forEach(o => o.visible = !r.sea); if (r.sea) [B.group, B.fx, sh1, mflash, ...msmoke].forEach(o => o.visible = false); WV.group.visible = !!r.sea;
@@ -193,7 +193,9 @@ const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), 
 window.__motionAt = t => flowAt(t)?.len ?? 0;
 ST.tint({ sat: 1.08, contrast: 1.05, grain: 0.04 });
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt));
+  // the blur compares this frame's camera with the SAME shot's camera a moment earlier: on the first frame after a whip cut the
+  // earlier moment belongs to the old shot, which read as a hard cut and drew one sharp frame in the middle of every whip pan
+  const dt = 1 / 60; const idx0 = camAtT(t).idx, prev = camAtT(Math.max(0, t - dt), idx0);
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);
   ST.world.updateMatrixWorld(true);
   if (kid.root.visible) settle(kid, cur.r.sea ? [WV.group] : [T.group]);

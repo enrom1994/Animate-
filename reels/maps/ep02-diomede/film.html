@@ -236,8 +236,8 @@ const DUR = IT[12].end + 1.2;
 window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]);
 const WHIP = new Map([[2, 1], [6, -1], [8, 1], [10, -1], [13, 1], [17, -1], [20, 1], [22, -1]]);   // shot index -> whip direction into it
 const WW = 0.16, WA = 0.75;
-function camAtT(tt) {
-  const i = Math.max(0, SH.findIndex(s => tt >= s.t0 && tt < s.t1)), idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1) < 0 ? SH.length - 1 : i, s = SH[idx];
+function camAtT(tt, force = -1) {
+  const i = Math.max(0, SH.findIndex(s => tt >= s.t0 && tt < s.t1)), idx = force >= 0 ? force : SH.findIndex(s => tt >= s.t0 && tt < s.t1) < 0 ? SH.length - 1 : i, s = SH[idx];
   resetAll(); V.tick(tt); A.tick(tt); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
   if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
   if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
@@ -246,7 +246,7 @@ function camAtT(tt) {
 }
 const blur = makeBlur(ST, W, H);
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt)); const cur = camAtT(t);
+  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt), camAtT(t).idx);   // same shot a moment earlier: across a whip cut the old shot gave no blur and one sharp frame mid-whip const cur = camAtT(t);
   let v = [0, 0];
   if (prev.idx === cur.idx) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW); const m = Math.hypot(...v), cap = wh ? 420 : 45; const f = (wh ? 1.4 : 0.6) * Math.min(1, cap / Math.max(1e-6, m * (wh ? 1.4 : 0.6))); v = [v[0] * f, v[1] * f]; }
   ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(v[0], v[1]);

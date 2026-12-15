@@ -76,7 +76,7 @@ export function installProbe(ST, cast) {
     const inside = []; const cp = cam.position;
     ST.world.traverseVisible(o => { if (!o.isMesh || o.isSprite || o === ST.dome || o.material?.side === THREE.BackSide || o.material?.colorWrite === false) return;
       const gm = o.geometry; if (!gm.boundingBox) gm.computeBoundingBox(); const bb = gm.boundingBox; if (bb.max.x - bb.min.x < 0.02 || bb.max.y - bb.min.y < 0.02 || bb.max.z - bb.min.z < 0.02) return;
-      inv.copy(o.matrixWorld).invert(); loc.copy(cp).applyMatrix4(inv); if (bb.containsPoint(loc)) inside.push(label(o)); });
+      inv.copy(o.matrixWorld).invert(); loc.copy(cp).applyMatrix4(inv); if (o.userData.contains ? o.userData.contains(loc) : bb.containsPoint(loc)) inside.push(label(o)); });   // a shape can answer exactly (a sheet's box is mostly air)
     // the camera against a surface
     // floors and ground (faces pointing up) do not count: a low shot along the floor is allowed
     rc.far = BLOCK; let hit = 0, blk = 0, n = 0; const near = new Set(), bw = new Set(), nm = new THREE.Vector3();
