@@ -1,0 +1,94 @@
+{
+"tempo": 1.1,
+"duration": 19.755,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "Freeze!",
+"start": 0.0,
+"end": 0.721,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "Every flame. Every rock. Stuck in the air.",
+"start": 1.04,
+"end": 4.249,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "I stopped the clock.",
+"start": 4.476,
+"end": 5.554,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "And not just here. Anywhere.",
+"start": 5.827,
+"end": 8.188,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "Even on top of a wave.",
+"start": 8.37,
+"end": 10.175,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "I can run it backwards.",
+"start": 10.493,
+"end": 11.825,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "Or switch off gravity.",
+"start": 12.052,
+"end": 13.566,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "Goodbye, tank.",
+"start": 13.748,
+"end": 14.662,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "But it never lasts.",
+"start": 15.025,
+"end": 16.437,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "It's slipping.",
+"start": 16.664,
+"end": 17.421,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "Run for it!",
+"start": 17.558,
+"end": 18.209,
+"voiced": true
+}
+]
+}

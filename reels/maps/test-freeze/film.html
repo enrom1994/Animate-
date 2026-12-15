@@ -1,0 +1,213 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Cap'; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Num'; src: url('/maps/look/fonts/Anton.ttf') format('truetype'); }
+  html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Freeze test (private, not for upload): the reference ad's techniques in our own engine, with our own kid and words (BRIEF.md).
+// TWO CLOCKS. The kid and the camera run on film time t. The world (blast, shell, tank turret, leaves, birds, wave spray) runs on
+// TW(t), integrated from the RATE keys: RUNNING (1), STOPPED (0), REWIND (< 0), SLIPPING (0..1). The film loops: the last frame is
+// the one before the first (the shell just leaving the barrel, the kid mid-stride at x 12, the camera of shot 1).
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman, walk } from '/maps/stick/stickman.js';
+import { buildTown } from '/maps/stick/border.js';
+import { makeLife } from '/maps/stick/life.js';
+import { blast, tank, barrier, shell, wave, clockChip } from '/maps/stick/fx.js';
+import { caption, stamp, fade, ease, clamp, resetBoxes } from '/maps/stick/overlay.js';
+import { installProbe } from '/maps/stick/probe.js';
+import { settle } from '/maps/stick/ground.js';
+import { move, orbit, handheld, shake, swing, makeBlur, imageFlow } from '/maps/stick/camera.js';
+import { act } from '/maps/stick/acting.js';
+const W = 1080, H = 1920, PI = Math.PI, LEAD = 0.7;   // the voice starts 0.7 s in: the shot is fired and bursts before "Freeze!"
+const TM = await (await fetch('/maps/test-freeze/timing.json')).json(), IT = TM.items;
+const WORDS = (await (await fetch('/maps/test-freeze/words.json')).json()).map(w => ({ ...w, s: w.s + LEAD, e: w.e + LEAD }));
+const S = i => IT[i].start + LEAD, E = i => IT[i].end + LEAD;
+const DUR = 19.6;
+// ---- the world ----
+const ST = await makeStage({ W, H, sun: [1.25, 13], exposure: 0.95, fog: ['#f2c9a8', 0.0009], aperture: 0.0011, maxblur: 0.006 });
+ST.look('gold'); ST.setShadow(34);
+const T = await buildTown(ST.world); T.era('now', 0);   // the ep. 3 street, autumn maples, no library
+const RY = 0.2;                                         // the middle of Canusa Street
+const tankA = tank(); tankA.position.set(44, 0, RY); tankA.rotation.y = -PI / 2; ST.world.add(tankA);   // faces down the street (-x)
+const tankB = tank({ col: '#6a6c48' }); tankB.position.set(-16, 0, -0.6); tankB.rotation.y = PI / 2 + 0.25; ST.world.add(tankB);   // parked: the one that floats away
+const bar = barrier(7); bar.position.set(35.5, 0, 4.7); bar.rotation.y = PI / 2; ST.world.add(bar);   // across the street, in front of tank A
+const BX = [16, 0, RY]; const B = blast(ST.world, BX, { seed: 3, scale: 1.1 });
+const sh1 = shell(); ST.world.add(sh1);
+const WV = wave(ST.world, [900, 0, 0]);
+const TURRET = tankA.userData.turret, MUZ = tankA.userData.muzzle;
+// muzzle flash and smoke (world clock: they freeze too)
+const glowT = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,230,150,1)'); gr.addColorStop(0.4, 'rgba(255,150,40,0.8)'); gr.addColorStop(1, 'rgba(255,90,20,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const mflash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); mflash.userData.air = true; ST.world.add(mflash);
+const msmoke = [...Array(9)].map((_, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: ['#8a847c', '#a39d94', '#6f6a63'][i % 3], roughness: 1, flatShading: true }));
+  m.userData = { a: i / 9 * PI * 2, r: 0.4 + (i % 3) * 0.25, air: true }; ST.world.add(m); return m; });   // smoke: in the air by design
+// falling maple leaves along the street (world clock): they hang when it stops and rise when the gravity goes off
+const leafM = ['#e8922a', '#f2b43a', '#c8561e', '#e9c04a', '#d9541e'].map(c => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.9 }));
+const hsh = n => { const s = Math.sin(n * 91.7 + 7.1) * 43758.5453; return s - Math.floor(s); };
+const LEAVES = [...Array(110)].map((_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.12), leafM[i % 5]);
+  m.userData = { x: -26 + hsh(i) * 52, z: -3.2 + hsh(i + 50) * 7, y0: hsh(i + 99) * 4.6, ph: hsh(i + 7) * 6.28, air: true }; ST.world.add(m); return m; });
+// life: birds, swaying maples, smoke from a chimney (all on the world clock)
+const L = makeLife(ST.world, { seed: 6 }); L.birds(5, { center: [10, -10], r: 26, y: 18 }); T.trees.forEach((t, i) => L.sway(t, { amp: 0.025, freq: 0.5 + (i % 4) * 0.06, seed: i }));
+L.smoke([4, 7.5, -15.5], { rise: 3.5, drift: [1.0, 0.2] });
+// ---- the kid ----
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' });
+const CAST = [kid]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST; window.__dbg = { tankA, tankB, bar, T, THREE, get KR() { return KR; }, get ROCK() { return ROCK; } };
+// ---- overlay ----
+const ov = document.getElementById('ov'), g = ov.getContext('2d');
+await document.fonts.load('800 80px Cap'); await document.fonts.load('80px Num');
+// ---- the world clock ----
+// [t, rate]: RUNNING to the freeze on "Freeze!"; STOPPED; REWIND (slow through the blast, fast after); STOPPED; SLIPPING; RUNNING.
+// R, the fast rewind rate, is solved so the world is back at -0.3 (the shot leaving the barrel) at DUR: the film loops.
+const keys = R => [[0, 1], [0.86, 1], [1.0, 0], [S(5) + 0.05, 0], [S(5) + 0.2, -0.9], [S(5) + 0.95, -0.9], [S(5) + 1.1, -R], [S(6) - 0.05, -R], [S(6) + 0.1, 0],
+  [S(8) + 0.3, 0], [S(8) + 0.9, 0.05], [S(9), 0.12], [S(10), 0.3], [S(10) + 0.2, 1], [99, 1]];
+const rateOf = K => t => { for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const [a, ra] = K[i - 1], [b, rb] = K[i]; return ra + (rb - ra) * (t - a) / Math.max(1e-6, b - a); } return 1; };
+const DT = 1 / 600, NT = Math.ceil(DUR / DT) + 2;
+const table = K => { const r = rateOf(K), a = [-0.3]; for (let i = 1; i <= NT; i++) a.push(a[i - 1] + r((i - 0.5) * DT) * DT); return a; };
+const endAt = R => { const a = table(keys(R)); const x = DUR / DT, i = Math.floor(x); return a[i] + (a[i + 1] - a[i]) * (x - i); };
+const e1 = endAt(1), e2 = endAt(3), RR = 1 + (-0.3 - e1) * 2 / (e2 - e1);   // linear in R
+const K = keys(RR), rateAt = rateOf(K), TWT = table(K);
+const TW = t => { const x = clamp(t, 0, DUR) / DT, i = Math.min(TWT.length - 2, Math.floor(x)); return TWT[i] + (TWT[i + 1] - TWT[i]) * (x - i); };
+window.__worldClock = TW; window.__RR = RR;
+const TWF = TW(5);   // the frozen instant
+const state = t => { const r = rateAt(t); return r < -0.01 ? 'REWIND' : r < 0.02 ? 'STOPPED' : r < 0.95 ? (t > 10 ? 'SLIPPING' : 'STOPPED') : 'RUNNING'; };
+// gravity off (the kid's switch, on film time): from GOFF tank B and the leaves near it rise
+const GOFF = S(6) + 0.75;
+const lift = t => t < GOFF ? 0 : 0.95 * (t - GOFF) ** 2;
+// ---- the world at world time tw ----
+const MUZ_W = new THREE.Vector3();
+function world(t) { const tw = TW(t);
+  // turret: turned away before -1.4, swings to aim at the kid by -0.45, recoils at -0.3
+  TURRET.rotation.y = 0.75 * (1 - ease(clamp((tw + 1.4) / 0.95)));
+  const rc = tw > -0.3 ? Math.exp(-(tw + 0.3) * 7) * Math.min(1, (tw + 0.3) * 40) : 0; tankA.position.x = 44 + rc * 0.35; tankA.rotation.x = -rc * 0.03;
+  tankA.updateMatrixWorld(true); MUZ.getWorldPosition(MUZ_W);
+  // the shell: out of the barrel at -0.3, bursts at 0 (the blast's centre)
+  const k = (tw + 0.3) / 0.3; sh1.visible = k > 0 && k < 1; if (sh1.visible) { sh1.position.lerpVectors(MUZ_W, new THREE.Vector3(BX[0], 0.35, BX[2]), k); sh1.lookAt(BX[0], 0.35, BX[2]); }
+  const a = tw + 0.3; mflash.visible = a > 0 && a < 0.5; if (mflash.visible) { mflash.position.copy(MUZ_W); mflash.scale.setScalar(4.5 * Math.exp(-a * 5)); mflash.material.opacity = Math.exp(-a * 7); }
+  msmoke.forEach((m, i) => { m.visible = a > 0; if (!m.visible) return; const u = m.userData, ex = 1 - Math.exp(-a * 4); m.position.set(MUZ_W.x - ex * (0.8 + i * 0.12), MUZ_W.y + Math.sin(u.a) * u.r * ex + a * 0.2, MUZ_W.z + Math.cos(u.a) * u.r * ex); m.scale.setScalar(0.25 + ex * 0.45); });
+  B.at(tw, {});
+  for (const m of LEAVES) { const u = m.userData; let y = 0.25 + (((u.y0 - 0.42 * (tw + 3)) % 4.6) + 4.6) % 4.6, x = u.x + Math.sin(tw * 1.2 + u.ph) * 0.35, z = u.z + Math.cos(tw * 0.9 + u.ph) * 0.25;
+    if (u.x < -4) y += lift(t) * (0.35 + 0.5 * hsh(u.ph * 10)); m.position.set(x, y, z); m.rotation.set(u.ph + tw * 2.0, u.ph * 1.7 + tw * 1.3, tw * 2.6); }
+  const ly = lift(t); tankB.position.y = ly; tankB.rotation.z = Math.min(0.5, ly * 0.04); tankB.rotation.x = Math.min(0.3, ly * 0.025); tankB.userData.air = ly > 0.001;
+  L.update(tw); WV.at(tw); return tw;
+}
+// where things are (every shot is built round these)
+const lerp = (a, b, k) => a + (b - a) * k;
+const head = (r, dy = 1.52) => { const p = r.root.position; return [p.x, p.y + dy, p.z]; };
+function put(r, x, z, yaw, y = 0) { r.root.visible = true; r.root.position.set(x, y, z); r.root.rotation.set(0, yaw, 0); return r; }
+const RUN = 4.5, X0 = 12, KZ = 0.9;   // the kid runs down the street at 4.5 m/s; at t 0 he is at x 12
+const runPose = d => ({ ...walk(d, 1.05), mix: 0.85, lean: 0.22 });
+const talk = (t, beats, face = { eyes: 'normal', mouth: 'smile' }, base = {}) => act(kid, t, { beats, base, seed: 2, face, talk: true, words: WORDS });
+// the rock the kid reaches for: one that hangs at hand height on his side of the blast at the frozen instant
+B.at(TWF); B.group.updateMatrixWorld(true);
+const ROCK = B.rocks.map(m => m.getWorldPosition(new THREE.Vector3())).map((p, i) => ({ p, i })).filter(o => o.p.y > 1.05 && o.p.y < 1.8 && o.p.x < BX[0] - 4.2 && o.p.x > BX[0] - 9 && o.p.z > -2 && o.p.z < 2.6)
+  .sort((a, b) => Math.abs(a.p.y - 1.4) - Math.abs(b.p.y - 1.4))[0] || { p: new THREE.Vector3(10.5, 1.4, 1.0), i: 0 };
+B.rocks[ROCK.i].scale.setScalar(2.2);   // the one he touches: big enough to read
+const KR = [ROCK.p.x + 0.62, ROCK.p.z - 0.1];   // the kid's mark: on the blast side of the rock, facing back up the street
+// ---- shots ----
+const SH = []; const shot = (t0, t1, fn) => SH.push({ t0, t1, fn });
+const CAM1 = xk => ({ pos: [xk - 3.6, 0.6, 1.15], look: [xk + 6, 1.45, 0.4], fov: 58, focus: 3.7 });   // 3.6 m in front of the kid, low, wide
+// 1. RUNNING: the kid sprints at the lens, the shell bursts behind him; "Freeze!" and the world stops mid-blast
+shot(0, S(1) - 0.3, (t, k) => { const tr = 0.86, xs = t < tr ? X0 - RUN * t : X0 - RUN * tr - RUN * ((t - tr) - (t - tr) ** 2 / 0.7) * (t < tr + 0.35 ? 1 : 0) - (t >= tr + 0.35 ? RUN * 0.175 : 0);
+  const turn = clamp((t - 1.05) / 0.3); put(kid, xs, KZ, lerp(-PI / 2, PI / 2 - 0.35, ease(turn)));
+  act(kid, t, { beats: [[1.05, 'stop']], base: t < tr + 0.35 ? runPose(RUN * t) : {}, seed: 2, face: { eyes: t < 1.1 ? 'wide' : 'normal', mouth: t < 1.1 ? 'o' : 'smile' }, energy: 1.2 });
+  const xc = Math.min(xs, X0 - RUN * tr); let c = handheld(move(t, CAM1(t < tr ? xs : xc), [1.0, 0.35, { ...CAM1(xc), pos: [xc - 3.4, 0.75, 1.25], look: [xc + 6, 1.55, 0.4], fov: 55, focus: 3.5 }]), t, 0.8); c = shake(c, t, 0.3, 1.4);
+  return { cam: c };
+});
+// 2. "Every flame. Every rock." — the camera circles the frozen fireball while the kid walks into it
+shot(S(1) - 0.3, S(1) + 1.45, (t, k) => { const xs = lerp(8.2, 10.0, k); put(kid, xs, 1.4, PI / 2 - 0.15);
+  act(kid, t, { beats: [[0, 'rest'], [S(1) + 0.4, 'present']], base: { ...walk(xs * 1.3, 0.4), mix: 0.6 }, seed: 2, face: { eyes: 'wide', mouth: 'smile' } });
+  return { cam: handheld(orbit([12.8, 1.7, 0.9], 8.2, lerp(-1.05, -0.45, ease(k)), lerp(0.05, 0.16, k), 52), t, 0.6) };
+});
+// 3. "Stuck in the air." — low, looking up through the hanging rocks as he reaches for one
+shot(S(1) + 1.45, E(1) + 0.15, (t, k) => { put(kid, KR[0], KR[1], -PI / 2 + 0.15); act(kid, t, { beats: [[0, 'pointUp']], seed: 2, face: { eyes: 'wide', mouth: 'o' } });
+  const R0 = ROCK.p, mid = [R0.x * 0.65 + KR[0] * 0.35, 1.3, R0.z * 0.65 + KR[1] * 0.35];
+  return { cam: handheld(move(t, orbit(mid, 3.0, -PI / 2 + 0.55, -0.2, 60, 0.1), [E(1) - 1.2, 1.2, orbit(mid, 2.3, -PI / 2 + 0.35, -0.14, 54, 0.06)]), t, 0.5) };
+});
+// 4. "I stopped the clock." — close on him, a punch-in on "clock"
+shot(E(1) + 0.15, E(2) + 0.25, (t, k) => { put(kid, KR[0], KR[1], -PI / 2 + 0.3); talk(t, [[0, 'thumb'], [S(2) + 0.65, 'emph']], { eyes: 'happy', mouth: 'grin' });
+  const hd = head(kid, 1.42); return { cam: handheld(move(t, orbit(hd, 2.4, -PI / 2 + 0.55, 0.04, 44), [S(2) + 0.6, 0.18, orbit(hd, 1.95, -PI / 2 + 0.45, 0.02, 44), 'snap']), t, 0.5) };
+});
+// 5. "And not just here." — up and back: the whole street stopped, the tank at the barrier
+shot(E(2) + 0.25, S(3) + 1.05, (t, k) => { put(kid, KR[0], KR[1], -PI / 2 + 0.6); talk(t, [[0, 'present']], { eyes: 'happy', mouth: 'smile' });
+  return { cam: move(t, { pos: [KR[0] - 2.8, 1.1, KR[1] + 1.0], look: [KR[0] + 4, 0.8, 0], fov: 50 }, [E(2) + 0.3, S(3) + 0.75 - E(2), { pos: [KR[0] - 11, 10, -0.5], look: [KR[0] + 3.5, 0.6, 0.2], fov: 50 }, 'io']) };
+});
+// 6. "Anywhere." — he snaps his fingers at the lens
+shot(S(3) + 1.05, E(3) + 0.12, (t, k) => { put(kid, KR[0], KR[1], -PI / 2 + 0.15); talk(t, [[0, 'point'], [E(3) - 0.45, 'cheer']], { eyes: 'happy', mouth: 'grin' });
+  const hd = head(kid, 1.2); return { cam: handheld(orbit(hd, lerp(2.6, 2.0, k), -PI / 2 + 0.25, -0.18, 56, -0.12), t, 0.7) };
+});
+// 7. "Even on top of a wave." — the same stopped instant, far out at sea: he stands on the crest, the spray hangs
+const onWave = () => { put(kid, WV.top.x - 0.15, WV.top.z, PI / 2 + 0.35, WV.top.y - 0.2); };
+shot(E(3) + 0.12, E(4) + 0.3, (t, k) => { onWave(); talk(t, [[0, 'balance'], [S(4) + 0.9, 'present']], { eyes: 'happy', mouth: 'grin' });
+  const P = WV.top; return { cam: handheld(move(t, { pos: [P.x + 7.0, 2.6, P.z + 4.6], look: [P.x, P.y + 0.8, P.z], fov: 54 }, [E(3) + 0.2, E(4) - E(3), { pos: [P.x + 3.9, 4.2, P.z + 2.4], look: [P.x, P.y + 1.0, P.z], fov: 50 }, 'io']), t, 0.7), sea: true };
+});
+// 8. "I can run it backwards." — down the street: the fireball shrinks, the shell flies back into the barrel, the turret turns away
+shot(E(4) + 0.3, S(6) - 0.05, (t, k) => { put(kid, 10.6, 3.2, PI / 2 - 0.45); talk(t, [[0, 'pointOut']], { eyes: 'normal', mouth: 'grin' });
+  return { cam: handheld(move(t, { pos: [4.5, 2.4, 5.6], look: [24, 2.0, 0.3], fov: 48 }, [S(5) + 0.1, 1.4, { pos: [4.9, 2.5, 5.5], look: [30, 2.2, 0.3], fov: 42 }, 'io']), t, 0.5) };
+});
+// 9. "Or switch off gravity." — by tank B: he snaps, the leaves round him start to rise, the tank lifts off its tracks
+const KB = [-7.0, 2.8];
+shot(S(6) - 0.05, E(6) + 0.12, (t, k) => { put(kid, KB[0], KB[1], -PI / 2 - 0.5); talk(t, [[0, 'rest'], [GOFF - 0.25, 'point']], { eyes: 'normal', mouth: 'smile' });
+  return { cam: handheld(move(t, { pos: [-2.6, 0.6, 6.3], look: [-13, 1.6, 0.0], fov: 54 }, [GOFF, 1.2, { pos: [-3.0, 0.5, 6.1], look: [-13.5, 2.8, -0.2], fov: 58 }]), t, 0.6) };
+});
+// 10. "Goodbye, tank." — from the ground, looking up: it drifts away and he waves
+shot(E(6) + 0.12, E(7) + 0.35, (t, k) => { put(kid, KB[0], KB[1], -PI / 2 - 0.2); talk(t, [[0, 'wave']], { eyes: 'happy', mouth: 'grin' });
+  const tb = tankB.position; return { cam: handheld({ pos: [KB[0] + 3.2, 0.3, KB[1] + 3.6], look: [lerp(KB[0], tb.x, 0.45), lerp(1.2, tb.y + 1.5, 0.6), lerp(KB[1], tb.z, 0.45)], fov: 66, roll: -0.1 }, t, 0.6) };
+});
+// 11. "But it never lasts." — back where the blast was: close on him; the leaves begin to creep
+const KE = X0 + RUN * (DUR - (S(10) + 0.35));   // where he stands at the end, so he is back at x 12 at DUR
+shot(E(7) + 0.35, S(9) - 0.1, (t, k) => { put(kid, KE, KZ, PI / 2 - 0.3); talk(t, [[0, 'think'], [S(8) + 0.8, 'shrug']], { eyes: 'wide', mouth: 'flat' });
+  const hd = head(kid, 1.2); return { cam: handheld(move(t, orbit(hd, 2.4, PI / 2 - 0.55, 0.05, 44), [E(7) + 0.5, 1.5, orbit(hd, 2.0, PI / 2 - 0.35, 0.03, 44)]), t, 0.5) };
+});
+// 12. "It's slipping." — the muzzle, the turret creeping round to aim
+shot(S(9) - 0.1, S(10) - 0.12, (t, k) => { put(kid, KE, KZ, PI / 2 - 0.3); act(kid, t, { beats: [[0, 'shock']], seed: 2, face: { eyes: 'wide', mouth: 'o' } });
+  tankA.updateMatrixWorld(true); const m = MUZ.getWorldPosition(new THREE.Vector3());
+  return { cam: handheld(move(t, { pos: [m.x - 2.6, m.y + 0.2, m.z + 3.4], look: [m.x + 1.5, m.y, m.z], fov: 46 }, [S(9), 0.8, { pos: [m.x - 2.0, m.y + 0.1, m.z + 2.6], look: [m.x + 1.2, m.y, m.z], fov: 40 }]), t, 0.7) };
+});
+// 13. "Run for it!" — shot 1's lens: he turns and sprints at us; the last frame is the one before the first
+shot(S(10) - 0.12, DUR, (t, k) => { const t0 = S(10) + 0.35, run = t > t0; const x = run ? X0 + RUN * (DUR - t) : KE;
+  const turn = clamp((t - S(10)) / 0.3); put(kid, x, KZ, lerp(PI / 2 - 0.3, -PI / 2, ease(turn)));
+  act(kid, t, { beats: run ? [] : [[0, 'shock']], base: run ? runPose(RUN * (t - DUR)) : {}, seed: 2, face: { eyes: 'wide', mouth: 'o' }, energy: 1.2 });
+  return { cam: handheld(CAM1(run ? x : X0 + RUN * (DUR - t0)), t - DUR, 0.8) };
+});
+window.DURATION = DUR; window.SHOTS = SH.map(s => [s.t0, s.t1]);
+const WHIP = new Map([[1, 1], [3, -1], [5, 1], [6, 1], [7, -1], [8, 1], [10, -1], [11, 1], [12, -1]]);
+const WW = 0.16, WA = 0.75;
+window.WHIPS = [...WHIP.keys()].filter(i => i > 0 && i < SH.length).flatMap(i => [[SH[i].t0, SH[i].t0 + WW], [SH[i - 1].t1 - WW, SH[i - 1].t1]]);
+function camAtT(tt) {
+  let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
+  kid.root.visible = false; kid.pose(); kid.face({}); world(tt);
+  const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
+  T.group.visible = !r.sea; [tankA, tankB, bar, L.group, ...LEAVES].forEach(o => o.visible = !r.sea); if (r.sea) [B.group, sh1, mflash, ...msmoke].forEach(o => o.visible = false); WV.group.visible = !!r.sea;
+  if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
+  if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
+  return { r, c, idx };
+}
+const blur = makeBlur(ST, W, H);
+const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), sc = SH[b.idx]; if (a.idx !== b.idx || !sc) return null;
+  const wf = (WHIP.has(b.idx) && t < sc.t0 + WW) || (WHIP.has(b.idx + 1) && t > sc.t1 - WW); return wf ? null : imageFlow(ST, a.c, b.c); };
+window.__motionAt = t => flowAt(t)?.len ?? 0;
+ST.tint({ sat: 1.08, contrast: 1.05, grain: 0.04 });
+window.renderAt = async t => {
+  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt));
+  const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);
+  ST.world.updateMatrixWorld(true);
+  if (kid.root.visible) settle(kid, cur.r.sea ? [WV.group] : [T.group]);
+  let v = [0, 0], mo = null;
+  if (prev.idx === cur.idx) { const fl = imageFlow(ST, prev.c, cur.c), s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW);
+    if (wh) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const m = Math.hypot(...v), f = 1.4 * Math.min(1, 420 / Math.max(1e-6, m)); v = [v[0] * f, v[1] * f]; }
+    else if (FL && FL.len > 60) { const f = Math.min(0.5, 520 / FL.len); mo = { tx: FL.tx * f, ty: FL.ty * f, zoom: FL.zoom * f, rot: FL.rot * f, len: FL.len * f }; }
+    else { const f = 0.6 * Math.min(1, 45 / Math.max(1e-6, fl.len * 0.6)); v = [fl.tx * f, fl.ty * f]; } }
+  window.__smear = mo ? mo.len : Math.hypot(...v);
+  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); mo ? blur(mo) : blur(v[0], v[1]);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); resetBoxes();
+  const st = state(t), pop = Math.max(0, 1 - Math.min(...[1.0, S(5) + 0.05, S(8) + 0.3, S(10) + 0.2].map(a => t >= a ? (t - a) / 0.25 : 9)));
+  clockChip(g, W, { state: st, tw: TW(t) + 2, y: 170, k: 1 }); if (pop > 0) { g.save(); g.globalAlpha = pop * 0.5; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); }
+  if (t > GOFF - 0.1 && t < E(7) + 0.35) stamp(g, 'GRAVITY: OFF', W / 2, 330, { k: clamp((t - GOFF + 0.1) / 0.2), size: 92, rot: -0.04 });
+  caption(g, W, WORDS, t);
+};
+window.done = true;
+</script></body></html>

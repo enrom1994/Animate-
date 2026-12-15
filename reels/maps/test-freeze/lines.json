@@ -1,0 +1,70 @@
+[
+ {
+  "line": 1,
+  "text": "Freeze!",
+  "voice": "Freeze!",
+  "pause": 0.35
+ },
+ {
+  "line": 2,
+  "text": "Every flame. Every rock. Stuck in the air.",
+  "voice": "Every flame. Every rock. Stuck in the air.",
+  "pause": 0.25
+ },
+ {
+  "line": 3,
+  "text": "I stopped the clock.",
+  "voice": "I stopped the clock.",
+  "pause": 0.3
+ },
+ {
+  "line": 4,
+  "text": "And not just here. Anywhere.",
+  "voice": "And not just here. Anywhere.",
+  "pause": 0.2
+ },
+ {
+  "line": 5,
+  "text": "Even on top of a wave.",
+  "voice": "Even on top of a wave.",
+  "pause": 0.35
+ },
+ {
+  "line": 6,
+  "text": "I can run it backwards.",
+  "voice": "I can run it backwards.",
+  "pause": 0.25
+ },
+ {
+  "line": 7,
+  "text": "Or switch off gravity.",
+  "voice": "Or switch off gravity.",
+  "pause": 0.2
+ },
+ {
+  "line": 8,
+  "text": "Goodbye, tank.",
+  "voice": "Goodbye, tank.",
+  "pause": 0.4,
+  "seed": 11
+ },
+ {
+  "line": 9,
+  "text": "But it never lasts.",
+  "voice": "But it never lasts.",
+  "pause": 0.25
+ },
+ {
+  "line": 10,
+  "text": "It's slipping.",
+  "voice": "It's slipping.",
+  "pause": 0.15
+ },
+ {
+  "line": 11,
+  "text": "Run for it!",
+  "voice": "Run for it!",
+  "pause": 0.6,
+  "seed": 11
+ }
+]
