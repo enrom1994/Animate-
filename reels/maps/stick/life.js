@@ -62,12 +62,12 @@ export function makeLife(world, { seed = 1 } = {}) {
   L.ducks = (n, { center = [0, 0], r = 3, y = 0, seed: s0 = 1 } = {}) => {
     for (let i = 0; i < n; i++) { const s = seed * 17 + s0 * 5 + i * 3.1, d = new THREE.Group(); d.name = name('duck'); d.userData.actor = d.name; d.userData.air = true; group.add(d);
       const drake = hash(s) > 0.5, bodyM = toon(drake ? '#8a7a66' : '#9a7b55'), headM = toon(drake ? '#1f5a3a' : '#8a6a48');
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), bodyM); body.scale.set(0.8, 0.6, 1.25); body.position.y = 0.05; d.add(body);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), bodyM); body.scale.set(0.8, 0.6, 1.25); body.position.y = 0.05; d.add(body); body.userData.noFloor = true;   // nobody stands on a duck
       const tail = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.14, 6), bodyM); tail.rotation.x = -2.2; tail.position.set(0, 0.12, -0.2); d.add(tail);
       const nk = new THREE.Group(); nk.position.set(0, 0.12, 0.14); d.add(nk);
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), headM); head.position.set(0, 0.1, 0.03); nk.add(head);
       const bill = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.08), toon('#e0a030')); bill.position.set(0, 0.09, 0.11); nk.add(bill);
-      d.traverse(o => { if (o.isMesh) o.castShadow = true; });
+      d.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.noFloor = true; } });
       const rr = r * (0.4 + hash(s + 1) * 0.6), w = (0.08 + hash(s + 2) * 0.08) * (hash(s + 3) > 0.5 ? 1 : -1), ph = hash(s + 4) * 6.28;
       jobs.push(t => { const a = ph + t * w; d.position.set(center[0] + Math.cos(a) * rr, y + Math.sin(t * 2.3 + ph) * 0.015, center[1] + Math.sin(a) * rr * 0.7);
         d.rotation.y = Math.atan2(-Math.sin(a) * w, Math.cos(a) * w * 0.7); const dip = Math.max(0, Math.sin(t * 0.8 + ph) - 0.85) / 0.15; nk.rotation.x = dip * 1.6 + Math.sin(t * 3 + ph) * 0.08; }); }

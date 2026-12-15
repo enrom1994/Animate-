@@ -7,6 +7,7 @@
 //   CLASH       two pieces of scenery inside each other (a tree in a house or on its porch), from the solids a set tags (userData.solid)
 //   IN-SOLID    the camera inside a mesh (a tree crown, a wall), or pressed against one (over 25% of the view within 0.9 m)
 //   HEAD-CUT    a big face (head over 160 px; the hat may be cut) cut by the frame edge: under 80% in frame is an error, under 92% a warning.
+//               A crowd extra (userData.crowd: one of many in a crowd, never the subject) cut by the edge is a warning: look at it.
 //               Not during a whip pan (the page's window.WHIPS), where faces are meant to swing out.
 //   PERSON-IN   a character's body inside a piece of scenery (a wall, a step, a tree trunk)
 //   ARM-IN-BODY a forearm or mitt inside the character's own head or coat that the rig's resolver (stickman.js) could not clear
@@ -19,7 +20,8 @@
 //   STROBE      the picture moves over 60 px in a frame (the page sets window.__mpx, from motionPx in camera.js) but is smeared by
 //               less than a quarter of that, or under 360 px for a swing (window.__smear): bricks and bookshelves jump frame to frame and read as flashing
 //   LIFELESS    (pipeline) under 3 things moving in the world in a second of a shot (the camera's motion does not count)
-//   BARE-SET    (pipeline) under 3 props (userData.prop) on screen, or all in one depth layer round the subject
+//   BARE-SET    (pipeline) under 3 props (userData.prop) on screen, or all in one depth layer round the subject (a head 120 px or taller);
+//               a close-up (head 600 px or more) needs 2 props behind the face; a straight-down shot needs 3, no layers
 //   SAME-SHOT   (pipeline) two shots in a row with the same size, angle and direction: a jump cut
 //               These three are errors for a film with SHOTLIST.md (made through reels/maps/PIPELINE.md), warnings for older ones.
 //   (a character or prop that is meant to be in the air sets userData.air = true: a swimmer, a jumper, a bird, a cloud)
@@ -62,7 +64,7 @@ for (const f of F) {
     if (b.x0 < -4 || b.y0 < -4 || b.x1 > W + 4 || b.y1 > H + 4) add(f, 'error', 'OFF-FRAME', `${b.kind} "${b.text}"`);
     for (const h of heads) { const c = inter(b, h) / ar(h); const big = h.y1 - h.y0 > 260;
       if (b.kind !== 'caption' && c > 0.12) add(f, 'error', 'ON-FACE', `${b.kind} "${b.text}" covers ${Math.round(c * 100)}% of ${h.name}'s head`);
-      if (b.kind === 'caption' && c > 0.2) add(f, big ? 'error' : 'warn', 'ON-FACE', `caption "${b.text}" covers ${Math.round(c * 100)}% of ${h.name}'s head`); } }
+      if (b.kind === 'caption' && c > 0.2) add(f, big && !h.crowd ? 'error' : 'warn', 'ON-FACE', `caption "${b.text}" covers ${Math.round(c * 100)}% of ${h.name}'s head`); } }
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i], b = boxes[j], c = inter(a, b) / Math.min(ar(a), ar(b));
     if (c > 0.06) add(f, 'error', 'OVERLAP', `${a.kind} "${a.text}" and ${b.kind} "${b.text}" (${Math.round(c * 100)}%)`); }
   for (const p of paths) { if (p.tip && (p.tip[0] < 0 || p.tip[0] > W || p.tip[1] < 0 || p.tip[1] > H)) add(f, 'error', 'OFF-FRAME', `pointer of "${p.text}" points off the frame`);
@@ -79,7 +81,7 @@ for (const f of F) {
   if (f.block?.frac > 0.3) add(f, 'warn', 'BLOCKED', `${Math.round(f.block.frac * 100)}% of the view is scenery within 2.5 m (${f.block.what.join(', ')})`);
   for (const h0 of (f.heads || [])) { const hh = h0.y1 - h0.y0; if (hh < 160) continue; const h = { ...h0, y0: h0.y0 + hh * 0.3 };   // the face: the top 30% (hat) may be cut
     const vis = inter(h, { x0: 0, y0: 0, x1: W, y1: H }) / ar(h);
-    if (!f.whip && vis > 0.02 && vis < 0.92) add(f, vis < 0.8 ? 'error' : 'warn', 'HEAD-CUT', `${h.name}'s head cut by the frame (${Math.round(vis * 100)}% in frame)`); }
+    if (!f.whip && vis > 0.02 && vis < 0.92) add(f, vis < 0.8 && !h.crowd ? 'error' : 'warn', 'HEAD-CUT', `${h.name}'s head cut by the frame (${Math.round(vis * 100)}% in frame)${h.crowd ? ' (a crowd extra)' : ''}`); }
 }
 // THE PIPELINE CHECKS (reels/maps/PIPELINE.md). Errors for a film made through the pipeline (its folder has SHOTLIST.md), warnings
 // for older films. The page may say what each shot is in window.SHOTMETA[i].kind: 'map', 'card' or 'aerial' shots are not set-dressed.
@@ -95,9 +97,12 @@ for (const [shot, fs0] of byShot) { const kind = meta[shot]?.kind || 'scene';
   if (kind === 'scene') for (let i = 0; i + win <= ok.length; i++) { const names = new Set(); for (let j = i; j < i + win; j++) for (const m of ok[j].life.moved) names.add(m.name);
     if (names.size < need) add(ok[i], psev, 'LIFELESS', `only ${names.size} thing${names.size === 1 ? '' : 's'} move${names.size === 1 ? 's' : ''} in this second${names.size ? ` (${[...names].join(', ')})` : ''}: add life (extras, wind, traffic, birds, reactions)`); }
   // BARE-SET: every frame of a scene shows at least 3 pieces of set dressing (userData.prop) in at least 2 depth layers around the subject
-  if (kind === 'scene') for (const f of fs0) { if (!f.life || f.whip) continue; const pr = f.life.props.filter(p => p.px >= 20), d = f.life.subj?.d;
+  if (kind === 'scene') for (const f of fs0) { if (!f.life || f.whip) continue; const pr = f.life.props.filter(p => p.px >= 20), hh = f.life.subj?.hh ?? 0, close = hh >= 600, top = (f.life.cam?.pitch ?? 0) < -1.2;
+    // depth layers round a subject you can see (a head 120 px or taller; a speck in a wide is no subject). A close-up (head 600 px or more) shows
+    // the set only behind the face: 2 props there are enough. Straight down (pitch under -69 deg) everything lies at one depth: 3 props, no layers.
+    const d = hh >= 120 && !close && !top ? f.life.subj.d : null, need = close ? 2 : 3;
     const layers = new Set(pr.map(p => !d ? 'any' : p.d < 0.8 * d ? 'front' : p.d > 1.6 * d ? 'back' : 'middle'));
-    if (pr.length < 3 || (d && layers.size < 2)) add(f, psev, 'BARE-SET', `${pr.length} prop${pr.length === 1 ? '' : 's'} on screen${d ? ` in ${layers.size} depth layer${layers.size === 1 ? '' : 's'}` : ''}: dress the set in front of and behind the subject`); }
+    if (pr.length < need || (d && layers.size < 2)) add(f, psev, 'BARE-SET', `${pr.length} prop${pr.length === 1 ? '' : 's'} on screen${d ? ` in ${layers.size} depth layer${layers.size === 1 ? '' : 's'}` : ''}: dress the set in front of and behind the subject`); }
 }
 // SAME-SHOT: two shots in a row with the same size (close / medium / wide), the same angle (high / eye / low) and nearly the same
 // direction read as a jump cut. Measured at each shot's middle sample.

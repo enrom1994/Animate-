@@ -52,7 +52,7 @@ const DRESS = placeProps(ST.world, [
   { kind: 'bike', near: [bx - 12, PATH.z1 - 1.3], r: 2, yaw: PI / 2, ok: onBankN }, { kind: 'mailbox', near: [bx + 1.6, CZ + 7.4], r: 1.5, ok: onIsl },
   { kind: 'crate', near: [fx + 4, CZ + 8], r: 3, n: 2, ok: onIsl }, { kind: 'bush', near: [fx - 6, CZ + 9], r: 4, n: 3, ok: onIsl },
   { kind: 'bike', near: [fx + 3, CZ + 5], r: 3, ok: onIsl }, { kind: 'fence', near: [fx - 9, CZ + 12], r: 3, yaw: PI / 2, ok: onIsl },
-  { kind: 'planter', near: [fx + 2.5, FRONT - 1.2], r: 1.5, ok: onIsl }, { kind: 'barrel', near: [jx + 2, CZ + 1.8], r: 1.5, ok: onIsl },
+  { kind: 'planter', near: [fx + 2.5, FRONT - 1.2], r: 1.5, ok: onIsl }, { kind: 'barrel', near: [jx + 5, CZ + 1.5], r: 1.5, ok: onIsl },
   { kind: 'mailbox', near: [B1.position.x + 1.6, CZ + 7.4], r: 1.5, ok: onIsl }, { kind: 'crate', near: [B1.position.x - 3, CZ + 3], r: 2, ok: onIsl },
 ], C.solids, { seed: 11 });
 const laundry = placeProps(ST.world, [{ kind: 'laundry', near: [fx - 7, CZ + 6], r: 3, yaw: 0.2, ok: onIsl }], [...C.solids, ...DRESS], { seed: 5 })[0];
@@ -62,10 +62,13 @@ const NOWSET = [...DRESS, laundry, cat];
 const L = makeLife(ST.world, { seed: 4 });
 const punt1 = PR.punt('#2f4f7a', 3), punt2 = PR.punt('#8a3a2f', 5), canoe = PR.canoe('#c8502e');
 [punt1, punt2, canoe].forEach(b => { b.userData.air = true; });
-const b1 = L.mover(punt1, [[-90, 1.3], [90, 1.3]], { loop: false, speed: 1.2, offset: 88, y: WL - 0.15, bob: 0.015, label: 'punt' });
+const b1 = L.mover(punt1, [[-90, 0.9], [90, 0.9]], { loop: false, speed: 1.2, offset: 88, y: WL - 0.15, bob: 0.015, label: 'punt' });
 const b2 = L.mover(punt2, [[90, -1.6], [-90, -1.6]], { loop: false, speed: 1.0, offset: 82, y: WL - 0.15, bob: 0.015, label: 'punt' });
-const b3 = L.mover(canoe, [[fx - 13, 2.8], [fx + 13, 2.8], [fx + 13.5, 30], [fx - 13.5, 30]], { loop: true, speed: 0.9, offset: 0, y: WL - 0.28, bob: 0.01, label: 'canoe' });
-const ducks = [L.ducks(5, { center: [bx - 3, 0.4], r: 3.2, y: WL }), L.ducks(4, { center: [bx + 14, -0.8], r: 2.5, y: WL, seed: 2 }), L.ducks(3, { center: [bx - 20, 0.6], r: 2.2, y: WL, seed: 3 })];
+const b3 = L.mover(canoe, [[fx - 13, 2.1], [fx + 13, 2.1], [fx + 13.5, 30], [fx - 13.5, 30]], { loop: true, speed: 0.9, offset: 0, y: WL - 0.28, bob: 0.01, label: 'canoe' });
+// ducks keep to the quay side of the canal, clear of the punt and canoe lanes (a duck swam through the punt in shot 4)
+const D0 = L.group.children.length;
+const ducks = [L.ducks(5, { center: [bx - 3, -2.75], r: 1.0, y: WL }), L.ducks(4, { center: [bx + 14, -2.75], r: 1.0, y: WL, seed: 2 }), L.ducks(3, { center: [bx - 20, -2.75], r: 0.9, y: WL, seed: 3 })];
+const DUCKS = L.group.children.slice(D0).filter(o => /duck/.test(o.name));   // hidden when the canal is jammed with boats
 L.birds(5, { center: [bx, 6], r: 24, y: 16 });
 C.chimneys.forEach(p => L.smoke([p.x, p.y, p.z], { rise: 3.5, drift: [0.9, 0.2] }));
 L.reeds(C.reedSpots, { h: 1.5 });
@@ -96,7 +99,7 @@ const bandA = [0, 1, 2, 3].map(i => { const b = sm('band A ' + (i + 1), { coat: 
 const bandB = [0, 1, 2, 3].map(i => { const b = sm('band B ' + (i + 1), { coat: '#2f4f8a' }); hatOn(b, 'band', '#2f4f8a', '#e0e0e0'); return b; });
 const VCOL = ['#e05a5a', '#3f8ad0', '#f0b030', '#6ab04a', '#a060c0', '#e07a30', '#30a0a0', '#d06090', '#8a8a3a', '#5a5ad0', '#c04040', '#40a070'];
 const visitors = [...Array(30)].map((_, i) => { const v = sm('visitor ' + (i + 1), { coat: VCOL[i % 12], ...(i % 3 === 1 ? { hat: 'beanie', hatCol: VCOL[(i + 5) % 12], hatCol2: '#f3e7c8' } : {}) });
-  if (i % 3 === 2) hatOn(v, i % 2 ? 'straw' : 'cap', VCOL[(i + 3) % 12]); v.root.scale.setScalar(0.92 + ((i * 7) % 5) * 0.035); return v; });
+  if (i % 3 === 2) hatOn(v, i % 2 ? 'straw' : 'cap', VCOL[(i + 3) % 12]); v.root.scale.setScalar(0.92 + ((i * 7) % 5) * 0.035); v.root.userData.crowd = true; return v; });
 const CAST = [kid, boatman, boatman2, paddler, resident, sweeper, fisher, feeder, cyclist, dogwalker, ...walkers, ...diggers, baker, hayman, bride, groom, ...mourners, funeralman, ...onlookers, ...crew, ...bandA, ...bandB, ...visitors];
 CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST;
 // held things (HELD from props.js; userData.held keeps them out of heads)
@@ -116,7 +119,7 @@ const bakerBoat = PR.punt('#6a5a3a', 7), bread = PR.breadbasket(); bread.positio
 const hayBoat = PR.punt('#4a5a3a', 8), hay = PR.hay(); hay.position.set(0, 0.18, 0.4); hayBoat.add(hay);
 const wedBoat = PR.punt('#f2efe8', 9), garland = PR.garland(); garland.position.set(0, 0.3, 2.85); wedBoat.add(garland);
 const funBoat = PR.punt('#1e1e24', 10), coffin = PR.coffin(); coffin.position.set(0, 0.18, 0.6); funBoat.add(coffin);
-const peatBoat = PR.peatboat(); const filmcam = PR.filmcam(); const car = PR.car('#c0392b');
+const peatBoat = PR.peatboat(); const filmcam = PR.filmcam(); const car = PR.car('#c0392b'); filmcam.userData.movable = true; car.userData.vehicle = true;
 const tourBoats = [...Array(7)].map((_, i) => { const b = PR.punt(['#2f6a8a', '#8a3a2f', '#3a6a3a', '#7a5a2a', '#5a3a7a', '#2a5a5a', '#8a6a2a'][i], 20 + i); b.userData.air = true;
   const mo = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.5, 0.3), new THREE.MeshStandardMaterial({ color: '#2a2a2a' })); mo.position.set(0, 0.55, -2.95); b.add(mo); return b; });   // an outboard at the stern: boats are motor-driven now (NL)
 [bakerBoat, hayBoat, wedBoat, funBoat, peatBoat, filmcam, car, ...tourBoats].forEach(o => { o.visible = false; ST.world.add(o); });
@@ -124,21 +127,21 @@ const tourBoats = [...Array(7)].map((_, i) => { const b = PR.punt(['#2f6a8a', '#
 // extras with jobs in the village today
 L.extra(boatman, { job: 'pole', ride: b1, rideAt: [0, 0.18, -2.1] });
 L.extra(boatman2, { job: 'pole', ride: b2, rideAt: [0, 0.18, -2.1] });
-L.extra(paddler, { job: 'sit', ride: b3, rideAt: [0, -0.12, 0], seed: 31 });
-L.extra(walkers[0], { job: 'walk', route: [[bx - 40, PATH.z1 + 0.6], [bx + 40, PATH.z1 + 0.6]], speed: 1.2, offset: 34, at: [0, 0.06, 0] });
-L.extra(walkers[1], { job: 'walk', route: [[bx + 40, PATH.z0 - 0.6], [bx - 40, PATH.z0 - 0.6]], speed: 1.0, offset: 30, at: [0, 0.06, 0] });
+L.extra(paddler, { job: 'sit', ride: b3, rideAt: [0, 0.04, 0], seed: 31 });
+L.extra(walkers[0], { job: 'walk', route: [[bx - 40, PATH.z1 + 0.95], [bx + 40, PATH.z1 + 0.95]], speed: 1.2, offset: 34, at: [0, 0.06, 0] });
+L.extra(walkers[1], { job: 'walk', route: [[bx + 40, PATH.z1 + 0.15], [bx - 40, PATH.z1 + 0.15]], speed: 1.0, offset: 30, at: [0, 0.06, 0] });
 L.extra(fisher, { job: 'fish', at: [bx + 9, 0.06, PATH.z0 - 0.4], toward: [bx + 9, 3] });
-L.extra(sweeper, { job: 'sweep', at: [bx - 12, 0.06, PATH.z1 + 0.5], yaw: PI / 2 });
+L.extra(sweeper, { job: 'sweep', at: [bx - 21, 0.06, PATH.z1 + 0.5], yaw: PI / 2 });
 const LIFEJOBS = [boatman, boatman2, paddler, ...walkers, fisher, sweeper];
 // the dog walker and the dog, the cyclist on a bicycle, moved here (each a function of t)
 const dog = PR.dog('#b07a3a'); dog.userData.air = true; L.group.add(dog); L.sway(dog.userData.tail, { amp: 0.6, freq: 1.6, seed: 9 });
-const cbike = PR.bike('#2f5fa8'); cbike.userData.air = true; L.group.add(cbike); cyclist.root.userData.air = true;
-const dogRoute = t => { const x = bx + 26 - ((t * 1.05 + 10) % 60); return [x, PATH.z1 + 0.35]; };
-function villageLife(t) {
+const cbike = PR.bike('#2f5fa8'); cbike.userData.air = true; cbike.userData.vehicle = true; L.group.add(cbike); cyclist.root.userData.air = true;
+const dogRoute = t => { const x = bx + 26 - ((t * 1.05 + 10) % 60); return [x, PATH.z1 + 0.15]; };
+function villageLife(t) { DUCKS.forEach(d => d.visible = true);
   const [dx, dz] = dogRoute(t); put(dogwalker, dx, dz, -PI / 2, 0.06); act(dogwalker, t, { base: { ...walk(t * 1.05), mix: 0.7, aL: [0.6, 0.2, -0.2] }, seed: 12, face: { eyes: 'normal', mouth: 'smile' }, energy: 0.8 });
   dog.position.set(dx - 1.5, 0.06, dz + 0.3); dog.rotation.y = -PI / 2; dog.position.y = 0.06 + Math.abs(Math.sin(t * 9)) * 0.03;
-  const cx = bx - 30 + ((t * 4.2) % 70); cbike.position.set(cx, 0.06, PATH.z1 + 0.9); cbike.rotation.y = PI / 2;
-  put(cyclist, cx - 0.1, PATH.z1 + 0.9, PI / 2, 0.36); const ph = t * 7; act(cyclist, t, { base: { lL: [1.1 + Math.sin(ph) * 0.45, 1.0 + Math.sin(ph) * 0.4], lR: [1.1 - Math.sin(ph) * 0.45, 1.0 - Math.sin(ph) * 0.4], aL: [1.2, 0.15, -0.3], aR: [1.2, 0.15, -0.3], mix: 0.95, lean: 0.25 }, seed: 13, energy: 0.4 });
+  const cx = bx - 30 + ((t * 4.2) % 70); cbike.position.set(cx, 0.06, PATH.z1 + 0.55); cbike.rotation.y = PI / 2;
+  put(cyclist, cx - 0.1, PATH.z1 + 0.55, PI / 2, 0.36); const ph = t * 7; act(cyclist, t, { base: { lL: [1.1 + Math.sin(ph) * 0.45, 1.0 + Math.sin(ph) * 0.4], lR: [1.1 - Math.sin(ph) * 0.45, 1.0 - Math.sin(ph) * 0.4], aL: [1.2, 0.15, -0.3], aR: [1.2, 0.15, -0.3], mix: 0.95, lean: 0.25 }, seed: 13, energy: 0.4 });
   put(feeder, bx - 13, PATH.z0 - 0.5, 0.15, 0.06); act(feeder, t, { base: { aL: [0.9 + Math.max(0, Math.sin(t * 2.2)) * 0.9, 0.2, -0.3], mix: 0.85 }, seed: 14, face: { eyes: 'happy', mouth: 'smile' } });
   cat.position.set(jx, J0.position.y + 0.48, CZ - 1.4);
 }
@@ -157,14 +160,18 @@ const boatAt = (b, x, z, yaw, y = WL - 0.15) => { b.visible = true; b.position.s
 // the eras, all on the same spot: 'now' (today), 'past' (sepia: the village lifted away, bog and trenches), 'old' (the village back, an
 // old-photo sepia: the boats that carried everything), '1958' (a film look)
 let ERA = 'now';
+const CYCLE = ST.world.getObjectByName('cycle path'); let PASTLIFE = [];
 function era(name, { lift = 0 } = {}) { ERA = name; const now = name !== 'past';
   C.lift(name === 'past' ? lift : 0); PA.show(name === 'past'); PA.room.visible = false;
+  C.group.userData.air = name === 'past' && lift > 0.001 && lift < 0.999;   // the village rising out (or dropping back in) on the rewind: in the air by design
+  CYCLE.visible = !(name === 'past' && lift > 0.55);   // the bog covers the path in the past
   PA.bog.visible = name === 'past' && lift > 0.55; PA.trenches.forEach(tr => tr.dig(0)); PA.flood(0); fire.visible = name === 'past' && lift > 0.55;
   for (const o of NOWLIFE) o.visible = now || o.name?.startsWith('bird');
-  for (const o of NOWSET) o.visible = now; for (const o of PASTSET) o.visible = name === 'past' && lift > 0.55;
+  for (const o of NOWSET) o.visible = now || lift < 0.55; for (const o of PASTSET) o.visible = name === 'past' && lift > 0.55; for (const o of PASTLIFE) o.visible = name === 'past' && lift > 0.55;
+  if (!now) hide(cbike, cyclist, dogwalker, dog);
   if (name === 'past') for (const r of LIFEJOBS) r.root.visible = false;
   ST.tint(name === 'past' ? { sepia: 0.85, sat: 0.9, contrast: 1.04 } : name === 'old' ? { sepia: 0.6, sat: 0.85, contrast: 1.03 } : name === '1958' ? { sat: 0.45, contrast: 1.08, bright: 0.98, grain: 0.07 } : {}); }
-function resetAll() { CAST.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.pose(); c.face({}); });
+function resetAll() { kid.root.userData.air = false; CAST.forEach(c => { c.root.visible = false; c.root.rotation.set(0, 0, 0); c.pose(); c.face({}); });
   [bakerBoat, hayBoat, wedBoat, funBoat, peatBoat, filmcam, car, punt3, ...tourBoats, drops, petals].forEach(o => o.visible = false); blk.visible = false; dog.visible = true; cbike.visible = true;
   hatInHand.forEach(h => h.visible = false); onlookers.forEach(o => o.hat.visible = true); recLoaf.visible = false; bakerLoaf.visible = true; key.visible = true; cup.visible = true;
   ST.sunTo(0.75, 38); }
@@ -187,8 +194,20 @@ const SH = []; const shot = (t0, t1, fn, meta = {}) => SH.push({ t0, t1, fn, met
 const KP = [bx - 4.6, PATH.z0 - 0.7];    // the kid's mark on the path, clear of bridge 0's rails
 const BTOP = [bx, 1.95, 0];               // the top of bridge 0
 const SJ = Math.sign(jx - bx) || 1;       // the jetty's side of the bridge
+window.__set = { bx, jx, SJ, C, KP };
 const hide = (...rs) => rs.forEach(r => { (r.root || r).visible = false; });
 const PASSERS = () => hide(...walkers, cyclist, cbike, dogwalker, dog);
+// dressing round the kid's mark, by rule (SETS.md): mooring posts and a lifebuoy on the quay edge, crates and a planter on the far edge of the path
+const quay = (x, z) => z > PATH.z0 - 0.05 && z < -3.9 && Math.abs(x - bx) > 1.6, farEdge = (x, z) => z < PATH.z1 - 0.3 && z > PATH.z1 - 1.6;
+const MARKSET = placeProps(ST.world, [
+  { kind: 'post', near: [KP[0] + 1.3, -4.1], r: 0.6, ok: quay }, { kind: 'post', near: [KP[0] - 2.4, -4.1], r: 0.6, ok: quay },
+  { kind: 'lifebuoy', near: [KP[0] - 1.2, -4.1], r: 0.6, yaw: PI, ok: quay }, { kind: 'crate', near: [KP[0] - 0.8, PATH.z1 - 0.8], r: 1.2, n: 2, ok: farEdge },
+  { kind: 'planter', near: [KP[0] + 1.8, PATH.z1 - 0.8], r: 1.2, ok: farEdge }, { kind: 'barrel', near: [KP[0] + 0.4, PATH.z1 - 0.9], r: 1.2, ok: farEdge },
+  { kind: 'post', near: [KP[0] - 6, -4.1], r: 0.6, ok: quay }, { kind: 'crate', near: [KP[0] - 6.5, PATH.z1 - 0.8], r: 1.2, ok: farEdge }, { kind: 'planter', near: [KP[0] - 10, PATH.z1 - 0.8], r: 1.2, ok: farEdge },
+  { kind: 'post', near: [KP[0] - 10.5, -4.1], r: 0.6, ok: quay }, { kind: 'barrel', near: [KP[0] - 13.5, PATH.z1 - 0.9], r: 1.2, ok: farEdge },
+  { kind: 'bench', near: [bx - 13.2, PATH.z1 - 1.0], r: 1.2, yaw: [bx - 13.2, 0], ok: farEdge }, { kind: 'post', near: [bx - 12.2, -4.1], r: 0.6, ok: quay }, { kind: 'bin', near: [bx - 11.4, PATH.z1 - 0.7], r: 1, ok: farEdge },
+], [...C.solids, ...DRESS], { seed: 23 });
+NOWSET.push(...MARKSET);
 const kidTalk = (t, beats, face = { eyes: 'normal', mouth: 'smile' }, base = {}) => act(kid, t, { beats, base, seed: 2, face, talk: true, words: WORDS });
 // the punt in the opening (and the loop at the end), its pole dripping, with its pole dripping
 const punt3 = PR.punt('#2f4f7a', 3); punt3.userData.air = true; punt3.visible = false; ST.world.add(punt3);
@@ -208,19 +227,34 @@ function petalsAt(tw, c) { petals.visible = true; petals.children.forEach((p, i)
   p.position.set(c[0] + (h1 - 0.5) * 3.2 + Math.sin(tw * 1.3 + i) * 0.15, c[1] - ((tw * 0.45 + h3 * 2.6) % 2.6), c[2] + (h2 - 0.5) * 2.6); p.rotation.set(tw * 2 + i, tw * 1.3 + i * 0.5, 0); }); }
 // the peat fire on the bog beside the kid's mark (the past)
 const fire = new THREE.Group(); fire.name = 'peat fire'; fire.userData.actor = 'peat fire'; fire.position.set(KP[0] + 1.7, 0.08, KP[1] - 0.6); ST.world.add(fire);
-{ const base = PR.peatstack(0.45); base.userData.solid = false; fire.add(base); }
+{ const base = PR.peatstack(0.45); base.userData.solid = false; base.scale.set(0.8, 0.4, 0.8); fire.add(base); }
 const flames = [0, 1, 2, 3].map(i => { const f = new THREE.Mesh(new THREE.ConeGeometry(0.12 - i * 0.015, 0.45 - i * 0.05, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? '#ffb040' : '#ff7a20', transparent: true, opacity: 0.9, toneMapped: false }));
-  f.position.set(Math.cos(i * 1.7) * 0.1, 0.62, Math.sin(i * 1.7) * 0.1); fire.add(f); return f; });
-const fireLight = new THREE.PointLight('#ff9a40', 3, 6, 1.6); fireLight.position.y = 1.0; fire.add(fireLight);
-function fireAt(t) { flames.forEach((f, i) => { const n = Math.sin(t * 9 + i * 2.1) * 0.5 + Math.sin(t * 13.7 + i) * 0.3; f.scale.set(1, 0.8 + n * 0.35, 1); f.position.y = 0.62 + n * 0.05; }); fireLight.intensity = 3 + Math.sin(t * 11) * 0.6; }
+  f.position.set(Math.cos(i * 1.7) * 0.1, 0.5, Math.sin(i * 1.7) * 0.1); fire.add(f); return f; });
+const fireLight = new THREE.PointLight('#ff9a40', 3, 6, 1.6); fireLight.position.y = 0.8; fire.add(fireLight);
+function fireAt(t) { flames.forEach((f, i) => { const n = Math.sin(t * 9 + i * 2.1) * 0.5 + Math.sin(t * 13.7 + i) * 0.3; f.scale.set(1, 0.8 + n * 0.35, 1); f.position.y = 0.5 + n * 0.05; }); fireLight.intensity = 3 + Math.sin(t * 11) * 0.6; }
 // the past's set dressing: peat stacks and barrows on the bog (placed by rule, clear of the trenches, the kid's mark and the fire)
-const okPast = (x, z) => Math.abs(z) > 2.6 && Math.abs(z + 14) > 2 && Math.hypot(x - KP[0], z - KP[1]) > 1.8 && Math.hypot(x - fire.position.x, z - fire.position.z) > 1.4;
+const okPast = (x, z) => PA.trenches.every(tr => Math.abs(z - tr.z) > tr.w / 2 + 0.5) && Math.hypot(x - KP[0], z - KP[1]) > 1.8 && Math.hypot(x - fire.position.x, z - fire.position.z) > 2.3;
 const PASTSET = placeProps(ST.world, [
   { kind: 'peatstack', near: [KP[0] - 3.5, KP[1] - 1.5], r: 2.5, y: 0.08, ok: okPast }, { kind: 'barrow', near: [KP[0] + 3.6, KP[1] - 1.2], r: 2, y: 0.08, ok: okPast },
   { kind: 'peatstack', near: [bx + 5, -5], r: 3, y: 0.08, ok: okPast }, { kind: 'peatstack', near: [bx - 12, -5.5], r: 3, y: 0.08, ok: okPast },
   { kind: 'barrow', near: [bx - 16, -4], r: 3, y: 0.08, ok: okPast }, { kind: 'peatstack', near: [bx - 6, 5], r: 3, y: 0.08, ok: okPast },
   { kind: 'peatstack', near: [bx + 3, 6], r: 3, y: 0.08, ok: okPast }, { kind: 'barrow', near: [bx - 2, 5.5], r: 2, y: 0.08, ok: okPast },
+  { kind: 'peat', near: [KP[0] - 1.4, KP[1] + 1.0], r: 1, n: 3, y: 0.08, ok: okPast }, { kind: 'barrow', near: [KP[0] - 2.6, KP[1] - 1.6], r: 1.2, y: 0.08, ok: okPast },
+  // turf drying in stacks along the trench banks (seen from above), and spoil beside the trench being dug, clear of the diggers' bank
+  ...[-30, -24, -18, -12, -6, 0, 6].flatMap(dx => [1, -1].map(sd => ({ kind: dx % 12 ? 'peatstack' : 'barrow', near: [bx + dx, sd * (PA.trenches[0].w / 2 + 2.1)], r: 0.8, y: 0.08, ok: okPast }))),
+  ...[[30, -8], [24, -4], [34, -18], [20, -20], [38, -6]].map(([dx, z], i) => ({ kind: i % 2 ? 'barrow' : 'peatstack', near: [bx + dx, z], r: 2, y: 0.08, ok: okPast })),
+  // turf by the fire, to burn
+  ...[1, -1].map(sd => ({ kind: 'peat', near: [fire.position.x, fire.position.z + sd * 1.15], r: 0.3, n: 3, y: 0.08, ok: (x, z) => Math.hypot(x - fire.position.x, z - fire.position.z) > 0.8 })),
+  ...PA.trenches.slice(1, 7).flatMap((tr, i) => [-14, -2, 10].map(dx => ({ kind: 'peatstack', near: [bx + dx + i * 3, tr.z + (tr.w / 2 + 1.4) * (i % 2 ? 1 : -1)], r: 2, y: 0.08, ok: okPast }))),
 ], C.solids, { seed: 21 });
+// drying yards across the bog, between the trenches (big enough to read from the air), and a ring round the fire for the close shots.
+// Placed on their own: the village's houses are lifted away in the past, so only the bog's own pieces (and each other) block them.
+PASTSET.push(...placeProps(ST.world, [
+  ...[[-40, 6], [-28, -7], [-14, 7], [-2, -8], [12, 8], [22, 14], [32, 4], [44, 20], [16, 26], [30, 30], [4, 20], [-20, 18], [40, -12], [-34, 16], [8, 34], [26, 40]].map(([dx, z]) => ({ kind: 'peatyard', near: [bx + dx, z], r: 4, y: 0.08, ok: okPast })),
+  ...[[5.5, -2.5], [-5.5, -2.5], [0, -6], [4, 3.5]].map(([dx, dz]) => ({ kind: 'peatyard', near: [fire.position.x + dx, fire.position.z + dz], r: 1.5, y: 0.08, ok: okPast })),
+], [...PASTSET], { seed: 23 }));
+PASTSET.forEach(o => o.visible = false);
+{ const n0 = L.group.children.length; L.birds(6, { center: [KP[0] - 2, KP[1] - 3], r: 8, y: 6 }); L.birds(5, { center: [bx - 9, 2], r: 6, y: 4.5 }); L.birds(5, { center: [bx - 21, 1], r: 5, y: 3.2 }); L.birds(6, { center: [bx + 30, 30], r: 14, y: 9 }); L.smoke([fire.position.x, 0.6, fire.position.z], { n: 6, rise: 2.6, period: 4, drift: [0.5, 0.2], size: 0.25 }); PASTLIFE = L.group.children.slice(n0); PASTLIFE.forEach(o => o.visible = false); }
 PA.lake.position.set(bx + 46, 0.14, 44);   // the lake opens away from the village line (the real lakes lie beside the village)
 // the bread thrown from the baker to the jetty (slow motion while it flies)
 const airLoaf = HELD.loaf(); airLoaf.visible = false; airLoaf.userData.air = true; airLoaf.traverse(o => { o.userData.held = false; }); ST.world.add(airLoaf);
@@ -236,7 +270,7 @@ function digScene(t) { const tw = TW(t); era('past', { lift: 1 }); fireAt(t);
   put(diggers[5], fire.position.x + 0.75, fire.position.z + 0.15, -1.75, 0.08); act(diggers[5], t, { base: { aL: [1.1, 0.3, -1.2], aR: [1.1, 0.3, -1.2], mix: 0.85 }, seed: 36, face: { eyes: 'happy', mouth: 'smile' } });
   const bxp = end - 10 - Math.max(0, tw - TW(31.6)) * 1.2; peatBoat.visible = true; peatBoat.position.set(bxp, 0.04, 0); peatBoat.rotation.y = -PI / 2;
   const n = Math.floor(clamp((tw - TW(31.2)) / 1.2) * 432); peatBoat.userData.cargo.children.forEach(b => b.visible = b.userData.order < 200 + n);
-  onBoat(diggers[4], peatBoat, [0, 0.18, -3.0]); act(diggers[4], tw, { base: { aL: [1.3, 0.35, -0.9], aR: [1.5, 0.3, -0.7], lean: 0.15, mix: 0.9 }, seed: 34 });
+  onBoat(diggers[4], peatBoat, [0, 0.18, -3.28]);   // at the stern, behind the cargo act(diggers[4], tw, { base: { aL: [1.3, 0.35, -0.9], aR: [1.5, 0.3, -0.7], lean: 0.15, mix: 0.9 }, seed: 34 });
   return { end, bxp }; }
 // the kid on the bog at his mark, watching
 const kidPast = (t, beats, face) => { put(kid, ...KP, PI * 0.6, 0.08); kidTalk(t, beats, face); };
@@ -259,8 +293,8 @@ function tableau(t) { const tw = TW(t), rel = tw - TWB; era('old'); villageLife(
     act(o, tw, { base: { nod: -0.3, aR: [0.6, 0.15, -1.7], mix: 0.95 }, seed: 64 + i, face: { eyes: 'half', mouth: 'flat' }, energy: 0.2 }); });
   put(kid, BTOP[0], BTOP[2] - 0.2, -PI / 2 * SJ + 0.3, BTOP[1]); petalsAt(tw, [bx - SJ * 7, 3.0, 0.5]); return tw; }
 // the crowd today: tour boats on the canal, visitors on the path's edges and on the bridges
-const TB = tourBoats.map((b, i) => ({ b, z: i % 2 ? 1.6 : -1.5, x0: bx - 22 + i * 6.5, dir: i % 2 ? 1 : -1 }));
-function boatsFull(tw, t0 = 50.2) { const rel = tw - TW(t0); TB.forEach(({ b, z, x0, dir }, i) => { boatAt(b, x0 + dir * rel * 0.7, z, dir > 0 ? PI / 2 : -PI / 2);
+const TB = tourBoats.map((b, i) => ({ b, z: i % 2 ? 2.2 : -2.1, x0: bx - 22 + i * 6.5, dir: i % 2 ? 1 : -1 }));   // two lanes, clear of the punt in the middle
+function boatsFull(tw, t0 = 50.2) { const rel = tw - TW(t0); hide(punt1, punt2, canoe, boatman, boatman2, paddler); DUCKS.forEach(d => d.visible = false); TB.forEach(({ b, z, x0, dir }, i) => { boatAt(b, x0 + dir * rel * 0.7, z, dir > 0 ? PI / 2 : -PI / 2);
   visitors.slice(14 + i * 2, 16 + i * 2).forEach((v, j) => { onBoat(v, b, [0, 0.16, -0.6 + j * 1.4], j ? -PI / 2 : PI / 2); v.root.userData.seated = true; act(v, tw, { base: SIT, beats: [[0, j ? 'wave' : 'point']], seed: 120 + i * 2 + j, face: { eyes: 'happy', mouth: 'grin' } }); }); }); }
 function pathCrowd(tw, x0 = bx - 19) { visitors.slice(0, 14).forEach((v, i) => { const x = x0 + i * 1.55, z = i % 2 ? PATH.z0 - 0.38 : PATH.z1 + 0.38; v.root.userData.seated = false;
     put(v, x, z, i % 2 ? 0.3 : -0.3); act(v, tw, { beats: [[0, ['wave', 'point', 'cheer', 'thumb', 'present'][i % 5]]], seed: 140 + i, face: { eyes: 'happy', mouth: 'grin' } }); });
@@ -276,11 +310,12 @@ shot(0, Wl('to', 0) - 0.05, (t, k) => { opening(t);
   put(kid, ...KP, PI - 0.25); kidTalk(t, [[0, { aR: [1.3, 0.3, -1.2], aL: [0.2, 0.2, -0.3] }], [Wl('drive', 0) - 0.1, 'shrug']], { eyes: 'normal', mouth: 'smile', brow: 'up' }); key.rotation.z = Math.sin(t * 14) * 0.5;
   return { cam: handheld(move(t, OPEN_CAM(t), [0.2, 0.7, OPEN_CAM(t, 1)]), t, 1) };
 });
-// 2. "to your house here" — over his shoulder, across the canal to the farm on its island: no road goes there
+// 2. "to your house here" — from along the quay: the bridge and the farm on its island across the water; no road goes there
 shot(Wl('to', 0) - 0.05, We('here', 0) + 0.1, (t, k) => { opening(t);
   put(kid, ...KP, Math.atan2(fx - KP[0], FRONT - KP[1])); kidTalk(t, [[0, 'pointOut']]);
   const sh = head(kid, 1.45), door = [fx, 2.2, FRONT];
-  return { cam: handheld(move(t, { pos: [sh[0] - 1.3, sh[1] + 0.35, sh[2] - 2.6], look: L3(sh, door, 0.35), fov: 46 }, [S(0) + 1.0, 1.0, { pos: [sh[0] - 1.0, sh[1] + 0.45, sh[2] - 2.2], look: door, fov: 36 }]), t, 1) };
+  const kp = [KP[0], 2.3, KP[1]];   // a low side two-shot, looking up: the kid near on the left, the farm's door far across the water
+  return { cam: handheld(move(t, { pos: [KP[0] - 5.5, 0.95, KP[1] - 2.2], look: L3(kp, [door[0], 4.2, door[2]], 0.5), fov: 48 }, [S(0) + 1.0, 1.0, { pos: [KP[0] - 4.9, 1.0, KP[1] - 2.0], look: L3(kp, [door[0], 4.2, door[2]], 0.62), fov: 42 }]), t, 1) };
 });
 // 3. "176 bridges" — the camera climbs off his shoulder high over this stretch: bridge after bridge, the number counts
 shot(We('here', 0) + 0.1, F(0, 0.72), (t, k) => { opening(t); put(kid, ...KP, PI * 0.9); act(kid, t, { beats: [[0, 'pointUp']], seed: 2, face: { eyes: 'happy', mouth: 'grin' } });
@@ -292,7 +327,8 @@ shot(We('here', 0) + 0.1, F(0, 0.72), (t, k) => { opening(t); put(kid, ...KP, PI
 shot(F(0, 0.72), E(0) + 0.25, (t, k) => { opening(t); put(kid, ...KP, PI * 0.8); act(kid, t, { beats: [[0, 'shrug']], seed: 2, face: { eyes: 'wide', mouth: 'o' }, base: { nod: -0.5 } });
   const t0 = F(0, 0.72), no = Wl('no', 0);
   return { cam: shake(move(t, overhead([KP[0] + 2, 0, KP[1] + 3], 22, 0.35, 50), [t0, 1.6, overhead([KP[0] + 1.5, 0, KP[1] + 2.5], 15, 0.15, 50)]), t, no + 0.15, 0.6),
-    ov: () => { stamp(g, 'NO ROADS', W / 2, 1060, { k: (t - no) / 0.25, size: 190, fill: '#e23b2e', rot: -0.08 }); } };
+    ov: () => { const hs = [kid, boatman, cyclist, dogwalker, paddler, sweeper].filter(r => r.root.visible).map(r => scr(head(r))).filter(h => h[2]), sy = [1060, 1450, 330, 620, 840, 1250, 1620].map(y => [y, Math.min(9e3, ...hs.map(h => Math.abs(h[1] - y)))]).sort((a, b) => (b[1] > 240) - (a[1] > 240) || (b[1] > 240 ? 0 : b[1] - a[1]))[0][0];   // keep the stamp off every face: the first clear height, else the clearest
+      stamp(g, 'NO ROADS', W / 2, sy, { k: (t - no) / 0.25, size: 190, fill: '#e23b2e', rot: -0.08 }); } };
 });
 // Line 2 --------------------------------------------------------------------------------------------------------------------------------
 // 5. "This is Giethoorn," — low hero angle on him at his mark, the village behind
@@ -308,23 +344,23 @@ shot(Wl('in', 1) - 0.05, Wl('fewer', 1) - 0.05, (t, k) => { opening(t); put(kid,
     ov: () => { flagBadge(g, 'nl', W / 2, 330, { k: (t - Wl('netherlands', 1) + 0.1) / 0.3, w: 190, name: 'NETHERLANDS' }); } };
 });
 // 7. "Fewer than 3,000 people live here." — along the path past the locals at their jobs; the counter
-shot(Wl('fewer', 1) - 0.05, E(1) + 0.15, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(punt1, punt2, boatman2, walkers[0], walkers[1]); puntAt(tw, bx - 7 + tw * 0.9); dropsAt(tw);
-  put(kid, ...KP, PI / 2 + 0.6); act(kid, t, { beats: [[0, 'present']], seed: 2, face: { eyes: 'happy', mouth: 'smile' } }); const t0 = Wl('fewer', 1);
-  return { cam: handheld(move(t, { pos: [bx - 17, 2.6, PATH.z1 - 2.6], look: [bx - 10, 1.0, PATH.z0 + 1.5], fov: 48 }, [t0, 2.4, { pos: [bx - 9, 2.6, PATH.z1 - 2.6], look: [bx - 3, 1.0, PATH.z0 + 1.5], fov: 48 }, 'lin']), t, 0.8),
+shot(Wl('fewer', 1) - 0.05, E(1) + 0.15, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(punt1, punt2, boatman2, walkers[0], walkers[1], kid); puntAt(tw, bx - 7 + tw * 0.9); dropsAt(tw); const t0 = Wl('fewer', 1);
+  return { cam: handheld(move(t, { pos: [bx - 17, 2.6, PATH.z1 - 0.3], look: [bx - 10, 1.0, PATH.z0 + 1.5], fov: 50 }, [t0, 2.4, { pos: [bx - 10, 2.6, PATH.z1 - 0.3], look: [bx - 3, 1.0, PATH.z0 + 1.5], fov: 50 }, 'lin']), t, 0.8),
     ov: () => { bigNum('< 3,000', W / 2, 360, (t - t0 - 0.1) / 0.3, { size: 200, sub: 'PEOPLE LIVE HERE', fill: '#ffffff' }); } };
 });
 // Line 3 --------------------------------------------------------------------------------------------------------------------------------
 // 8. "Through the old village there is no road." — a car noses in toward the path; the kid holds up a hand; it backs off
-shot(S(2) - 0.05, Wl('just', 2) - 0.05, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); PASSERS();
+shot(S(2) - 0.05, Wl('just', 2) - 0.05, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(...walkers, cyclist, cbike);
+  { const w = walkers[0], d = (t - S(2)) * 1.1; put(w, bx - 13 + d, PATH.z1 - 2.2, PI / 2); walker(w, t, d, { seed: 41 }); }   // a neighbour strolls on the far bank behind the car
   put(kid, bx - 8.2, PATH.z1 + 0.5, PI + 0.35); kidTalk(t, [[0, 'present'], [Wl('no', 2) - 0.1, 'stop']]);
   const t0 = S(2), nose = Math.min(1, clamp((t - t0) / 0.9)) - clamp((t - Wl('road', 2) - 0.2) / 0.8);
   car.visible = true; car.position.set(bx - 9.6, 0.02, PATH.z1 - 4.6 + nose * 2.2); car.rotation.y = 0;
-  return { cam: handheld(move(t, { pos: [bx - 4.6, 1.3, PATH.z0 + 0.1], look: [bx - 9, 0.9, PATH.z1 - 1.6], fov: 46 }, [t0, 2.0, { pos: [bx - 5.0, 1.2, PATH.z0 - 0.2], look: [bx - 9.2, 0.9, PATH.z1 - 1.8], fov: 42 }]), t, 1) };
+  return { cam: handheld(move(t, { pos: [bx - 4.4, 1.8, PATH.z0 + 0.9], look: [bx - 8.9, 0.9, PATH.z1 - 1.0], fov: 50 }, [t0, 2.0, { pos: [bx - 4.8, 1.8, PATH.z0 + 0.7], look: [bx - 9.0, 0.9, PATH.z1 - 1.2], fov: 52 }]), t, 1) };
 });
 // 9. "Just one footpath, and the water." — the camera rises along the path; FOOTPATH and WATER point at them
 shot(Wl('just', 2) - 0.05, E(2) + 0.15, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); PASSERS(); const t0 = Wl('just', 2);
-  put(kid, ...KP, PI / 2 + 0.3); act(kid, t, { beats: [[0, 'pointL']], seed: 2, face: { eyes: 'normal', mouth: 'smile' } });
-  return { cam: move(t, { pos: [bx - 2, 2.2, PATH.z1 - 1.2], look: [bx - 20, 0.5, -1], fov: 50 }, [t0, 2.0, { pos: [bx + 6, 6.0, PATH.z1 - 2.0], look: [bx - 20, 0.3, -1], fov: 52 }, 'out']),
+  hide(kid);
+  return { cam: move(t, { pos: [bx - 2, 2.2, PATH.z0 + 0.6], look: [bx - 20, 0.5, -1], fov: 50 }, [t0, 2.0, { pos: [bx + 2, 6.5, PATH.z0 + 1.0], look: [bx - 20, 0.3, -1], fov: 52 }, 'out']),
     ov: () => { const a = scr([bx - 13, 0.1, (PATH.z0 + PATH.z1) / 2]), b = scr([bx - 13, WL, 0]); if (a[2] && t > Wl('footpath', 2)) label(g, 'FOOTPATH', W * 0.3, 360, { size: 52, k: (t - Wl('footpath', 2)) / 0.3, px: a[0], py: a[1] });
       if (b[2] && t > Wl('water', 2) - 0.1) label(g, 'WATER', W * 0.72, 520, { size: 52, bg: '#bfe6f0', k: (t - Wl('water', 2) + 0.1) / 0.3, px: b[0], py: b[1] }); } };
 });
@@ -340,7 +376,7 @@ shot(S(3) - 0.05, Wl('many', 3) - 0.15, (t, k) => { const tw = TW(t); era('now')
 // 11. "and many can only be reached" — he walks the path toward the bridge; the farm's door waits across the water
 shot(Wl('many', 3) - 0.15, Wl('across', 3) - 0.05, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); PASSERS();
   const t0 = Wl('many', 3) - 0.15, d = (t - t0) * 1.1, kx = KP[0] - 1.9 + d; put(kid, kx, PATH.z0 - 0.6, PI / 2); walker(kid, t, d, { seed: 2 });
-  return { cam: handheld({ pos: [kx - 3.2, 1.4, PATH.z1 - 0.4], look: L3([kx, 1.1, PATH.z0 - 0.6], [bx, 1.8, 7], 0.45), fov: 50 }, t, 1) };
+  return { cam: handheld({ pos: [kx - 3.8, 1.6, PATH.z1 - 0.6], look: L3([kx, 1.1, PATH.z0 - 0.6], [bx, 1.8, 7], 0.12), fov: 56 }, t, 1) };
 });
 // 12. "across a bridge." — on the top of the bridge, pointing at the door
 shot(Wl('across', 3) - 0.05, E(3) + 0.2, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); PASSERS(); const t0 = Wl('across', 3) - 0.05;
@@ -356,7 +392,7 @@ shot(S(4) - 0.1, Wl('so', 4) - 0.05, (t, k) => { scene4(t); put(kid, BTOP[0] + 0
 });
 // 14. "so a man standing in a boat," — beside the punt: the boatman leans into his pole, drops hanging off it
 shot(Wl('so', 4) - 0.05, Wl('pushing', 4) - 0.05, (t, k) => { scene4(t); const hd = head(boatman);
-  return { cam: handheld(move(t, { pos: [hd[0] + 2.4, WL + 1.6, hd[2] - 4.8], look: [hd[0], hd[1] - 0.6, hd[2]], fov: 46 }, [Wl('man', 4) - 0.1, 0.5, { pos: [hd[0] + 1.8, WL + 1.6, hd[2] - 3.9], look: [hd[0], hd[1] - 0.5, hd[2]], fov: 44 }, 'snap']), t, 1) };
+  return { cam: handheld(move(t, { pos: [hd[0] - 2.6, WL + 1.6, hd[2] - 4.6], look: [hd[0], hd[1] - 0.6, hd[2]], fov: 46 }, [Wl('man', 4) - 0.1, 0.5, { pos: [hd[0] - 2.0, WL + 1.6, hd[2] - 3.8], look: [hd[0], hd[1] - 0.5, hd[2]], fov: 44 }, 'snap']), t, 1) };
 });
 // 15. "pushing a pole," — low on the water: the whole pole, the boat sliding, the drops
 shot(Wl('pushing', 4) - 0.05, Wl('can', 4) - 0.05, (t, k) => { scene4(t); const bp = punt3.position;
@@ -369,9 +405,9 @@ shot(Wl('can', 4) - 0.05, E(4) + 0.2, (t, k) => { scene4(t); const hd = head(boa
 });
 // Line 6: the same spot, rewound ---------------------------------------------------------------------------------------------------------
 // 17. "But nobody planned" — back at his mark he holds up a hand: the world runs backwards and drains to sepia
-shot(S(5) - 0.1, Wl('pretty', 5) - 0.1, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(punt1, punt2); puntAt(tw, p4x(tw));
+shot(S(5) - 0.1, Wl('pretty', 5) - 0.1, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(punt1, punt2, boatman2); puntAt(tw, p4x(tw));
   put(kid, ...KP, PI - 0.3); kidTalk(t, [[0, 'stop']], { eyes: 'normal', mouth: 'smile', brow: 'down' }); const s = clamp((t - S(5) - 0.15) / 0.6); ST.tint({ sepia: 0.85 * s, sat: 1 - 0.1 * s });
-  return { cam: move(t, OPEN_CAM(t), [S(5), 0.25, { ...orbit(head(kid, 1.45), 1.9, PI - 0.3 + 0.2, 0.02, 40) }, 'snap']), ov: () => { if (rateAt(t) < 0) stamp(g, '<< REWIND', W / 2, 330, { k: 1, size: 90, fill: '#ffffff', rot: 0 }); } };
+  return { cam: move(t, OPEN_CAM(t), [S(5), 0.25, { ...orbit(head(kid, 1.2), 2.8, PI - 0.3 + 0.2, 0.1, 46) }, 'snap']), ov: () => { if (rateAt(t) < 0) stamp(g, '<< REWIND', W / 2, 330, { k: 1, size: 90, fill: '#ffffff', rot: 0 }); } };
 });
 // 18. "a pretty water village." — high over this stretch: farms, bridges and trees lift away like a stage set, leaving bog; he stays
 shot(Wl('pretty', 5) - 0.1, E(5) + 0.25, (t, k) => { const t0 = Wl('pretty', 5) - 0.1, lift = clamp((t - t0) / Math.max(0.8, E(5) + 0.1 - t0)); era('past', { lift });
@@ -397,7 +433,7 @@ shot(Wl('boggy', 6) - 0.2, Wl('burned', 6) - 0.2, (t, k) => { digScene(t); kidPa
 shot(Wl('burned', 6) - 0.2, E(6) + 0.2, (t, k) => { digScene(t); put(kid, fire.position.x - 0.75, fire.position.z + 0.15, 1.75, 0.08);
   act(kid, t, { base: { aL: [1.1, 0.3, -1.2], aR: [1.1, 0.3, -1.2], mix: 0.85 }, seed: 2, face: { eyes: 'happy', mouth: 'smile' } });
   const c = [fire.position.x, 0.9, fire.position.z];
-  return { cam: handheld(move(t, orbit(c, 4.6, -0.25, 0.14, 46), [Wl('burned', 6), 1.4, orbit(c, 4.0, 0.05, 0.12, 44)]), t, 0.8) };
+  return { cam: handheld(move(t, orbit(c, 5.4, -0.25, 0.16, 50), [Wl('burned', 6), 1.4, orbit(c, 4.9, 0.05, 0.14, 48)]), t, 0.8) };
 });
 // Line 8 --------------------------------------------------------------------------------------------------------------------------------
 // 23. "They dug so much" — the camera climbs off him: trench after trench is cut across the land (time-lapse)
@@ -408,48 +444,48 @@ shot(E(6) + 0.2, Wl('whole', 7) - 0.1, (t, k) => { era('past', { lift: 1 }); fir
 // 24. "whole lakes were left behind." — beyond the trenches they flood and join into a lake
 shot(Wl('whole', 7) - 0.1, E(7) + 0.15, (t, k) => { era('past', { lift: 1 }); fireAt(t); kidPast(t, [[0, 'shock']]); PA.trenches.forEach(tr => tr.dig(1)); const t0 = Wl('whole', 7) - 0.1, u = clamp((t - t0) / (E(7) + 0.15 - t0));
   PA.flood(ease(u) * 0.7);
-  return { cam: move(t, { pos: [KP[0] - 24, 38, KP[1] - 46], look: [bx + 10, 0, 10], fov: 52 }, [t0, 2.4, { pos: [KP[0] - 20, 60, KP[1] - 50], look: [bx + 26, 0, 24], fov: 52 }]) };
+  return { cam: move(t, { pos: [bx + 40, 9, -30], look: [bx + 10, 0, 12], fov: 50 }, [t0, 2.4, { pos: [bx + 46, 14, -36], look: [bx + 20, 0, 22], fov: 50 }]) };
 });
 // Line 9: the village drops back, an old photo; the world almost stops for the boats ---------------------------------------------------
 // 25. "Boats carried everything." — the farms and bridges drop back in; the camera comes down to the kid on the bridge over the boats
-shot(E(7) + 0.15, Wl('the', 8) - 0.1, (t, k) => { const t0 = E(7) + 0.15, u = clamp((t - t0) / 0.6); if (u < 1) { era('past', { lift: 1 - u }); put(kid, BTOP[0], BTOP[2] - 0.2, -PI / 2 * SJ + 0.3, BTOP[1]); act(kid, t, { beats: [[0, 'present']], seed: 2 }); } else { tableau(t); kidTalk(t, [[0, 'present']], { eyes: 'happy', mouth: 'grin' }); }
+shot(E(7) + 0.15, Wl('the', 8) - 0.1, (t, k) => { const t0 = E(7) + 0.15, u = clamp((t - t0) / 0.6); kid.root.userData.air = u < 1; if (u < 1) { era('past', { lift: 1 - u }); put(kid, BTOP[0], BTOP[2] - 0.2, -PI / 2 * SJ + 0.3, BTOP[1]); act(kid, t, { beats: [[0, 'present']], seed: 2 }); } else { tableau(t); put(kid, BTOP[0], BTOP[2] - 0.2, -PI / 2 * SJ + 0.3, BTOP[1]); kidTalk(t, [[0, 'present']], { eyes: 'happy', mouth: 'grin' }); }
   return { cam: move(t, { pos: [bx - 18, 14, -16], look: [bx, 0.5, 1], fov: 50 }, [t0, 1.6, { pos: [bx - 6.5, 4.2, -6.5], look: [bx, 1.8, 0], fov: 48 }]) };
 });
 // 26. "The bread," — at the jetty the baker throws a loaf up to her: SLOW MOTION while it flies
 shot(Wl('the', 8) - 0.1, Wl('the', 8, 2) - 0.08, (t, k) => { tableau(t); kidTalk(t, [[0, 'point']]);
   const m = [jx + 0.45, J0.position.y + 1.5, CZ - 1.8];
-  return { cam: handheld(move(t, orbit(m, 5.4, PI + 0.55, 0.12, 46), [Wl('bread', 8) - 0.1, 0.8, orbit(m, 4.8, PI + 0.35, 0.1, 44)]), t, 1) };
+  return { cam: handheld(move(t, orbit(m, 7.5, PI / 2 + 0.7, 0.22, 42), [Wl('bread', 8) - 0.1, 0.8, orbit(m, 6.8, PI / 2 + 0.55, 0.2, 40)]), t, 1) };
 });
 // 27. "the hay," — low under the bridge: a hay stack taller than the boatman scraping the deck
 shot(Wl('the', 8, 2) - 0.08, Wl('even', 8) - 0.05, (t, k) => { tableau(t); kidTalk(t, [[0, 'shock']]);
-  return { cam: handheld(move(t, { pos: [bx - 3.0, 1.7, -7.2], look: [bx + 0.6, 0.6, -0.3], fov: 52, roll: -0.04 }, [Wl('hay', 8), 0.6, { pos: [bx - 2.5, 1.7, -6.6], look: [bx + 0.6, 0.7, -0.3], fov: 50, roll: -0.02 }]), t, 1) };
+  return { cam: handheld(move(t, { pos: [bx + 7.5, 1.4, -5.6], look: [bx + 0.5, 1.2, -0.3], fov: 50, roll: -0.04 }, [Wl('hay', 8), 0.6, { pos: [bx + 6.8, 1.4, -5.3], look: [bx + 0.5, 1.3, -0.3], fov: 48, roll: -0.02 }]), t, 1) };
 });
 // 28. "even weddings" — SLOW MOTION: petals drifting down over the wedding punt
 shot(Wl('even', 8) - 0.05, F(8, 0.86), (t, k) => { tableau(t); kidTalk(t, [[0, 'cheer']], { eyes: 'happy', mouth: 'grin' }); const c = [bx - SJ * 7, 1.0, 0.5];
-  return { cam: handheld(move(t, { pos: [c[0] - SJ * 3.0, 2.6, PATH.z0 - 0.6], look: [c[0], 0.6, 0.5], fov: 48 }, [Wl('weddings', 8), 0.8, { pos: [c[0] - SJ * 2.4, 2.4, PATH.z0 - 0.4], look: [c[0], 0.7, 0.5], fov: 46 }]), t, 1) };
+  return { cam: handheld(move(t, { pos: [c[0] + SJ * 2.8, 2.6, 5.6], look: [c[0], 0.7, 0.2], fov: 48 }, [Wl('weddings', 8), 0.8, { pos: [c[0] + SJ * 2.3, 2.4, 5.0], look: [c[0], 0.8, 0.2], fov: 46 }]), t, 1) };
 });
 // 29. "and funerals." — the black punt, slow; on the path, hats held to chests
 shot(F(8, 0.86), E(8) + 0.4, (t, k) => { tableau(t); kidTalk(t, [[0, 'sad']], { eyes: 'half', mouth: 'flat' }); const fxx = bx - SJ * 15;
-  return { cam: move(t, { pos: [fxx + SJ * 5, 3.4, PATH.z1 - 3.2], look: [fxx, 0.2, -0.8], fov: 46 }, [F(8, 0.86), 2.4, { pos: [fxx + SJ * 4.4, 3.2, PATH.z1 - 3.0], look: [fxx, 0.2, -0.8], fov: 44 }, 'lin']) };
+  return { cam: move(t, { pos: [fxx + SJ * 3.0, 2.6, 8.5], look: [fxx, 0.6, -2.6], fov: 56 }, [F(8, 0.86), 2.4, { pos: [fxx + SJ * 2.4, 2.5, 7.8], look: [fxx, 0.6, -2.6], fov: 52 }, 'lin']) };
 });
 // Line 10: 1958, the same path ---------------------------------------------------------------------------------------------------------
 // 30. "Then, in 1958, a film crew" — a 1958 film crew sets up beside the kid at his mark; the clapper snaps
 shot(E(8) + 0.4, Wl('shoot', 9) - 0.2, (t, k) => { const tw = TW(t); era('1958'); villageLife(tw); PASSERS(); const t0 = E(8) + 0.4, snap = Wl('crew', 9);
-  filmcam.visible = true; filmcam.position.set(KP[0] - 1.6, 0.06, PATH.z0 - 0.5); filmcam.rotation.y = PI * 0.15;
+  filmcam.visible = true; filmcam.position.set(KP[0] - 1.6, 0.06, PATH.z0 - 0.5); filmcam.rotation.y = PI * 0.15; hide(kid);
+  onlookers.slice(0, 2).forEach((o, i) => { put(o, KP[0] - 3.3 - i * 0.7, PATH.z1 - 0.4, PI * 0.15); act(o, t, { beats: [[0, i ? 'point' : 'wave']], seed: 90 + i, face: { eyes: 'happy', mouth: 'grin' } }); });
   put(crew[0], KP[0] - 2.0, PATH.z0 - 1.2, PI * 0.15); act(crew[0], t, { base: { aL: [1.3, 0.3, -1.2], aR: [1.2, 0.3, -1.3], nod: -0.1, mix: 0.9 }, seed: 70 });
   put(crew[1], KP[0] - 3.4, PATH.z1 + 0.5, PI * 0.2); act(crew[1], t, { base: { aL: [2.2, 0.2, -0.2], aR: [2.0, 0.2, -0.3], mix: 0.9 }, seed: 71 });
   put(crew[2], KP[0] - 0.6, PATH.z0 - 0.3, PI * 0.85); clap.userData.arm.rotation.z = t < snap ? 0.5 : Math.max(0, 0.5 - (t - snap) * 8); act(crew[2], t, { base: { aR: [1.5, 0.2, -0.6], mix: 0.95 }, seed: 72, face: { eyes: 'normal', mouth: 'o' } });
-  put(kid, KP[0] + 0.9, KP[1] - 0.3, PI - 0.4); kidTalk(t, [[0, 'present']], { eyes: 'happy', mouth: 'grin' });
-  return { cam: shake(handheld(move(t, { pos: [KP[0] + 2.2, 0.4, KP[1] + 3.6], look: [KP[0] - 1.0, 1.3, KP[1] - 0.4], fov: 50 }, [t0, 1.4, { pos: [KP[0] + 1.6, 0.4, KP[1] + 3.2], look: [KP[0] - 1.0, 1.4, KP[1] - 0.4], fov: 46 }]), t, 1), t, snap, 0.5),
+  return { cam: shake(handheld(move(t, { pos: [KP[0] + 2.4, 0.5, KP[1] + 4.4], look: [KP[0] - 1.6, 1.2, KP[1] - 0.6], fov: 56 }, [t0, 1.4, { pos: [KP[0] + 1.8, 0.5, KP[1] + 4.0], look: [KP[0] - 1.6, 1.3, KP[1] - 0.6], fov: 52 }]), t, 1), t, snap, 0.5),
     ov: () => { calCard(g, W / 2, 400, 'SUMMER', '1958', '', { k: (t - Wl('in', 9)) / 0.3 }); } };
 });
 // 31. "to shoot a comedy here. It was called Fanfare." — two brass bands blow at each other across this canal; the title card
 shot(Wl('shoot', 9) - 0.2, E(9) + 0.2, (t, k) => { const tw = TW(t); era('1958'); villageLife(tw); PASSERS(); hide(punt1, punt2, boatman2, canoe, paddler, feeder, sweeper); const t0 = Wl('shoot', 9) - 0.2;
-  boatAt(punt3, bx - 9 - (t - t0) * 0.3, 0.6, PI / 2); onBoat(boatman, punt3, [0, 0.18, -2.4]); act(boatman, t, { base: { aL: [1.2, 0.35, -0.9], aR: [1.4, 0.3, -0.7], mix: 0.9 }, seed: 6 });
+  boatAt(punt3, bx - 13 - (t - t0) * 0.3, 0.6, PI / 2); onBoat(boatman, punt3, [0, 0.18, -2.4]); act(boatman, t, { base: { aL: [1.2, 0.35, -0.9], aR: [1.4, 0.3, -0.7], mix: 0.9 }, seed: 6 });
   bandA.forEach((b, i) => { onBoat(b, punt3, [0, 0.18, -1.0 + i * 0.9], -PI / 2); act(b, t, { base: { aL: [1.5, 0.2, -1.4], aR: [1.3, 0.25, -1.2], nod: Math.sin(t * 6 + i) * 0.08, mix: 0.95 }, seed: 80 + i, face: { eyes: 'closed', mouth: 'o' }, energy: 1.2 }); });
-  bandB.forEach((b, i) => { put(b, bx - 11 + i * 1.1, PATH.z0 - 0.6, PI); act(b, t, { base: { aL: [1.5, 0.2, -1.4], aR: [1.3, 0.25, -1.2], nod: Math.sin(t * 6 + i + 2) * 0.08, mix: 0.95 }, seed: 90 + i, face: { eyes: 'closed', mouth: 'o' }, energy: 1.2 }); });
-  const c = [bx - 9.5, 1.4, -1.6];
-  return { cam: handheld(move(t, orbit(c, 8, -2.4, 0.18, 46), [t0, 3.0, orbit(c, 7.5, -1.9, 0.14, 46), 'lin']), t, 1),
+  bandB.forEach((b, i) => { put(b, bx - 15.5 + i * 1.1, PATH.z0 - 0.6, PI); act(b, t, { base: { aL: [1.5, 0.2, -1.4], aR: [1.3, 0.25, -1.2], nod: Math.sin(t * 6 + i + 2) * 0.08, mix: 0.95 }, seed: 90 + i, face: { eyes: 'closed', mouth: 'o' }, energy: 1.2 }); });
+  // from the island bank across the water, raised: band A in its punt low in the frame, band B on the far path above it, a slow dolly
+  return { cam: handheld(move(t, { pos: [bx - 11.5, 4.8, 10.5], look: [bx - 13.8, 0.9, -2.2], fov: 54 }, [t0, 3.0, { pos: [bx - 16.5, 4.2, 10.0], look: [bx - 14.2, 1.1, -2.2], fov: 54 }, 'lin']), t, 1),
     ov: () => { const tt = Wl('fanfare', 9) - 0.1; if (t > tt) titleCard(t, tt); } };
 });
 function titleCard(t, t0) { const k = back(clamp((t - t0) / 0.35)); g.save(); g.translate(W / 2, 400); g.scale(k, k); markBox('label', 'FANFARE', W / 2, 400, 700 * k, 300 * k);
@@ -458,10 +494,10 @@ function titleCard(t, t0) { const k = back(clamp((t - t0) / 0.35)); g.save(); g.
 // Line 11 -------------------------------------------------------------------------------------------------------------------------------
 // 32. "After it came out, the visitors came too." — colour floods back; visitors stream down the path toward him, boats glide in
 shot(E(9) + 0.2, E(10) + 0.15, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); PASSERS(); const t0 = E(9) + 0.2, c0 = clamp((t - t0) / 0.6); ST.tint({ sat: 0.45 + 0.55 * c0, contrast: 1.08 - 0.08 * c0, grain: 0.07 * (1 - c0) });
-  boatsFull(tw); put(kid, ...KP, PI / 2 + 0.9); act(kid, t, { beats: [[0, 'shock']], seed: 2, face: { eyes: 'wide', mouth: 'o' } });
+  boatsFull(tw); hide(kid);
   visitors.slice(0, 14).forEach((v, i) => { const d = Math.max(0, (t - t0) * 1.3 - i * 0.9); const x = KP[0] - 22 + d, z = i % 2 ? PATH.z0 - 0.4 : PATH.z1 + 0.4; v.root.userData.seated = false;
     put(v, x, z, PI / 2); walker(v, t, d, { seed: 100 + i, beats: i % 3 === 0 ? [[t0 + 1, 'pointUp']] : [], face: { eyes: 'happy', mouth: 'grin' } }); });
-  return { cam: handheld(move(t, { pos: [KP[0] + 2.6, 1.5, KP[1] - 1.6], look: [KP[0] - 10, 1.2, KP[1] + 1], fov: 48 }, [t0, 2.2, { pos: [KP[0] + 2.0, 1.6, KP[1] - 1.4], look: [KP[0] - 8, 1.2, KP[1] + 1], fov: 46 }]), t, 0.8) };
+  return { cam: handheld(move(t, { pos: [KP[0] + 2.6, 3.4, KP[1] - 1.6], look: [KP[0] - 10, 0.6, KP[1] + 1], fov: 50 }, [t0, 2.2, { pos: [KP[0] + 2.0, 3.6, KP[1] - 1.4], look: [KP[0] - 8, 0.6, KP[1] + 1], fov: 48 }]), t, 0.8) };
 });
 // Line 12: today ----------------------------------------------------------------------------------------------------------------------
 // 33. "Today, an estimated 1 to 1.5" — the path lined with waving visitors; he walks between them toward the camera
@@ -472,7 +508,7 @@ shot(E(10) + 0.15, Wl('million', 11) - 0.25, (t, k) => { const tw = TW(t); era('
 });
 // 34. "million tourists come every year." — up high: the canal full of boats, the paths full; the counter
 shot(Wl('million', 11) - 0.25, E(11) + 0.2, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); PASSERS(); hide(punt1, punt2, canoe, boatman, boatman2, paddler); boatsFull(tw); pathCrowd(tw);
-  put(kid, bx - 19 + (Wl('million', 11) - 0.25 - E(10) - 0.15) * 1.05, (PATH.z0 + PATH.z1) / 2, PI / 2); act(kid, t, { beats: [[0, 'cheer']], seed: 2 }); const t0 = Wl('million', 11) - 0.25;
+  put(kid, bx - 12, (PATH.z0 + PATH.z1) / 2, PI / 2); act(kid, t, { beats: [[0, 'cheer']], seed: 2 }); const t0 = Wl('million', 11) - 0.25;
   return { cam: move(t, { pos: [bx - 20, 6, -9], look: [bx - 6, 0.8, 0], fov: 50 }, [t0, 2.6, { pos: [bx - 30, 18, -24], look: [bx - 4, 0, 2], fov: 50 }]),
     ov: () => { bigNum('1-1.5 MILLION', W / 2, 360, (t - t0) / 0.3, { size: 150, sub: 'VISITORS A YEAR (2020 ESTIMATE)' }); } };
 });
@@ -487,7 +523,7 @@ shot(Wl('person', 12) - 0.35, E(12) + 0.2, (t, k) => { const tw = TW(t); era('no
   put(resident, jx, CZ - 1.2, PI, J0.position.y + 0.48); const sip = clamp((t - Wl('person', 12)) / 0.4) - clamp((t - Wl('lives', 12)) / 0.4);
   act(resident, t, { base: { aR: [1.0 + sip * 1.0, 0.3 + sip * 0.05, -1.5 - sip * 0.4], nod: -sip * 0.15, mix: 0.9 }, seed: 21, face: t > Wl('lives', 12) ? { eyes: 'half', mouth: 'flat', brow: 'up' } : { eyes: 'closed', mouth: 'flat' } });
   const hd = head(resident);
-  return { cam: handheld({ pos: [hd[0] + 0.2, hd[1] + 0.05, hd[2] - 1.9], look: [hd[0], hd[1] - 0.1, hd[2]], fov: 40 }, t, 0.6) };
+  return { cam: handheld({ pos: [hd[0] + 0.9, hd[1] - 0.5, hd[2] - 2.6], look: [hd[0] + 0.2, hd[1] + 0.05, hd[2]], fov: 54 }, t, 0.6) };
 });
 // Line 13: back to the opening frame (the loop) ----------------------------------------------------------------------------------------
 // 37. "No roads. Just bridges, boats" — the opening frame again: his mark, the punt and its drops, the canal now full; he pockets the key
@@ -519,7 +555,8 @@ window.__motionAt = t => flowAt(t)?.len ?? 0;
 window.renderAt = async t => {
   const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt));
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);   // the shot poses the cast; settle after it
-  const scope = ERA === 'past' ? [PA.group, ...PASTSET] : [C.group, L.group, ...tourBoats, bakerBoat, hayBoat, wedBoat, funBoat, punt3];
+  ST.world.updateMatrixWorld(true);   // the set may have moved this frame (the rewind lifts and drops it): settle on where it is now, not where it was drawn last
+  const scope = ERA === 'past' ? [PA.group, ...PASTSET, peatBoat] : [C.group, L.group, ...tourBoats, bakerBoat, hayBoat, wedBoat, funBoat, punt3];
   for (const r of CAST) if (r.root.visible && !r.root.userData.air && !r.root.userData.seated) settle(r, scope);
   let v = [0, 0], mo = null;
   if (prev.idx === cur.idx) { const fl = imageFlow(ST, prev.c, cur.c), s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW);

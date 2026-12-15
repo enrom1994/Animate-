@@ -62,9 +62,9 @@ export const P = {
   // a Gieterse punter (NL Wikipedia: about 6.30 m long, 1.45 m wide at most), flat-bottomed, poled standing up. Deck at y 0.18.
   punt(col = '#2f6a8a', s = 1) { const g = new THREE.Group(), m = std({ color: col }), w = wood('#9a7048', s, 6), L = 5.6, B = 1.45;
     const floor = box(B - 0.08, 0.08, L - 0.06, w); floor.position.y = 0.14; g.add(floor);
-    for (const sd of [1, -1]) { const side = box(0.08, 0.42, L, m); side.position.set((B / 2 - 0.04) * sd, 0.3, 0); g.add(side); }
-    for (const z of [-L / 2]) { const end = box(B, 0.42, 0.08, m); end.position.set(0, 0.3, z); g.add(end); }
-    const bow = new THREE.Mesh(new THREE.CylinderGeometry(B / 2, B / 2, 0.42, 16, 1, false, 0, Math.PI), m); bow.scale.set(1, 1, 0.95); bow.rotation.y = Math.PI / 2; bow.position.set(0, 0.3, L / 2); g.add(bow);
+    for (const sd of [1, -1]) { const side = box(0.08, 0.42, L - 0.04, m); side.position.set((B / 2 - 0.04) * sd, 0.3, 0); g.add(side); }   // 2 cm short of the bow's flat face: no flicker
+    for (const z of [-L / 2]) { const end = box(B - 0.17, 0.4, 0.08, m); end.position.set(0, 0.29, z); g.add(end); }   // the stern board sits between the sides: no shared faces
+    const bow = new THREE.Mesh(new THREE.CylinderGeometry(B / 2, B / 2, 0.4, 16, 1, false, 0, Math.PI), m); bow.scale.set(1, 1, 0.95); bow.rotation.y = Math.PI / 2; bow.position.set(0, 0.29, L / 2);   // top 1 cm under the sides' tops: no flicker g.add(bow);
     for (const z of [-1.6, 0, 1.4]) { const b = box(B - 0.1, 0.06, 0.35, w); b.position.set(0, 0.52, z); g.add(b); }
     const deck = floor; deck.userData.deck = true; return fin(g, 'boat'); },
   // a wooden arched footbridge: span metres, 1.4 m wide, 1.0 m rise, rails 1.0 m
@@ -95,7 +95,7 @@ export const P = {
   bush(s = 1, col = '#4f7a34') { const g = new THREE.Group(), m = std({ color: col }); for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35 + hash(s + i) * 0.2, 1), m); b.position.set((hash(s + i * 2) - 0.5) * 0.7, 0.35 + hash(s + i * 3) * 0.3, (hash(s + i * 4) - 0.5) * 0.6); g.add(b); } return fin(g, 'bush'); },
 };
 // sizes for the clearance test: half the footprint (metres)
-export const R = { bench: 0.9, lamp: 0.3, bike: 0.95, planter: 0.6, crate: 0.45, barrel: 0.35, post: 0.2, lifebuoy: 0.35, cafe: 1.4, canoe: 2.3, punt: 3.0, sign: 0.65, fence: 1.6, mailbox: 0.25, bin: 0.3, bush: 0.7 };
+export const R = { peatyard: 2.6, peatstack: 0.5, barrow: 0.6, bench: 0.9, lamp: 0.3, bike: 0.95, planter: 0.6, crate: 0.45, barrel: 0.35, post: 0.2, lifebuoy: 0.35, cafe: 1.4, canoe: 2.3, punt: 3.0, sign: 0.65, fence: 1.6, mailbox: 0.25, bin: 0.3, bush: 0.7 };
 
 // place props by rule: each spec { kind, args, near: [x, z], r (search radius), y (ground height, or a function (x, z) => y), yaw ('face' a point, a number,
 // or random), n } is tried on a spiral round `near` until its footprint clears every solid (boxes of userData.solid meshes and groups in `solids`)
@@ -183,8 +183,10 @@ Object.assign(P, {
   // peat: a block 0.25 x 0.12 x 0.12 m (turf), a drying stack ~1 m (blocks crossed in layers), a wheelbarrow, a flat peat boat 7 x 1.8 m
   peat() { const b = box(0.25, 0.12, 0.12, std({ color: '#3a2a1e', roughness: 1 })); b.position.y = 0.06; const g = new THREE.Group(); g.add(b); return fin(g, 'peat block', false); },
   peatstack(s = 1) { const g = new THREE.Group(), m = std({ color: '#3a2a1e', roughness: 1 }), m2 = std({ color: '#4a3626', roughness: 1 });
-    for (let l = 0; l < 7; l++) { const n = 6 - Math.floor(l / 2); for (let i = 0; i < n; i++) { const b = box(0.25, 0.12, 0.12, (i + l) % 2 ? m : m2); const off = (i - (n - 1) / 2) * 0.16;
-      if (l % 2) b.position.set(off, 0.06 + l * 0.125, 0); else { b.rotation.y = Math.PI / 2; b.position.set(0, 0.06 + l * 0.125, off); } b.position.x += (hash(s + l * 7 + i) - 0.5) * 0.03; g.add(b); } } return fin(g, 'peat stack'); },
+    for (let l = 0; l < 7; l++) { const n = 6 - Math.floor(l / 2); for (let i = 0; i < n; i++) { const b = box(0.25, 0.12, 0.12, (i + l) % 2 ? m : m2); const off = (i - (n - 1) / 2) * 0.16;   // each turf 0.12 wide across its row, 0.16 apart: rows never overlap (no flicker)
+      if (l % 2) { b.rotation.y = Math.PI / 2; b.position.set(off, 0.06 + l * 0.125, 0); } else b.position.set(0, 0.06 + l * 0.125, off); b.position.x += (hash(s + l * 7 + i) - 0.5) * 0.03; g.add(b); } } return fin(g, 'peat stack'); },
+  // a drying yard: turf stacked in rows on the field (how cut peat dried before it was shipped), readable from the air
+  peatyard(s = 1) { const g = new THREE.Group(); for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) { const st = P.peatstack(s + r * 5 + c); st.position.set((c - 2) * 0.95 + (hash(s + r * 9 + c) - 0.5) * 0.15, 0, (r - 1) * 1.1); st.rotation.y = (hash(s * 3 + r + c) - 0.5) * 0.3; delete st.userData.prop; delete st.userData.solid; g.add(st); } return fin(g, 'peat yard'); },
   barrow() { const g = new THREE.Group(), w = wood('#8a6a40', 5, 4); const tr = box(0.6, 0.3, 0.8, w); tr.position.set(0, 0.45, 0); g.add(tr);
     const wh = cyl(0.2, 0.2, 0.06, std({ color: '#3a2a1a' }), 14); wh.rotation.z = Math.PI / 2; wh.position.set(0, 0.2, 0.55); g.add(wh);
     for (const s of [1, -1]) { const h = box(0.04, 0.04, 1.2, w); h.position.set(s * 0.25, 0.5, -0.4); h.rotation.x = -0.2; g.add(h); const lg = box(0.04, 0.35, 0.04, w); lg.position.set(s * 0.25, 0.17, -0.3); g.add(lg); } return fin(g, 'wheelbarrow'); },

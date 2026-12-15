@@ -92,7 +92,7 @@ export async function buildCanal(world, { islands = [-3, -2, -1, 0, 1, 2, 3], se
   // farms on the islands, each with a footbridge from the path, a jetty and willows on the bank
   for (const i of islands) { const x = i * ISL + (hash(i + seed) - 0.5) * 6, f = farm(i * 7 + seed, M); f.rotation.y = Math.PI; f.position.set(x, 0, CZ + 18); f.name = `farm ${i}`; f.userData.solid = 'farm'; W.add(f); C.farms.push(f);
     f.updateMatrixWorld(true); C.chimneys.push(f.userData.chimney.clone().applyMatrix4(f.matrixWorld));
-    const bx = x + (hash(i * 3 + seed) > 0.5 ? 6.5 : -6.5), br = P.footbridge(12.4, 1.85, i + 2); br.rotation.y = Math.PI / 2; br.position.set(bx, 0, 0); br.name = `bridge ${i}`; W.add(br); C.bridges.push(br);
+    const bx = x + (hash(i * 3 + seed) > 0.5 ? 6.5 : -6.5), br = P.footbridge(10.4, 1.85, i + 2); br.rotation.y = Math.PI / 2; br.position.set(bx, 0, 0); br.name = `bridge ${i}`; W.add(br); C.bridges.push(br);   // 10.4 m: the feet land on the inner metre of the path, the rest stays clear for walkers and bikes
     const j = P.jetty(1.6, 3.4, i + 5); j.rotation.y = Math.PI / 2; j.position.set(x - (bx - x) * 0.55, WL - 0.44 + 0.45, CZ - 0.6); j.name = `jetty ${i}`; W.add(j); C.jetties.push(j); }
   // reeds where the banks meet the water, between bridges and jetties
   for (let k = 0; k < 60; k++) { const x = -150 + k * 5 + hash(k + seed) * 3, s = k % 2 ? 1 : -1, z = s * (CZ - 0.25);

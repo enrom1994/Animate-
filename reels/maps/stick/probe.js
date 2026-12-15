@@ -59,7 +59,9 @@ export function installProbe(ST, cast) {
       const s0 = [c.x, c.y, c.z, _q.x, _q.y, _q.z, _q.w]; sig.set(o.uuid, s0); const p0 = prevSig.get(o.uuid);
       if (p0 && (Math.hypot(s0[0] - p0[0], s0[1] - p0[1], s0[2] - p0[2]) > 0.015 || 2 * Math.acos(Math.min(1, Math.abs(s0[3] * p0[3] + s0[4] * p0[4] + s0[5] * p0[5] + s0[6] * p0[6]))) > 0.03)) {
         const [k, name, isCast] = actorOf(o); moved.set(k, { name, cast: isCast }); }
-      const pr = propOf(o); if (pr && !props.has(pr.uuid)) props.set(pr.uuid, { name: pr.userData.prop, d: +d.toFixed(1), px: Math.round(px) }); };
+      // a prop's size on screen is the whole prop's, not the first of its parts met (a drying yard of 1,000 turfs read as one 20 cm turf)
+      const pr = propOf(o); if (pr && !props.has(pr.uuid)) { const pb = new THREE.Box3().setFromObject(pr), ps = pb.getBoundingSphere(new THREE.Sphere()), pd = Math.max(0.05, ps.center.distanceTo(cam.position));
+        props.set(pr.uuid, { name: pr.userData.prop, d: +pd.toFixed(1), px: Math.round(Math.max(px, ps.radius / (pd * Math.tan(cam.fov * Math.PI / 360)) * H / 2)) }); } };
     ST.world.traverse(visit); ST.cast.traverse(visit);
     prevSig.clear(); for (const [k, x] of sig) prevSig.set(k, x);
     // the subject: the biggest head on screen, its distance from the camera
@@ -69,7 +71,7 @@ export function installProbe(ST, cast) {
     return { first, moved: [...moved.values()], props: [...props.values()], subj, cam: { pos: cam.position.toArray().map(x => +x.toFixed(2)), pitch: +Math.asin(dir.y).toFixed(3), yaw: +Math.atan2(dir.x, dir.z).toFixed(3), fov: cam.fov } }; };
   window.__probe = () => {
     cam.updateMatrixWorld(); const heads = [], bodies = [];
-    for (const r of cast) { if (!shown(r.root)) continue; const h = screenBox(r.head), b = screenBox(r.root); if (h) heads.push({ name: r.root.name || r.name, ...h }); if (b) bodies.push({ name: r.root.name || r.name, ...b }); }
+    for (const r of cast) { if (!shown(r.root)) continue; const h = screenBox(r.head), b = screenBox(r.root); if (h) heads.push({ name: r.root.name || r.name, crowd: !!r.root.userData.crowd, ...h }); if (b) bodies.push({ name: r.root.name || r.name, ...b }); }
     // the camera inside a solid
     const inside = []; const cp = cam.position;
     ST.world.traverseVisible(o => { if (!o.isMesh || o.isSprite || o === ST.dome || o.material?.side === THREE.BackSide || o.material?.colorWrite === false) return;
@@ -85,8 +87,11 @@ export function installProbe(ST, cast) {
       if (!cast.some(r => { for (let p = h0.object; p; p = p.parent) if (p === r.root) return true; return false; })) { blk++; bw.add(label(h0.object)); } }
     // scenery inside scenery: any two visible solids (houses, trees, the library...) whose boxes overlap; trees may touch each other
     const sol = []; ST.world.traverseVisible(o => { if (o.userData.solid) sol.push([o, new THREE.Box3().setFromObject(o).expandByScalar(-0.2)]); });
+    const VESSEL = new Set(['boat', 'canoe', 'peat boat']), VEHICLE = o => o.userData.vehicle || o.userData.movable || ['bike', 'car', 'bus'].includes(o.userData.solid);   // vehicles and kit (a camera on its legs) may stand on a road
     const clash = []; for (let i = 0; i < sol.length; i++) for (let j = i + 1; j < sol.length; j++) { const [a, A] = sol[i], [b, B] = sol[j];
-      if (a.userData.solid === 'tree' && b.userData.solid === 'tree') continue; if (A.intersectsBox(B)) clash.push(`${a.name} / ${b.name}`); }
+      if (a.userData.solid === 'tree' && b.userData.solid === 'tree') continue;
+      // a boat passing under a bridge is no clash
+      if ((a.userData.span && VESSEL.has(b.userData.solid)) || (b.userData.span && VESSEL.has(a.userData.solid))) continue; if (A.intersectsBox(B)) clash.push(`${a.name} / ${b.name}`); }
     // ---- scenery checks (every frame) ----
     const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const worldMeshes = []; ST.world.traverseVisible(o => { if (o.isMesh && !o.isSprite && o !== ST.dome && o.material?.colorWrite !== false && o.material?.side !== THREE.BackSide && !o.userData.noFloor) worldMeshes.push(o); });
@@ -94,23 +99,25 @@ export function installProbe(ST, cast) {
       const hs = rc.intersectObjects(worldMeshes, false); for (const h of hs) { if (skip && skip(h.object)) continue; return h; } return null; };
     const within = (o, root) => { for (let p = o; p; p = p.parent) if (p === root) return true; return false; };
     const hardOf = o => { for (let p = o; p; p = p.parent) if (p.userData.hard) return p.name || 'hard surface'; return null; };
+    const airUp = o => { for (let p = o; p && p !== ST.world && p !== ST.cast; p = p.parent) if (p.userData.air) return true; return false; };   // meant to be in the air (or a group the film lifts)
     // people: feet on what is under them (not floating, not sunk), and no body inside a wall, a step or a trunk
     const feet = [], personIn = [];
     // each mesh tested in its own frame (a rotated building's world box is far bigger than the building)
     // every visible piece of the set, not only tagged solids (seats, a stage, a wall, a curtain's frame); not ground or terrain over 40 m
     const nameOf = m => { for (let p = m; p && p !== ST.world; p = p.parent) if (p.name) return p.name; return null; };
-    const solMesh = []; for (const m of worldMeshes) { { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    const solMesh = []; for (const m of worldMeshes) { if (airUp(m)) continue; { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
       const lb = m.geometry.boundingBox.clone(), sc = m.getWorldScale(new THREE.Vector3()); lb.min.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), 0.05); lb.max.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), -0.05);
       const wb = new THREE.Box3().setFromObject(m), ws = wb.getSize(new THREE.Vector3()); if (!lb.isEmpty() && Math.max(ws.x, ws.z) < 40 && !m.userData.ground) solMesh.push([m, lb, m, wb]); } }
     const inMesh = (m, lb, wb, core) => { if (!wb.intersectsBox(core)) return false; inv.copy(m.matrixWorld).invert(); const q = new THREE.Box3();
       for (let i = 0; i < 8; i++) q.expandByPoint(v.set(i & 1 ? core.max.x : core.min.x, i & 2 ? core.max.y : core.min.y, i & 4 ? core.max.z : core.min.z).applyMatrix4(inv)); return lb.intersectsBox(q); };
-    for (const r of cast) { if (!shown(r.root) || r.root.userData.air) continue; const seated = r.root.userData.seated;   // seated on a bench: feet on the floor, the body may touch the seat
+    for (const r of cast) { if (!shown(r.root) || airUp(r.root)) continue; const seated = r.root.userData.seated;   // seated on a bench: feet on the floor, the body may touch the seat
       const soles = []; r.root.traverseVisible(m => { if (m.userData.sole) soles.push(m); }); if (!soles.length) continue;
       const sb = soles.map(m => new THREE.Box3().setFromObject(m)); const low = sb.reduce((a, b) => (b.min.y < a.min.y ? b : a));
       const fc = low.getCenter(new THREE.Vector3()), nm = r.root.name || r.name, bb = new THREE.Box3().setFromObject(r.root), c = bb.getCenter(new THREE.Vector3());
       if (!fr.intersectsBox(bb)) continue;   // off screen: nobody sees it
       if (fr.containsPoint(fc)) {   // only feet on screen. Standing: at least one sole on its surface, no sole inside its surface
-        const gs = sb.map(b => { const h = under((b.min.x + b.max.x) / 2, b.min.y + 0.6, (b.min.z + b.max.z) / 2); return h ? { gap: b.min.y - h.point.y, on: label(h.object) } : { gap: 9, on: 'nothing' }; });
+        const notFloor = m => m.userData.water || m.name === 'water';
+        const gs = sb.map(b => { const h = under((b.min.x + b.max.x) / 2, b.min.y + (seated ? 0.25 : 0.6), (b.min.z + b.max.z) / 2, notFloor); return h ? { gap: b.min.y - h.point.y, on: label(h.object) } : { gap: 9, on: 'nothing' }; });
         const sunk = gs.reduce((a, b) => (b.gap < a.gap ? b : a)), best = gs.reduce((a, b) => (Math.abs(b.gap) < Math.abs(a.gap) ? b : a));
         if (sunk.gap < -0.08) feet.push({ name: nm, gap: +sunk.gap.toFixed(2), on: sunk.on }); else if (best.gap > (seated ? 0.2 : 0.1)) feet.push({ name: nm, gap: +best.gap.toFixed(2), on: best.on }); }
       const core = new THREE.Box3(new THREE.Vector3(c.x - 0.1, low.min.y + 0.2, c.z - 0.1), new THREE.Vector3(c.x + 0.1, bb.max.y - 0.05, c.z + 0.1));
@@ -118,7 +125,7 @@ export function installProbe(ST, cast) {
     // scenery: no piece floating above the ground, no tree on a road, pavement or driveway
     const floating = [], treeHard = [];
     const props = new Set(ST.world.children.filter(o => o.visible && !o.userData.air)); for (const [o] of sol) props.add(o);
-    for (const o of props) { if (o === ST.dome || o.isLight || o.isSprite) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue;
+    for (const o of props) { if (o === ST.dome || o.isLight || o.isSprite || airUp(o)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty()) continue;
       const sz = bb.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.z) > 30 || bb.min.y > 6) continue; if (!fr.intersectsBox(bb)) continue;
       const c = bb.getCenter(new THREE.Vector3());
       if (o.userData.span) {   // a bridge spans water: each end must rest on the bank (the ends of its long axis), not its middle
@@ -132,7 +139,7 @@ export function installProbe(ST, cast) {
     // a building on a road: rays from above across its footprint; where the building is the first thing hit, nothing hard may lie under it
     const hards = []; ST.world.traverseVisible(o => { if (o.isMesh && hardOf(o)) hards.push(o); });
     const onRoad = [];
-    if (hards.length) for (const [o, bx] of sol) if (o.userData.solid !== 'tree' && !o.userData.span && fr.intersectsBox(bx)) { let n = 0; const what = new Set();
+    if (hards.length) for (const [o, bx] of sol) if (o.userData.solid !== 'tree' && !o.userData.span && !VEHICLE(o) && fr.intersectsBox(bx)) { let n = 0; const what = new Set();
       const NX = Math.max(4, Math.ceil((bx.max.x - bx.min.x) / 1.2)), NZ = Math.max(4, Math.ceil((bx.max.z - bx.min.z) / 1.2));   // a point every 1.2 m or closer
       for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const x = bx.min.x + (bx.max.x - bx.min.x) * (i + 0.5) / NX, z = bx.min.z + (bx.max.z - bx.min.z) * (j + 0.5) / NZ;
         rc.set(new THREE.Vector3(x, bx.max.y + 5, z), new THREE.Vector3(0, -1, 0)); rc.far = bx.max.y + 20; const hs = rc.intersectObjects([o, ...hards], true);
