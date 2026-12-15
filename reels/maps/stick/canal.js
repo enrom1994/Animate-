@@ -116,15 +116,16 @@ export function buildPast(world, C, { seed = 3 } = {}) {
   const P = { group: new THREE.Group(), trenches: [] }; world.add(P.group); const G = P.group;
   const bogTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#6f6a3e'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 5000; i++) { const v = hash(i * 1.7 + seed); g.fillStyle = v > 0.66 ? 'rgba(120,110,60,0.5)' : v > 0.33 ? 'rgba(70,58,34,0.45)' : 'rgba(140,130,80,0.35)'; g.fillRect(hash(i * 3.3) * w, hash(i * 5.9) * h, 2 + v * 6, 1 + v * 2); }
-    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(60,70,50,0.35)'; g.beginPath(); g.ellipse(hash(i * 7) * w, hash(i * 11) * h, 10 + hash(i) * 30, 5 + hash(i + 1) * 12, 0, 0, 6.3); g.fill(); } }, [70, 50]);
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(60,70,50,0.35)'; g.beginPath(); g.ellipse(hash(i * 7) * w, hash(i * 11) * h, 10 + hash(i) * 30, 5 + hash(i + 1) * 12, 0, 0, 6.3); g.fill(); } }, [400, 400]);
   // the bog: one sheet over everything (the canal, the path, the islands) 8 cm up, faded in as the village lifts away
   const bogM = std({ map: bogTex, roughness: 1, transparent: true, opacity: 0 });
-  P.bog = new THREE.Mesh(new THREE.PlaneGeometry(400, 300), bogM); P.bog.rotation.x = -Math.PI / 2; P.bog.position.y = 0.08; P.bog.name = 'bog'; P.bog.userData.ground = true; P.bog.receiveShadow = true; P.bog.visible = false; G.add(P.bog);
+  P.bog = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), bogM); P.bog.rotation.x = -Math.PI / 2; P.bog.position.y = 0.08; P.bog.name = 'bog'; P.bog.userData.ground = true; P.bog.receiveShadow = true; P.bog.visible = false; G.add(P.bog);   // to the horizon: its edge never shows from the aerials
   const lifted = [...C.farms, ...C.bridges, ...C.jetties, ...C.trees].map(o => [o, o.position.y, hash(o.position.x * 0.37 + o.position.z) * 0.5]);
   C.lift = k => { for (const [o, y0, d] of lifted) { const q = Math.min(1, Math.max(0, (k - d) / 0.5)); o.position.y = y0 + q * q * 70; o.visible = q < 1; }
     const b = Math.min(1, Math.max(0, (k - 0.55) / 0.35)); P.bog.visible = b > 0; bogM.opacity = b; bogM.transparent = b < 1; bogM.depthWrite = b >= 1; };
   // trenches: dark water cut into the bog with low ridges of spoil on both sides; trench 0 runs where the canal is today
-  const wM = new THREE.MeshLambertMaterial({ color: '#2f3a30' }), spoilM = std({ color: '#3a2a1e', roughness: 1 });
+  const wM = new THREE.MeshStandardMaterial({ color: '#2c3c3e', roughness: 0.45, metalness: 0.1 }),   // dark water with a soft sheen: not a black slab, and not a white mirror at low angles
+    spoilM = std({ color: '#3a2a1e', roughness: 1 });
   const TR = [[0, 2.6, -90, 90], [-14, 2.2, -80, 70], [12, 2.2, -70, 85], [-26, 2.0, -60, 60], [24, 2.0, -85, 50], [-38, 1.8, -70, 80], [36, 1.8, -50, 75], [-50, 1.8, -80, 40], [48, 1.8, -60, 60]];
   TR.forEach(([z, w, x0, x1], i) => { const t = new THREE.Group(); t.name = `trench ${i}`; G.add(t);
     const wtr = new THREE.Mesh(new THREE.BoxGeometry(1, 0.04, w), wM); wtr.position.y = 0.1; t.add(wtr);
@@ -133,9 +134,11 @@ export function buildPast(world, C, { seed = 3 } = {}) {
     const dig = p => { p = Math.min(1, Math.max(0, p)); t.visible = p > 0.001; const len = (x1 - x0) * p; for (const m of [wtr, ...sp]) { m.scale.x = Math.max(0.01, len); m.position.x = x0 + len / 2; } t.userData.end = x0 + len; };
     P.trenches.push({ group: t, z, w, x0, x1, dig }); });
   // lakes: water spreading from the trenches until it joins into one sheet (y 0.14, above the trenches and the bog)
-  const lakeM = new THREE.MeshLambertMaterial({ color: '#4d7f7c', transparent: true, opacity: 0 });
+  const lakeM = new THREE.MeshStandardMaterial({ color: '#40706e', roughness: 0.1, metalness: 0.25, transparent: true, opacity: 0 });
   P.lake = new THREE.Mesh(new THREE.CircleGeometry(1, 64), lakeM); P.lake.rotation.x = -Math.PI / 2; P.lake.position.set(0, 0.14, 0); P.lake.name = 'lake'; P.lake.userData.ground = true; P.lake.visible = false; G.add(P.lake);
-  P.flood = k => { P.lake.visible = k > 0; const r = 4 + k * k * 95; P.lake.scale.set(r * 1.25, r, 1); lakeM.opacity = Math.min(1, k * 3); lakeM.depthWrite = k > 0.34; };
+  // the water rises as it spreads (0.14 -> 0.5 m), over the trench banks: what it reaches is drowned (P.drowned tells the page what to sink)
+  P.flood = k => { P.lake.visible = k > 0; const r = 4 + k * k * 95; P.lake.scale.set(r * 1.25, r, 1); P.lake.position.y = 0.14 + Math.min(1, k * 1.6) * 0.36; lakeM.opacity = Math.min(1, k * 3); lakeM.depthWrite = k > 0.34; P.lakeR = k > 0 ? r : 0; };
+  P.drowned = (x, z, pad = 0) => P.lakeR > 0 && Math.hypot((x - P.lake.position.x) / (P.lakeR * 1.25), (z - P.lake.position.z) / P.lakeR) < 1 - pad / P.lakeR;
   P.show = on => { G.visible = on; };
   // the farm kitchen (shot 22), built far from the village so its light is its own: brick walls, a beamed ceiling, the hearth
   const R0 = new THREE.Group(); R0.position.set(900, 0, 0); R0.name = 'kitchen'; G.add(R0); P.room = R0; P.roomAt = [900, 0, 0];

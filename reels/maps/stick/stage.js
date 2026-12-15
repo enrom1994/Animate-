@@ -85,6 +85,16 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   // the near plane grows with the shot's distance (1.5%, 5 cm to 60 cm), so far walls keep their depth precision and don't flicker
   const aim = A => { cam.position.set(...A.pos); cam.fov = A.fov ?? 40; cam.near = A.near ?? Math.min(0.6, Math.max(0.05, 0.015 * (cam.position.distanceTo(new THREE.Vector3(...A.look)) || 0))); cam.far = A.far ?? 8000; cam.updateProjectionMatrix(); dome.position.copy(cam.position); dome.scale.setScalar((A.far ?? 8000) / 8000); cam.up.set(0, 1, 0); cam.lookAt(...A.look); if (A.roll) cam.rotateZ(A.roll);
     bokeh.uniforms.focus.value = A.focus ?? cam.position.distanceTo(new THREE.Vector3(...A.look)); bokeh.uniforms.aperture.value = A.aperture ?? aperture; follow(new THREE.Vector3(...A.look)); };
+  const TQ = (() => { const sz = R.getDrawingBufferSize(new THREE.Vector2()), tex = new THREE.FramebufferTexture(sz.x, sz.y);
+    const m = new THREE.ShaderMaterial({ uniforms: { tex: { value: tex }, sep: { value: 0 }, sat: { value: 1 }, con: { value: 1 }, bri: { value: 1 } }, depthTest: false, depthWrite: false,
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: `uniform sampler2D tex; uniform float sep, sat, con, bri; varying vec2 vUv;
+        void main() { vec3 c = texture2D(tex, vUv).rgb; float a = 1.0 - sep;
+          c = vec3(dot(c, vec3(.393 + .607 * a, .769 - .769 * a, .189 - .189 * a)), dot(c, vec3(.349 - .349 * a, .686 + .314 * a, .168 - .168 * a)), dot(c, vec3(.272 - .272 * a, .534 - .534 * a, .131 + .869 * a)));
+          c = vec3(dot(c, vec3(.213 + .787 * sat, .715 - .715 * sat, .072 - .072 * sat)), dot(c, vec3(.213 - .213 * sat, .715 + .285 * sat, .072 - .072 * sat)), dot(c, vec3(.213 - .213 * sat, .715 - .715 * sat, .072 + .928 * sat)));
+          c = ((c - 0.5) * con + 0.5) * bri; gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }` });
+    const sc = new THREE.Scene(), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); q.frustumCulled = false; sc.add(q);
+    return { tex, m, sc, oc: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), on: false }; })();
   const render = t => {
     grade.uniforms.t.value = t;
     cam.layers.set(0); dome.visible = true; cast.visible = false; world.visible = true;
@@ -93,11 +103,14 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
     R.autoClear = false; R.clearDepth(); cast.visible = false; dome.visible = false; S.overrideMaterial = depthOnly; const fogW = S.fog; S.fog = null;
     R.toneMapping = THREE.NoToneMapping; R.setRenderTarget(null); R.render(S, cam); S.overrideMaterial = null;
     world.visible = false; cast.visible = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure * 1.05; R.render(S, cam);
+    if (TQ.on) { R.copyFramebufferToTexture(TQ.tex); R.toneMapping = THREE.NoToneMapping; R.render(TQ.sc, TQ.oc); R.toneMapping = THREE.ACESFilmicToneMapping; }
     world.visible = true; dome.visible = true; S.fog = fogW; R.toneMappingExposure = exposure; R.autoClear = true;
   };
-  // a whole-frame tint, cast included (a CSS filter on the canvas, which the frame capture keeps): sepia for the past, a 1958 film look
-  const tint = (o = {}) => { const f = []; if (o.sepia) f.push(`sepia(${o.sepia})`); if (o.sat != null) f.push(`saturate(${o.sat})`); if (o.contrast != null) f.push(`contrast(${o.contrast})`); if (o.bright != null) f.push(`brightness(${o.bright})`);
-    R.domElement.style.filter = f.length ? f.join(' ') : 'none'; grade.uniforms.grain.value = o.grain ?? 0.025; };
+  // a whole-frame tint, cast included: sepia for the past, a 1958 film look. Drawn into the frame itself (the finished frame is
+  // copied and re-drawn through the tint), with the CSS filter maths. It was a CSS filter on the canvas, which the frame capture
+  // did not always pick up: ep. 4's past flashed between sepia and colour from still to still.
+  const tint = (o = {}) => { const u = TQ.m.uniforms; u.sep.value = o.sepia ?? 0; u.sat.value = o.sat ?? 1; u.con.value = o.contrast ?? 1; u.bri.value = o.bright ?? 1;
+    TQ.on = u.sep.value !== 0 || u.sat.value !== 1 || u.con.value !== 1 || u.bri.value !== 1; R.domElement.style.filter = 'none'; grade.uniforms.grain.value = o.grain ?? 0.025; };
   // per-shot controls: shadow box size around the aim point, sun direction, sky (day / gold), fog density
   const setShadow = n => { Object.assign(key.shadow.camera, { left: -n, right: n, top: n, bottom: -n, far: Math.max(400, n * 12) }); key.shadow.camera.updateProjectionMatrix(); key.castShadow = n > 0; };
   const sunTo = (az, elDeg) => { const e = THREE.MathUtils.degToRad(elDeg); toSun.set(Math.sin(az) * Math.cos(e), Math.sin(e), -Math.cos(az) * Math.cos(e)); };

@@ -16,3 +16,23 @@ export function settle(r, scope, reach = 0.6) {
     if (h) shift = Math.max(shift, h.point.y - bb.min.y); }
   if (shift > -Infinity) { r.root.position.y += shift; r.root.updateMatrixWorld(true); } return r;
 }
+
+// aimPole: a punting pole held in r's hand runs from a point in the water beside the boat (foot, world) up through the middle of
+// both hands and `over` metres past them, so it never swings through the head (ep. 4's pole came out of the boatman's chin when it
+// was fixed to one wrist). Call after act() each frame. The pole stays the wrist's child; its local transform is solved from the world one.
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _up = new THREE.Vector3(0, 1, 0), _one = new THREE.Vector3(1, 1, 1);
+export function aimPole(r, pole, foot, { len = 4.2, over = 0.6 } = {}) {
+  r.root.updateMatrixWorld(true); r.arms[0].wrist.getWorldPosition(_a); r.arms[1].wrist.getWorldPosition(_b); const hand = _a.add(_b).multiplyScalar(0.5);
+  const dir = hand.clone().sub(foot).normalize(), mid = hand.clone().addScaledVector(dir, over - len / 2); _q.setFromUnitVectors(_up, dir);
+  _m.compose(mid, _q, _one).premultiply(pole.parent.matrixWorld.clone().invert()); _m.decompose(pole.position, pole.quaternion, pole.scale); pole.updateMatrixWorld(true);
+}
+// the pole's foot for a punter standing at boat-local z `at`: outside the hull on the far side from `away` (a world point, e.g. the
+// camera), a little under the water, `back` metres behind him (the stroke moves it)
+export function poleFoot(boat, at, back, away, wl) {
+  boat.updateMatrixWorld(true); const f = s => new THREE.Vector3(s * 0.95, 0, at - back).applyMatrix4(boat.matrixWorld);
+  const p = [f(1), f(-1)].sort((u, v) => (away ? v.distanceTo(away) - u.distanceTo(away) : 0))[0]; p.y = wl - 0.6; return p;
+}
+
+// placeHeld: put a held thing (a wrist's child) at a world position and rotation, solved into the wrist's frame (for instruments at
+// the lips, a cup at the mouth: the hand follows the thing, not the thing the hand)
+export function placeHeld(o, pos, quat) { o.parent.updateMatrixWorld(true); _m.compose(pos, quat, _one).premultiply(o.parent.matrixWorld.clone().invert()); _m.decompose(o.position, o.quaternion, o.scale); o.updateMatrixWorld(true); }

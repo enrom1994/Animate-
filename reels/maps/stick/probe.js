@@ -139,7 +139,7 @@ export function installProbe(ST, cast) {
     // a building on a road: rays from above across its footprint; where the building is the first thing hit, nothing hard may lie under it
     const hards = []; ST.world.traverseVisible(o => { if (o.isMesh && hardOf(o)) hards.push(o); });
     const onRoad = [];
-    if (hards.length) for (const [o, bx] of sol) if (o.userData.solid !== 'tree' && !o.userData.span && !VEHICLE(o) && fr.intersectsBox(bx)) { let n = 0; const what = new Set();
+    if (hards.length) for (const [o, bx] of sol) if (o.userData.solid !== 'tree' && !o.userData.prop && !o.userData.span && !VEHICLE(o) && fr.intersectsBox(bx)) { let n = 0; const what = new Set();
       const NX = Math.max(4, Math.ceil((bx.max.x - bx.min.x) / 1.2)), NZ = Math.max(4, Math.ceil((bx.max.z - bx.min.z) / 1.2));   // a point every 1.2 m or closer
       for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const x = bx.min.x + (bx.max.x - bx.min.x) * (i + 0.5) / NX, z = bx.min.z + (bx.max.z - bx.min.z) * (j + 0.5) / NZ;
         rc.set(new THREE.Vector3(x, bx.max.y + 5, z), new THREE.Vector3(0, -1, 0)); rc.far = bx.max.y + 20; const hs = rc.intersectObjects([o, ...hards], true);
