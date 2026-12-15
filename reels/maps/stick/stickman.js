@@ -145,12 +145,23 @@ export function stickman(o = {}) {
   // torso's own frame, so it holds whatever the lean, twist or the root's placement. Touching is fine (a hand on the head, a sip).
   const prA = prof.map(v => [v.y - 0.05, v.x]);
   const coatR = y => { for (let i = 1; i < prA.length; i++) if (y <= prA[i][0]) { const [y0, r0] = prA[i - 1], [y1, r1] = prA[i]; return r0 + (r1 - r0) * (y - y0) / Math.max(1e-6, y1 - y0); } return 0; };
-  const HC = new THREE.Vector3(0, 0.8, 0), _p = new THREE.Vector3(), _m = new THREE.Matrix4();
-  const armInBody = a => { a.shoulder.updateMatrix(); a.elbow.updateMatrix(); _m.multiplyMatrices(a.shoulder.matrix, a.elbow.matrix); let pen = 0;
-    for (const y of [-0.06, -0.12, -0.18, -0.24, -0.28]) { _p.set(0, y, 0).applyMatrix4(_m);
-      pen += Math.max(0, 0.27 - _p.distanceTo(HC));
-      if (_p.y > prA[0][0] && _p.y < 0.4) { const r = coatR(_p.y) - 0.03; if (r > 0) { const d = Math.hypot(_p.x / r, _p.z / (0.74 * r)); if (d < 1) pen += (1 - d) * r; } } }
+  const HC = new THREE.Vector3(0, 0.8, 0), _p = new THREE.Vector3(), _m = new THREE.Matrix4(), _w = new THREE.Matrix4();
+  // points along the forearm (elbow frame) and in the mitt and anything held (wrist frame), each with the distance it must keep
+  // from the head's centre: the stick 0.30 (head 0.28 + the stick), the mitt and a held prop 0.34 (they may touch, never sink in)
+  const FORE = [-0.06, -0.12, -0.18].map(y => [y, 0.30]);
+  const heldPts = a => { const r = [[new THREE.Vector3(0, -0.03, 0), 0.34]];
+    for (const c of a.wrist.children) if (c.isMesh && c.userData.held !== false && c.position.y < -0.05) r.push([c.position.clone(), 0.35]);
+    return r; };
+  const inCoat = p => { if (p.y <= prA[0][0] || p.y >= 0.4) return 0; const r = coatR(p.y) - 0.03; if (r <= 0) return 0;
+    const d = Math.hypot(p.x / r, p.z / (0.74 * r)); return d < 1 ? (1 - d) * r : 0; };
+  const armInBody = a => { a.shoulder.updateMatrix(); a.elbow.updateMatrix(); a.wrist.updateMatrix(); _m.multiplyMatrices(a.shoulder.matrix, a.elbow.matrix); _w.multiplyMatrices(_m, a.wrist.matrix);
+    let pen = 0;
+    for (const [y, c] of FORE) { _p.set(0, y, 0).applyMatrix4(_m); pen += Math.max(0, c - _p.distanceTo(HC)) + inCoat(_p); }
+    for (const [q, c] of heldPts(a)) { _p.copy(q).applyMatrix4(_w); pen += Math.max(0, c - _p.distanceTo(HC)) + inCoat(_p); }
     return pen; };
+  // a point in the wrist frame (default: the mitt), in the torso's frame, for the angles now set
+  const wristPoint = (a, q = new THREE.Vector3(0, -0.03, 0)) => { a.shoulder.updateMatrix(); a.elbow.updateMatrix(); a.wrist.updateMatrix();
+    _m.multiplyMatrices(a.shoulder.matrix, a.elbow.matrix).multiply(a.wrist.matrix); return q.clone().applyMatrix4(_m); };
   // pose: angles in radians. arms: [sx, sz, ex] per side (shoulder forward/out, elbow bend); legs: [hx, kx] (hip forward, knee bend)
   rig.pose = (p = {}) => {
     const A = [p.aL || [0, 0.18, -0.2], p.aR || [0, 0.18, -0.2]];
@@ -169,6 +180,18 @@ export function stickman(o = {}) {
     torso.rotation.set(p.lean ?? 0, p.twist ?? 0, p.tilt ?? 0); head.rotation.set(p.nod ?? 0, p.turn ?? 0, p.cock ?? 0);
     hips.position.y = 0.66 + (p.drop ?? 0);
   };
+  // the arm angles [sx, sz, ex] that bring a point held in hand i (wrist frame) to `target` (torso frame), never through the head
+  // or coat: a small search from the current pose. Use it for a hand at the mouth, on a hip, on a rail, instead of typed angles.
+  rig.reach = (i, target, q) => { const a = arms[i], s = i ? -1 : 1;
+    let v = [-a.shoulder.rotation.x, a.shoulder.rotation.z * s, a.elbow.rotation.x];
+    const cost = w => { a.shoulder.rotation.set(-w[0], 0, w[1] * s); a.elbow.rotation.set(Math.min(0, w[2]), 0, 0); return wristPoint(a, q).distanceTo(target) + 6 * armInBody(a); };
+    let c = cost(v);
+    for (const st of [0.3, 0.15, 0.08, 0.04, 0.02, 0.01]) for (let it = 0; it < 12; it++) { let moved = false;
+      for (let k = 0; k < 3; k++) for (const d of [st, -st]) { const w = v.slice(); w[k] += d; const cw = cost(w); if (cw < c - 1e-5) { v = w; c = cw; moved = true; } }
+      if (!moved) break; }
+    cost(v); v[2] = Math.min(0, v[2]); return v; };
+  // where the mouth is, in the torso's frame, for the head's current nod and turn
+  rig.mouth = (out = 0.0) => { neck.updateMatrix(); head.updateMatrix(); return new THREE.Vector3(0, -0.07, 0.27 + out).applyMatrix4(neck.matrix.clone().multiply(head.matrix)); };
   rig.pose(); rig.face({});
   return rig;
 }

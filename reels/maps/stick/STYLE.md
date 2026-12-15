@@ -83,3 +83,11 @@ only turned a jump into ghost copies. The smear covers zoom and roll too (a punc
 so a shift-only smear is about zero), and it is drawn in two passes, n samples into a spare canvas and that n times across the move,
 so its samples are never more than ~1.5 px apart. With single-pass samples 8-16 px apart, a long smear was a row of separate copies
 of the red seats and bookshelves, and those copies jumped every frame: the flashing in ep. 3's library walk.
+
+## Hands, heads and held things (Dec 2026, ep. 3)
+
+No arm, mitt or held prop goes inside its own character's head or coat. `rig.pose` (stickman.js) clears it on every frame: the
+forearm keeps 0.30 m from the head's centre, the mitt and anything held in it 0.34 m (they may touch the head, never sink in), and
+the gate fails ARM-IN-BODY if the resolver could not clear it. A hand that must reach a place on the body (a glass to the mouth, a hand
+on the head) is placed by `rig.reach(arm, target, point)` with the target from `rig.mouth()` and the like, never by typed angles:
+ep. 3's neighbour drank with the hand and glass inside his head because the sip was typed as angles.

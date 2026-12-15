@@ -40,7 +40,10 @@ const FOLK = ['#7a4a8c', '#3f6fa8', '#8c3a3a', '#4f7a4a', '#a8607a', '#c9a23a'].
 const CAST = [kid, ami, martha, ...surv, off, nb, ...FOLK]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST;
 // props
 const tm = c => new THREE.MeshToonMaterial({ color: c });
-const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 12), new THREE.MeshToonMaterial({ color: '#bfe6ff' })); glass.position.y = -0.09; nb.arms[1].wrist.add(glass);
+// a glass of water: pale glass, the water inside, an ink outline like the cast's (flat colours, so it never goes dark in the shade)
+const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 16), new THREE.MeshBasicMaterial({ color: '#e4f4fb' })); glass.position.y = -0.09; nb.arms[1].wrist.add(glass);
+{ const wtr = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.035, 0.085, 16), new THREE.MeshBasicMaterial({ color: '#5fb0e4' })); wtr.position.y = -0.02; wtr.scale.set(1.06, 1, 1.06); glass.add(wtr); wtr.userData.held = false;
+  const ink = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.038, 0.13, 16), new THREE.MeshBasicMaterial({ color: '#141414', side: THREE.BackSide })); ink.scale.set(1.12, 1.05, 1.12); glass.add(ink); ink.userData.held = false; }
 const tripod = new THREE.Group(); { const wd = tm('#6a4a2a'); for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1.45, 6), wd); l.position.set(Math.sin(i * 2.1) * 0.25, 0.68, Math.cos(i * 2.1) * 0.25); l.rotation.set(Math.cos(i * 2.1) * 0.18, 0, -Math.sin(i * 2.1) * 0.18); tripod.add(l); }
   const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.45, 12), tm('#b08a3a')); sc.rotation.x = PI / 2; sc.position.y = 1.42; tripod.add(sc); } ST.cast.add(tripod);
 const pole = new THREE.Group(); { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.4, 6), tm('#e8e0d0')); p.position.y = 1.2; pole.add(p); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 6), tm('#c0392b')); b.position.y = 0.3 + i * 0.6; pole.add(b); } } ST.cast.add(pole);
@@ -162,7 +165,10 @@ shot(Wd('but', 1) - 0.05, S(4) - 0.05, (t, k) => { setScene('town');
 shot(S(4) - 0.05, Wd('from', 1) - 0.05, (t, k) => { setScene('town');
   const h0 = T.usHouses[0].position; put(nb, h0.x + 0.4, h0.z - 4.4, PI, 0.66); glass.visible = true; treesAway([h0.x, 0, h0.z - 4.4], 9);
   const sip = clamp((t - Wd('drinks') + 0.1) / 0.3) * (1 - clamp((t - Wd('water') - 0.5) / 0.3));
-  nb.pose({ aR: [lerp(0.6, 2.2, sip), lerp(0.3, 0.1, sip), lerp(-1.4, -2.55, sip)], aL: [0.1, 0.2, -0.3], nod: lerp(0, -0.35, sip) }); nb.face({ eyes: sip > 0.5 ? 'closed' : 'happy', mouth: 'smile' });
+  // the glass goes to his mouth by rule (rig.reach), in front of the face, never into the head: the rim just under his lip
+  const nod = lerp(0, -0.3, sip), rest = [0.6, 0.3, -1.4]; nb.pose({ aR: rest, aL: [0.1, 0.2, -0.3], nod });
+  const cup = nb.reach(1, nb.mouth(0.09).add(new THREE.Vector3(0, -0.05, 0)), new THREE.Vector3(0, -0.04, 0));
+  nb.pose({ aR: rest.map((v, i) => lerp(v, cup[i], sip)), aL: [0.1, 0.2, -0.3], nod }); nb.face({ eyes: sip > 0.5 ? 'closed' : 'happy', mouth: 'smile' });
   return { cam: handheld(move(t, orbit(head(nb, 1.3), 4.2, PI + 0.5, 0.15, 50), [Wd('drinks') - 0.1, 0.25, orbit(head(nb, 1.4), 2.7, PI + 0.2, 0.05, 44, -0.06), 'snap']), t, 1),
     ov: () => { flagBadge(g, 'us', W / 2, 360, { k: (t - Wd('american')) / 0.3, name: 'DERBY LINE' }); } };
 });
