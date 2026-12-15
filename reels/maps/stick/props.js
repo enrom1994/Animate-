@@ -59,20 +59,20 @@ export const P = {
   // a canoe: 4.5 m long, 0.8 m wide
   canoe(col = '#c8502e') { const g = new THREE.Group(); const hull = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), std({ color: col, side: THREE.DoubleSide }));
     hull.scale.set(0.4, 0.32, 2.25); hull.position.y = 0.32; g.add(hull); return fin(g, 'canoe'); },
-  // a flat-bottomed punt (a Giethoorn "whisper boat" is ~6 m x 1.6 m): a hull, a floor and benches. The deck is at y 0.18.
-  punt(col = '#2f6a8a', s = 1) { const g = new THREE.Group(), m = std({ color: col }), w = wood('#9a7048', s, 6);
-    const floor = box(1.5, 0.08, 5.6, w); floor.position.y = 0.14; g.add(floor);
-    for (const sd of [1, -1]) { const side = box(0.08, 0.42, 5.6, m); side.position.set(0.75 * sd, 0.3, 0); g.add(side); }
-    for (const z of [-2.8, 2.8]) { const end = box(1.58, 0.42, 0.08, m); end.position.set(0, 0.3, z); g.add(end); }
-    const bow = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.79, 0.42, 16, 1, false, 0, Math.PI), m); bow.scale.set(1, 1, 0.5); bow.rotation.y = Math.PI / 2; bow.position.set(0, 0.3, 2.8); g.add(bow);
-    for (const z of [-1.6, 0, 1.4]) { const b = box(1.42, 0.06, 0.35, w); b.position.set(0, 0.42, z); g.add(b); }
+  // a Gieterse punter (NL Wikipedia: about 6.30 m long, 1.45 m wide at most), flat-bottomed, poled standing up. Deck at y 0.18.
+  punt(col = '#2f6a8a', s = 1) { const g = new THREE.Group(), m = std({ color: col }), w = wood('#9a7048', s, 6), L = 5.6, B = 1.45;
+    const floor = box(B - 0.08, 0.08, L - 0.06, w); floor.position.y = 0.14; g.add(floor);
+    for (const sd of [1, -1]) { const side = box(0.08, 0.42, L, m); side.position.set((B / 2 - 0.04) * sd, 0.3, 0); g.add(side); }
+    for (const z of [-L / 2]) { const end = box(B, 0.42, 0.08, m); end.position.set(0, 0.3, z); g.add(end); }
+    const bow = new THREE.Mesh(new THREE.CylinderGeometry(B / 2, B / 2, 0.42, 16, 1, false, 0, Math.PI), m); bow.scale.set(1, 1, 0.95); bow.rotation.y = Math.PI / 2; bow.position.set(0, 0.3, L / 2); g.add(bow);
+    for (const z of [-1.6, 0, 1.4]) { const b = box(B - 0.1, 0.06, 0.35, w); b.position.set(0, 0.52, z); g.add(b); }
     const deck = floor; deck.userData.deck = true; return fin(g, 'boat'); },
   // a wooden arched footbridge: span metres, 1.4 m wide, 1.0 m rise, rails 1.0 m
   footbridge(span = 7, rise = 1.0, s = 1) { const g = new THREE.Group(), w = wood('#8a6040', s, 8, true), rail = std({ color: '#f2efe8' }), N = 14;
-    for (let i = 0; i < N; i++) { const a = i / (N - 1) - 0.5, x = a * span, y = rise * (1 - 4 * a * a), dy = -8 * a * rise / span; const pl = box(span / (N - 1) * 1.08, 0.08, 1.4, w); pl.position.set(x, y + 0.04, 0); pl.rotation.z = Math.atan(dy); g.add(pl); pl.userData.hard = true; }
+    for (let i = 0; i < N; i++) { const a = i / (N - 1) - 0.5, x = a * span, y = rise * (1 - 4 * a * a), dy = -8 * a * rise / span; const pl = box(span / (N - 1) * 1.08, 0.08, 1.4, w); pl.position.set(x, y + 0.04 + (i % 2) * 0.025, 0); pl.rotation.z = Math.atan(dy); g.add(pl); pl.userData.hard = true; }
     for (const z of [-0.68, 0.68]) for (let i = 0; i < N; i++) { const a = i / (N - 1) - 0.5, x = a * span, y = rise * (1 - 4 * a * a); const p = box(0.07, 1.0, 0.07, rail); p.position.set(x, y + 0.5, z); g.add(p);
       if (i) { const a0 = (i - 1) / (N - 1) - 0.5, x0 = a0 * span, y0 = rise * (1 - 4 * a0 * a0), l = Math.hypot(x - x0, y - y0), r = box(l, 0.07, 0.07, rail); r.position.set((x + x0) / 2, (y + y0) / 2 + 1.0, z); r.rotation.z = Math.atan2(y - y0, x - x0); g.add(r); } }
-    return fin(g, 'footbridge'); },
+    g.userData.span = true; return fin(g, 'footbridge'); },   // span: the gate checks its two ends rest on the banks
   // a jetty: planks on posts at the water's edge, w x l, 0.4 m above the water
   jetty(w = 1.6, l = 4, s = 1) { const g = new THREE.Group(), d = box(w, 0.08, l, wood('#8a6040', s, 10, true)); d.position.y = 0.44; d.userData.hard = true; g.add(d);
     for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) for (const z of [-l / 2 + 0.1, 0, l / 2 - 0.1]) { const p = cyl(0.07, 0.07, 1.1, wood('#5a4030', 3, 6, true), 8); p.position.set(x, -0.1, z); g.add(p); }

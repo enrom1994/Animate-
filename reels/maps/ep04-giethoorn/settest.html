@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style> html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; } </style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Ep. 4 set test: the Giethoorn canal set with life (boats, polers, walkers, a fisherman, ducks, birds, reeds, willows, smoke) and
+// props placed by rule, in four shots of different size and angle. Not the film: it proves the set and the life before the script.
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { buildCanal, WL, CZ, PATH } from '/maps/stick/canal.js';
+import { makeLife } from '/maps/stick/life.js';
+import { P, placeProps } from '/maps/stick/props.js';
+import { resetBoxes } from '/maps/stick/overlay.js';
+import { installProbe } from '/maps/stick/probe.js';
+import { settle } from '/maps/stick/ground.js';
+import { handheld } from '/maps/stick/camera.js';
+import { act } from '/maps/stick/acting.js';
+const W = 1080, H = 1920;
+const ST = await makeStage({ W, H, sun: [0.75, 38] });
+const C = await buildCanal(ST.world);
+const L = makeLife(ST.world, { seed: 4 });
+// props by rule: in front of, around and behind the people, on the path side and on the islands
+const F0 = C.farms.find(f => f.name === 'farm 0'), fx = F0.position.x, B0 = C.bridges.find(b => b.name === 'bridge 0'), bx = B0.position.x;
+const onPath = (x, z) => z < PATH.z1 - 0.3 || z > PATH.z0;   // never on the cycle path itself
+const PR = placeProps(ST.world, [
+  { kind: 'bench', near: [bx - 4, PATH.z1 - 1.2], r: 2, yaw: [bx - 4, 0], ok: (x, z) => z < PATH.z1 - 0.5 },
+  { kind: 'bike', near: [bx + 2.5, PATH.z1 - 1.2], r: 2, yaw: Math.PI / 2, ok: (x, z) => z < PATH.z1 - 0.5 },
+  { kind: 'lamp', near: [bx - 9, PATH.z1 - 0.8], r: 1.5, ok: (x, z) => z < PATH.z1 - 0.3 },
+  { kind: 'planter', near: [bx + 6, PATH.z1 - 1.4], r: 2, ok: (x, z) => z < PATH.z1 - 0.5 },
+  { kind: 'mailbox', near: [bx + 1.6, CZ + 7.2], r: 1.5, ok: (x, z) => z > CZ + 6.6 },
+  { kind: 'crate', near: [fx + 4, CZ + 8], r: 3, n: 2, ok: (x, z) => z > CZ + 1.2 },
+  { kind: 'bush', near: [fx - 6, CZ + 9], r: 4, n: 3, ok: (x, z) => z > CZ + 1.5 },
+  { kind: 'bike', near: [fx + 3, CZ + 5], r: 3, ok: (x, z) => z > CZ + 1.5 },
+  { kind: 'fence', near: [fx - 9, CZ + 12], r: 3, yaw: Math.PI / 2, ok: (x, z) => z > CZ + 2 },
+  { kind: 'bin', near: [bx - 1.8, PATH.z1 - 0.8], r: 1.2, ok: (x, z) => z < PATH.z1 - 0.3 },
+], C.solids, { seed: 9 });
+// boats on the canal: a punt poled by a boatman, a punt with two visitors and a boatman, a canoe; ducks, birds, smoke, reeds, wind
+const punt1 = P.punt('#2f6a8a', 3), punt2 = P.punt('#8a3a2f', 5), canoe = P.canoe('#c8502e');
+[punt1, punt2, canoe].forEach(b => { b.userData.air = true; });
+const b1 = L.mover(punt1, [[-70, 1.4], [70, 1.4]], { loop: false, speed: 1.3, offset: 66, y: WL - 0.15, bob: 0.015, label: 'punt' });
+const b2 = L.mover(punt2, [[70, -1.6], [-70, -1.6]], { loop: false, speed: 1.1, offset: 64, y: WL - 0.15, bob: 0.015, label: 'punt' });
+const b3 = L.mover(canoe, [[-40, 2.6], [40, 2.6]], { loop: false, speed: 0.9, offset: 50, y: WL - 0.28, bob: 0.01, label: 'canoe' });
+L.ducks(5, { center: [bx - 3, 0.4], r: 3.2, y: WL });
+L.ducks(3, { center: [bx + 14, -0.8], r: 2.5, y: WL, seed: 2 });
+L.birds(4, { center: [bx, 6], r: 22, y: 16 });
+C.chimneys.forEach(p => L.smoke([p.x, p.y, p.z], { rise: 3.5, drift: [0.9, 0.2] }));
+L.reeds(C.reedSpots, { h: 1.5 });
+C.trees.forEach((t, i) => L.sway(t, { amp: 0.02, freq: 0.4 + (i % 5) * 0.05, seed: i }));
+// cast: the presenter and the extras with jobs
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' });
+const poler1 = stickman({ name: 'boatman 1', coat: '#3a4a6a', hat: 'beanie', hatCol: '#2a2a2a', hatCol2: '#2a2a2a' });
+const poler2 = stickman({ name: 'boatman 2', coat: '#4f7a4a' });
+const vis = [stickman({ name: 'visitor 1', coat: '#c9a23a' }), stickman({ name: 'visitor 2', coat: '#a8607a', hat: 'beanie', hatCol: '#c0392b', hatCol2: '#f3e7c8' })];
+const walkers = [stickman({ name: 'walker 1', coat: '#7a4a8c' }), stickman({ name: 'walker 2', coat: '#3f6fa8', hat: 'beanie', hatCol: '#3a3a3a', hatCol2: '#3a3a3a' })];
+const fisher = stickman({ name: 'fisherman', coat: '#6a5a3a', hat: 'beanie', hatCol: '#4a5a3a', hatCol2: '#4a5a3a' });
+const paddler = stickman({ name: 'paddler', coat: '#3a8a8a' });
+const CAST = [kid, poler1, poler2, ...vis, ...walkers, fisher, paddler]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST;
+L.extra(poler1, { job: 'pole', ride: b1, rideAt: [0, 0.18, -2.1] });
+L.extra(poler2, { job: 'pole', ride: b2, rideAt: [0, 0.18, -2.1] });
+vis.forEach((v, i) => L.extra(v, { job: 'sit', ride: b2, rideAt: [0, 0.16, i ? 1.4 : 0], seed: 20 + i }));
+L.extra(paddler, { job: 'sit', ride: b3, rideAt: [0, -0.12, 0], seed: 31 });
+L.extra(walkers[0], { job: 'walk', route: [[bx - 40, PATH.z1 + 0.6], [bx + 40, PATH.z1 + 0.6]], speed: 1.2, offset: 34, at: [0, 0.06, 0] });
+L.extra(walkers[1], { job: 'walk', route: [[bx + 40, PATH.z0 - 0.6], [bx - 40, PATH.z0 - 0.6]], speed: 1.0, offset: 36, at: [0, 0.06, 0] });
+L.extra(fisher, { job: 'fish', at: [bx + 9, 0.06, PATH.z0 - 0.4], toward: [bx + 9, 3] });
+// the fisherman's rod: a thin pole from his hands out over the water
+{ const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 3.0, 6), new THREE.MeshStandardMaterial({ color: '#3a2a1a' })); rod.position.y = -0.05; rod.rotation.x = 1.1; rod.translateY(1.4); rod.userData.held = false; fisher.arms[0].wrist.add(rod); }
+// the boatmen's poles
+for (const pl of [poler1, poler2]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 4.2, 6), new THREE.MeshStandardMaterial({ color: '#8a6a40' })); pole.rotation.x = 0.35; pole.position.y = -0.4; pole.userData.held = false; pl.arms[0].wrist.add(pole); }
+// shots: [t0, t1, camera(t, k)]
+const lerp = (a, b, k) => a + (b - a) * k, L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const kidAt = [bx - 1.5, 0.06, PATH.z0 - 0.5];
+const SH = [
+  [0, 3, k => ({ pos: L3([bx - 22, 14, -20], [bx - 12, 11, -18], k), look: [bx + 2, 0, 4], fov: 42 })],                         // wide, high: the canal, the bridge, the farm
+  [3, 6, k => ({ pos: L3([bx - 6.5, 1.3, PATH.z1 - 2.6], [bx - 5.6, 1.25, PATH.z1 - 2.2], k), look: [bx - 1.2, 1.15, PATH.z0 + 1], fov: 42 })],   // medium, eye level: the kid on the path, boats behind
+  [6, 9, k => ({ pos: L3([bx + 14, WL + 0.5, -0.4], [bx + 11, WL + 0.6, -0.2], k), look: [bx, 1.2, 0], fov: 46 })],              // low, from the water: the punt under the bridge
+  [9, 12, k => { const a = lerp(-0.9, -0.3, k); return { pos: [bx + Math.sin(a) * 6, 2.6, Math.cos(a) * 6], look: [bx, 2.1, 0], fov: 38 }; }],   // close orbit: the kid on the bridge
+];
+window.DURATION = 12; window.SHOTS = SH.map(s => [s[0], s[1]]);
+window.renderAt = async t => {
+  const i = Math.max(0, SH.findIndex(s => t >= s[0] && t < s[1])), s = SH[i < 0 ? SH.length - 1 : i], k = (t - s[0]) / (s[1] - s[0]);
+  L.update(t); C.tick(t);
+  if (t < 9) { kid.root.position.set(...kidAt); kid.root.rotation.y = Math.PI * 0.85; act(kid, t, { beats: [[0, 'present'], [1.4, 'point'], [3.2, 'present'], [4.6, 'emph']], talk: true, words: [{ s: 3.1, e: 5.8 }], seed: 2 }); }
+  else { kid.root.position.set(bx, 1.9, 0); kid.root.rotation.y = -Math.PI / 2 + 0.4; act(kid, t, { beats: [[9, 'wave'], [10.4, 'present']], talk: true, words: [{ s: 9.3, e: 11.6 }], seed: 3 }); }
+  for (const r of CAST) if (r.root.visible && !r.root.userData.air && !r.root.userData.seated) settle(r, [C.group, L.group]);
+  const c = handheld(s[2](k), t, 0.6, i); ST.aim(c); ST.cam.updateMatrixWorld(); ST.render(t);
+  const g = document.getElementById('ov').getContext('2d'); g.clearRect(0, 0, W, H); resetBoxes();
+};
+window.done = true;
+</script></body></html>

@@ -91,3 +91,12 @@ forearm keeps 0.30 m from the head's centre, the mitt and anything held in it 0.
 the gate fails ARM-IN-BODY if the resolver could not clear it. A hand that must reach a place on the body (a glass to the mouth, a hand
 on the head) is placed by `rig.reach(arm, target, point)` with the target from `rig.mouth()` and the like, never by typed angles:
 ep. 3's neighbour drank with the hand and glass inside his head because the sip was typed as angles.
+
+## Boats, bridges and seated people (Dec 2026, ep. 4 set test)
+- **Seated riders** (`L.extra(rig, { job: 'sit', ride })`) carry `userData.seated`: the page does not settle them (they are placed by
+  `rideAt` with the hips on the bench); the gate still checks their feet reach the floor (FLOAT over 0.2 m, SUNK under -0.08 m) and
+  skips only the body-in-scenery test, since a seated body touches its seat. A sitting leg is `[hip, knee]` with both positive:
+  `[1.45, 1.45]` puts the thigh forward and the shin straight down. A negative knee folds the shin up (the gate caught boots in the air).
+- **Bridges** carry `userData.span`: the gate checks that both ends rest on a bank instead of testing the middle (which is over water),
+  and does not count a bridge landing on a path as a building on a road.
+- **Water is matte** (Lambert): a shiny sheet mirrors the bright sky and reads white at low camera angles.

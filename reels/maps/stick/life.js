@@ -94,6 +94,7 @@ export function makeLife(world, { seed = 1 } = {}) {
   //   sweep: sweeps a broom side to side           wave:  waves now and then        sit: sits and turns the head (a bench)
   L.extra = (rig, { job = 'walk', route: pts = null, speed = 1.1, offset = 0, at = [0, 0, 0], yaw = 0, ride = null, rideAt = [0, 0, 0], toward = null, seed: s0 = nid, face = { eyes: 'normal', mouth: 'smile' } } = {}) => {
     rig.root.userData.actor = rig.root.name; const R = pts ? route(pts) : null, S = s0 * 3.7 + seed;
+    if (job === 'sit' && ride) rig.root.userData.seated = true;   // on a boat's bench: placed by rideAt (hips on the seat), not settled; the gate skips its feet
     const gest = ['present', 'emph', 'count', 'shrug', 'point', 'think', 'rest'];
     const beats = []; for (let k = 0, tt = hash(S) * 2; tt < 200; k++) { beats.push([tt, gest[Math.floor(hash(S + k) * gest.length)]]); tt += 1.4 + hash(S + k + 9) * 1.8; }
     const place = (x, y, z, yw) => { rig.root.visible = true; rig.root.position.set(x, y, z); rig.root.rotation.set(0, yw, 0); };
@@ -108,7 +109,7 @@ export function makeLife(world, { seed = 1 } = {}) {
       if (job === 'sweep') { const sw = Math.sin(t * 2.4 + hash(S) * 6);
         act(rig, t, { base: { aL: [0.7, 0.2 + sw * 0.25, -0.5], aR: [0.5, 0.15 - sw * 0.2, -0.9], twist: sw * 0.25, lean: 0.15, mix: 0.9 }, seed: S, face, energy: 0.6 }); return; }
       if (job === 'wave') { act(rig, t, { beats: beats.map(([bt], k) => [bt, k % 3 === 0 ? 'wave' : 'rest']), seed: S, face, energy: 0.9 }); return; }
-      if (job === 'sit') { act(rig, t, { base: { lL: [1.45, -1.5], lR: [1.45, -1.5], drop: -0.22, aL: [0.3, 0.2, -0.9], aR: [0.3, 0.2, -0.9], mix: 0.8, turn: Math.sin(t * 0.4 + hash(S) * 6) * 0.5 }, seed: S, face, energy: 0.7 }); return; }
+      if (job === 'sit') { act(rig, t, { base: { lL: [1.45, 1.45], lR: [1.45, 1.45], drop: -0.22, aL: [0.3, 0.2, -0.9], aR: [0.3, 0.2, -0.9], mix: 0.8, turn: Math.sin(t * 0.4 + hash(S) * 6) * 0.5 }, seed: S, face, energy: 0.7 }); return; }
       act(rig, t, { beats, seed: S, face, talk: true, words: beats.map(([bt]) => ({ s: bt, e: bt + 0.8 })), energy: 1 });   // chat
     });
     return rig; };

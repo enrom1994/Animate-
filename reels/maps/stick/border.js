@@ -20,7 +20,7 @@ const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
 // a window: white frame, dark glass with a sky glint
 const glassM = std({ color: '#2b3e52', roughness: 0.15, metalness: 0.3, envMapIntensity: 1.2 });
 const trimM = std({ color: '#f4f1ea', roughness: 0.6 });
-function windowMesh(w = 1.0, h = 1.5, arch = false) {
+export function windowMesh(w = 1.0, h = 1.5, arch = false) {
   // layers stand at least 2 cm apart, so no two faces share a depth (they flicker as the camera moves): glass 2 cm out from the wall,
   // the mullions 6-7 cm, the frame 9 cm. The frame is four bars round the glass, never a slab behind it.
   const g = new THREE.Group(), add = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
