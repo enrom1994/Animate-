@@ -27,6 +27,9 @@ The topic and why it can win (the research numbers), the length (55-80 s), the q
 answers it, the deliverables (film, cover, captions, upload sheet), and what is out of scope.
 
 ## 4. Director: `SHOTLIST.md`
+**One set** (see `stick/STYLE.md`): the whole film happens in one place round the presenter; the past, the crowd, the event all come to
+it. Name the set and the presenter's mark at the top, and the world-clock rate of every shot (normal by default; slow only on action beats; rewind or time-lapse as transitions).
+
 One row per shot, timed to the script's words:
 
 | Shot | Words | We see | What changes inside it | Feeling | Camera | Life |

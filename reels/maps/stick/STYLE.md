@@ -50,6 +50,23 @@ mesh's own frame so a rotated building is not over-sized), the lowest foot more 
 (TREE-ROAD). A pass writes `gate_pass.json`; render2d refuses a video without a matching one. Each check was proved by sabotage
 (the kid lifted 0.5 m, a maple lifted 1 m, a maple moved onto Canusa Street, the kid put inside a house): each one fired.
 
+## One set (the user's rule, from the reference ad, Dec 2026)
+
+**A film is one set.** The reference ad spends about 31 of its 37 s on one village road at a border crossing; it leaves only twice,
+for a one-word joke ("Anywhere": a ship, a train) and for a joke about other tools (a grey test room), and comes straight back.
+So: one place, dressed densely, with the presenter on his mark in it. Everything the script needs **comes to that place**: boats
+pass, a film crew sets up beside him, the crowd fills the path, cards and numbers drop in front of it. Change the *time* of the
+place (the past is the same spot rewound and stripped, an old photo is the same spot in sepia), never the place. The camera does
+the cutting: orbits, low angles, push-ins, crane ups and whips round the one set. No map cards, no interiors elsewhere, no second
+location, unless it is a one-beat joke that returns at once. The last shot returns to the first frame (the loop).
+
+The world clock is in every stick film page: `RATE` keys and `TW(t)` (see ep. 4). **It runs at normal speed (rate 1) by default.**
+Slow motion is for action beats only (the user's rule, 2026-12-15): a punt clearing a bridge, a throw, a fall, a splash, an impact,
+about 0.4-1.5 s each, ramped in and out (full speed, slow, snap back), never held through talking or a whole scene. A rewind is a
+transition device, not a mood. When slowed, the world rate stays at 0.08 or more, never 0, so the gate's LIFELESS check still sees things
+move. Positions on the world clock are written relative to a shot's start (`TW(t) - TW(t0)`), so the clock can change without
+moving the set.
+
 ## Time control (from reference ad 2, 37 s, studied 2026-12-14)
 
 The ad's one big device is that **the scene's clock and the camera's clock are separate**. The voice and the camera run in real
@@ -61,7 +78,7 @@ speed). What that gives on screen:
 - **Freeze with the camera still moving (bullet time).** An explosion, smoke and flying leaves and stones hang in the air while
   the camera orbits, pushes in and whips between set-ups. The frozen debris in the foreground gives depth to every move.
 - **A shockwave on the freeze:** a clear ring that sweeps out from the character on the word that stops time.
-- **Slow motion as a ramp,** never a constant: full speed, then a near-stop on the key moment, then a snap back.
+- **Slow motion as a ramp,** never a constant: full speed, then a near-stop on the key moment, then a snap back. Only on action beats.
 - **Rewind:** the world plays backwards quickly (an explosion sucks back into the shell) while the camera keeps going forward.
 - **One world, many set-ups:** about 30 framings in 37 s, 4 hard cuts. Low, wide-lens angles from the ground with the character
   filling half the frame, the background soft (strong depth of field); whip pans with heavy directional blur join the set-ups.
