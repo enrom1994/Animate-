@@ -43,6 +43,12 @@ No AI image or video generators anywhere in the pipeline.
 
 ## Geography Shorts in the stick-figure look (`reels/maps/`, sets and cast in `reels/maps/stick/`)
 
+- **Every new film goes through the crew in `reels/maps/PIPELINE.md`**: producer, researcher, writer, director (`SHOTLIST.md`),
+  production designer (`SETS.md`, props from `stick/props.js`), costume (`CAST.md`), blocking (life from `stick/life.js`), camera,
+  builder, editor, and a **fresh-eyes reviewer** (a separate agent briefed by `reels/maps/REVIEWER.md`, seeing only the stills from
+  `tools_stills.mjs`, the script and the sources) whose `REVIEW.md` is answered before the full render. A film with `SHOTLIST.md` fails
+  the gate on LIFELESS (under 3 things moving in a second), BARE-SET (under 3 props in 2 depth layers) and SAME-SHOT (a jump cut).
+
 - **The gate:** `GL=swiftshader node reels/maps/stick/check.mjs /maps/<film>/film.html` must report **0 errors** before a full render
   (it takes about 15 minutes at 4 fps). It catches what ep. 3 shipped with: labels, flags or stamps on a face or off the frame,
   overlay boxes on top of each other or of the caption, pointers aimed off the frame, the camera inside or pressed against a solid,
