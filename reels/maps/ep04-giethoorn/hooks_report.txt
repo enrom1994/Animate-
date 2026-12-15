@@ -1,0 +1,13 @@
+hook gate · ep04-giethoorn · line 1: You could never drive to your house here. 176 bridges and no roads. Why?
+
+ 70 WORKABLE  The Question             SPEC 62  ADDR 76  STAK 62  CURI 76  BREV 100  |  You'd never drive home in this village. 176 bridges, no roads. But why?
+ 70 WORKABLE  The Question             SPEC 63  ADDR 76  STAK 62  CURI 76  BREV 100  |  You'll never find a road in this village. Just 176 bridges. But why?
+ 69 WORKABLE  The Question             SPEC 62  ADDR 96  STAK 62  CURI 59  BREV 100  |  You could never drive to your house here. 176 bridges and no roads. Why?
+ 55 WORKABLE  The Question             SPEC 68  ADDR 76  STAK 36  CURI 59  BREV 100  |  You'd need a boat to get home in this village. It has 176 bridges and no roads. Why?
+ 48 WEAK      The Question             SPEC 46  ADDR 96  STAK 22  CURI 59  BREV 100  |  You can't drive to your own house in this village. There are no roads. Why?
+ 44 WEAK      The Question             SPEC 57  ADDR 26  STAK 36  CURI 59  BREV 100  |  This village has 176 bridges and no roads. So how did that happen?
+ 44 WEAK      The Question             SPEC 56  ADDR 26  STAK 36  CURI 59  BREV 100  |  Why does this village have 176 bridges and no roads?
+ 44 WEAK      The Question             SPEC 40  ADDR 76  STAK 22  CURI 59  BREV 100  |  In this village, your front door opens onto a canal. Why are there no roads?
+ 42 WEAK      The Impossible Claim     SPEC 56  ADDR 26  STAK 62  CURI 24  BREV 100  |  This village has 176 bridges and no roads, and it was never meant to be pretty.
+ 37 WEAK      Unclassified             SPEC 46  ADDR 26  STAK 22  CURI 41  BREV 100  |  This village has no roads. Its streets are water. And nobody planned it that way.
+# why: 69 within 1 point of the top. The two 70s overstate: 'never find a road' is false (the Kerkweg crosses the village, NL), and 'drive home ... no roads' runs 5.6 s. 'No roads' in the old village is sourced (EN); line 3 narrows it to the old village.

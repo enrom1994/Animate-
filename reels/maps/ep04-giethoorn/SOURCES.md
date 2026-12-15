@@ -41,6 +41,12 @@ Read 2026-12-15:
 The tourist ratio follows from it: at least 1,000,000 visitors for under 3,000 residents is **over 300 visitors per resident**
 a year (1,000,000 / 2,890 = 346). Say "hundreds of tourists for every person who lives there".
 
+## Conflicts found later
+- **Bridges: 176 vs 167.** The reference Short "No Roads, No Cars, Just Boats" says "167 to be exact". Both Wikipedia pages say 176
+  (NL: "more than 176", EN citing holland.com 2011). The film says 176, the figure two sources give.
+- **Peat as fuel** (line 7, "the boggy soil people dug up and burned for heat") is general knowledge, not from the Giethoorn pages:
+  https://en.wikipedia.org/wiki/Peat ("peat has been used as fuel"). Turf from the Giethoorn diggings is the same peat.
+
 ## Not used
 
 - **The name from goat horns found after the flood of 1170:** NL gives it with "zouden" (supposedly); linguists read "hoorn" as

@@ -1,0 +1,11 @@
+You'd need a boat to get home in this village. It has 176 bridges and no roads. Why?
+This village has 176 bridges and no roads. So how did that happen?
+Why does this village have 176 bridges and no roads?
+You can't drive to your own house in this village. There are no roads. Why?
+This village has no roads. Its streets are water. And nobody planned it that way.
+In this village, your front door opens onto a canal. Why are there no roads?
+This village has 176 bridges and no roads, and it was never meant to be pretty.
+You'd never drive home in this village. 176 bridges, no roads. But why?
+You could never drive to your house here. 176 bridges and no roads. Why?
+You'll never find a road in this village. Just 176 bridges. But why?
+# why: 69 within 1 point of the top. The two 70s overstate: 'never find a road' is false (the Kerkweg crosses the village, NL), and 'drive home ... no roads' runs 5.6 s. 'No roads' in the old village is sourced (EN); line 3 narrows it to the old village.
