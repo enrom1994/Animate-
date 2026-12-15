@@ -4,6 +4,7 @@
 // Sizes in real metres. No markings on vehicles.
 import * as THREE from 'three';
 import { boom } from './boom.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const std = o => new THREE.MeshStandardMaterial({ roughness: 0.8, ...o });
@@ -16,6 +17,31 @@ function ringTexture() { const c = document.createElement('canvas'); c.width = c
   x.fillStyle = gr; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); }
 function glowTexture(inner = 'rgba(255,200,90,1)', outer = 'rgba(255,120,30,0)') { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
   const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, inner); gr.addColorStop(1, outer); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
+
+// Rubble: a lumpy, chipped chunk of radius ~1 (scale it to size). kind 'stone' (grey, broken flat faces), 'slab' (a chunk of road:
+// dark tar top, grey broken sides, flat), 'clod' (brown earth, soft and round). Colour is per vertex: crevices darker, edges lighter,
+// so it reads as a solid object under the painted filter instead of a die. Geometries are cached by (kind, seed).
+const RUB = new Map(), RUBM = new Map();
+export function rubbleGeometry(kind = 'stone', seed = 1) {
+  const key = kind + seed; if (RUB.has(key)) return RUB.get(key);
+  let g = new THREE.IcosahedronGeometry(1, kind === 'clod' ? 3 : 2); g.deleteAttribute('normal'); g.deleteAttribute('uv'); g = mergeVertices(g);
+  const H = k => hash(seed * 17.3 + k * 3.71), ph = [...Array(8)].map((_, i) => H(i) * 6.283);
+  const cuts = kind === 'clod' ? [] : [...Array(kind === 'slab' ? 3 : 4)].map((_, i) => { const a = H(20 + i) * 6.283, e = (H(30 + i) - 0.5) * 2.2;
+    return [new THREE.Vector3(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), 0.55 + 0.25 * H(40 + i)]; });
+  if (kind === 'slab') cuts.push([new THREE.Vector3(0, 1, 0), 0.42], [new THREE.Vector3(0, -1, 0), 0.5]);   // a flat top and bottom: a piece of road
+  const sc = kind === 'slab' ? [1.15, 1, 0.9] : kind === 'clod' ? [1, 0.82, 0.92] : [1, 0.68 + 0.25 * H(9), 0.86];
+  const base = { stone: ['#77706a', '#8d857b', '#615a53'], slab: ['#3b3a39', '#474542', '#33312f'], clod: ['#6e4c31', '#7d5a3a', '#5c3f29'] }[kind][Math.floor(H(11) * 3)];
+  const side = new THREE.Color(kind === 'slab' ? '#7a7066' : base), top = new THREE.Color(base), p = g.attributes.position, v = new THREE.Vector3(), col = [];
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize();
+    let d = 1 + 0.16 * Math.sin(3.1 * v.x + ph[0]) * Math.sin(2.7 * v.y + ph[1]) + 0.1 * Math.sin(5.3 * v.z + ph[2]) * Math.cos(4.1 * v.x + ph[3]) + 0.05 * Math.sin(9.7 * v.y + ph[4]) * Math.sin(8.3 * v.z + ph[5]);
+    let cut = 0; for (const [n, k] of cuts) { const t = v.dot(n) * d; if (t > k) { d *= k / t; cut = 1; } }   // broken faces: flattened where a plane slices it
+    const c = (kind === 'slab' && v.y > 0.3 ? top : side).clone(); const sh = 0.78 + 0.45 * (d - 0.85) + (cut ? 0.06 : 0) + (H(50 + (i % 7)) - 0.5) * 0.08;
+    c.multiplyScalar(Math.max(0.45, sh)); col.push(c.r, c.g, c.b); p.setXYZ(i, v.x * d * sc[0], v.y * d * sc[1], v.z * d * sc[2]); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  if (kind !== 'clod') g = g.toNonIndexed();   // stone and road break into facets; earth stays soft
+  g.computeVertexNormals(); g.computeBoundingSphere(); RUB.set(key, g); return g;
+}
+export function rubbleMaterial(kind = 'stone') { if (!RUBM.has(kind)) RUBM.set(kind, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: kind === 'slab' ? 0.85 : 0.95 })); return RUBM.get(kind); }
 
 // A shell burst at point P (on the ground). at(a, { grav }) with a = world seconds since the burst (a < 0: nothing yet).
 // grav (1 = normal, 0 = off, < 0 = falling up) bends the rocks and leaves; the fireball and rings follow a alone.
@@ -31,11 +57,14 @@ export function blast(parent, P, { seed = 1, scale = 1, ST = null } = {}) {
     if (X) break;
     const smoke = i >= 40, m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), smoke ? smokeM[i % 3] : fireM[i % 5]);
     m.userData = { dir, reach: (smoke ? 3.6 : 2.7) * (0.35 + h3 * 0.8) * scale, size: (smoke ? 0.62 : 0.55) * (0.6 + h2 * 0.7) * scale, smoke, spin: h1 * 6 }; m.castShadow = !smoke; G.add(m); puffs.push(m); }
-  const rockM = [std({ color: '#6b6258', flatShading: true }), std({ color: '#8a7f70', flatShading: true }), std({ color: '#4e4840', flatShading: true })];
+  const KINDS = ['stone', 'slab', 'clod', 'stone', 'slab'];
   const rocks = []; for (let i = 0; i < 46; i++) { const h1 = hash(seed * 3 + i * 1.7), h2 = hash(seed * 11 + i * 2.3), h3 = hash(seed * 5 + i * 4.1);
-    const az = h1 * Math.PI * 2, el = 0.35 + h2 * 1.05, sp = (6 + h3 * 9) * scale;
-    const m = new THREE.Mesh(new THREE.DodecahedronGeometry((0.09 + h3 * 0.22) * scale, 0), rockM[i % 3]); m.castShadow = true;
-    m.userData = { v: new THREE.Vector3(Math.cos(az) * Math.cos(el) * sp, Math.sin(el) * sp, Math.sin(az) * Math.cos(el) * sp), spin: new THREE.Vector3(h1 * 9, h2 * 9, h3 * 9) }; G.add(m); rocks.push(m); }
+    const az = h1 * Math.PI * 2, el = 0.35 + h2 * 1.05, sp = (6 + h3 * 9) * scale, kind = KINDS[i % 5], r = (0.07 + Math.pow(h3, 1.6) * 0.22) * scale;
+    const m = new THREE.Mesh(rubbleGeometry(kind, i % 9 + 1), rubbleMaterial(kind)); m.scale.setScalar(r); m.castShadow = true; m.userData.kind = kind;
+    // a rock flies, lands, skids a little and stops (it used to skate on along the road at full speed)
+    const vx = Math.cos(az) * Math.cos(el) * sp, vy = Math.sin(el) * sp, vz = Math.sin(az) * Math.cos(el) * sp;
+    m.userData = { kind, r, v: new THREE.Vector3(vx, vy, vz), spin: new THREE.Vector3((h1 - 0.5) * 16, (h2 - 0.5) * 16, (h3 - 0.5) * 16), rest: new THREE.Euler(h1 * 6, h2 * 6, h3 * 6) };
+    G.add(m); rocks.push(m); }
   const leafM = ['#e8922a', '#f2b43a', '#c8561e', '#e9c04a'].map(c => new THREE.MeshStandardMaterial({ color: c, side: THREE.DoubleSide, roughness: 0.9 }));
   const leaves = []; for (let i = 0; i < 70; i++) { const h1 = hash(seed * 17 + i * 1.3), h2 = hash(seed * 19 + i * 2.9), h3 = hash(seed * 23 + i * 3.7);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.11), leafM[i % 4]);
@@ -53,7 +82,11 @@ export function blast(parent, P, { seed = 1, scale = 1, ST = null } = {}) {
       m.position.copy(u.dir).multiplyScalar(r); m.position.y = Math.max(0.2, m.position.y + lift + (u.smoke ? 0.8 * ex : 0.4 * ex));
       const s = u.size * (0.35 + 0.9 * ex) * (u.smoke ? 1 + a * 0.15 : 1 - Math.max(0, a - 1.4) * 0.3); m.scale.setScalar(Math.max(0.01, s)); m.rotation.set(u.spin + a * 0.3, u.spin * 0.7, 0); }
     const g = 9.8 * grav;
-    for (const m of rocks) { const u = m.userData; const p = u.v.clone().multiplyScalar(a); p.y -= 0.5 * g * a * a; if (p.y < 0.05 && grav > 0) p.y = 0.05; m.position.copy(p); m.rotation.set(u.spin.x * a, u.spin.y * a, u.spin.z * a); }
+    for (const m of rocks) { const u = m.userData, y0 = m.scale.x * 0.7;   // resting height: most of the chunk above the road
+      const land = g > 0 ? (u.v.y + Math.sqrt(u.v.y * u.v.y + 2 * g * Math.max(0, 0.5 - y0))) / g : 1e9, tl = Math.min(a, land), sk = Math.max(0, a - land);
+      const slide = 0.35 * (1 - Math.exp(-sk * 4));   // after landing: a short skid that dies away
+      const p = u.v.clone().multiplyScalar(tl).addScaledVector(new THREE.Vector3(u.v.x, 0, u.v.z), slide * 0.25); p.y = 0.5 + u.v.y * tl - 0.5 * g * tl * tl; if (sk > 0) p.y = y0;
+      m.position.copy(p); const ts = tl + slide * 0.6; m.rotation.set(u.rest.x + u.spin.x * ts, u.rest.y + u.spin.y * ts, u.rest.z + u.spin.z * ts); }
     for (const m of leaves) { const u = m.userData, k = 1 - Math.exp(-a * 3); const p = u.p0.clone().multiplyScalar(0.3 + 0.7 * k).addScaledVector(u.v, 0.15 * k);
       p.y += Math.sin(a * 2 + u.ph) * 0.15 - 0.4 * Math.max(0, a - 0.6) * grav; if (p.y < 0.03 && grav > 0) p.y = 0.03; m.position.copy(p); m.rotation.set(u.ph + a * 2.1, u.ph * 2 + a * 1.4, a * 3); }
     for (const s of rings) { const k = Math.max(0, a - s.userData.d), r = (2.2 + 16 * (1 - Math.exp(-k * 2.4))) * scale; s.scale.set(r, r, 1); s.position.y = 1.4; s.material.opacity = k > 0 ? 0.55 * Math.exp(-k * 1.1) : 0; }

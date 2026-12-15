@@ -101,12 +101,13 @@ function put(r, x, z, yaw, y = 0) { r.root.visible = true; r.root.position.set(x
 const RUN = 4.5, X0 = 12, KZ = 0.9;   // the kid runs down the street at 4.5 m/s; at t 0 he is at x 12
 const runPose = d => ({ ...walk(d, 1.05), mix: 0.85, lean: 0.22 });
 const talk = (t, beats, face = { eyes: 'normal', mouth: 'smile' }, base = {}) => act(kid, t, { beats, base, seed: 2, face, talk: true, words: WORDS });
-// the rock the kid reaches for: one that hangs at hand height on his side of the blast at the frozen instant
-B.at(TWF); B.group.updateMatrixWorld(true);
-const ROCK = B.rocks.map(m => m.getWorldPosition(new THREE.Vector3())).map((p, i) => ({ p, i })).filter(o => o.p.y > 1.05 && o.p.y < 1.8 && o.p.x < BX[0] - 4.2 && o.p.x > BX[0] - 9 && o.p.z > -2 && o.p.z < 2.6)
-  .sort((a, b) => Math.abs(a.p.y - 1.4) - Math.abs(b.p.y - 1.4))[0] || { p: new THREE.Vector3(10.5, 1.4, 1.0), i: 0 };
-B.rocks[ROCK.i].scale.setScalar(2.2);   // the one he touches: big enough to read
-const KR = [ROCK.p.x + 0.62, ROCK.p.z - 0.1];   // the kid's mark: on the blast side of the rock, facing back up the street
+// the rock the kid reaches for. It is aimed, not searched for: the biggest stone is thrown so it hangs beside his raised hand
+// (not in front of his face) when the world stops.
+const KR = [11.12, 0.9];   // the kid's mark, facing back up the street towards the lens
+const ROCK = (() => { const T0 = new THREE.Vector3(KR[0] + 0.1, 1.72, KR[1] - 0.52), i = B.rocks.map((m, i) => [m.userData.kind === 'stone' ? m.userData.r : -1, i]).sort((a, b) => b[0] - a[0])[0][1];
+  const u = B.rocks[i].userData, d = T0.clone().sub(new THREE.Vector3(...BX)), t = TWF, g = 9.8;
+  u.v.set(d.x / t, (d.y - 0.5 + 0.5 * g * t * t) / t, d.z / t); return { p: T0, i }; })();
+B.rocks[ROCK.i].scale.setScalar(0.21);   // the one he touches: a stone about 45 cm across, big enough to read
 // ---- shots ----
 const SH = []; const shot = (t0, t1, fn) => SH.push({ t0, t1, fn });
 const CAM1 = xk => ({ pos: [xk - 3.6, 0.6, 1.15], look: [xk + 6, 1.45, 0.4], fov: 58, focus: 3.7 });   // 3.6 m in front of the kid, low, wide

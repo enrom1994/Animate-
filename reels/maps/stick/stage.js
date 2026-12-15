@@ -103,8 +103,12 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
     cam.layers.set(0); dome.visible = true; cast.visible = false; world.visible = true;
     R.autoClear = true; C.render();
     // cast on top
-    R.autoClear = false; R.clearDepth(); cast.visible = false; dome.visible = false; S.overrideMaterial = depthOnly; const fogW = S.fog; S.fog = null;
-    R.toneMapping = THREE.NoToneMapping; R.setRenderTarget(null); R.render(S, cam); S.overrideMaterial = null;
+    R.autoClear = false; R.clearDepth(); cast.visible = false; dome.visible = false;
+    // see-through things that write no depth of their own (sprites, rings, glows, smoke) stay out of the depth copy: the override wrote their
+    // whole square, which cut the cast and the fx behind them along straight lines (the freeze test's dust, Dec 2026)
+    const seeThru = []; world.traverseVisible(o => { const m = o.material; if (o.isSprite || o.isPoints || (m && !Array.isArray(m) && m.transparent && m.depthWrite === false)) seeThru.push(o); });
+    seeThru.forEach(o => { o.visible = false; }); S.overrideMaterial = depthOnly; const fogW = S.fog; S.fog = null;
+    R.toneMapping = THREE.NoToneMapping; R.setRenderTarget(null); R.render(S, cam); S.overrideMaterial = null; seeThru.forEach(o => { o.visible = true; });
     world.visible = false; cast.visible = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure * 1.05; R.render(S, cam);
     if (fxg.children.some(o => o.visible)) { fxg.traverse(o => o.visible && o.userData.prep?.(cam)); cast.visible = false; fxg.visible = true; R.render(S, cam); fxg.visible = false; }
     if (TQ.on) { R.copyFramebufferToTexture(TQ.tex); R.toneMapping = THREE.NoToneMapping; R.render(TQ.sc, TQ.oc); R.toneMapping = THREE.ACESFilmicToneMapping; }
