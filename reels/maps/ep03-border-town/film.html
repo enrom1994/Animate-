@@ -16,7 +16,7 @@ import { buildTown, buildInside, dress, jar, groundLine, BZ, LIB, IN } from '/ma
 import { caption, label, stamp, flagBadge, dashPath, fade, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
 import { installProbe } from '/maps/stick/probe.js';
 import { settle } from '/maps/stick/ground.js';
-import { move, orbit, overhead, handheld, shake, swing, makeBlur, imageFlow, prog } from '/maps/stick/camera.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, shutterFlow, imageFlow, prog } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const TM = await (await fetch('/maps/ep03-border-town/timing.json')).json(), IT = TM.items;
@@ -373,20 +373,13 @@ const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), 
 const motionAt = t => flowAt(t)?.len ?? 0;
 window.__motionAt = motionAt;
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt), camAtT(t).idx);   // same shot a moment earlier: across a whip cut the old shot gave no blur and one sharp frame mid-whip const cur = camAtT(t);
+  const mo = shutterFlow(ST, camAtT, t);   // the smear: the picture's motion while the shutter is open, so every frame of a whip follows its speed
+  const cur = camAtT(t);
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; camAtT(t);   // how far the picture moves this frame (gate: STROBE); it poses the cast, so before settling
   for (const r of CAST) if (r.root.visible && !r.root.userData.air) settle(r, I.group.visible ? I.group : T.group);   // every foot on what is under it (a typed height is only a hint)
-  let v = [0, 0];
-  // the smear: a move over 60 px a frame is smeared by half its motion (a 180-degree shutter), shift, zoom and turn together, so it glides
-  // instead of strobing on bricks and bookshelves. Slow moves keep the light smear; whips keep their own.
-  let mo = null;
-  if (prev.idx === cur.idx) { const fl = imageFlow(ST, prev.c, cur.c), s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW);
-    if (wh) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const m = Math.hypot(...v), f = 1.4 * Math.min(1, 420 / Math.max(1e-6, m * 1.4)); v = [v[0] * f, v[1] * f]; }
-    else if (FL && FL.len > 60) { const f = Math.min(0.5, 520 / FL.len); mo = { tx: FL.tx * f, ty: FL.ty * f, zoom: FL.zoom * f, rot: FL.rot * f, len: FL.len * f }; }   // half the frame's motion: a 180-degree shutter
-    else { const f = 0.6 * Math.min(1, 45 / Math.max(1e-6, fl.len * 0.6)); v = [fl.tx * f, fl.ty * f]; } }
-  window.__smear = mo ? mo.len : Math.hypot(...v);
+  window.__smear = mo.len;
   const lo = cur.r.line; if (lo) { const w = clamp(0.02 * cur.c.pos[1] + 0.14, 0.22, 3.2); LINE.set({ ...lo, width: w, dash: w * 4.2 }); } else LINE.set({ on: false });
-  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); mo ? blur(mo) : blur(v[0], v[1]);
+  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(mo);
   g.clearRect(0, 0, W, H); resetBoxes(); cur.r.ov && cur.r.ov(t); caption(g, W, WORDS, t);
 };
 window.done = true;

@@ -21,7 +21,7 @@ import { dress, hatOn } from '/maps/stick/border.js';
 import { caption, label, stamp, calCard, flagBadge, fade, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
 import { installProbe } from '/maps/stick/probe.js';
 import { settle, aimPole, poleFoot, placeHeld } from '/maps/stick/ground.js';
-import { move, orbit, overhead, handheld, shake, swing, makeBlur, imageFlow } from '/maps/stick/camera.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, shutterFlow, imageFlow } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const TM = await (await fetch('/maps/ep04-giethoorn/timing.json')).json(), IT = TM.items;
@@ -607,7 +607,7 @@ const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), 
   const wf = (WHIP.has(b.idx) && t < sc.t0 + WW) || (WHIP.has(b.idx + 1) && t > sc.t1 - WW); return wf ? null : imageFlow(ST, a.c, b.c); };
 window.__motionAt = t => flowAt(t)?.len ?? 0;
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt), camAtT(t).idx);   // same shot a moment earlier: across a whip cut the old shot gave no blur and one sharp frame mid-whip
+  const mo = shutterFlow(ST, camAtT, t);   // the smear: the picture's motion while the shutter is open, so every frame of a whip follows its speed
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);   // the shot poses the cast; settle after it
   ST.world.updateMatrixWorld(true);   // the set may have moved this frame (the rewind lifts and drops it): settle on where it is now, not where it was drawn last
   const scope = ERA === 'past' ? [PA.group, ...PASTSET, peatBoat] : [C.group, L.group, ...tourBoats, bakerBoat, hayBoat, wedBoat, funBoat, punt3];
@@ -619,13 +619,8 @@ window.renderAt = async t => {
     const at = bt.worldToLocal(r.root.position.clone()).z, stroke = 0.5 + 0.5 * Math.sin(TW(t) * 3.4 + (r === boatman ? 0 : 2));
     aimPole(r, pole, poleFoot(bt, at, 1.0 + stroke * 0.7, camP, WL)); }
   if (cur.r && cur.r.post) cur.r.post(t);   // a shot's own last touches, once the cast stands where it will be drawn
-  let v = [0, 0], mo = null;
-  if (prev.idx === cur.idx) { const fl = imageFlow(ST, prev.c, cur.c), s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW);
-    if (wh) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const m = Math.hypot(...v), f = 1.4 * Math.min(1, 420 / Math.max(1e-6, m)); v = [v[0] * f, v[1] * f]; }
-    else if (FL && FL.len > 60) { const f = Math.min(0.5, 520 / FL.len); mo = { tx: FL.tx * f, ty: FL.ty * f, zoom: FL.zoom * f, rot: FL.rot * f, len: FL.len * f }; }
-    else { const f = 0.6 * Math.min(1, 45 / Math.max(1e-6, fl.len * 0.6)); v = [fl.tx * f, fl.ty * f]; } }
-  window.__smear = mo ? mo.len : Math.hypot(...v);
-  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); mo ? blur(mo) : blur(v[0], v[1]);
+  window.__smear = mo.len;
+  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(mo);
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); resetBoxes(); if (cur.r.ov) await cur.r.ov(t); g.setTransform(1, 0, 0, 1, 0, 0); if (!(cur.r.noCap && cur.r.noCap(t))) caption(g, W, WORDS, t);
 };
 window.done = true;

@@ -16,7 +16,7 @@ import { buildVillage, groundY } from '/maps/stick/village.js';
 import { buildStrait, LITTLE, BIG, DL } from '/maps/stick/aerial.js';
 import { buildPost, plateauY } from '/maps/stick/post.js';
 import { caption, label, calCard, stamp, flagBadge, dashPath, fade, snowfall, ease, back, clamp } from '/maps/stick/overlay.js';
-import { move, orbit, overhead, handheld, shake, swing, makeBlur, prog, EASE } from '/maps/stick/camera.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, shutterFlow, prog, EASE } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const TM = await (await fetch('/maps/ep02-diomede/timing.json')).json(), IT = TM.items;
@@ -246,10 +246,10 @@ function camAtT(tt, force = -1) {
 }
 const blur = makeBlur(ST, W, H);
 window.renderAt = async t => {
-  const dt = 1 / 60; const prev = camAtT(Math.max(0, t - dt), camAtT(t).idx);   // same shot a moment earlier: across a whip cut the old shot gave no blur and one sharp frame mid-whip const cur = camAtT(t);
-  let v = [0, 0];
-  if (prev.idx === cur.idx) { const P = new THREE.Vector3(...cur.c.look); ST.aim(prev.c); ST.cam.updateMatrixWorld(); const a = ST.project(P); ST.aim(cur.c); ST.cam.updateMatrixWorld(); const b = ST.project(P); v = [b[0] - a[0], b[1] - a[1]]; const s = SH[cur.idx], wh = (WHIP.has(cur.idx) && t < s.t0 + WW) || (WHIP.has(cur.idx + 1) && t > s.t1 - WW); const m = Math.hypot(...v), cap = wh ? 420 : 45; const f = (wh ? 1.4 : 0.6) * Math.min(1, cap / Math.max(1e-6, m * (wh ? 1.4 : 0.6))); v = [v[0] * f, v[1] * f]; }
-  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(v[0], v[1]);
+  const mo = shutterFlow(ST, camAtT, t);   // the smear: the picture's motion while the shutter is open, so every frame of a whip follows its speed
+  const cur = camAtT(t);
+  window.__smear = mo.len;
+  ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(mo);
   g.clearRect(0, 0, W, H); cur.r.ov && cur.r.ov(t); caption(g, W, WORDS, t);
 };
 window.done = true;

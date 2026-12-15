@@ -59,7 +59,7 @@ export function makeBlur(stage, W, H) {
   const blur = (vx, vy) => {
     const mo = typeof vx === 'object' ? vx : { tx: vx, ty: vy, zoom: 0, rot: 0, len: Math.hypot(vx, vy) };
     g.clearRect(0, 0, W, H); if (mo.len < 2) return 0;
-    const n = Math.min(14, Math.max(2, Math.ceil(Math.sqrt(mo.len / 1.5))));
+    const n = Math.min(24, Math.max(2, Math.ceil(Math.sqrt(mo.len / 1.5))));   // up to 576 samples: a smear of ~860 px stays a smooth streak
     smear(tg, stage.canvas, n, 1 / n, mo); smear(g, tmp, n, 1 - 1 / n, mo, 1.01); return mo.len;
   };
   return blur;
@@ -72,6 +72,14 @@ export function motionPx(a, b, H) {
   const [da, na] = d(a), [db] = d(b), ang = Math.acos(Math.min(1, da[0] * db[0] + da[1] * db[1] + da[2] * db[2]));
   const tr = Math.hypot(b.pos[0] - a.pos[0], b.pos[1] - a.pos[1], b.pos[2] - a.pos[2]) / na, fa = a.fov ?? 40, fb = b.fov ?? 40;
   return (ang + tr) * (H / 2) / Math.tan(fa * Math.PI / 360) + Math.abs((b.roll || 0) - (a.roll || 0)) * H / 2 + Math.abs(fb - fa) / fa * H / 2;
+}
+// the smear a real camera records on the frame at t: the picture's motion (shift, zoom and turn) while the shutter is open, half a
+// frame at 30 fps (a 180-degree shutter), centred on t. Both ends come from the shot this frame belongs to, so a whip is smeared by
+// its own speed on every frame, the fast frames next to the cut most, and a hard cut never borrows the other shot's camera.
+// camAt(t, idx) must return { c, idx } and may pose the world: call this before posing the frame that is drawn.
+export function shutterFlow(ST, camAt, t, { fps = 30, shutter = 0.5 } = {}) {
+  const idx = camAt(t).idx, h = shutter / fps / 2;
+  return imageFlow(ST, camAt(Math.max(0, t - h), idx).c, camAt(t + h, idx).c);
 }
 // eased progress of a beat: 0 before `at`, 1 after `at + dur`
 export const prog = (t, at, dur, e = 'io') => EASE[e](clamp((t - at) / Math.max(dur, 1e-3)));
