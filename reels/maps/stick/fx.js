@@ -146,79 +146,93 @@ export function wave(parent, at = [900, 0, 0]) {
   const G = new THREE.Group(); G.name = 'wave set'; parent.add(G); G.position.set(...at);
   const C = c => new THREE.Color(c), lerpC = (a, b, k) => a.clone().lerp(b, Math.max(0, Math.min(1, k)));
   const noise = (x, y) => 0.5 + 0.25 * Math.sin(x * 1.7 + Math.sin(y * 0.9) * 2) * Math.cos(y * 1.3 - x * 0.4) + 0.25 * Math.sin(x * 4.1 + y * 2.3 + 1.7) * Math.sin(y * 3.7 - x * 1.1);
-  // the open sea: a far plane, and a rippled patch near the wave (the far plane sits 0.3 m lower, so they never touch)
-  const far = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), std({ color: '#17698c', roughness: 0.3 })); far.rotation.x = -Math.PI / 2; far.position.y = -0.3; far.userData.ground = true; G.add(far);
-  const pg = new THREE.PlaneGeometry(140, 140, 140, 140); pg.rotateX(-Math.PI / 2); const pp = pg.attributes.position, pc = [];
-  const deep = C('#145f80'), mid = C('#1f86a8'), lite = C('#56bfd0'), foam = C('#eef8fb');
-  for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), r = Math.hypot(x, z), fade = Math.max(0, 1 - r / 70);
-    const y = (0.12 * Math.sin(x * 0.55 + z * 0.18) + 0.07 * Math.sin(z * 0.9 - x * 0.3) + 0.04 * Math.sin(x * 2.1 + z * 1.7)) * fade; pp.setY(i, y);
-    let c = lerpC(deep, mid, 0.5 + y * 3); c = lerpC(c, lite, Math.max(0, y * 5 - 0.3));
-    const wash = x > 3 && x < 14 ? Math.exp(-((x - 6) ** 2) / 10) * (noise(x * 0.8, z * 0.5) > 0.55 ? 1 : 0.25) : 0;   // whitewater spreading out in front of the wave
-    col3(pc, lerpC(c, foam, wash * 0.85)); }
+  // A plunging wave that peels toward +z: the barrel is tallest at z = 0 (7.7 m), it shrinks to a green shoulder toward +z, and toward
+  // -z it has already broken into whitewater. It breaks toward +x. Seen from the trough ahead of it, the lip throws over a dark hollow.
+  const Z = 34, size = z => z >= 0 ? 0.3 + 0.7 * Math.exp(-((z / 7.5) ** 2)) : 0.5 + 0.5 * Math.exp(-((z / 11) ** 2));   // the shoulder drops away fast, so the barrel's own section shows from down the line
+  const wobble = z => 0.3 * Math.sin(z * 0.23) + 0.12 * Math.sin(z * 0.61 + 1);
+  // the open sea: a far plane, and a rippled patch round the wave. Under the wave and just ahead of it the patch lies calm and a little
+  // low, so the wave's sheet dives into it along a clean line instead of fighting it; foam lace is painted on it (an emissive map).
+  const far = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), std({ color: '#17698c', roughness: 0.3 })); far.rotation.x = -Math.PI / 2; far.position.y = -0.45; far.userData.ground = true; G.add(far);
+  const PS = 160, pg = new THREE.PlaneGeometry(PS, PS, 200, 200); pg.rotateX(-Math.PI / 2); const pp = pg.attributes.position, pc = [];
+  const deep = C('#135a7a'), mid = C('#1f86a8'), lite = C('#56bfd0'), toeC = C('#2fa6b8');
+  for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), r = Math.hypot(x, z), fade = Math.max(0, 1 - r / 80);
+    const calm = 1 - Math.exp(-(Math.max(0, x - 8) ** 2) / 30) * (Math.abs(z) < Z + 4 ? 1 : 0) * (x > -26 ? 1 : 0);   // flat under and just ahead of the wave
+    const y = (0.12 * Math.sin(x * 0.55 + z * 0.18) + 0.07 * Math.sin(z * 0.9 - x * 0.3)) * fade * calm - 0.06 * (1 - calm);   // long swells only: short ripples on 0.8 m faces glint as hard white facets
+    pp.setY(i, y);
+    let c = lerpC(deep, mid, 0.5 + y * 3); c = lerpC(c, lite, Math.max(0, y * 5 - 0.3)); c = lerpC(c, toeC, (1 - calm) * (x > 0 ? 0.7 : 0.2) * (Math.abs(z) < Z ? 1 : 0));
+    col3(pc, c); }
   pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3)); pg.computeVertexNormals();
-  const patch = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.05 })); patch.receiveShadow = true; patch.userData.ground = true; G.add(patch);
-  // the profile (x forward, y up): back slope, crest, lip thrown forward, underside of the lip, the hollow face, out into the sea
-  const prof = [[-20, 0.1], [-12, 0.6], [-6, 1.9], [-3, 3.3], [-1.2, 4.6], [0.3, 5.45], [1.5, 5.65], [2.7, 5.3], [3.5, 4.4], [3.6, 3.4], [3.1, 2.65],
-    [2.65, 2.85], [2.8, 3.6], [2.4, 4.25], [1.6, 4.45], [0.8, 4.1], [0.3, 3.2], [0.35, 2.1], [1.0, 1.1], [2.4, 0.35], [5.0, 0.08], [9, 0.05]].map(([x, y]) => new THREE.Vector2(x, y));
-  const LIP = 10;   // index of the lip's tip in prof
+  const lace = (() => { const S = 2048, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, S, S);
+    const px = (wx, wz) => [(wx + PS / 2) / PS * S, (wz + PS / 2) / PS * S], m = S / PS; let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    x.strokeStyle = '#fff'; x.fillStyle = '#fff'; x.lineCap = 'round';
+    for (let i = 0; i < 3200; i++) { const wz = -Z - 4 + (2 * Z + 8) * rnd(), A = size(wz), d = Math.pow(rnd(), 2.2) * 11, wx = 5.6 * A + 0.3 + d, [u, v] = px(wx, wz);
+      const r = (0.18 + rnd() * 0.55) * (1 + d / 9) * m; x.globalAlpha = (0.15 + 0.45 * rnd()) * Math.max(0, 1 - d / 11) * (wz < -8 ? 1.3 : 1); x.lineWidth = (0.05 + rnd() * 0.12) * m;
+      x.beginPath(); x.ellipse(u, v, r, r * (1.4 + rnd()), 0, 0, Math.PI * 2); x.stroke(); }
+    for (let i = 0; i < 900; i++) { const wz = -Z - 4 + (2 * Z + 8) * rnd(), A = size(wz), wx = 5.6 * A + 0.2 + rnd() * (wz < -6 ? 4.5 : 1.6), [u, v] = px(wx, wz);   // the thick foam where the lip lands
+      x.globalAlpha = 0.35 + 0.5 * rnd(); x.beginPath(); x.ellipse(u, v, (0.15 + rnd() * 0.5) * m, (0.3 + rnd() * 0.9) * m, 0, 0, Math.PI * 2); x.fill(); }
+    const sv = document.createElement('canvas'); sv.width = sv.height = S; const sx = sv.getContext('2d'); sx.filter = 'blur(3px)'; sx.drawImage(cv, 0, 0);   // soft, once: hard little shapes turn into square floes under the paint filter
+    const t = new THREE.CanvasTexture(sv); t.anisotropy = 8; return t; })();
+  const patch = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.0, emissive: '#e8f6fa', emissiveIntensity: 0.6, emissiveMap: lace }));
+  patch.receiveShadow = true; patch.userData.ground = true; G.add(patch);
+  // the profile (x forward, y up): long back slope, crest, the lip thrown forward and down, its underside, the hollow face, the toe
+  // diving under the sea
+  const prof = [[-26, -0.1], [-15, 0.8], [-9, 2.4], [-5, 4.3], [-2.2, 6.1], [0, 7.25], [1.8, 7.7], [3.6, 7.3], [5.0, 6.2], [5.8, 4.8], [5.95, 3.6], [5.5, 2.75],
+    [5.05, 3.1], [4.95, 4.1], [4.35, 5.1], [3.25, 5.65], [2.05, 5.55], [0.95, 4.95], [0.15, 3.9], [-0.15, 2.6], [0.25, 1.45], [1.3, 0.6], [3.1, 0.12], [5.0, -0.12], [6.5, -0.4]].map(([x, y]) => new THREE.Vector2(x, y));
+  const LIP = 11, CREST = 6;   // indices in prof
   const len = [0]; for (let i = 1; i < prof.length; i++) len.push(len[i - 1] + prof[i].distanceTo(prof[i - 1]));
-  const M = 96, K = 121, Z = 30, sAt = s => { let i = 1; while (i < prof.length - 1 && len[i] < s) i++; const k = (s - len[i - 1]) / (len[i] - len[i - 1]); return [prof[i - 1].clone().lerp(prof[i], k), i - 1 + k]; };
+  const shape = (p, z) => { const A = size(z), cu = p.x > -5 ? A : 1; return [p.x * cu + (p.x > -5 ? wobble(z) * A : 0), p.y * A]; };
+  const M = 120, K = 161, sAt = s => { let i = 1; while (i < prof.length - 1 && len[i] < s) i++; const k = (s - len[i - 1]) / (len[i] - len[i - 1]); return [prof[i - 1].clone().lerp(prof[i], k), i - 1 + k]; };
   const pos = [], col = [], idx = [];
-  const cBack0 = C('#0f4c6a'), cBack1 = C('#1a7fa3'), cGlass = C('#62d6d6'), cGlass2 = C('#9ff0e6'), cFace0 = C('#0e4560'), cFace1 = C('#1f8fb0'), cShadow = C('#0b3a52');
-  for (let k = 0; k < K; k++) { const z = -Z + 2 * Z * k / (K - 1), A = 0.42 + 0.58 * Math.exp(-((z / 15) ** 2)), wob = 0.35 * Math.sin(z * 0.23) + 0.15 * Math.sin(z * 0.61 + 1);
-    for (let j = 0; j < M; j++) { const [p, f] = sAt(len[len.length - 1] * j / (M - 1));
-      // the curl shrinks toward the shoulders: scale the part above/ahead of the back slope by A
-      const x = p.x * (p.x > -3 ? A : 1) + (p.x > -3 ? wob * A : 0), y = p.y * A;
-      pos.push(x, y, z);
-      const h = y / 5.6, nz = noise(z * 0.35, f * 0.8);
+  const foam = C('#eef8fb'), cBack0 = C('#0f4c6a'), cBack1 = C('#1a7fa3'), cGlass = C('#4fd0cc'), cGlass2 = C('#a6f2df'), cHollow = C('#0a3348'), cFace1 = C('#1e95b0'), cToe = C('#2fa6b8');
+  for (let k = 0; k < K; k++) { const z = -Z + 2 * Z * k / (K - 1), A = size(z), broken = z < 0 ? Math.min(1, Math.max(0, (-z - 7) / 9)) : 0;
+    for (let j = 0; j < M; j++) { const [p, f] = sAt(len[len.length - 1] * j / (M - 1)), [x, y] = shape(p, z); pos.push(x, y, z);
+      const h = y / 7.7, nz = noise(z * 0.35, f * 0.8);
       let c;
-      if (f <= LIP) { c = lerpC(cBack0, cBack1, h * 1.4); c = lerpC(c, cGlass, Math.max(0, (h - 0.55) * 2.4)); c = lerpC(c, cGlass2, Math.max(0, (f - 7.2) / 2.5) * 0.8); }
-      else { const g = f - LIP; c = g < 3 ? lerpC(cGlass2, cGlass, g / 3) : lerpC(cShadow, cFace1, Math.min(1, (g - 3) / 6)); c = lerpC(c, cFace0, Math.max(0, 1 - h * 3) * 0.4); }
-      const lipFoam = Math.exp(-((f - LIP) ** 2) / 0.35) * (0.75 + 0.25 * nz);
-      const streak = f > LIP + 4 && f < LIP + 10 && nz > 0.66 ? 0.55 : f < LIP - 2 && f > 2 && noise(z * 0.9, f * 1.9) > 0.74 ? 0.35 : 0;   // foam streaks down the face and over the back
-      const broken = Math.max(0, 0.75 - A) * 2.2 * (h > 0.25 ? 1 : 0.4) * (0.6 + 0.4 * nz);   // the shoulders have already broken: whitewater
-      c = lerpC(c, foam, Math.min(1, lipFoam + streak + broken));
+      if (f <= CREST) { c = lerpC(cBack0, cBack1, h * 1.5); }
+      else if (f <= LIP) { const g = (f - CREST) / (LIP - CREST); c = lerpC(cBack1, cGlass, g * 1.3); c = lerpC(c, cGlass2, Math.max(0, g - 0.45) * 1.6); }   // thin lip: lit through, pale green
+      else { const g = f - LIP; c = g < 2.5 ? lerpC(cGlass2, cGlass, g / 2.5) : g < 8 ? lerpC(cGlass, cHollow, Math.min(1, (g - 2.5) / 2.5)) : lerpC(cHollow, cFace1, Math.min(1, (g - 8) / 3)); if (g > 10) c = lerpC(c, cToe, (g - 10) / 3); }
+      const lipFoam = Math.exp(-((f - LIP) ** 2) / 0.18) * (0.7 + 0.3 * nz) * Math.min(1, A * 1.4);
+      const ss = (a, b, v) => { const q = Math.max(0, Math.min(1, (v - a) / (b - a))); return q * q * (3 - 2 * q); };
+      const streak = (f > LIP + 9 && f < LIP + 12.5 ? ss(0.55, 0.8, nz) * 0.4 : 0) + (f < CREST - 0.5 && f > 2 ? ss(0.68, 0.88, noise(z * 0.9, f * 1.9)) * 0.25 : 0);   // soft foam lines up the face and over the back (hard edges paint as white slabs)
+      const ww = broken * (f > 3 ? 1 : 0.35) * (0.55 + 0.45 * nz);   // the broken side: whitewater over the whole face
+      c = lerpC(c, foam, Math.min(1, lipFoam + streak + ww));
       c.r = Math.round(c.r * 14) / 14 * 0.4 + c.r * 0.6; c.g = Math.round(c.g * 14) / 14 * 0.4 + c.g * 0.6; c.b = Math.round(c.b * 14) / 14 * 0.4 + c.b * 0.6;   // lightly banded: painted
       col.push(c.r, c.g, c.b); } }
   for (let k = 0; k < K - 1; k++) for (let j = 0; j < M - 1; j++) { const a = k * M + j, b = a + M; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-  const w = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.04, side: THREE.DoubleSide, emissive: '#0a3344', emissiveIntensity: 0.35 }));
+  const w = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.04, side: THREE.DoubleSide, emissive: '#0a3344', emissiveIntensity: 0.3 }));
   w.castShadow = true; w.receiveShadow = true; w.userData.ground = true; w.name = 'wave'; G.add(w);
   // the gate's camera-inside test: a sheet's bounding box takes in the open air in front of it, so the wave answers exactly
   // (point in the water = inside the profile at that z, which leaves out the hollow under the lip)
-  w.userData.contains = q => { if (q.z < -Z || q.z > Z || q.y < 0) return false; const A = 0.42 + 0.58 * Math.exp(-((q.z / 15) ** 2)), wob = 0.35 * Math.sin(q.z * 0.23) + 0.15 * Math.sin(q.z * 0.61 + 1);
-    const P2 = prof.map(p => [p.x * (p.x > -3 ? A : 1) + (p.x > -3 ? wob * A : 0), p.y * A]); let c = false;
+  w.userData.contains = q => { if (q.z < -Z || q.z > Z || q.y < 0) return false; const P2 = prof.map(p => shape(p, q.z)); let c = false;
     for (let i = 0, j = P2.length - 1; i < P2.length; j = i++) { const [xi, yi] = P2[i], [xj, yj] = P2[j]; if ((yi > q.y) !== (yj > q.y) && q.x < (xj - xi) * (q.y - yi) / (yj - yi) + xi) c = !c; }
     return c; };
-  // foam clumps riding the lip, biggest where the curl is: soft lumps, shaded blue-grey underneath
-  const lipAt = z => { const A = 0.42 + 0.58 * Math.exp(-((z / 15) ** 2)), wob = 0.35 * Math.sin(z * 0.23) + 0.15 * Math.sin(z * 0.61 + 1); return [prof[LIP].x * A + wob * A, prof[LIP].y * A, A]; };
+  const lipAt = z => { const [x, y] = shape(prof[LIP], z); return [x, y, size(z)]; };
   const lumpGeo = s => { let g = new THREE.IcosahedronGeometry(1, 2); g.deleteAttribute('normal'); g.deleteAttribute('uv'); g = mergeVertices(g); const p = g.attributes.position, v = new THREE.Vector3(), c = [];
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const d = 1 + 0.18 * Math.sin(v.x * 4 + s) * Math.sin(v.y * 3.3 + s * 2) + 0.1 * Math.sin(v.z * 6 + s * 3); p.setXYZ(i, v.x * d, v.y * d * 0.8, v.z * d);
-      col3(c, lerpC(C('#9fc6d6'), C('#ffffff'), 0.5 + v.y * 0.6)); }
+      col3(c, lerpC(C('#a9cbd8'), C('#ffffff'), 0.5 + v.y * 0.6)); }
     g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); return g; };
   const lumps = [0, 1, 2, 3, 4].map(lumpGeo), foamM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 });
   const lip = new THREE.Group(); lip.userData.air = true; G.add(lip);
-  for (let i = 0; i < 150; i++) { const z = -Z + 2 * Z * hash(i * 1.37), [lx, ly, A] = lipAt(z), h = hash(i * 3.3), s = (0.16 + h * 0.3) * (0.5 + 0.7 * A);
-    const f = new THREE.Mesh(lumps[i % 5], foamM); f.scale.setScalar(s); f.position.set(lx + (hash(i * 5.1) - 0.3) * 0.5 * A, ly + 0.15 + (hash(i * 7.9) - 0.5) * 0.5 * A, z); f.rotation.set(h * 6, hash(i * 2.2) * 6, 0); f.userData.air = true; lip.add(f); }
-  // whitewater: flat foam heaps on the sea at the foot of the face
-  for (let i = 0; i < 170; i++) { const z = -Z + 2 * Z * hash(i * 2.71 + 9), A = 0.42 + 0.58 * Math.exp(-((z / 15) ** 2)), h = hash(i * 4.4 + 3);
-    const f = new THREE.Mesh(lumps[i % 5], foamM); f.scale.set(0.22 + h * 0.38, 0.2 + h * 0.22, 0.22 + hash(i * 6.6) * 0.38); f.position.set(3.4 * A + 0.4 + hash(i * 8.8) * 2.6, 0.12 + h * 0.1, z); f.userData.air = true; lip.add(f); }   // puffy heaps, not flat floes
+  // the broken side: an avalanche of whitewater tumbling down the face, heaped where it lands
+  for (let i = 0; i < 160; i++) { const z = -Z + (Z - 6) * Math.pow(hash(i * 2.71 + 9), 0.8), A = size(z), h = hash(i * 4.4 + 3), up = hash(i * 8.8);
+    const f = new THREE.Mesh(lumps[i % 5], foamM), s = (0.35 + h * 0.7) * A; f.scale.set(s * 1.3, s, s * 1.2);
+    f.position.set((1.2 + up * 4.6) * A, (0.3 + (1 - up) * 5.2) * A * (0.6 + 0.4 * hash(i * 6.6)), z); f.userData.air = true; lip.add(f); }
   // frozen spray thrown off the lip, and soft mist over it (sprites: they stay out of the depth copy)
   const sprayM = new THREE.MeshStandardMaterial({ color: '#f4fbff', roughness: 0.5, emissive: '#cfe8f0', emissiveIntensity: 0.25 });
-  const spray = []; for (let i = 0; i < 160; i++) { const h1 = hash(i * 1.9), h2 = hash(i * 2.7), h3 = hash(i * 4.3), z = -14 + h1 * 28, [lx, ly, A] = lipAt(z);
-    const d = new THREE.Mesh(new THREE.SphereGeometry(0.035 + h3 * 0.06, 10, 7), sprayM); d.userData = { p: new THREE.Vector3(lx - 0.4 + h3 * 2.8 * A, ly + 0.2 + h2 * 2.4 * A, z), v: h1 - 0.5, air: true }; G.add(d); spray.push(d); }
+  const spray = []; for (let i = 0; i < 200; i++) { const h1 = hash(i * 1.9), h2 = hash(i * 2.7), h3 = hash(i * 4.3), z = -12 + h1 * 26, [lx, ly, A] = lipAt(z);
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.03 + h3 * 0.05, 10, 7), sprayM); d.userData = { p: new THREE.Vector3(lx - 0.6 + h3 * 2.4 * A, ly - 1.2 + h2 * 3.4 * A, z), v: h1 - 0.5, air: true }; G.add(d); spray.push(d); }
   const mistT = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
     gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.5, 'rgba(240,250,255,0.4)'); gr.addColorStop(1, 'rgba(240,250,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-  const mist = []; for (let i = 0; i < 16; i++) { const z = -12 + 24 * hash(i * 3.9 + 1), [lx, ly, A] = lipAt(z), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistT, transparent: true, depthWrite: false, opacity: 0.14 + 0.12 * hash(i) }));
-    const k = (1.6 + 2.2 * hash(i * 5.5)) * A; s.scale.set(k * 1.6, k, 1); s.raycast = () => {}; s.userData = { p: new THREE.Vector3(lx + 0.6, ly + 0.5 + hash(i * 2.9) * 1.2, z), air: true }; G.add(s); mist.push(s); }
-  // where to stand: the crest at a given z (the highest point of the profile there). Default: on the shoulder at z = 12, so the big
-  // curl rises beside and behind whoever stands there and the camera can see both.
-  const crestAt = z => { const A = 0.42 + 0.58 * Math.exp(-((z / 15) ** 2)), wob = 0.35 * Math.sin(z * 0.23) + 0.15 * Math.sin(z * 0.61 + 1); let best = null;
-    for (let j = 0; j <= LIP; j++) { const p = prof[j], x = p.x * (p.x > -3 ? A : 1) + (p.x > -3 ? wob * A : 0), y = p.y * A; if (!best || y > best[1]) best = [x, y]; }
+  const mist = []; for (let i = 0; i < 18; i++) { const z = -26 + 30 * hash(i * 3.9 + 1), [lx, ly, A] = lipAt(z), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: mistT, transparent: true, depthWrite: false, opacity: 0.12 + 0.12 * hash(i) }));
+    const k = (1.8 + 2.4 * hash(i * 5.5)) * A; s.scale.set(k * 1.6, k, 1); s.raycast = () => {}; s.userData = { p: new THREE.Vector3(lx + 0.8, ly * (z < -6 ? 0.5 : 0.35) + hash(i * 2.9) * 1.4, z), air: true }; G.add(s); mist.push(s); }
+  // where to stand: the crest at a given z (the highest point of the profile there). Default: on top of the barrel at z = 1.5, so the
+  // curl runs on below and beside whoever stands there and a camera in the trough down the line sees the hollow and him on top.
+  const crestAt = z => { let best = null; for (let j = 0; j <= LIP; j++) { const [x, y] = shape(prof[j], z); if (!best || y > best[1]) best = [x, y]; }
     return new THREE.Vector3(at[0] + best[0], at[1] + best[1], at[2] + z); };
-  const W = { group: G, crestAt, top: crestAt(12) };   // the wave breaks toward +x
+  const W = { group: G, crestAt, top: crestAt(1.5), barrel: new THREE.Vector3(at[0] + 3.4, at[1] + 4.2, at[2]) };   // the wave breaks toward +x
   W.at = tw => { for (const d of spray) { const u = d.userData; d.position.set(u.p.x + (tw * 0.6) % 1.5, u.p.y + Math.sin(tw * 1.3 + u.v * 5) * 0.4, u.p.z + Math.sin(tw * 0.7 + u.v * 9) * 0.3); }
-    for (const s of mist) s.position.copy(s.userData.p).add(new THREE.Vector3((tw * 0.3) % 0.8, Math.sin(tw * 0.5 + s.userData.p.z) * 0.15, 0)); lip.position.x = Math.sin(tw * 0.8) * 0.08; };
+    for (const s of mist) s.position.copy(s.userData.p).add(new THREE.Vector3((tw * 0.3) % 0.8, Math.sin(tw * 0.5 + s.userData.p.z) * 0.15, 0)); lip.position.x = Math.sin(tw * 0.8) * 0.05; };
   return W;
 }
 

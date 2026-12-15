@@ -143,7 +143,8 @@ shot(S(3) + 1.05, E(3) + 0.12, (t, k) => { put(kid, KR[0], KR[1], -PI / 2 + 0.15
 // 7. "Even on top of a wave." — the same stopped instant, far out at sea: he stands on the crest, the spray hangs
 const onWave = () => { put(kid, WV.top.x - 0.15, WV.top.z, PI / 2 + 0.35, WV.top.y - 0.2); };
 shot(E(3) + 0.12, E(4) + 0.3, (t, k) => { onWave(); talk(t, [[0, 'balance'], [S(4) + 0.9, 'present']], { eyes: 'happy', mouth: 'grin' });
-  const P = WV.top; return { cam: handheld(move(t, { pos: [P.x + 7.5, P.y + 0.4, P.z + 9.0], look: [P.x + 0.6, P.y + 0.7, P.z - 2.5], fov: 56 }, [E(3) + 0.2, E(4) - E(3), { pos: [P.x + 5.6, P.y + 1.2, P.z + 5.5], look: [P.x + 0.4, P.y + 1.0, P.z - 1.5], fov: 52 }, 'io']), t, 0.7), sea: true };
+  // from down the line, low on the water: the crest rolls over into the lip, the hollow shows under it, and he stands on top
+  const X0 = WV.barrel.x - 3.4, Z0 = WV.barrel.z; return { cam: handheld(move(t, { pos: [X0 + 9.2, 1.8, Z0 + 28], look: [X0 + 2.5, 4.2, Z0], fov: 48 }, [E(3) + 0.25, E(4) - E(3) - 0.1, { pos: [X0 + 7.6, 1.4, Z0 + 21.5], look: [X0 + 2.5, 4.1, Z0], fov: 52 }, 'io']), t, 0.45), sea: true };
 });
 // 8. "I can run it backwards." — down the street: the fireball shrinks, the shell flies back into the barrel, the turret turns away
 shot(E(4) + 0.3, S(6) - 0.05, (t, k) => { put(kid, 10.6, 3.2, PI / 2 - 0.45); talk(t, [[0, 'pointOut']], { eyes: 'normal', mouth: 'grin' });
