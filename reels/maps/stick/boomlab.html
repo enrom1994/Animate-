@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style> html, body { margin: 0; background: #000; } #stage canvas { width: 720px; height: 1280px; display: block; } </style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div>
+<script type="module">
+// The explosion lab (boom.js): one burst on a plain lawn beside a 1.5 m kid, seen three ways. t = view * 10 + a (a = seconds since the
+// burst): view 0 low and wide from the front, view 1 over the kid's shoulder with the burst behind him, view 2 from the side and above.
+// Render stills (render2d.mjs ... stills 0.1,0.3,...) to judge the look before a film uses it.
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { boom } from '/maps/stick/boom.js';
+const W = 1080, H = 1920;
+const ST = await makeStage({ W, H, sun: [1.25, 13], exposure: 0.95, fog: ['#f2c9a8', 0.0009] }); ST.look('gold'); ST.setShadow(30);
+const lawn = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#9aa070', roughness: 1 })); lawn.rotation.x = -Math.PI / 2; lawn.receiveShadow = true; ST.world.add(lawn);
+const road = new THREE.Mesh(new THREE.PlaneGeometry(400, 7), new THREE.MeshStandardMaterial({ color: '#77736e', roughness: 0.95 })); road.rotation.x = -Math.PI / 2; road.position.y = 0.01; road.receiveShadow = true; ST.world.add(road);
+for (let i = 0; i < 8; i++) { const h = new THREE.Mesh(new THREE.BoxGeometry(7, 6, 7), new THREE.MeshStandardMaterial({ color: ['#efe3b8', '#c9d9e6', '#f0d8c8', '#e6e6e6'][i % 4] })); h.position.set(-20 + i * 11, 3, -15); h.castShadow = h.receiveShadow = true; ST.world.add(h); }
+const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' }); ST.cast.add(kid.root);
+const P = [12, 0, 0]; const X = boom(ST, P, { seed: 3, scale: 1.1 });
+const VIEWS = [
+  { kid: [4, 2.6, -Math.PI / 2 + 0.4], cam: { pos: [0.5, 0.7, 2.2], look: [12, 2.2, 0], fov: 56 } },
+  { kid: [7.5, 0.6, -Math.PI / 2 + 0.3], cam: { pos: [4.6, 1.3, 1.8], look: [12, 2.0, -0.2], fov: 50, focus: 3.2 } },
+  { kid: [6, 3, Math.PI / 2], cam: { pos: [12, 9, 22], look: [12, 2, 0], fov: 46 } },
+];
+window.DURATION = 30;
+window.renderAt = async t => { const v = VIEWS[Math.min(2, Math.floor(t / 10))], a = t % 10;
+  kid.root.position.set(v.kid[0], 0, v.kid[1]); kid.root.rotation.set(0, v.kid[2], 0); kid.pose(); kid.face({ eyes: 'wide', mouth: 'o' });
+  X.at(a); ST.aim(v.cam); ST.cam.updateMatrixWorld(); ST.render(t); };
+window.done = true;
+</script></body></html>

@@ -35,7 +35,7 @@ const RY = 0.2;                                         // the middle of Canusa 
 const tankA = tank(); tankA.position.set(44, 0, RY); tankA.rotation.y = -PI / 2; ST.world.add(tankA);   // faces down the street (-x)
 const tankB = tank({ col: '#6a6c48' }); tankB.position.set(-16, 0, -0.6); tankB.rotation.y = PI / 2 + 0.25; ST.world.add(tankB);   // parked: the one that floats away
 const bar = barrier(7); bar.position.set(35.5, 0, 4.7); bar.rotation.y = PI / 2; ST.world.add(bar);   // across the street, in front of tank A
-const BX = [16, 0, RY]; const B = blast(ST.world, BX, { seed: 3, scale: 1.1 });
+const BX = [16, 0, RY]; const B = blast(ST.world, BX, { seed: 3, scale: 1.1, ST });
 const sh1 = shell(); ST.world.add(sh1);
 const WV = wave(ST.world, [900, 0, 0]);
 const TURRET = tankA.userData.turret, MUZ = tankA.userData.muzzle;
@@ -55,7 +55,7 @@ const L = makeLife(ST.world, { seed: 6 }); L.birds(5, { center: [10, -10], r: 26
 L.smoke([4, 7.5, -15.5], { rise: 3.5, drift: [1.0, 0.2] });
 // ---- the kid ----
 const kid = stickman({ name: 'kid', coat: '#d8473b', hat: 'beanie', hatCol: '#2f5fa8', hatCol2: '#f3e7c8', scarf: '#f0b429', scarf2: '#8a5a1a' });
-const CAST = [kid]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST; window.__dbg = { tankA, tankB, bar, T, THREE, get KR() { return KR; }, get ROCK() { return ROCK; } };
+const CAST = [kid]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST); window.__CAST = CAST; window.__dbg = { ST, B, tankA, tankB, bar, T, THREE, get KR() { return KR; }, get ROCK() { return ROCK; } };
 // ---- overlay ----
 const ov = document.getElementById('ov'), g = ov.getContext('2d');
 await document.fonts.load('800 80px Cap'); await document.fonts.load('80px Num');
@@ -181,7 +181,7 @@ function camAtT(tt) {
   let idx = SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
   kid.root.visible = false; kid.pose(); kid.face({}); world(tt);
   const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
-  T.group.visible = !r.sea; [tankA, tankB, bar, L.group, ...LEAVES].forEach(o => o.visible = !r.sea); if (r.sea) [B.group, sh1, mflash, ...msmoke].forEach(o => o.visible = false); WV.group.visible = !!r.sea;
+  T.group.visible = !r.sea; [tankA, tankB, bar, L.group, ...LEAVES].forEach(o => o.visible = !r.sea); if (r.sea) [B.group, B.fx, sh1, mflash, ...msmoke].forEach(o => o.visible = false); WV.group.visible = !!r.sea;
   if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
   if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
   return { r, c, idx };

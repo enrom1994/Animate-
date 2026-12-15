@@ -56,6 +56,9 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   (document.getElementById('stage') || document.body).appendChild(R.domElement);
   const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 4000);
   const world = new THREE.Group(), cast = new THREE.Group(); S.add(world, cast);
+  // soft effects (boom.js: fire, smoke, dust, sparks) are drawn last, depth-tested against the world AND the cast, so a puff in front of a
+  // character covers him and one behind him is hidden. They write no depth and never enter the world's depth copy (a quad would hide the cast).
+  const fxg = new THREE.Group(); fxg.name = 'fx'; fxg.visible = false; S.add(fxg);
   const sky = new Sky(); sky.scale.setScalar(3000); S.add(sky); sky.material.depthWrite = false;
   const U = sky.material.uniforms; U.turbidity.value = 1.6; U.rayleigh.value = 0.9; U.mieCoefficient.value = 0.003; U.mieDirectionalG.value = 0.82;
   const el = THREE.MathUtils.degToRad(sun[1]), toSun = new THREE.Vector3(Math.sin(sun[0]) * Math.cos(el), Math.sin(el), -Math.cos(sun[0]) * Math.cos(el));
@@ -103,6 +106,7 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
     R.autoClear = false; R.clearDepth(); cast.visible = false; dome.visible = false; S.overrideMaterial = depthOnly; const fogW = S.fog; S.fog = null;
     R.toneMapping = THREE.NoToneMapping; R.setRenderTarget(null); R.render(S, cam); S.overrideMaterial = null;
     world.visible = false; cast.visible = true; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure * 1.05; R.render(S, cam);
+    if (fxg.children.some(o => o.visible)) { fxg.traverse(o => o.visible && o.userData.prep?.(cam)); cast.visible = false; fxg.visible = true; R.render(S, cam); fxg.visible = false; }
     if (TQ.on) { R.copyFramebufferToTexture(TQ.tex); R.toneMapping = THREE.NoToneMapping; R.render(TQ.sc, TQ.oc); R.toneMapping = THREE.ACESFilmicToneMapping; }
     world.visible = true; dome.visible = true; S.fog = fogW; R.toneMappingExposure = exposure; R.autoClear = true;
   };
@@ -120,5 +124,5 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   const look = (k = 'day') => { dome.material.map = skies[k]; dome.material.needsUpdate = true; if (k === 'gold') { key.color.set('#ffb070'); key.intensity = 3.0; hemi.color.set('#f0c8b0'); S.fog.color.set('#f2c9a8'); }
     else { key.color.set('#fff1dc'); key.intensity = 3.6; hemi.color.set('#bcd6f0'); S.fog.color.set(fog[0]); } };
   const project = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z < 1]; };
-  return { tint, setShadow, sunTo, look, project, toSun, R, S, cam, world, cast, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
+  return { tint, setShadow, sunTo, look, project, toSun, R, S, cam, world, cast, fx: fxg, sky, dome, key, hemi, aim, render, follow, W, H, canvas: R.domElement };
 }

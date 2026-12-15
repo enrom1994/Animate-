@@ -3,6 +3,7 @@
 // so a frozen world is simply the same tw held while the camera and the kid move on.
 // Sizes in real metres. No markings on vehicles.
 import * as THREE from 'three';
+import { boom } from './boom.js';
 
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const std = o => new THREE.MeshStandardMaterial({ roughness: 0.8, ...o });
@@ -18,13 +19,16 @@ function glowTexture(inner = 'rgba(255,200,90,1)', outer = 'rgba(255,120,30,0)')
 
 // A shell burst at point P (on the ground). at(a, { grav }) with a = world seconds since the burst (a < 0: nothing yet).
 // grav (1 = normal, 0 = off, < 0 = falling up) bends the rocks and leaves; the fireball and rings follow a alone.
-export function blast(parent, P, { seed = 1, scale = 1 } = {}) {
+// With { ST } the fire and smoke are boom.js's soft painted billows (drawn in the stage's fx pass); without it, the old faceted puffs.
+export function blast(parent, P, { seed = 1, scale = 1, ST = null } = {}) {
+  const X = ST ? boom(ST, P, { seed, scale }) : null;
   const G = new THREE.Group(); G.name = 'blast'; G.userData.air = true; G.userData.fx = true; parent.add(G); G.position.set(...P);
   const fireM = [ '#fff1a0', '#ffd24a', '#ffa02a', '#ff7a1c', '#e8541a' ].map(c => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.85, roughness: 1, flatShading: true }));
   const smokeM = ['#5a544e', '#77706a', '#9a948c'].map(c => std({ color: c, roughness: 1, flatShading: true }));
   const puffs = [];
   for (let i = 0; i < 64; i++) { const h1 = hash(seed * 13 + i), h2 = hash(seed * 7 + i * 3.1), h3 = hash(seed + i * 5.7);
     const az = h1 * Math.PI * 2, el = 0.15 + h2 * 1.2, dir = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+    if (X) break;
     const smoke = i >= 40, m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), smoke ? smokeM[i % 3] : fireM[i % 5]);
     m.userData = { dir, reach: (smoke ? 3.6 : 2.7) * (0.35 + h3 * 0.8) * scale, size: (smoke ? 0.62 : 0.55) * (0.6 + h2 * 0.7) * scale, smoke, spin: h1 * 6 }; m.castShadow = !smoke; G.add(m); puffs.push(m); }
   const rockM = [std({ color: '#6b6258', flatShading: true }), std({ color: '#8a7f70', flatShading: true }), std({ color: '#4e4840', flatShading: true })];
@@ -39,8 +43,10 @@ export function blast(parent, P, { seed = 1, scale = 1 } = {}) {
   const rings = [0, 0.12, 0.26].map(d => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture(), transparent: true, depthWrite: false, opacity: 0 })); s.userData.d = d; G.add(s); return s; });
   const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, opacity: 0 })); G.add(flash);
   const light = new THREE.PointLight('#ffa040', 0, 30, 1.6); light.position.y = 1.5; G.add(light);
-  const B = { group: G, puffs, rocks, leaves };
+  if (X) { flash.visible = false; light.visible = false; }
+  const B = { group: G, puffs, rocks, leaves, fx: X ? X.group : null, boom: X };
   B.at = (a, { grav = 1 } = {}) => {
+    if (X) { X.at(a, { grav }); X.group.visible = true; }
     G.visible = a > 0; if (a <= 0) return;
     const ex = 1 - Math.exp(-a * 5.5);   // the burst races out, then all but stops
     for (const m of puffs) { const u = m.userData, r = u.reach * ex * (u.smoke ? 1 : 1), lift = u.smoke ? a * 0.6 : a * 0.25;
