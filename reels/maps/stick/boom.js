@@ -57,6 +57,22 @@ void main() {
     gl_FragColor = vec4(c * g, g);
     #include <colorspace_fragment>
     return; }
+  if (vB.y > 1.5) {                                                              // a flame tongue: a wavering teardrop, hot at the root, red at the tip
+    float ty = p.y * 0.5 + 0.5;                                                  // 0 root .. 1 tip
+    float wv = texture2D(uNoise, vec2(vUv.x * 0.25 + vB.w * 0.13, vUv.y * 0.45 - vB.w * 0.29)).r - 0.5;
+    float wv2 = texture2D(uNoise, vec2(vUv.x * 0.6 + vB.w * 0.41, vUv.y * 1.1 - vB.w * 0.53)).g - 0.5;
+    float x = p.x + (wv * 1.5 + wv2 * 0.6) * ty;                               // the tip whips about more than the root
+    float wd = 0.86 * pow(max(0.0, 1.0 - ty), 0.55) * smoothstep(0.0, 0.22, ty) + 0.001;   // a broad rounded root, a ragged tip
+    float tw = clamp(fwidth(x) * 1.6, 0.012, 0.09);
+    float sh = 1.0 - smoothstep(wd - tw, wd + tw, abs(x));
+    if (sh < 0.01) discard;
+    float core = 1.0 - smoothstep(0.0, 0.75, abs(x) / wd);                       // a hotter streak up the middle
+    float th = clamp(vA.z * (1.15 - ty * 0.9) + core * 0.3 + wv2 * 0.25, 0.0, 1.25);
+    vec3 fc = th > 0.7 ? mix(cF1, cF0, (th - 0.7) / 0.55) : th > 0.35 ? mix(cF2, cF1, (th - 0.35) / 0.35) : mix(cF3, cF2, th / 0.35);
+    fc = mix(fc, floor(fc * 6.0 + 0.5) / 6.0, 0.25);                             // a little posterised: painted, not airbrushed
+    gl_FragColor = vec4(fc, sh * vA.w * vNear * (1.0 - smoothstep(0.75, 1.0, ty) * 0.6));
+    #include <colorspace_fragment>
+    return; }
   vec2 nuv = vUv * 0.55 + vec2(vB.w * 0.37, vB.w * 0.71);
   float n = texture2D(uNoise, nuv).r, n2 = texture2D(uNoise, nuv * 2.3 + 0.31).g;
   float edge = r + (n - 0.5) * 0.62 + (n2 - 0.5) * 0.28;                        // a billowing, noise-eaten edge
@@ -70,8 +86,11 @@ void main() {
   float lb = mix(lam, floor(lam * 4.0 + 0.5) / 4.0, 0.4);                       // lightly banded: painted, not airbrushed
   vec3 smoke = mix(cS0, cS1, lb); smoke = mix(smoke, mix(cD0, cD1, lb), vB.y); smoke *= 1.0 - vB.x * 0.25;
   float h = clamp(vA.z * (0.7 + 0.55 * (1.0 - r) + (n - 0.5) * 0.6) * (0.75 + 0.5 * fract(vB.w * 3.7)), 0.0, 1.25);   // some billows yellower, some redder
+  float n3 = texture2D(uNoise, vUv * 1.3 + vec2(vB.w * 0.53, vB.w * 0.19)).r;
+  h = clamp(h + (n3 - 0.5) * 0.55 * vA.z, 0.0, 1.25); h = mix(h, floor(h * 5.0 + 0.5) / 5.0, 0.45);   // patches of hotter and cooler fire
   vec3 fire = h > 0.7 ? mix(cF1, cF0, (h - 0.7) / 0.55) : h > 0.35 ? mix(cF2, cF1, (h - 0.35) / 0.35) : mix(cF3, cF2, h / 0.35);
   float fa = smoothstep(0.12, 0.34, vA.z * (1.25 - r * 0.55));                // cooling fire turns to smoke, never to a dark red ball
+  fire = mix(fire, cS0 * 0.75, smoothstep(0.6, 0.78, n2 + (1.0 - vA.z) * 0.25) * smoothstep(0.6, 0.2, vA.z) * 0.45);   // soot swirling through cooler fire
   vec3 col = mix(smoke * (1.0 - rim * 0.25), fire * (0.62 + 0.65 * lb) * (1.0 - rim * 0.45), fa);   // fire glows by itself: the sun only shades it a little
   col += cF2 * smoothstep(0.0, 0.5, vA.z) * (1.0 - N.y) * 0.35 * (1.0 - fa);    // the underside of new smoke lit by the fire
   float a = shape * vA.w * vNear * smoothstep(-0.05, 0.4, vWy / max(vA.x, 0.01) + 0.05);  // fades into the ground, no hard line
@@ -110,11 +129,11 @@ export function boom(ST, P, { seed = 1, scale = 1, ground = true, smoke = 1 } = 
     cF0: { value: lin('#fff8e0') }, cF1: { value: lin('#ffd24a') }, cF2: { value: lin('#ff8a1e') }, cF3: { value: lin('#d9481c') },
     cS0: { value: lin('#5b544d') }, cS1: { value: lin('#bdb6ad') }, cD0: { value: lin('#8a7660') }, cD1: { value: lin('#d8c4a4') } };
   const group = new THREE.Group(); group.name = 'boom'; group.userData.air = true; group.userData.fx = true; ST.fx.add(group);   // hide this group to hide the whole effect
-  const puffs = layer(140, 0, ST, U, group), glow = layer(80, 1, ST, U, group);
+  const puffs = layer(180, 0, ST, U, group), glow = layer(80, 1, ST, U, group);
   const R = (i, k) => hash(seed * 31.7 + i * 7.13 + k * 1.91);
   const fire = [...Array(54)].map((_, i) => { const az = R(i, 1) * Math.PI * 2, el = 0.3 + R(i, 2) * 1.15, v = (5 + 9 * R(i, 3)) * scale;
-    return { d: [Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)], v, k: 3.0 + R(i, 4) * 1.8, s0: (0.4 + 0.45 * R(i, 5)) * scale, tau: 0.42 + 0.5 * R(i, 6) * (1.25 - v / (14 * scale)),
-      life: 3.6 + 2.2 * R(i, 7), rot: R(i, 8) * 6.28, spin: (R(i, 9) - 0.5) * 0.6, seed: R(i, 10) * 10 }; });
+    return { d: [Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)], v, k: 3.0 + R(i, 4) * 1.8, s0: (0.4 + 0.45 * R(i, 5)) * scale, tau: (0.42 + 0.5 * R(i, 6) * (1.25 - v / (14 * scale))) * 1.2,
+      life: 3.6 + 2.2 * R(i, 7), rot: R(i, 8) * 6.28, spin: (R(i, 9) - 0.5) * 0.6, seed: R(i, 10) * 10, tongue: el > 0.55 && R(i, 41) < 0.45 ? 0.5 + 0.3 * R(i, 42) : 0 }; });
   const smk = [...Array(Math.round(28 * smoke))].map((_, i) => { const az = R(i, 11) * Math.PI * 2, rr = R(i, 12) * 1.4 * scale;
     return { o: [Math.cos(az) * rr * 0.6, 1.2 * scale + R(i, 13) * 1.6 * scale, Math.sin(az) * rr * 0.6], v: (0.8 + 1.4 * R(i, 14)) * scale, d: [Math.cos(az) * 0.6, 1.0, Math.sin(az) * 0.6], dl: 0.04 + 0.35 * R(i, 15),
       s0: (0.9 + 0.9 * R(i, 16)) * scale, life: 5 + 2.5 * R(i, 17), rot: R(i, 18) * 6.28, seed: R(i, 19) * 10 + 20 }; });
@@ -132,7 +151,12 @@ export function boom(ST, P, { seed = 1, scale = 1, ground = true, smoke = 1 } = 
     for (const f of fire) { const r = f.v / f.k * (1 - Math.exp(-f.k * a)), h = Math.exp(-a / f.tau);
       const p = [P[0] + f.d[0] * r, P[1] + Math.max(0.15 * scale, f.d[1] * r) + rise(a) * (0.9 + 0.5 * (1 - h)), P[2] + f.d[2] * r];
       const s = f.s0 * (0.25 + 1.0 * (1 - Math.exp(-a * 7))) * (1 + 0.32 * a), dark = sstep(0.6, 0.08, h) * (1 - sstep(1.2, 4.5, a)) * 0.9;
-      puffs.set(p, s, f.rot + f.spin * a, h, sstep(0, 0.03, a) * (1 - sstep(f.life - 1.2, f.life, a)), dark, 0, 1, f.seed); }
+      const hc = h * (0.72 + 0.5 * (1 - f.v / (14 * scale)));                     // billows near the centre burn hotter than the ones thrown far out
+      puffs.set(p, s, f.rot + f.spin * a, hc, sstep(0, 0.03, a) * (1 - sstep(f.life - 1.2, f.life, a)), dark, 0, 1, f.seed);
+      // flame tongues licking up off the hotter billows while they burn; they waver on the world clock, so they freeze with it
+      if (f.tongue && h > 0.14) { const ts = s * f.tongue, asp = 1.05 + 0.75 * (1 - Math.exp(-a * 5));
+        puffs.set([p[0] + f.d[0] * s * 0.35, p[1] + s * 0.45 + ts * asp * 0.55, p[2] + f.d[2] * s * 0.35], ts, (f.d[0] - f.d[2]) * 0.28 + Math.sin(a * 9 + f.seed) * 0.08,
+          hc * 1.1, sstep(0.14, 0.34, h) * sstep(0, 0.05, a), 0, 2, asp, f.seed + a * 1.9); } }
     // the smoke column behind it
     for (const m of smk) { const b = a - m.dl; if (b <= 0) continue; const r = m.v * (1 - Math.exp(-b * 1.5)) / 1.5;
       const p = [P[0] + m.o[0] + m.d[0] * r, P[1] + m.o[1] + rise(b) * 1.7 + m.d[1] * r, P[2] + m.o[2] + m.d[2] * r];
