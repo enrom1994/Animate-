@@ -119,6 +119,8 @@ const bakerBoat = PR.punt('#6a5a3a', 7), bread = PR.breadbasket(); bread.positio
 const hayBoat = PR.punt('#4a5a3a', 8), hay = PR.hay(); hay.position.set(0, 0.18, 0.4); hayBoat.add(hay);
 const wedBoat = PR.punt('#f2efe8', 9), garland = PR.garland(); garland.position.set(0, 0.3, 2.85); wedBoat.add(garland);
 const funBoat = PR.punt('#1e1e24', 10), coffin = PR.coffin(); coffin.position.set(0, 0.18, 0.6); funBoat.add(coffin);
+{ const fm = new THREE.MeshStandardMaterial({ color: '#f4f0e6', roughness: 0.9 }), lm = new THREE.MeshStandardMaterial({ color: '#4a6a3a', roughness: 1 });
+  for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 1), i % 3 === 1 ? lm : fm); f.position.set((i % 2 ? 0.08 : -0.08), 0.55, -0.45 + i * 0.11); coffin.add(f); } }
 const peatBoat = PR.peatboat(); const filmcam = PR.filmcam(); const car = PR.car('#c0392b'); filmcam.userData.movable = true; car.userData.vehicle = true;
 const tourBoats = [...Array(7)].map((_, i) => { const b = PR.punt(['#2f6a8a', '#8a3a2f', '#3a6a3a', '#7a5a2a', '#5a3a7a', '#2a5a5a', '#8a6a2a'][i], 20 + i); b.userData.air = true;
   const mo = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.5, 0.3), new THREE.MeshStandardMaterial({ color: '#2a2a2a' })); mo.position.set(0, 0.55, -2.95); b.add(mo); return b; });   // an outboard at the stern: boats are motor-driven now (NL)
@@ -196,6 +198,8 @@ const BTOP = [bx, 1.95, 0];               // the top of bridge 0
 const SJ = Math.sign(jx - bx) || 1;       // the jetty's side of the bridge
 window.__set = { bx, jx, SJ, C, KP };
 const hide = (...rs) => rs.forEach(r => { (r.root || r).visible = false; });
+// the lifebuoy by the mark is cheated out of the shots where it would fill the foreground (2, 8, 30), as a set crew would
+const buoyOut = () => { const b = MARKSET.find(o => o.userData.prop === 'lifebuoy' && Math.hypot(o.position.x - KP[0] + 1.2, o.position.z + 4.1) < 1.2); if (b) b.visible = false; };
 const PASSERS = () => hide(...walkers, cyclist, cbike, dogwalker, dog);
 // dressing round the kid's mark, by rule (SETS.md): mooring posts and a lifebuoy on the quay edge, crates and a planter on the far edge of the path
 const quay = (x, z) => z > PATH.z0 - 0.05 && z < -3.9 && Math.abs(x - bx) > 1.6, farEdge = (x, z) => z < PATH.z1 - 0.3 && z > PATH.z1 - 1.6;
@@ -254,7 +258,7 @@ PASTSET.push(...placeProps(ST.world, [
   ...[[5.5, -2.5], [-5.5, -2.5], [0, -6], [4, 3.5]].map(([dx, dz]) => ({ kind: 'peatyard', near: [fire.position.x + dx, fire.position.z + dz], r: 1.5, y: 0.08, ok: okPast })),
 ], [...PASTSET], { seed: 23 }));
 PASTSET.forEach(o => o.visible = false);
-{ const n0 = L.group.children.length; L.birds(6, { center: [KP[0] - 2, KP[1] - 3], r: 8, y: 6 }); L.birds(5, { center: [bx - 9, 2], r: 6, y: 4.5 }); L.birds(5, { center: [bx - 21, 1], r: 5, y: 3.2 }); L.birds(6, { center: [bx + 30, 30], r: 14, y: 9 }); L.smoke([fire.position.x, 0.6, fire.position.z], { n: 6, rise: 2.6, period: 4, drift: [0.5, 0.2], size: 0.25 }); PASTLIFE = L.group.children.slice(n0); PASTLIFE.forEach(o => o.visible = false); }
+{ const n0 = L.group.children.length; L.birds(6, { center: [KP[0] - 2, KP[1] - 3], r: 8, y: 6 }); L.birds(5, { center: [bx - 9, 2], r: 6, y: 4.5 }); L.birds(5, { center: [bx - 21, 1], r: 5, y: 3.2 }); L.birds(6, { center: [bx + 30, 30], r: 14, y: 9 }); L.smoke([fire.position.x, 0.6, fire.position.z], { n: 8, rise: 3.2, period: 3.5, drift: [0.15, 0.6], size: 0.09, col: '#bdb8ae' }); PASTLIFE = L.group.children.slice(n0); PASTLIFE.forEach(o => o.visible = false); }
 PA.lake.position.set(bx + 46, 0.14, 44);   // the lake opens away from the village line (the real lakes lie beside the village)
 // the bread thrown from the baker to the jetty (slow motion while it flies)
 const airLoaf = HELD.loaf(); airLoaf.visible = false; airLoaf.userData.air = true; airLoaf.traverse(o => { o.userData.held = false; }); ST.world.add(airLoaf);
@@ -311,7 +315,7 @@ shot(0, Wl('to', 0) - 0.05, (t, k) => { opening(t);
   return { cam: handheld(move(t, OPEN_CAM(t), [0.2, 0.7, OPEN_CAM(t, 1)]), t, 1) };
 });
 // 2. "to your house here" — from along the quay: the bridge and the farm on its island across the water; no road goes there
-shot(Wl('to', 0) - 0.05, We('here', 0) + 0.1, (t, k) => { opening(t);
+shot(Wl('to', 0) - 0.05, We('here', 0) + 0.1, (t, k) => { opening(t); buoyOut();
   put(kid, ...KP, Math.atan2(fx - KP[0], FRONT - KP[1])); kidTalk(t, [[0, 'pointOut']]);
   const sh = head(kid, 1.45), door = [fx, 2.2, FRONT];
   const kp = [KP[0], 2.3, KP[1]];   // a low side two-shot, looking up: the kid near on the left, the farm's door far across the water
@@ -350,7 +354,7 @@ shot(Wl('fewer', 1) - 0.05, E(1) + 0.15, (t, k) => { const tw = TW(t); era('now'
 });
 // Line 3 --------------------------------------------------------------------------------------------------------------------------------
 // 8. "Through the old village there is no road." — a car noses in toward the path; the kid holds up a hand; it backs off
-shot(S(2) - 0.05, Wl('just', 2) - 0.05, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(...walkers, cyclist, cbike);
+shot(S(2) - 0.05, Wl('just', 2) - 0.05, (t, k) => { const tw = TW(t); era('now'); villageLife(tw); hide(...walkers, cyclist, cbike); buoyOut();
   { const w = walkers[0], d = (t - S(2)) * 1.1; put(w, bx - 13 + d, PATH.z1 - 2.2, PI / 2); walker(w, t, d, { seed: 41 }); }   // a neighbour strolls on the far bank behind the car
   put(kid, bx - 8.2, PATH.z1 + 0.5, PI + 0.35); kidTalk(t, [[0, 'present'], [Wl('no', 2) - 0.1, 'stop']]);
   const t0 = S(2), nose = Math.min(1, clamp((t - t0) / 0.9)) - clamp((t - Wl('road', 2) - 0.2) / 0.8);
@@ -466,11 +470,11 @@ shot(Wl('even', 8) - 0.05, F(8, 0.86), (t, k) => { tableau(t); kidTalk(t, [[0, '
 });
 // 29. "and funerals." — the black punt, slow; on the path, hats held to chests
 shot(F(8, 0.86), E(8) + 0.4, (t, k) => { tableau(t); kidTalk(t, [[0, 'sad']], { eyes: 'half', mouth: 'flat' }); const fxx = bx - SJ * 15;
-  return { cam: move(t, { pos: [fxx + SJ * 3.0, 2.6, 8.5], look: [fxx, 0.6, -2.6], fov: 56 }, [F(8, 0.86), 2.4, { pos: [fxx + SJ * 2.4, 2.5, 7.8], look: [fxx, 0.6, -2.6], fov: 52 }, 'lin']) };
+  return { cam: move(t, { pos: [fxx + SJ * 4.2, 1.7, 3.4], look: [fxx, 0.8, -2.2], fov: 50 }, [F(8, 0.86), 2.4, { pos: [fxx + SJ * 3.4, 1.6, 3.0], look: [fxx, 0.9, -2.2], fov: 48 }, 'lin']) };
 });
 // Line 10: 1958, the same path ---------------------------------------------------------------------------------------------------------
 // 30. "Then, in 1958, a film crew" — a 1958 film crew sets up beside the kid at his mark; the clapper snaps
-shot(E(8) + 0.4, Wl('shoot', 9) - 0.2, (t, k) => { const tw = TW(t); era('1958'); villageLife(tw); PASSERS(); const t0 = E(8) + 0.4, snap = Wl('crew', 9);
+shot(E(8) + 0.4, Wl('shoot', 9) - 0.2, (t, k) => { const tw = TW(t); era('1958'); villageLife(tw); PASSERS(); buoyOut(); const t0 = E(8) + 0.4, snap = Wl('crew', 9);
   filmcam.visible = true; filmcam.position.set(KP[0] - 1.6, 0.06, PATH.z0 - 0.5); filmcam.rotation.y = PI * 0.15; hide(kid);
   onlookers.slice(0, 2).forEach((o, i) => { put(o, KP[0] - 3.3 - i * 0.7, PATH.z1 - 0.4, PI * 0.15); act(o, t, { beats: [[0, i ? 'point' : 'wave']], seed: 90 + i, face: { eyes: 'happy', mouth: 'grin' } }); });
   put(crew[0], KP[0] - 2.0, PATH.z0 - 1.2, PI * 0.15); act(crew[0], t, { base: { aL: [1.3, 0.3, -1.2], aR: [1.2, 0.3, -1.3], nod: -0.1, mix: 0.9 }, seed: 70 });
