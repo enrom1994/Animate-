@@ -48,7 +48,7 @@ export async function buildVillage(world, { winter = false } = {}) {
       // shore at z = 8 drops into the sea; behind z = -24 the slope climbs steeply
       p.setY(i, groundY(x, z)); } beachG.computeVertexNormals(); }
   const rk = rep(rock, 26, 14);
-  const beach = V.beach = new THREE.Mesh(beachG, std({ map: rk.d, normalMap: rk.n, roughnessMap: rk.r, color: new THREE.Color(3.1, 2.75, 2.3), normalScale: new THREE.Vector2(1.1, 1.1), envMapIntensity: 0.3 })); beach.position.z = -40; beach.receiveShadow = true; world.add(beach);
+  const beach = V.beach = new THREE.Mesh(beachG, std({ map: rk.d, normalMap: rk.n, roughnessMap: rk.r, color: new THREE.Color(3.1, 2.75, 2.3), normalScale: new THREE.Vector2(1.1, 1.1), envMapIntensity: 0.3 })); beach.position.z = -40; beach.receiveShadow = true; beach.userData.ground = true; beach.userData.contains = p => p.y < groundY(p.x, p.z - 40) - 0.05; world.add(beach);   // only under the ground counts as inside it
   // snow patches on the slope (and everywhere in winter)
   const sp = rep(snowS, 4, 4);
   const snowMat = std({ map: sp.d, normalMap: sp.n, color: '#ffffff', roughness: 0.7 });
@@ -98,11 +98,11 @@ export async function buildVillage(world, { winter = false } = {}) {
     const r1 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.12, d / 2 + 0.7), std({ map: roofT, metalness: 0.3, roughness: 0.6 })); r1.position.set(0, 1.4 + hgt + 0.55, d / 4 + 0.1); r1.rotation.x = 0.42; g.add(sh(r1));
     const r2 = r1.clone(); r2.position.z = -d / 4 - 0.1; r2.rotation.x = -0.42; g.add(sh(r2));
     const gable = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, 1.0)]);
-    for (const s of [1, -1]) { const gm = new THREE.Mesh(new THREE.ShapeGeometry(gable), std({ map: plankTex(col, seed + 3), side: THREE.DoubleSide })); gm.position.set(0, 1.4 + hgt, s * d / 2 * 0.999); g.add(gm); }
+    for (const s of [1, -1]) { const gm = new THREE.Mesh(new THREE.ShapeGeometry(gable), std({ map: plankTex(col, seed + 3), side: THREE.DoubleSide })); gm.position.set(0, 1.4 + hgt, s * (d / 2 - 0.03)); g.add(gm); }
     for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 2.6, 8), std({ color: '#5b4a3a' })); p.position.set(sx * (w / 2 - 0.3), 0.3, sz * (d / 2 - 0.3)); g.add(sh(p)); }
     const deck = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.15, 1.6), std({ map: plankTex('#8a7660', seed + 9) })); deck.position.set(0, 1.42, d / 2 + 0.75); g.add(sh(deck));
     const door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.0, 0.08), std({ color: '#4a3a2c' })); door.position.set(w * 0.22, 2.45, d / 2 + 0.03); g.add(door);
-    for (const wx of [-w * 0.25]) { const fr = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.0, 0.1), std({ color: '#efeae0' })); fr.position.set(wx, 3.0, d / 2 + 0.03); g.add(fr); const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), std({ color: '#2b3a48', roughness: 0.1, metalness: 0.5 })); gl.position.set(wx, 3.0, d / 2 + 0.09); g.add(gl); }
+    for (const wx of [-w * 0.25]) { const fr = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.0, 0.1), std({ color: '#efeae0' })); fr.position.set(wx, 3.0, d / 2 + 0.03); g.add(fr); const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8), std({ color: '#2b3a48', roughness: 0.1, metalness: 0.5 })); gl.position.set(wx, 3.0, d / 2 + 0.11); g.add(gl); }
     const steps = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.2, 1.8), std({ color: '#6d5a46' })); steps.position.set(w * 0.22, 0.7, d / 2 + 2.0); steps.rotation.x = -0.6; g.add(sh(steps));
     const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.6, 8), std({ color: '#3a3a3a', metalness: 0.6, roughness: 0.4 })); pipe.position.set(-w * 0.3, 1.4 + hgt + 1.2, -d * 0.1); g.add(sh(pipe));
     world.add(g); V.houses.push(g); return g;

@@ -26,7 +26,7 @@ export const heightAt = (which, x, z) => islandH(which === 'big' ? BIG : LITTLE,
 function island(I, seed, snowy) {
   const N = 260, W = I.rx * 2.5, D = I.rz * 2.5; const g = new THREE.PlaneGeometry(W, D, N, Math.round(N * D / W)); g.rotateX(-Math.PI / 2);
   const p = g.attributes.position, col = [];
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i) + I.x, z = p.getZ(i) + I.z; const { h } = islandH(I, seed, x, z); p.setY(i, h); }
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) + I.x, z = p.getZ(i) + I.z; const { h } = islandH(I, seed, x, z); p.setY(i, h < 2 ? h - 40 * sstep(2, 0, h) : h); }   // below the waterline the ground falls away steeply, so it never meets the sea at one depth
   g.computeVertexNormals(); const nr = g.attributes.normal;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) + I.x, z = p.getZ(i) + I.z, y = p.getY(i) / I.h, ny = nr.getY(i);
     const slope = 1 - ny; const n1 = fbm(x / 90 + seed, z / 90, 4), n2 = fbm(x / 25, z / 25 + seed, 3);
@@ -62,7 +62,7 @@ export function buildStrait(world) {
   const fsh = new THREE.Shape(); for (let k = 0; k < 11; k++) { const ang = k / 11 * Math.PI * 2, rr = 0.7 + hash(k * 3.1) * 0.5; k ? fsh.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr) : fsh.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr); } const fg = new THREE.ExtrudeGeometry(fsh, { depth: 1, bevelEnabled: false }); fg.rotateX(-Math.PI / 2); const floes = new THREE.InstancedMesh(fg, std({ color: '#f4f8fb', roughness: 0.5 }), 400); const mm = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
   for (let i = 0; i < 400; i++) { const x = (hash(i + 50) - 0.5) * 30000, z = (hash(i + 51) - 0.5) * 30000; const s = 12 + hash(i + 52) * 70;
     if (Math.hypot((x - LITTLE.x) / LITTLE.rx, (z - LITTLE.z) / LITTLE.rz) < 1.15 || Math.hypot((x - BIG.x) / BIG.rx, (z - BIG.z) / BIG.rz) < 1.1) { mm.makeScale(0, 0, 0); floes.setMatrixAt(i, mm); continue; }
-    mm.compose(new THREE.Vector3(x, 0, z), q.setFromEuler(e.set(0, hash(i + 53) * 6, 0)), new THREE.Vector3(s, 2, s * (0.5 + hash(i + 54) * 0.6))); floes.setMatrixAt(i, mm); }
+    mm.compose(new THREE.Vector3(x, -0.6, z), q.setFromEuler(e.set(0, hash(i + 53) * 6, 0)), new THREE.Vector3(s, 2, s * (0.5 + hash(i + 54) * 0.6))); floes.setMatrixAt(i, mm); }
   G.add(floes); A.floes = floes;
   // the date line: dashes on the water, revealed from north to south by A.drawLine(k)
   A.dashes = []; for (let i = -30; i <= 30; i++) { const d = new THREE.Mesh(new THREE.BoxGeometry(46, 6, 190), new THREE.MeshBasicMaterial({ color: '#ffd21f', toneMapped: false, fog: false })); d.position.set(DL, 3, i * 320); G.add(d); A.dashes.push(d); }
