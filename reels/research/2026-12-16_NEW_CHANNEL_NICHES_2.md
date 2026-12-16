@@ -30,3 +30,18 @@ Weird laws, costly mistakes, jobs, psychology and inventions turned up no niche-
 - Learn from the base's breakouts are all **the biggest one ever built** (bomb, missile, aircraft, submarine). Its weapons
   topics are a demonetisation risk; the civil giants (aircraft, ships, tunnel borers, mining trucks) carry the same hook.
 - Kvaka shows nature life cycles work as cartoons, but we have no animal rigs; it would be weeks of building first.
+
+## Round 4: people-led niches (the user turned down giant machines: too hard to build each machine well in code)
+8 niches × 4 queries: strange customs, superstitions, life before modern comforts, punishments and prisons, etiquette,
+human behaviour, schools around the world, royal rules. 94 channels, 2,378 Shorts (`2026-12-16_niches_round4*.json`).
+
+- **No niche-pure animated channel with a strong median turned up in any of the eight.** The top medians are brands, games,
+  studios and one real-face etiquette expert (William Hanson, median 225K).
+- One-off hits only: The Oubliette (TheUntoldPast, 5.4M), Why Is Friday the 13th Unlucky? (Life Noggin, 1.3M, channel median
+  7,500), school punishments in different countries (DataTuber 1.0M, Versimo 501K, Hyper Data 322K: a comparison format,
+  each channel's median under 3,200).
+
+## Across all four rounds (34 niches)
+The only repeated signals are geography/maps (rounds 1, 2 and 2 December) and 3D how-it-works (round 3). The search method
+(YouTube search with "#shorts", then channel medians) is noisy; another round of it is unlikely to find a clean niche the
+first four missed.
