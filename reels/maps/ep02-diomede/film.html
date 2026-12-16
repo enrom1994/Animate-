@@ -15,8 +15,10 @@ import { stickman, walk } from '/maps/stick/stickman.js';
 import { buildVillage, groundY } from '/maps/stick/village.js';
 import { buildStrait, LITTLE, BIG, DL } from '/maps/stick/aerial.js';
 import { buildPost, plateauY } from '/maps/stick/post.js';
-import { caption, label, calCard, stamp, flagBadge, dashPath, fade, snowfall, ease, back, clamp } from '/maps/stick/overlay.js';
-import { move, orbit, overhead, handheld, shake, swing, makeBlur, shutterFlow, prog, EASE } from '/maps/stick/camera.js';
+import { caption, label, calCard, stamp, flagBadge, dashPath, fade, snowfall, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
+import { installProbe } from '/maps/stick/probe.js';
+import { settle } from '/maps/stick/ground.js';
+import { move, orbit, overhead, handheld, shake, swing, makeBlur, shutterFlow, imageFlow, prog, EASE } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const TM = await (await fetch('/maps/ep02-diomede/timing.json')).json(), IT = TM.items;
@@ -38,7 +40,8 @@ const elder = stickman({ name: 'elder', coat: '#2f7d8a', hat: 'hood', hoodCol: '
 const VC = ['#7a4a8c', '#c97a2a', '#3f6fa8', '#8c3a3a', '#4f7a4a', '#a8607a'].map((c, i) => stickman({ name: 'v' + i, coat: c, hat: 'hood', hoodCol: c, fur: i % 2 ? '#f2ead8' : '#e6d6b8', boot: '#3a2a20' }));
 const official = stickman({ name: 'official', coat: '#5d646c', hat: 'beanie', hatCol: '#4a5056', hatCol2: '#4a5056', boot: '#1e1e22' });
 const swimmer = stickman({ name: 'swimmer', coat: '#1f3a7a', hat: 'beanie', hatCol: '#ffd21f', hatCol2: '#ffd21f', boot: '#1f3a7a' });
-const CAST = [kid, elder, ...VC, official, swimmer]; CAST.forEach(c => ST.cast.add(c.root));
+const CAST = [kid, elder, ...VC, official, swimmer]; CAST.forEach(c => ST.cast.add(c.root)); swimmer.root.userData.air = true;   // she swims: no floor under her
+installProbe(ST, CAST);   // the gate (check.mjs) reads every frame through this
 // props for the cast
 const tm = c => new THREE.MeshToonMaterial({ color: c });
 const binos = new THREE.Group(); for (const s of [1, -1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.16, 12), tm('#202228')); c.rotation.x = PI / 2; c.position.x = 0.055 * s; binos.add(c); } ST.cast.add(binos);
@@ -194,7 +197,7 @@ shot(S(10) - 0.05, Wd('through') - 0.05, (t, k) => { setScene('village'); V.setW
 shot(Wd('through') - 0.05, Wd('in', 5) - 0.05, (t, k) => { setScene('strait'); A.drawLine(1);
   return { cam: overhead([DL, 0, -200], 11000 - 1500 * k, 0.25 - 0.4 * k, 44),
     ov: () => { const a = scr([LITTLE.x - LITTLE.rx * 0.95, 0, 0]), b = scr([BIG.x + BIG.rx * 0.9, 0, -200]); const kk = clamp((t - Wd('through')) / 1.6); dashPath(g, [a, b], kk, { col: '#ffffff' });
-      g.save(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#121218'; g.lineWidth = 6; g.beginPath(); g.arc(lerp(a[0], b[0], kk), lerp(a[1], b[1], kk), 16, 0, 7); g.fill(); g.stroke(); g.restore();
+      { const dx = lerp(a[0], b[0], kk), dy = lerp(a[1], b[1], kk); g.save(); g.fillStyle = '#ffd21f'; g.strokeStyle = '#121218'; g.lineWidth = 6; g.beginPath(); g.arc(dx, dy, 16, 0, 7); g.fill(); g.stroke(); g.restore(); markBox('pointer', 'swimmer dot', dx, dy, 38, 38); }
       label(g, 'ICE-COLD WATER', W / 2, 330, { size: 54, bg: '#bfe6f7', k: (t - Wd('icecold')) / 0.3 }); } };
 });
 // 20. "in about two hours." — the clock runs; she makes it
@@ -245,12 +248,18 @@ function camAtT(tt, force = -1) {
   return { r, c, idx };
 }
 const blur = makeBlur(ST, W, H);
+// the picture's motion over the frame ending at t (null across a cut or inside a whip, which has its own smear): the gate's STROBE check
+const flowAt = t => { const a = camAtT(Math.max(0, t - 1 / 30)), b = camAtT(t), sc = SH[b.idx]; if (a.idx !== b.idx || !sc) return null;
+  const wf = (WHIP.has(b.idx) && t < sc.t0 + WW) || (WHIP.has(b.idx + 1) && t > sc.t1 - WW); return wf ? null : imageFlow(ST, a.c, b.c); };
+window.__motionAt = t => flowAt(t)?.len ?? 0;
 window.renderAt = async t => {
   const mo = shutterFlow(ST, camAtT, t);   // the smear: the picture's motion while the shutter is open, so every frame of a whip follows its speed
-  const cur = camAtT(t);
+  const FL = flowAt(t); window.__mpx = FL ? FL.len : 0;
+  const cur = camAtT(t);   // last: it poses the cast for the frame that is drawn
+  for (const r of CAST) if (r.root.visible && !r.root.userData.air) settle(r, PG.visible ? PG : VG);   // every foot on what is under it (a typed height is only a hint)
   window.__smear = mo.len;
   ST.aim(cur.c); ST.cam.updateMatrixWorld(); ST.render(t); blur(mo);
-  g.clearRect(0, 0, W, H); cur.r.ov && cur.r.ov(t); caption(g, W, WORDS, t);
+  g.clearRect(0, 0, W, H); resetBoxes(); cur.r.ov && cur.r.ov(t); caption(g, W, WORDS, t);
 };
 window.done = true;
 </script></body></html>
