@@ -1,0 +1,11 @@
+hook gate · ep01-teeth · line 1: You lose 20 baby teeth. In Mali, one could get you a chicken. But how?
+
+ 74 STRONG    The Question             SPEC 74  ADDR 96  STAK 62  CURI 76  BREV 100  |  You lose 20 baby teeth. In Mali, one could get you a chicken. But how?
+ 61 WORKABLE  The Question             SPEC 90  ADDR 100  STAK 36  CURI 59  BREV 100  |  Your 20 baby teeth could get you $5 each, or a chicken. It depends where you live. Why?
+ 58 WORKABLE  The Question             SPEC 63  ADDR 46  STAK 62  CURI 59  BREV 100  |  The tooth fairy is younger than a Spanish mouse. So who took your teeth before 1908?
+ 52 WEAK      Unclassified             SPEC 68  ADDR 96  STAK 62  CURI 24  BREV 100  |  You lost 20 baby teeth. Where did they go? Depends where you were born.
+ 45 WEAK      Unclassified             SPEC 46  ADDR 96  STAK 22  CURI 41  BREV 100  |  In Mali, your baby tooth could buy you a chicken. Here's how.
+ 41 WEAK      Unclassified             SPEC 40  ADDR 46  STAK 48  CURI 24  BREV 100  |  Lose a baby tooth in Mali, and you could get a chicken.
+ 41 WEAK      The Question             SPEC 35  ADDR 26  STAK 48  CURI 42  BREV 100  |  Most kids in the world never meet the tooth fairy. So who takes their teeth?
+ 38 WEAK      The Question             SPEC 34  ADDR 26  STAK 22  CURI 59  BREV 100  |  Why would a kid throw their baby tooth into a chicken coop?
+ 38 WEAK      The Question             SPEC 40  ADDR 26  STAK 22  CURI 59  BREV 100  |  In some countries, kids throw their baby teeth at the sun. Why?
