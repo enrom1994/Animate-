@@ -5,8 +5,8 @@
 Tooth Yard: a small house with an open bedroom, roof, front step, kennel, chicken coop, washing line and apple tree. One presenter,
 Tam, tries every custom himself; each country is a flag badge, with no national costumes or caricatures. A TEETH LEFT counter drops
 from 20 as he loses a tooth per custom. Slow motion only on the four throws; the world freezes once, on "the tooth fairy is the new one".
-**File:** `ep01_teeth.mp4`: FILE_STATS. Not in git (re-render with the commands at the bottom).
-**Cover frame:** COVER_FRAME; `cover.png` is that frame. Pick it in the Shorts cover picker.
+**File:** `ep01_teeth.mp4`: 1080×1920, 30 fps, 2,086 frames, 69.5 s, 84.4 MB, -14.2 LUFS (render of 17 Dec; joins checked frame by frame). Not in git (re-render with the commands at the bottom).
+**Cover frame:** 0:01.2 (Tam's gap-toothed grin with the big "20"); `cover.png` is that frame. Pick it in the Shorts cover picker.
 **Captions:** upload `subtitles.srt` as English.
 
 ## Title
