@@ -218,18 +218,20 @@ shot(Wl('and', 2) - 0.12, S(3) - 0.1, (t, k) => { const tw = TW(t), t0 = Wl('and
 });
 // Line 4 ----------------------------------------------------------------------------------------------------------------------------
 // 7. "In Spain, a mouse takes it." — floor level: a mouse with a red satchel runs to the bed leg; Spain badge
-shot(S(3) - 0.1, Wl('ratoncito', 3) - 0.15, (t, k) => { const tw = TW(t), t0 = S(3) - 0.1, q = clamp((t - Wl('mouse', 3) + 0.4) / 1.4);
-  const a = [-6.95, 0.1, -1.6], b = [Y.bed.position.x - 0.42, 0.1, Y.bed.position.z + 0.75]; mouseAt(mES, tw, L3(a, b, ease(q)), faceTo(a[0], a[2], b[0], b[2]), Math.abs(Math.sin(tw * 14)) * 0.015 * (q < 1));
-  const mp = L3(a, b, ease(q)), dv = V(b).sub(V(a)).setY(0).normalize(), sd = new THREE.Vector3(dv.z, 0, -dv.x);
-  show(mouseTooth, mp[0] + dv.x * 0.09, mp[1] + 0.055 + Math.abs(Math.sin(tw * 14)) * 0.015 * (q < 1), mp[2] + dv.z * 0.09, faceTo(a[0], a[2], b[0], b[2])); mouseTooth.rotation.z = 1.4;
-  const cp = V(L3(a, b, 0.92)).addScaledVector(dv, 0.35).addScaledVector(sd, 0.32);
-  return { cam: handheld({ pos: [cp.x, 0.3, cp.z], look: [...L3(a, b, lerp(0.35, 0.75, k))].map((v, i) => i === 1 ? 0.1 : v), fov: 40 }, t, 0.2),
+shot(S(3) - 0.1, Wl('ratoncito', 3) - 0.15, (t, k) => { const tw = TW(t), t0 = S(3) - 0.1, q = clamp((t - t0) / (Wl('ratoncito', 3) - 0.35 - t0));
+  const a = L3([-6.95, 0.1, -1.6], [Y.bed.position.x - 0.42, 0.1, Y.bed.position.z + 0.75], 0.8), b = [Y.bed.position.x - 0.42, 0.1, Y.bed.position.z + 0.75]; mouseAt(mES, tw, L3(a, b, ease(q) * 0.68), faceTo(a[0], a[2], b[0], b[2]), Math.abs(Math.sin(tw * 14)) * 0.015 * (q < 1));
+  const mp = L3(a, b, ease(q) * 0.68), dv = V(b).sub(V(a)).setY(0).normalize(), sd = new THREE.Vector3(dv.z, 0, -dv.x);
+  mouseTooth.scale.setScalar(1); show(mouseTooth, mp[0] + dv.x * 0.09, mp[1] + 0.055 + Math.abs(Math.sin(tw * 14)) * 0.015 * (q < 1), mp[2] + dv.z * 0.09, faceTo(a[0], a[2], b[0], b[2])); mouseTooth.rotation.z = 1.4;
+  const cp = V(b).addScaledVector(dv, 0.75).addScaledVector(sd, 0.75);
+  return { cam: handheld({ pos: [cp.x, 0.25, cp.z], look: [mp[0], 0.14, mp[2]], fov: 24 }, t, 0.15),
     ov: () => { badge('es', 'SPAIN', W / 2, 360, Wl('spain', 3), t); teethChip(t); } };
 }, { kind: 'close' });
 // 8. "Ratoncito Pérez." — the mouse on the pillow lifts the tooth like a trophy; his name
 shot(Wl('ratoncito', 3) - 0.15, S(4) - 0.12, (t, k) => { const tw = TW(t), lift = clamp((t - Wl('ratoncito', 3)) / 0.4);
-  mouseAt(mES, tw, [PIL.x - 0.08, PTOP, PIL.z + 0.08], PI * 0.35); show(mouseTooth, PIL.x - 0.08 + Math.sin(PI * 0.35) * 0.09, PTOP + 0.055 + lift * 0.02, PIL.z + 0.08 + Math.cos(PI * 0.35) * 0.09, PI * 0.35); mouseTooth.rotation.z = 1.4 + Math.sin(tw * 4) * 0.15;
-  return { cam: handheld({ pos: [PIL.x - 0.55, PTOP + 0.22, PIL.z + 0.75], look: [PIL.x - 0.08, PTOP + 0.06, PIL.z + 0.08], fov: 36 }, t, 0.4),
+  const MP = [PIL.x - 0.08, PTOP, PIL.z + 0.08], up = ease(clamp((t - Wl('ratoncito', 3) + 0.3) / 0.35));
+  mouseAt(mES, tw, MP, PI * 0.35); mES.rotation.set(-1.05 * up, PI * 0.35, 0, 'YXZ'); mES.updateMatrixWorld(true);
+  mouseTooth.scale.setScalar(0.6); { const p = V(MP).add(new THREE.Vector3(0, 0.085 + up * 0.012, 0.04 - up * 0.035).applyAxisAngle(new THREE.Vector3(0, 1, 0), PI * 0.35)); show(mouseTooth, p.x, p.y + Math.abs(Math.sin(tw * 6)) * 0.008 * lift, p.z, PI * 0.35); mouseTooth.rotation.z = 1.4 + Math.sin(tw * 4) * 0.15; }
+  return { cam: handheld(orbit([MP[0], PTOP + 0.07, MP[2]], 0.95, PI * 0.35 - 0.6, 0.12, 20), t, 0.3),
     ov: () => teethChip(t) };
 }, { kind: 'close' });
 // Line 5 ----------------------------------------------------------------------------------------------------------------------------
@@ -281,7 +283,7 @@ shot(S(7) - 0.1, OT(31.85), (t, k) => { put(tam, ...KT, PI - 0.15); handTooth.vi
 shot(OT(31.85), Wl('if', 7) - 0.12, (t, k) => { const tw = TW(t); put(tam, ...KT, PI - 0.15); const w = clamp((t - THROWK) / 0.2);
   tamAct(t, [[OT(31.85), 'rest']], { base: { aR: [-0.4 + w * 3.2, 0.3, -1.2 + w * 1.1], lean: w * 0.1, mix: 0.92 }, face: { ...tamFace(t), eyes: 'wide', mouth: 'o' } });
   handTooth.visible = t < THROWK; if (t >= THROWK) { ftooth.visible = true; ftooth.position.set(...arc([KT[0], 1.45, KT[1] - 0.2], [Y.roofSpot.x, Y.roofSpot.y, Y.roofSpot.z], 1.2, TK(t, THROWK, LANDK))); spin(ftooth, tw); }
-  return { cam: move(t, { pos: [KT[0] + 3.2, 0.45, KT[1] + 4.2], look: [KT[0] - 0.3, 1.95, KT[1] - 0.9], fov: 50 }, [THROWK, 1.0, { pos: [KT[0] + 3.4, 0.55, KT[1] + 4.6], look: [lerp(KT[0], Y.roofSpot.x, 0.7), lerp(1.4, Y.roofSpot.y, 0.62), lerp(KT[1], Y.roofSpot.z, 0.7)], fov: 64 }]),
+  return { cam: move(t, { pos: [KT[0] + 2.1, 0.45, KT[1] + 2.9], look: [KT[0] - 0.3, 1.85, KT[1] - 0.9], fov: 54 }, [THROWK, 1.0, { pos: [KT[0] + 2.4, 0.55, KT[1] + 3.3], look: [lerp(KT[0], Y.roofSpot.x, 0.7), lerp(1.4, Y.roofSpot.y, 0.62), lerp(KT[1], Y.roofSpot.z, 0.7)], fov: 64 }]),
     ov: () => teethChip(t) };
 }, { kind: 'wide' });
 // 16. "If a magpie found it, that meant good luck." — the roof: a magpie lands, hops to the tooth, takes it; "GOOD LUCK"
