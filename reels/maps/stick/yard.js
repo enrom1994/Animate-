@@ -62,10 +62,10 @@ export async function buildYard(world) {
   // the front wall (z 0) has the door and two windows; built in pieces round the openings
   const fz = H.z1 - T / 2;
   wall(DOOR.x - 0.5 - H.x0 - 1.7, H.h, T, (H.x0 + 1.7 + DOOR.x - 0.5) / 2, H.h / 2, fz);   // between the bedroom window and the door
-  wall(1.7 - 0.0, H.h - 2.0, T, H.x0 + 0.85, H.h - 0.5, fz); wall(1.7, 0.9, T, H.x0 + 0.85, 0.45, fz);   // round the bedroom window (x -7..-5.3)
-  wall(1.0, H.h - 2.15, T, DOOR.x, H.h - (H.h - 2.15) / 2, fz);   // over the door
+  wall(1.7 - 0.0, H.h - 2.0, T - 0.02, H.x0 + 0.85, H.h - 0.5, fz); wall(1.7, 0.9, T - 0.02, H.x0 + 0.85, 0.45, fz);   // round the bedroom window (x -7..-5.3)
+  wall(1.0, H.h - 2.15, T - 0.02, DOOR.x, H.h - (H.h - 2.15) / 2, fz);   // over the door
   wall(H.x1 - (DOOR.x + 0.5), H.h, T, (H.x1 + DOOR.x + 0.5) / 2, H.h / 2, fz);
-  wall(T, H.h, hd, H.x1 - T / 2, H.h / 2, cz);                        // east wall
+  wall(T, H.h, hd - 2 * T, H.x1 - T / 2, H.h / 2, cz);                // east wall, its ends inside the front and back walls (no shared faces)
   wall(hw, H.h, T, cx, H.h / 2, H.z0 + T / 2);                        // back wall
   wall(T, H.h, hd - 1.2, H.bed.x1, H.h / 2, cz - 0.6, inM);          // the bedroom's inner wall, with a doorway at the front
   // the bedroom window: an opening at x -6.7..-5.5, y 0.9..2.0, in the front wall (the fairy flies in through it)
@@ -91,6 +91,16 @@ export async function buildYard(world) {
   // where the ridge is, for the magpie and the thrown tooth: a point on the south slope near the front
   Y.roofSpot = new THREE.Vector3(-0.6, H.h + rise * 0.35 + 0.1, H.z1 - hd * 0.18);
   Y.roofY = (x, z) => H.h + rise * (1 - Math.abs(z - cz) / (hd / 2)) + 0.1;
+  // on the roof: a TV aerial on the chimney and a lost ball on the tiles (dressing for the roof shots)
+  { const am = std({ color: '#b8bcc2', metalness: 0.6, roughness: 0.4 }), ae = new THREE.Group(); ae.name = 'aerial'; ae.userData.prop = 'aerial';
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), am); pole.position.y = 0.55; ae.add(pole);
+    for (let i = 0; i < 4; i++) { const b = box(0.7 - i * 0.12, 0.02, 0.02, am); b.position.set(0, 0.7 + i * 0.12, 0); ae.add(b); }
+    ae.position.set(-1.0, H.h + rise * 0.55 + 1.4, cz - 1.2); W.add(sh(ae)); }
+  { const vm = std({ color: '#2a2a2e', metalness: 0.5, roughness: 0.5 }), wv = new THREE.Group(); wv.name = 'weathervane'; wv.userData.prop = 'weathervane';
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), vm); p.position.y = 0.35; wv.add(p); const ar = box(0.5, 0.02, 0.02, vm); ar.position.y = 0.6; wv.add(ar);
+    const ck = box(0.22, 0.18, 0.02, vm); ck.position.set(0.05, 0.72, 0); wv.add(ck); wv.position.set(0.5, H.h + rise + 0.05, cz); W.add(sh(wv)); Y.vane = wv; }
+  { const rb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), std({ color: '#e0b020' })); rb.name = 'roof ball'; rb.userData.prop = 'ball';
+    const bx = 0.3, bz = H.z1 - hd * 0.3; rb.position.set(bx, Y.roofY(bx, bz) + 0.06, bz); W.add(sh(rb)); }
   house.userData.solid = 'house'; Y.house = house; Y.solids.push(house); sh(house);
   // the bed, inside, against the back wall: head to the back
   const bed = P.bed('#3f7fc8'); bed.position.set(-5.2, 0.1, -4.6); W.add(bed); Y.bed = bed; bed.userData.solid = false; delete bed.userData.solid;
@@ -105,7 +115,13 @@ export async function buildYard(world) {
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), std({ color: '#2f6fb0' })); ball.position.set(-4.6, 0.21, -1.8); W.add(sh(ball));
   const chair = new THREE.Group(); const cm = std({ color: '#3f9a5a' }); const seat = box(0.4, 0.04, 0.4, cm); seat.position.y = 0.45; chair.add(seat); const back = box(0.4, 0.4, 0.04, cm); back.position.set(0, 0.68, -0.18); chair.add(back);
   for (const [x, z] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) { const l = box(0.04, 0.45, 0.04, cm); l.position.set(x, 0.225, z); chair.add(l); }
-  chair.position.set(-6.3, 0.1, -3.2); chair.rotation.y = 0.8; W.add(sh(chair));
+  chair.position.set(-6.45, 0.1, -5.15); chair.rotation.y = 0.5; W.add(sh(chair));
+  [[shelf, 'shelf'], [pic, 'picture'], [toy, 'toy box'], [ball, 'ball'], [chair, 'chair'], [tbl, 'bedside table']].forEach(([o, n]) => { o.name = n; o.userData.prop = n; });
+  // a mobile over the bed (it turns in the draught: life in the bedroom shots), and on the roof an aerial and a lost ball in the gutter
+  const mob = new THREE.Group(); mob.name = 'mobile'; mob.userData.prop = 'mobile'; mob.position.set(-5.2, 2.35, -4.4); W.add(mob); Y.mobile = mob; const mm = std({ color: '#f4f1ea' });
+  const str = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.6, 4), mm); str.position.y = 0.3; mob.add(str); const bar = box(0.7, 0.012, 0.012, mm); mob.add(bar);
+  [['#e0b020', -0.33], ['#c8402e', 0.33]].forEach(([c, x]) => { const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.06, 0), std({ color: c })); st.position.set(x, -0.18, 0); mob.add(st); const sg = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.16, 4), mm); sg.position.set(x, -0.09, 0); mob.add(sg); });
+  const moon = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.02, 6, 12, Math.PI * 1.2), std({ color: '#2f6fb0' })); moon.position.set(0, -0.12, 0); mob.add(moon);
   const curM = std({ color: '#f2c6c0', side: THREE.DoubleSide }); Y.curtains = [];
   for (const sx of [-1, 1]) { const cp = new THREE.Group(); cp.position.set(H.x0 + 0.85 + sx * 0.62, 2.05, H.z1 - 0.16); W.add(cp); const c = box(0.3, 1.1, 0.02, curM); c.position.y = -0.55; cp.add(c); Y.curtains.push(cp); }
   // the yard: kennel, coop, washing line, apple tree, bench, fence
@@ -115,7 +131,7 @@ export async function buildYard(world) {
   const fM = std({ color: '#f4f1ea' }); const fence = new THREE.Group(); fence.name = 'fence'; W.add(fence);
   for (let x = -14; x <= 14; x += 0.18) { if (Math.abs(x - MARK.x) < 0.7) continue; const p = box(0.08, 1.0, 0.03, fM); p.position.set(x, 0.5, FENCE_Z); fence.add(p);
     const tip = new THREE.Mesh(new THREE.ConeGeometry(0.057, 0.1, 4), fM); tip.rotation.y = Math.PI / 4; tip.position.set(x, 1.05, FENCE_Z); fence.add(tip); }
-  for (const y of [0.3, 0.75]) { const r = box(28, 0.06, 0.04, fM); r.position.set(0, y, FENCE_Z - 0.035); fence.add(r); }
+  for (const y of [0.3, 0.75]) for (const [a, b] of [[-14, MARK.x - 0.7], [MARK.x + 0.7, 14]]) { const r = box(b - a, 0.06, 0.04, fM); r.position.set((a + b) / 2, y, FENCE_Z - 0.035); fence.add(r); }
   sh(fence); fence.userData.solid = 'fence'; Y.fence = fence;
   // trees placed by rule: each tried at full size, then smaller, kept only if it clears every solid by 0.4 m and stands off the path and lane
   W.updateMatrixWorld(true); const boxes = Y.solids.map(o => new THREE.Box3().setFromObject(o).expandByScalar(0.4)), tb = new THREE.Box3();

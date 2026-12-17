@@ -215,10 +215,10 @@ Object.assign(H, {
 Object.assign(P, {
   // a child's bed: 1.9 x 0.9 m, mattress top 0.5 m, headboard 0.95 m; userData.pillow is the pillow (things go under or on it)
   bed(col = '#3f7fc8') { const g = new THREE.Group(), w = wood('#9a6a3e', 11, 5);
-    const fr = box(0.95, 0.3, 1.95, w); fr.position.y = 0.2; g.add(fr); const hb = box(0.95, 0.95, 0.06, w); hb.position.set(0, 0.475, -0.97); g.add(hb); const fb = box(0.95, 0.55, 0.06, w); fb.position.set(0, 0.275, 0.97); g.add(fb);
+    const fr = box(0.95, 0.3, 1.95, w); fr.position.y = 0.2; g.add(fr); const hb = box(0.99, 0.95, 0.06, w); hb.position.set(0, 0.475, -0.97); g.add(hb); const fb = box(0.99, 0.55, 0.06, w); fb.position.set(0, 0.275, 0.97); g.add(fb);
     const mt = box(0.88, 0.16, 1.86, std({ color: '#f3f0e8' })); mt.position.y = 0.43; g.add(mt);
     const bl = box(0.92, 0.06, 1.25, std({ color: col, map: tex(128, 128, (x, W, Hh) => { x.fillStyle = col; x.fillRect(0, 0, W, Hh); x.fillStyle = 'rgba(255,255,255,0.35)'; for (let i = 0; i < 8; i++) x.fillRect(0, i * 16, W, 5); }) }));
-    bl.position.set(0, 0.53, 0.3); g.add(bl); const fold = box(0.92, 0.07, 0.18, std({ color: '#f3f0e8' })); fold.position.set(0, 0.55, -0.3); g.add(fold);
+    bl.position.set(0, 0.53, 0.3); g.add(bl); const fold = box(0.9, 0.07, 0.18, std({ color: '#f3f0e8' })); fold.position.set(0, 0.55, -0.3); g.add(fold);
     const pl = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.42, 4, 10), std({ color: '#fbfaf6' })); pl.rotation.z = Math.PI / 2; pl.scale.set(1, 1, 2.0); pl.position.set(0, 0.56, -0.72); g.add(pl); g.userData.pillow = pl;
     return fin(g, 'bed'); },
   // a chicken coop: a henhouse 1.2 x 1.0 m on 0.4 m legs, ridge 1.5 m, with a wire run 1.6 x 1.2 m in front; userData.door, userData.run (the run's floor centre)
@@ -304,7 +304,7 @@ Object.assign(P, {
     const sm = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.003, 4, 10, Math.PI), ink); sm.rotation.z = Math.PI; sm.position.set(0, 0.2, 0.053); g.add(sm);
     const wm = std({ color: '#e8f4ff', transparent: true, opacity: 0.45, side: THREE.DoubleSide, emissive: '#cfe8ff', emissiveIntensity: 0.12, depthWrite: false });
     g.userData.wings = []; for (const s of [-1, 1]) { const wp = new THREE.Group(); wp.position.set(s * 0.015, 0.17, -0.04); g.add(wp); const wg = new THREE.Mesh(new THREE.CircleGeometry(0.07, 16), wm); wg.scale.set(1, 1.4, 1); wg.position.set(s * 0.06, 0.04, 0); wp.add(wg);
-      const w2 = new THREE.Mesh(new THREE.CircleGeometry(0.04, 12), wm); w2.position.set(s * 0.045, -0.05, 0); wp.add(w2); wp.rotation.y = -s * 0.5; g.userData.wings.push(wp); }
+      const w2 = new THREE.Mesh(new THREE.CircleGeometry(0.04, 12), wm); w2.position.set(s * 0.045, -0.05, 0.006); wp.add(w2); wp.rotation.y = -s * 0.5; g.userData.wings.push(wp); }
     for (const s of [-1, 1]) { const a = cyl(0.005, 0.005, 0.08, skin, 5); a.position.set(s * 0.045, 0.14, 0.01); a.rotation.z = s * 0.6; g.add(a); }
     const wr = new THREE.Object3D(); wr.position.set(0.07, 0.115, 0.02); g.add(wr); g.userData.wrist = wr;
     const glow = new THREE.PointLight('#cfe4ff', 0.12, 0.8); glow.position.y = 0.15; g.add(glow);
