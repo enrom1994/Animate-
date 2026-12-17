@@ -266,7 +266,7 @@ shot(S(7) - 0.1, 31.85, (t, k) => { put(tam, ...KT, PI - 0.15); handTooth.visibl
 shot(31.85, Wl('if', 7) - 0.12, (t, k) => { const tw = TW(t); put(tam, ...KT, PI - 0.15); const w = clamp((t - THROWK) / 0.2);
   tamAct(t, [[31.85, 'rest']], { base: { aR: [-0.4 + w * 3.2, 0.3, -1.2 + w * 1.1], lean: w * 0.1, mix: 0.92 }, face: { ...tamFace(t), eyes: 'wide', mouth: 'o' } });
   handTooth.visible = t < THROWK; if (t >= THROWK) { ftooth.visible = true; ftooth.position.set(...arc([KT[0], 1.45, KT[1] - 0.2], [Y.roofSpot.x, Y.roofSpot.y, Y.roofSpot.z], 1.2, TK(t, THROWK, LANDK))); spin(ftooth, tw); }
-  return { cam: move(t, { pos: [KT[0] + 3.2, 0.45, KT[1] + 4.2], look: [KT[0] - 0.3, 1.95, KT[1] - 0.9], fov: 50 }, [THROWK, 1.0, { pos: [KT[0] + 3.0, 0.5, KT[1] + 4.0], look: [Y.roofSpot.x, Y.roofSpot.y - 0.1, Y.roofSpot.z], fov: 50 }]),
+  return { cam: move(t, { pos: [KT[0] + 3.2, 0.45, KT[1] + 4.2], look: [KT[0] - 0.3, 1.95, KT[1] - 0.9], fov: 50 }, [THROWK, 1.0, { pos: [KT[0] + 3.4, 0.55, KT[1] + 4.6], look: [lerp(KT[0], Y.roofSpot.x, 0.7), lerp(1.4, Y.roofSpot.y, 0.62), lerp(KT[1], Y.roofSpot.z, 0.7)], fov: 64 }]),
     ov: () => teethChip(t) };
 }, { kind: 'wide' });
 // 16. "If a magpie found it, that meant good luck." — the roof: a magpie lands, hops to the tooth, takes it; "GOOD LUCK"
