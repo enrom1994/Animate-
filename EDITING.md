@@ -59,6 +59,9 @@ can measure, so a film can be audited before it is rendered in full.
 
 ## 4. Sound
 
+- **Loudness and peaks.** Mix to -14 LUFS with true peaks at -1 dBTP or lower. loudnorm alone does not hold the peak, so the final mux
+  runs `loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.7:attack=1:release=50:level=false,aresample=48000`, and the producer measures
+  both numbers (`ebur128=peak=true`) on the finished file. The tooth film shipped at +1.1 dBFS before this rule.
 - **Creative sound design is planned, not sprinkled.** Risers lead up to a reveal, whooshes ride camera moves and
   transitions, hits land after the important sentence, drones hold tension under a problem.
 - **Long films (over 3 minutes, e.g. One Bad Day) are scored like a documentary, not a Short.** No whoosh per cut and no cue

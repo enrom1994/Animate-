@@ -20,7 +20,7 @@ A film is a pipeline film once its folder has `SHOTLIST.md`; the gate then fails
 | 9 | Builder | `film.html`, the sets | the gate (`stick/check.mjs`): 0 errors |
 | 10 | Editor and sound | timing, captions, `audio/mix.wav` | `EDITING.md` section 5 |
 | 11 | Fresh-eyes reviewer | `REVIEW.md` | every fault answered (fixed, or why not) before the full render |
-| 12 | Producer | `UPLOAD.md` | the render's frame count, length, loudness and joins checked |
+| 12 | Producer | `UPLOAD.md` | the render's frame count, length, loudness, true peak (-1 dBTP or lower) and joins checked |
 
 ## 1. Producer: `BRIEF.md`
 The topic and why it can win (the research numbers), the length (55-80 s), the question the title raises and where the film
