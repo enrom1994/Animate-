@@ -41,21 +41,22 @@ baby teeth, tooth fairy, lost tooth traditions, ratoncito perez, la petite souri
 
 ## EDITING.md §5 audit
 - Hook spoken at 0.0 s (5.0 s long); it passed the hook gate at 74 (`hooks_report.txt`). Research gate: three references over 1M views analysed (`REFERENCES.md`).
-- 30 shots in 69.5 s on one set, with a new framing inside most shots (punch-ins, orbits, low angles, a top-down, the sun close-up), whips on the cuts after 20 s, slow motion only on four throws, one freeze.
-- Sound: garden, bedroom, coop and night beds; 70 cues, 13 in the first 20 s; the freeze drops to a muffled bed and reverses into time stopping. Mixed to -14 LUFS.
-- Every custom and number is traced in `SOURCES.md`. Line 4 (the $5 / $5.84 payout) was cut for length; the closing "five dollars" still rests on the same source (W1: $5.01 in 2025).
+- 30 shots in 72.8 s on one set, with a new framing inside most shots (punch-ins, orbits, low angles, a top-down, the sun close-up), whips on the cuts after 20 s, slow motion only on four throws, one freeze.
+- Sound: garden, bedroom, coop and night beds; 71 cues, 13 in the first 20 s; the freeze drops to a muffled bed and reverses into time stopping. Mixed to -14 LUFS.
+- Every custom and number is traced in `SOURCES.md`. Line 3 now says the fairy pays "about five dollars" (W1: $5.01 in 2025), which sets up the closing "five dollars".
 - Left out for want of a source: the Sri Lanka squirrel, the go-away bird, the Greek and Turkish crows, the gazelle tooth, Mongolia's reason, Japan's reason.
 - Real people: King Alfonso XIII is named only in `SOURCES.md`; on screen he is a crown on a pillow. The 1908 paper is a plain page with no masthead.
 - Fresh-eyes review (`REVIEW.md`): 17 points, each answered under "Answers".
+- The 4 S's (17 Dec): every line passes Simple and Super clear in `hookgate.py`. Six lines were rewritten from passive voice or long sentences and re-voiced (America, the 1894 king, Japan, Iraq, Mongolia, Mali), and line 14 now reads "The oldest known record of her? 1908." The crown shot was rebuilt: a real crown (band, velvet cap, five points, gems), filmed low on the pillow.
 
 ## Layout gate (`stick/check.mjs`)
-0 errors, 25 warnings, each judged on a still. The BLOCKED warnings are the intended close-ups (pillow, crown, mouse, shoes, dog). The
+0 errors, 20 warnings, each judged on a still. The BLOCKED warnings are the intended close-ups (pillow, crown, mouse, shoes, dog). The
 Z-FIGHT warnings are two overlapping leaf clumps of the same apple tree, 11-25 px of the same green. The HEAD-CUT warnings are punch-ins
 with 87-91% of the head in frame. `gate_pass.json` stamps this version, and the renderer refuses a video of any other.
 
 ## Render
 ```
-SIZE=1080x1920 RANGE=0:522 node reels/howto/moneylook/render2d.mjs /maps/rules/ep01-teeth/film.html video part_0.mp4 30   (and 522:1044, 1044:1566, 1566:2086)
+SIZE=1080x1920 RANGE=0:546 node reels/howto/moneylook/render2d.mjs /maps/rules/ep01-teeth/film.html video part_0.mp4 30   (four parts of 546 frames, to 2183)
 python3 reels/maps/rules/ep01-teeth/tools_sound.py   # writes audio/mix.wav (cut times from shots.json)
 ffmpeg -f concat ... -c copy joined.mp4; mux with audio/mix.wav, loudnorm I=-14:TP=-1.5:LRA=11, AAC 192k
 ```
