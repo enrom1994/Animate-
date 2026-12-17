@@ -71,6 +71,7 @@ L.birds(4, { center: [0, 6], r: 18, y: 14 });
 L.birds(3, { center: [6, 30], r: 10, y: 22, seed: 3 });
 L.birds(3, { center: [MARK.x + 0.6, MARK.z - 0.8], r: 1.8, y: 1.15, size: 0.08, col: '#f4f1ea' });   // butterflies round the path and the step
 L.birds(2, { center: [STEP.x + 0.6, STEP.z + 1.0], r: 0.9, y: 0.8, size: 0.08, col: '#f4f1ea' });
+L.birds(2, { center: [Y.roofSpot.x + 0.8, Y.roofSpot.z + 0.5], r: 0.45, y: Y.roofSpot.y + 0.4, size: 0.08, col: '#f4f1ea', seed: 7 });   // butterflies over the roof shot
 L.birds(3, { center: [Y.roofSpot.x, Y.roofSpot.z - 1.0], r: 2.6, y: Y.roofSpot.y + 1.6, size: 0.3 });
 // ---- cast (CAST.md) ----
 const tam = stickman({ name: 'Tam', coat: '#3f9a5a', trim: '#f4f1ea', boot: '#c8302a' });
@@ -232,18 +233,18 @@ shot(Wl('ratoncito', 3) - 0.15, S(4) - 0.12, (t, k) => { const tw = TW(t), lift 
     ov: () => teethChip(t) };
 }, { kind: 'close' });
 // Line 5 ----------------------------------------------------------------------------------------------------------------------------
-// 9. "He got his story in 1894," — a storybook drops onto the bed and falls open; "1894" stamps
+// 9. "In 1894, a writer made up his story" — a storybook drops onto the bed and falls open; "1894" stamps
 shot(S(4) - 0.12, Wl('king', 4) - 0.15, (t, k) => { const tw = TW(t), t0 = S(4) - 0.12, fall = clamp((t - t0 - 0.1) / 0.45);
   show(book, BLANKET[0], BLANKET[1] + (1 - fall * fall) * 1.2, BLANKET[2], 0.3); { const c = clamp((t - t0) / 2.4); cat.position.set(BLANKET[0] + 0.4, BLANKET[1] + 0.04, BLANKET[2] + lerp(-0.05, -0.32, c)); } book.userData.cover.rotation.z = -clamp((t - t0 - 0.7) / 0.5) * 2.9 + clamp((t - t0 - 1.2) / 0.3) * Math.sin(t * 5) * 0.1;
   mouseAt(mES, tw, [PIL.x + 0.12, PTOP, PIL.z + 0.06], PI * 0.2 + Math.sin(tw * 2.2) * 0.4, Math.abs(Math.sin(tw * 7)) * 0.04); cat.rotation.y = PI + Math.sin(t * 1.1) * 0.35;
   return { cam: handheld(move(t, { pos: [BLANKET[0] - 1.5, 2.6, BLANKET[2] + 1.4], look: [BLANKET[0] - 0.45, BLANKET[1], BLANKET[2] - 0.1], fov: 48 }, [t0, 2.4, { pos: [BLANKET[0] - 1.3, 2.4, BLANKET[2] + 1.2], look: [BLANKET[0] - 0.45, BLANKET[1], BLANKET[2] - 0.1], fov: 46 }]), t, 0.4),
     ov: () => { stamp(g, '1894', W / 2, 520, { k: (t - Wl('1894', 4)) / 0.25, size: 190 }); teethChip(t); } };
 });
-// 10. "written for an eight-year-old king who had just lost a tooth." — a small crown on the pillow, a tooth beside it; "AGE 8"
+// 10. "for a king. The king was eight, and he'd just lost a tooth." — low on the pillow, looking up at a small crown, a tooth beside it; "AGE 8"
 shot(Wl('king', 4) - 0.15, S(5) - 0.08, (t, k) => { const t0 = Wl('king', 4) - 0.15;
-  show(crown, PIL.x + 0.05, PTOP - 0.01, PIL.z + 0.02, t * 0.2); show(ptooth, PIL.x - 0.16, PTOP + 0.01, PIL.z + 0.1, 0.4);
+  show(crown, PIL.x + 0.05, PTOP - 0.01, PIL.z + 0.02, t * 0.2); show(ptooth, PIL.x - 0.06, PTOP + 0.01, PIL.z - 0.1, 0.4);
   const az = lerp(-1.35, -0.75, k);
-  return { cam: handheld(orbit([PIL.x, PTOP + 0.04, PIL.z + 0.02], 0.95, az, 0.35, 34), t, 0.3), ov: () => { label(g, 'AGE 8', W / 2 + 240, 560, { size: 64, bg: '#ffd21f', k: (t - Wl('eight', 4)) / 0.25 }); teethChip(t); } };
+  return { cam: handheld(orbit([PIL.x + 0.03, PTOP + 0.03, PIL.z + 0.06], 1.0, az, 0.13, 22), t, 0.3), ov: () => { label(g, 'AGE 8', W / 2 + 240, 560, { size: 64, bg: '#ffd21f', k: (t - Wl('eight', 4)) / 0.25 }); teethChip(t); } };
 }, { kind: 'close' });
 // Line 6 ----------------------------------------------------------------------------------------------------------------------------
 // 11. "France has a mouse too. La Petite Souris." — a second mouse (blue satchel) beside the first; France badge; they bump together
@@ -395,7 +396,7 @@ shot(Wl('oldest', 13) - 0.15, S(14) - 0.12, (t, k) => { const tw = TW(t), t0 = W
   fairy.scale.setScalar(2.0); fairyAt(tw, fp, yaw);
   show(paper, lerp(NP[0] - 0.9, fp[0] + Math.sin(yaw) * 0.12, q), lerp(2.4, 0.02, q) + Math.sin(q * 9) * 0.06 * (1 - q), lerp(NP[1] - 0.6, fp[2] + Math.cos(yaw) * 0.12, q), yaw + (1 - q) * 1.6); paper.rotation.x = lerp(Math.sin(q * 8) * 0.9, -PI / 2, q * q);
   return { cam: handheld(move(t, { pos: cp, look: [fp[0], 0.9, fp[2] + 0.2], fov: 50 }, [Wl('1908', 13) - 0.3, 0.8, { pos: [cp[0] - 0.1, 1.05, cp[2] + 0.15], look: [fp[0], 0.85, fp[2] + 0.2], fov: 50 }]), t, 0.5),
-    ov: () => { stamp(g, '1908', W / 2, 1150, { k: (t - Wl('1908', 13)) / 0.25, size: 150, sub: 'FIRST KNOWN MENTION' }); teethChip(t); } };
+    ov: () => { stamp(g, '1908', W / 2, 1150, { k: (t - Wl('1908', 13)) / 0.25, size: 150, sub: 'OLDEST KNOWN RECORD' }); teethChip(t); } };
 });
 // Line 15 ---------------------------------------------------------------------------------------------------------------------------
 // 29. "Five dollars, a magpie's luck, or a chicken." — round Tam on his mark: a coin, the magpie and the hen pop in on each word

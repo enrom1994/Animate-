@@ -1,6 +1,6 @@
 {
 "tempo": 1.12,
-"duration": 69.811,
+"duration": 73.05,
 "items": [
 {
 "i": 0,
@@ -21,105 +21,105 @@
 {
 "i": 2,
 "line": 3,
-"text": "In America, it goes under your pillow, and the tooth fairy pays.",
+"text": "In America, it goes under your pillow, and the tooth fairy pays about five dollars.",
 "start": 8.212,
-"end": 11.728,
+"end": 12.878,
 "voiced": true
 },
 {
 "i": 3,
 "line": 4,
 "text": "In Spain, a mouse takes it. Ratoncito P\u00e9rez.",
-"start": 11.996,
-"end": 15.946,
+"start": 13.146,
+"end": 17.096,
 "voiced": true
 },
 {
 "i": 4,
 "line": 5,
-"text": "He got his story in 1894, written for an eight-year-old king who had just lost a tooth.",
-"start": 16.213,
-"end": 21.777,
+"text": "In 1894, a writer made up his story for a king. The king was eight, and he'd just lost a tooth.",
+"start": 17.364,
+"end": 24.016,
 "voiced": true
 },
 {
 "i": 5,
 "line": 6,
 "text": "France has a mouse too. La Petite Souris.",
-"start": 22.134,
-"end": 25.548,
+"start": 24.373,
+"end": 27.787,
 "voiced": true
 },
 {
 "i": 6,
 "line": 7,
 "text": "In South Africa, some kids leave the tooth in a shoe, for the Tooth Mouse.",
-"start": 25.816,
-"end": 30.173,
+"start": 28.055,
+"end": 32.412,
 "voiced": true
 },
 {
 "i": 7,
 "line": 8,
 "text": "In Korea, kids threw it up onto the roof. If a magpie found it, that meant good luck.",
-"start": 30.441,
-"end": 36.167,
+"start": 32.68,
+"end": 38.406,
 "voiced": true
 },
 {
 "i": 8,
 "line": 9,
-"text": "In Japan, an upper tooth was thrown down to the ground. A lower one, straight up.",
-"start": 36.435,
-"end": 41.453,
+"text": "In Japan, kids threw an upper tooth down to the ground. A lower one, straight up.",
+"start": 38.674,
+"end": 43.742,
 "voiced": true
 },
 {
 "i": 9,
 "line": 10,
-"text": "In Iraq, Jordan, Egypt and Sudan, it's thrown into the sky, to the sun.",
-"start": 41.721,
-"end": 46.646,
+"text": "In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.",
+"start": 44.01,
+"end": 49.091,
 "voiced": true
 },
 {
 "i": 10,
 "line": 11,
-"text": "In Mongolia, it can be fed to the dog.",
-"start": 46.914,
-"end": 49.296,
+"text": "In Mongolia, it might go to the dog.",
+"start": 49.359,
+"end": 51.604,
 "voiced": true
 },
 {
 "i": 11,
-"line": 12,
-"text": "And in Mali, kids throw it into the chicken coop, and hope for a chicken the next day.",
-"start": 49.564,
-"end": 54.27,
+"line": "And in Mali, kids throw it into the chicken coop. They hope for a chicken the next day.",
+"text": "And in Mali, kids throw it into the chicken coop. They hope for a chicken the next day.",
+"start": 51.872,
+"end": 57.018,
 "voiced": true
 },
 {
 "i": 12,
 "line": 13,
 "text": "But here's the twist. The tooth fairy is the new one.",
-"start": 55.832,
-"end": 58.593,
+"start": 58.58,
+"end": 61.341,
 "voiced": true
 },
 {
 "i": 13,
 "line": 14,
-"text": "The mouse got his story in 1894. Her first known mention in print? 1908.",
-"start": 58.816,
-"end": 64.315,
+"text": "The mouse got his story in 1894. The oldest known record of her? 1908.",
+"start": 61.564,
+"end": 67.553,
 "voiced": true
 },
 {
 "i": 14,
 "line": 15,
 "text": "Five dollars, a magpie's luck, or a chicken. Where did yours go?",
-"start": 64.717,
-"end": 68.543,
+"start": 67.955,
+"end": 71.782,
 "voiced": true
 }
 ]

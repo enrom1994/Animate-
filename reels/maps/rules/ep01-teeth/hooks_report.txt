@@ -10,3 +10,4 @@ hook gate · ep01-teeth · line 1: You lose 20 baby teeth. In Mali, one could ge
  38 WEAK      The Question             SPEC 34  ADDR 26  STAK 22  CURI 59  BREV 100  |  Why would a kid throw their baby tooth into a chicken coop?
  38 WEAK      The Question             SPEC 40  ADDR 26  STAK 22  CURI 59  BREV 100  |  In some countries, kids throw their baby teeth at the sun. Why?
 # subject: baby teeth, baby tooth, tooth, teeth
+# keep 4: "Ratoncito Pérez" is the mouse's name

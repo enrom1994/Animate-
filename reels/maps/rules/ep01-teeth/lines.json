@@ -67,9 +67,9 @@
   "pause": 0.3
  },
  {
-  "line": 12,
-  "text": "And in Mali, kids throw it into the chicken coop, and hope for a chicken the next day.",
-  "voice": "And in Mah-lee, kids throw it into the chicken coop, and hope for a chicken the next day.",
+  "line": "And in Mali, kids throw it into the chicken coop. They hope for a chicken the next day.",
+  "text": "And in Mali, kids throw it into the chicken coop. They hope for a chicken the next day.",
+  "voice": "And in Mah-lee, kids throw it into the chicken coop. They hope for a chicken the next day.",
   "pause": 1.75
  },
  {
@@ -82,7 +82,8 @@
   "line": 14,
   "text": "The mouse got his story in 1894. The oldest known record of her? 1908.",
   "voice": "The mouse got his story in eighteen ninety-four. The oldest known record of her? Nineteen oh eight.",
-  "pause": 0.45
+  "pause": 0.45,
+  "seed": 21
  },
  {
   "line": 15,
