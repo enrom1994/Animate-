@@ -283,9 +283,16 @@ Object.assign(P, {
     const cv = new THREE.Group(); cv.position.set(-0.12, 0.04, 0); g.add(cv); const c = box(0.24, 0.006, 0.32, std({ color: col, map: tex(128, 160, (x, W, Hh) => { x.fillStyle = col; x.fillRect(0, 0, W, Hh); x.strokeStyle = '#e2b23a'; x.lineWidth = 5; x.strokeRect(10, 10, W - 20, Hh - 20); x.fillStyle = '#e2b23a'; x.beginPath(); x.arc(W / 2, Hh / 2, 18, 0, 7); x.fill(); }) }));
     c.position.x = 0.12; cv.add(c); g.userData.cover = cv; return fin(g, 'storybook', false); },
   // a small crown, 12 cm across (a child's crown, gold with red stones)
-  crown() { const g = new THREE.Group(), m = gold(); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.035, 24, 1, true), std({ color: '#e2b23a', metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide })); band.position.y = 0.0175; g.add(band);
-    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, p = new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.04, 4), m); p.position.set(Math.cos(a) * 0.058, 0.055, Math.sin(a) * 0.058); g.add(p);
-      if (i % 2 === 0) { const r = sph(0.008, std({ color: '#c8202a', roughness: 0.2 })); r.position.set(Math.cos(a) * 0.062, 0.018, Math.sin(a) * 0.062); g.add(r); } }
+  crown() { const g = new THREE.Group(), m = gold(), R0 = 0.06, inner = std({ color: '#8a6a1c', metalness: 0.5, roughness: 0.5, side: THREE.BackSide });
+    // a solid gold band (outside gold, inside darker), a red velvet cap filling it, five flat points with balls, gems on the band
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(R0, R0 * 0.97, 0.034, 40, 1, true), m); band.position.y = 0.017; g.add(band);
+    const bin = new THREE.Mesh(new THREE.CylinderGeometry(R0 * 0.985, R0 * 0.955, 0.034, 40, 1, true), inner); bin.position.y = 0.017; g.add(bin);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(R0 * 0.94, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), std({ color: '#b0182a', roughness: 0.9 })); cap.scale.y = 0.85; cap.position.y = 0.012; g.add(cap);
+    const tri = new THREE.Shape(); tri.moveTo(-0.022, 0); tri.lineTo(0, 0.048); tri.lineTo(0.022, 0); tri.closePath();
+    const tg = new THREE.ExtrudeGeometry(tri, { depth: 0.004, bevelEnabled: false }); tg.translate(0, 0, -0.002);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, p = new THREE.Mesh(tg, m); p.position.set(Math.sin(a) * R0 * 0.99, 0.032, Math.cos(a) * R0 * 0.99); p.rotation.y = a; g.add(p);
+      const b = sph(0.0065, m); b.position.set(Math.sin(a) * R0 * 0.99, 0.083, Math.cos(a) * R0 * 0.99); g.add(b);
+      const gem = sph(0.0075, std({ color: i % 2 ? '#1f5fd0' : '#d0202a', roughness: 0.15, metalness: 0.1 })); gem.scale.z = 0.5; gem.position.set(Math.sin(a + Math.PI / 5) * R0 * 1.01, 0.017, Math.cos(a + Math.PI / 5) * R0 * 1.01); gem.rotation.y = a + Math.PI / 5; g.add(gem); }
     return fin(g, 'crown', false); },
   // a plain newspaper page 0.4 x 0.55 m: columns, "HOUSEHOLD HINTS", the date "1908" (no real paper's name or masthead)
   newspaper() { const g = new THREE.Group(), m = std({ color: '#ffffff', side: THREE.DoubleSide, roughness: 1, map: tex(400, 550, (x, W, Hh) => { x.fillStyle = '#efe6cf'; x.fillRect(0, 0, W, Hh);

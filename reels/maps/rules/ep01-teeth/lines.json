@@ -13,8 +13,8 @@
  },
  {
   "line": 3,
-  "text": "In America, it goes under your pillow, and the tooth fairy pays.",
-  "voice": "In America, it goes under your pillow, and the tooth fairy pays.",
+  "text": "In America, it goes under your pillow, and the tooth fairy pays about five dollars.",
+  "voice": "In America, it goes under your pillow, and the tooth fairy pays about five dollars.",
   "pause": 0.3
  },
  {
@@ -26,8 +26,8 @@
  },
  {
   "line": 5,
-  "text": "He got his story in 1894, written for an eight-year-old king who had just lost a tooth.",
-  "voice": "He got his story in eighteen ninety-four, written for an eight-year-old king who had just lost a tooth.",
+  "text": "In 1894, a writer made up his story for a king. The king was eight, and he'd just lost a tooth.",
+  "voice": "In eighteen ninety-four, a writer made up his story for a king. The king was eight, and he'd just lost a tooth.",
   "pause": 0.4
  },
  {
@@ -50,20 +50,20 @@
  },
  {
   "line": 9,
-  "text": "In Japan, an upper tooth was thrown down to the ground. A lower one, straight up.",
-  "voice": "In Japan, an upper tooth was thrown down to the ground. A lower one, straight up.",
+  "text": "In Japan, kids threw an upper tooth down to the ground. A lower one, straight up.",
+  "voice": "In Japan, kids threw an upper tooth down to the ground. A lower one, straight up.",
   "pause": 0.3
  },
  {
   "line": 10,
-  "text": "In Iraq, Jordan, Egypt and Sudan, it's thrown into the sky, to the sun.",
-  "voice": "In Iraq, Jordan, Egypt and Sudan, it's thrown into the sky, to the sun.",
+  "text": "In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.",
+  "voice": "In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.",
   "pause": 0.3
  },
  {
   "line": 11,
-  "text": "In Mongolia, it can be fed to the dog.",
-  "voice": "In Mongolia, it can be fed to the dog.",
+  "text": "In Mongolia, it might go to the dog.",
+  "voice": "In Mongolia, it might go to the dog.",
   "pause": 0.3
  },
  {
@@ -80,8 +80,8 @@
  },
  {
   "line": 14,
-  "text": "The mouse got his story in 1894. Her first known mention in print? 1908.",
-  "voice": "The mouse got his story in eighteen ninety-four. Her first known mention in print? Nineteen oh eight.",
+  "text": "The mouse got his story in 1894. The oldest known record of her? 1908.",
+  "voice": "The mouse got his story in eighteen ninety-four. The oldest known record of her? Nineteen oh eight.",
   "pause": 0.45
  },
  {
