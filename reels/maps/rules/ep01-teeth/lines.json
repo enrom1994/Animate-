@@ -26,8 +26,9 @@
  {
   "line": 5,
   "text": "In Spain, a mouse takes it. Ratoncito Pérez.",
-  "voice": "In Spain, a mouse takes it. Rah-toan-SEE-toe PEH-reth.",
-  "pause": 0.3
+  "voice": "In Spain, a mouse takes it. Rah-ton-see-toe Peh-reth.",
+  "pause": 0.3,
+  "seed": 11
  },
  {
   "line": 6,
