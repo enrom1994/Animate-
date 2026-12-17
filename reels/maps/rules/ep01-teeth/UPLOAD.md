@@ -50,7 +50,7 @@ baby teeth, tooth fairy, lost tooth traditions, ratoncito perez, la petite souri
 - The 4 S's (17 Dec): every line passes Simple and Super clear in `hookgate.py`. Six lines were rewritten from passive voice or long sentences and re-voiced (America, the 1894 king, Japan, Iraq, Mongolia, Mali), and line 14 now reads "The oldest known record of her? 1908." The crown shot was rebuilt: a real crown (band, velvet cap, five points, gems), filmed low on the pillow.
 
 ## Layout gate (`stick/check.mjs`)
-0 errors, 21 warnings, each judged on a still. The BLOCKED warnings are the intended close-ups (pillow, crown, mouse, shoes, dog). The
+0 errors, 22 warnings, each judged on a still. The BLOCKED warnings are the intended close-ups (pillow, crown, mouse, shoes, dog). The
 Z-FIGHT warnings are two overlapping leaf clumps of the same apple tree, 11-25 px of the same green. The HEAD-CUT warnings are punch-ins
 with 87-91% of the head in frame. `gate_pass.json` stamps this version, and the renderer refuses a video of any other.
 

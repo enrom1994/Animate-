@@ -361,9 +361,9 @@ shot(S(11) - 0.1, Wl('they', 11) - 0.1, (t, k) => { const tw = TW(t); put(tam, .
 const NIGHT = [OT(53.8), OT(54.55)];
 shot(Wl('they', 11) - 0.1, OT(54.5), (t, k) => { const n = clamp((t - NIGHT[0]) / (NIGHT[1] - NIGHT[0])), dark = Math.sin(n * PI);
   if (n > 0 && n < 1) { ST.sunTo(SUN[0] + n * 2.2, SUN[1] - dark * 26); ST.tint({ bright: 1 - dark * 0.55, sat: 1 - dark * 0.4 }); }
-  put(tam, MARK.x, MARK.z, PI / 2 + 0.3); tamAct(t, [[Wl('they', 11), 'rest'], [Wl('chicken', 11, 2), 'cheer']], { face: tamFace(t) });
+  put(tam, MARK.x, MARK.z, PI / 2 + 0.3); tamAct(t, [[Wl('they', 11), 'think'], [OT(54.2), 'cheer']], { face: tamFace(t, dark > 0.3 ? 'half' : t > OT(54.2) ? 'happy' : 'normal', dark > 0.3 ? 'flat' : 'grin') });
   const [sx, sz] = at(RF, 0.9, -0.9), q = clamp((t - OT(54.2)) / 0.3) ;
-  return { cam: move(t, { pos: [7.5, 7.5, 13.5], look: [0.6, 0.4, 2.6], fov: 44 }, [Wl('they', 11) + 0.6, 1.6, { pos: [MARK.x + 3.0, 2.4, MARK.z + 4.2], look: [MARK.x + 0.3, 0.75, MARK.z], fov: 44 }]),
+  return { cam: move(t, { pos: [MARK.x + 4.6, 4.2, MARK.z + 6.2], look: [MARK.x + 0.2, 0.7, MARK.z], fov: 46 }, [Wl('they', 11) + 0.2, 1.7, { pos: [MARK.x + 1.8, 1.35, MARK.z + 2.4], look: [MARK.x + 0.25, 1.0, MARK.z], fov: 42 }]),
     post: () => { if (t > OT(54.0)) { star.position.set(lerp(sx, MARK.x + 0.55, q), 0, lerp(sz, MARK.z, q)); star.rotation.y = faceTo(sx, sz, MARK.x, MARK.z); } },
     ov: () => teethChip(t) };
 }, { kind: 'wide' });
@@ -387,8 +387,9 @@ shot(Wl('twist', 12) - 0.12, S(13) - 0.1, (t, k) => { const tw = TW(t), t0 = Wl(
 // Line 14 ---------------------------------------------------------------------------------------------------------------------------
 // 27. "The mouse got his story in 1894." — the storybook on the bed, the Spanish mouse on it, arms folded; "1894" again
 shot(S(13) - 0.1, Wl('oldest', 13) - 0.15, (t, k) => { const tw = TW(t); show(book, ...BLANKET, 0.3); book.userData.cover.rotation.z = -2.9; cat.visible = false;
-  mouseAt(mES, tw, [BLANKET[0] + 0.05, BLANKET[1] + 0.045, BLANKET[2] - 0.02], -0.4);
-  return { cam: handheld(move(t, { pos: [BLANKET[0] - 0.75, BLANKET[1] + 0.2, BLANKET[2] + 0.55], look: [BLANKET[0], BLANKET[1] + 0.06, BLANKET[2]], fov: 38 }, [S(13), 2.0, { pos: [BLANKET[0] - 0.6, BLANKET[1] + 0.18, BLANKET[2] + 0.45], look: [BLANKET[0], BLANKET[1] + 0.06, BLANKET[2]], fov: 36 }]), t, 0.4),
+  mouseAt(mES, tw, [BLANKET[0] + 0.05, BLANKET[1] + 0.045, BLANKET[2] - 0.02], -0.4); mES.rotation.set(-1.05, -0.4 + Math.sin(tw * 1.3) * 0.25, 0, 'YXZ');   // sits up on the book, looking about
+  const u = ease(clamp((t - S(13) + 0.1) / (Wl('oldest', 13) - S(13) - 0.1)));
+  return { cam: handheld(orbit([BLANKET[0] + 0.03, BLANKET[1] + 0.07, BLANKET[2] - 0.02], 0.95, lerp(-1.5, -0.35, u), lerp(0.75, 0.22, u), lerp(30, 24, u)), t, 0.3),
     ov: () => { stamp(g, '1894', W / 2, 520, { k: (t - Wl('1894', 13)) / 0.25, size: 190 }); teethChip(t); } };
 }, { kind: 'close' });
 // 28. "Her first known mention in print? 1908." — a plain newspaper flutters down onto the path; the fairy hovers over it; "1908"
