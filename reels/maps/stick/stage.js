@@ -49,7 +49,7 @@ export function cloudTexture(seed = 1) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
-export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure = 0.9, fog = ['#cfe0ee', 0.00022], kuwahara = 4, focus = 12, aperture = 0.0005, maxblur = 0.004 } = {}) {
+export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure = 0.9, fog = ['#cfe0ee', 0.00022], kuwahara = 4, focus = 12, aperture = 0.0005, maxblur = 0.004, bloom = 0.22 } = {}) {
   const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   R.setSize(W, H, false); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = exposure; R.outputColorSpace = THREE.SRGBColorSpace;
@@ -81,7 +81,7 @@ export async function makeStage({ W = 1080, H = 1920, sun = [0.6, 32], exposure 
   const rp = new RenderPass(S, cam); C.addPass(rp);
   const bokeh = new BokehPass(S, cam, { focus, aperture, maxblur }); C.addPass(bokeh);
   const kuw = new ShaderPass(KUWAHARA); kuw.uniforms.res.value.set(W, H); kuw.uniforms.r.value = kuwahara; C.addPass(kuw);
-  C.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.22, 0.5, 0.92));
+  C.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), bloom, 0.5, 0.92));
   C.addPass(new OutputPass()); const grade = new ShaderPass(GRADE); C.addPass(grade);
   // depth-only copy of the world, so the cast is hidden behind it
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false });

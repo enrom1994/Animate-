@@ -42,7 +42,7 @@ POP, POPW, BOING, FALLW = 'cartoon/hard_pop_click', 'cartoon/explainer_video_pop
 BOOK, PAPER, CLOTH = 'paper/big_paper_page_turn', 'paper/newspaper_falling_to_the_floor', 'foley/cloth_slide_out'
 S = lambda i: SHOTS[i - 1][0]   # start of shot i (1-based, as in SHOTLIST.md)
 IN0, IN1 = S(5), S(12)          # inside the bedroom: shots 5-11
-NIGHT, FREEZE = (53.8, 54.55), (55.65, 57.3)
+NIGHT, FREEZE = (53.8, 54.55), (56.81, 58.46)
 # beds: the garden outside, a quiet room inside, the hens near the coop; the garden goes quiet for night and the freeze
 bed(GARDEN, 0, IN0 + .15, -30); bed(ROOM, IN0 - .1, IN1 + .1, -34); bed(GARDEN, IN0, IN1, -44, 'lowpass=f=1500')
 bed(GARDEN, IN1 - .15, NIGHT[0] + .2, -30, fo=.4)

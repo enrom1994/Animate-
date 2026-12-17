@@ -99,8 +99,6 @@ export async function buildYard(world) {
   { const vm = std({ color: '#2a2a2e', metalness: 0.5, roughness: 0.5 }), wv = new THREE.Group(); wv.name = 'weathervane'; wv.userData.prop = 'weathervane';
     const p = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), vm); p.position.y = 0.35; wv.add(p); const ar = box(0.5, 0.02, 0.02, vm); ar.position.y = 0.6; wv.add(ar);
     const ck = box(0.22, 0.18, 0.02, vm); ck.position.set(0.05, 0.72, 0); wv.add(ck); wv.position.set(0.5, H.h + rise + 0.05, cz); W.add(sh(wv)); Y.vane = wv; }
-  { const rb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), std({ color: '#e0b020' })); rb.name = 'roof ball'; rb.userData.prop = 'ball';
-    const bx = 0.3, bz = H.z1 - hd * 0.3; rb.position.set(bx, Y.roofY(bx, bz) + 0.06, bz); W.add(sh(rb)); }
   house.userData.solid = 'house'; Y.house = house; Y.solids.push(house); sh(house);
   // the bed, inside, against the back wall: head to the back
   const bed = P.bed('#3f7fc8'); bed.position.set(-5.2, 0.1, -4.6); W.add(bed); Y.bed = bed; bed.userData.solid = false; delete bed.userData.solid;

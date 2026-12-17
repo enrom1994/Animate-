@@ -259,7 +259,7 @@ Object.assign(P, {
     for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.016, 14), pink); e.position.set(s * 0.018, 0.074, 0.045); e.rotation.y = s * 0.3; g.add(e); const ey = sph(0.005, std({ color: '#111' })); ey.position.set(s * 0.011, 0.058, 0.072); g.add(ey); }
     const no = sph(0.005, pink); no.position.set(0, 0.048, 0.077); g.add(no);
     const tp = new THREE.Group(); tp.position.set(0, 0.025, -0.04); g.add(tp); const tl = cyl(0.003, 0.0015, 0.08, pink, 4); tl.rotation.x = Math.PI / 2 + 0.4; tl.position.z = -0.04; tp.add(tl); g.userData.tail = tp;
-    const sb = box(0.028, 0.026, 0.014, std({ color: bag })); sb.position.set(0.03, 0.03, 0.0); g.add(sb); const st = cyl(0.002, 0.002, 0.07, std({ color: bag }), 4); st.rotation.z = 0.7; st.position.set(0.012, 0.05, 0); g.add(st);
+    const sb = box(0.028, 0.026, 0.014, std({ color: bag })); sb.position.set(0.03, 0.03, 0.0); g.add(sb);
     return fin(g, 'mouse', false); },
   // a magpie: 0.45 m beak to tail tip, black and white, blue-green sheen on the wings and tail; userData.wings
   magpie() { const g = new THREE.Group(), blk = std({ color: '#111418', roughness: 0.5 }), wh = std({ color: '#f4f4f0' }), sheen = std({ color: '#1d3e48', metalness: 0.3, roughness: 0.35 });
@@ -297,12 +297,12 @@ Object.assign(P, {
     const sp = cyl(0.012, 0.02, 0.3, m, 6); sp.rotation.z = -0.9; sp.position.set(0.2, 0.2, 0); g.add(sp); const hn = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.012, 6, 14, Math.PI), m); hn.position.set(-0.02, 0.25, 0); g.add(hn);
     return fin(g, 'watering can'); },
   // the tooth fairy: 0.3 m tall, pale blue dress, clear wings (userData.wings: flap on z), a soft glow; userData.wrist (hold the wand or a coin)
-  fairy() { const g = new THREE.Group(), skin = std({ color: '#fbfaf6', roughness: 0.6 }), dress = std({ color: '#9cc4ee', emissive: '#6fa8e8', emissiveIntensity: 0.06 }), ink = std({ color: '#141414' });
+  fairy() { const g = new THREE.Group(), skin = std({ color: '#fbfaf6', roughness: 0.6 }), dress = std({ color: '#4f8fdc', emissive: '#3f7fd0', emissiveIntensity: 0.05 }), ink = std({ color: '#141414' });
     const d = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.15, 14), dress); d.position.y = 0.1; g.add(d);
-    const hd = sph(0.055, skin); hd.position.y = 0.215; g.add(hd); const bun = sph(0.025, std({ color: '#d8dbe2' })); bun.position.set(0, 0.275, -0.02); g.add(bun);
+    const hd = sph(0.055, skin); hd.position.y = 0.215; g.add(hd); const bun = sph(0.025, std({ color: '#c9853a' })); bun.position.set(0, 0.275, -0.02); g.add(bun);
     for (const s of [-1, 1]) { const e = sph(0.007, ink); e.position.set(s * 0.02, 0.225, 0.05); g.add(e); }
     const sm = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.003, 4, 10, Math.PI), ink); sm.rotation.z = Math.PI; sm.position.set(0, 0.2, 0.053); g.add(sm);
-    const wm = std({ color: '#e8f4ff', transparent: true, opacity: 0.45, side: THREE.DoubleSide, emissive: '#cfe8ff', emissiveIntensity: 0.12, depthWrite: false });
+    const wm = std({ color: '#cfe6ff', transparent: true, opacity: 0.3, side: THREE.DoubleSide, emissive: '#cfe8ff', emissiveIntensity: 0.12, depthWrite: false });
     g.userData.wings = []; for (const s of [-1, 1]) { const wp = new THREE.Group(); wp.position.set(s * 0.015, 0.17, -0.04); g.add(wp); const wg = new THREE.Mesh(new THREE.CircleGeometry(0.07, 16), wm); wg.scale.set(1, 1.4, 1); wg.position.set(s * 0.06, 0.04, 0); wp.add(wg);
       const w2 = new THREE.Mesh(new THREE.CircleGeometry(0.04, 12), wm); w2.position.set(s * 0.045, -0.05, 0.006); wp.add(w2); wp.rotation.y = -s * 0.5; g.userData.wings.push(wp); }
     for (const s of [-1, 1]) { const a = cyl(0.005, 0.005, 0.08, skin, 5); a.position.set(s * 0.045, 0.14, 0.01); a.rotation.z = s * 0.6; g.add(a); }

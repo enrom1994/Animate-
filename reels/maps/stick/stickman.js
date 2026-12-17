@@ -184,6 +184,16 @@ export function stickman(o = {}) {
     torso.rotation.set(p.lean ?? 0, p.twist ?? 0, p.tilt ?? 0); head.rotation.set(p.nod ?? 0, p.turn ?? 0, p.cock ?? 0);
     hips.position.y = 0.66 + (p.drop ?? 0);
   };
+  // cheat the face to the camera, as cartoons do: the face is drawn only on the front, so a figure turned 3/4 away shows a blank
+  // white ball. When the camera is 25-130 degrees off the figure's front, turn the head (and a little of the chest) toward it.
+  // A true back view (over ~150 degrees) is left alone, fading out between, so nothing snaps. Call after posing, with the camera's
+  // world position; a figure lying down is left alone. Returns the turn applied (radians).
+  rig.faceCam = (cp, k = 1) => {
+    root.updateMatrixWorld(true); const q = root.getWorldQuaternion(new THREE.Quaternion()), f = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+    if (Math.abs(f.y) > 0.5 || !cp) return 0; const rp = root.getWorldPosition(new THREE.Vector3());
+    let d = Math.atan2(cp[0] - rp.x, cp[2] - rp.z) - Math.atan2(f.x, f.z); d = Math.atan2(Math.sin(d), Math.cos(d));
+    const a = Math.abs(d); if (a < 0.45) return 0; const fade = a < 2.3 ? 1 : Math.max(0, (2.8 - a) / 0.5);
+    const amt = Math.sign(d) * Math.min(a - 0.35, 1.25) * fade * k; head.rotation.y += amt * 0.78; torso.rotation.y += amt * 0.22; return amt; };
   // the arm angles [sx, sz, ex] that bring a point held in hand i (wrist frame) to `target` (torso frame), never through the head
   // or coat: a small search from the current pose. Use it for a hand at the mouth, on a hip, on a rail, instead of typed angles.
   rig.reach = (i, target, q) => { const a = arms[i], s = i ? -1 : 1;

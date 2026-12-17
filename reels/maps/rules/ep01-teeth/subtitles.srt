@@ -1,9 +1,9 @@
 1
-00:00:00,000 --> 00:00:02,112
+00:00:00,000 --> 00:00:02,132
 You lose 20 baby teeth.
 
 2
-00:00:02,132 --> 00:00:04,398
+00:00:02,132 --> 00:00:04,418
 In Mali, one could get you a chicken.
 
 3
@@ -19,7 +19,7 @@ Where your tooth goes depends on where you live.
 In America, it goes under your pillow, and the tooth fairy pays.
 
 6
-00:00:11,996 --> 00:00:14,631
+00:00:11,996 --> 00:00:14,651
 In Spain, a mouse takes it.
 
 7
@@ -31,7 +31,7 @@ Ratoncito Pérez.
 He got his story in 1894, written for an eight-year-old king who had just lost a tooth.
 
 9
-00:00:22,196 --> 00:00:23,962
+00:00:22,196 --> 00:00:23,982
 France has a mouse too.
 
 10
@@ -43,7 +43,7 @@ La Petite Souris.
 In South Africa, some kids leave the tooth in a shoe, for the Tooth Mouse.
 
 12
-00:00:30,441 --> 00:00:33,218
+00:00:30,441 --> 00:00:33,238
 In Korea, kids threw it up onto the roof.
 
 13
@@ -51,7 +51,7 @@ In Korea, kids threw it up onto the roof.
 If a magpie found it, that meant good luck.
 
 14
-00:00:36,435 --> 00:00:39,783
+00:00:36,435 --> 00:00:39,803
 In Japan, an upper tooth was thrown down to the ground.
 
 15
@@ -71,29 +71,29 @@ In Mongolia, it can be fed to the dog.
 And in Mali, kids throw it into the chicken coop, and hope for a chicken the next day.
 
 19
-00:00:54,671 --> 00:00:55,674
+00:00:55,832 --> 00:00:56,855
 But here's the twist.
 
 20
-00:00:55,694 --> 00:00:57,432
+00:00:56,855 --> 00:00:58,593
 The tooth fairy is the new one.
 
 21
-00:00:57,655 --> 00:01:00,223
+00:00:58,816 --> 00:01:01,404
 The mouse got his story in 1894.
 
 22
-00:01:00,243 --> 00:01:02,223
+00:01:01,404 --> 00:01:03,404
 Her first known mention in print?
 
 23
-00:01:02,243 --> 00:01:03,154
+00:01:03,404 --> 00:01:04,315
 1908.
 
 24
-00:01:03,556 --> 00:01:06,496
+00:01:04,717 --> 00:01:07,677
 Five dollars, a magpie's luck, or a chicken.
 
 25
-00:01:06,516 --> 00:01:07,383
+00:01:07,677 --> 00:01:08,544
 Where did yours go?
