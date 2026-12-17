@@ -7,6 +7,12 @@ for its hook. It uses the hooks toolkit (.claude/skills/yt-script: the 21 formul
 The film folder needs:
   script.json  the spoken lines; line 1 is the hook
   hooks.txt    at least five candidate hooks, one per line, written against the 21 formulas (the chosen one among them)
+It also runs the 4 S's on the hook and on every spoken line (see "The 4 S's" in CLAUDE.md):
+  Subject      hooks.txt names it in a '# subject: word, word' line; the hook's first sentence must say one of those words
+  Stakes       the hook's STAKES score is at least 40 (a reason to keep watching: an outcome the viewer wants, or a pain)
+  Simple       no word of four or more syllables outside names and numbers (third-grade words)
+  Super clear  no sentence over 16 words, and no passive voice ("was thrown", "can be fed": say who does it)
+A line that must break Simple or Super clear is kept only with a '# keep N: reason' line in hooks.txt (N = script line, 1-based).
 It passes when line 1 of the script is one of the candidates, takes 5.5 s or less to say (voiced and timed), scores at least 60
 (WORKABLE), and is the top scorer or within 5 points of it (a lower pick is allowed for a reason, written as a '# why:' line in hooks.txt). It writes hooks_report.txt
 (every candidate's five properties and verdict) next to the script, to keep with the film.
@@ -48,4 +54,32 @@ mine = next((r for r in res if norm(r['hook']) == norm(hook)), None)
 if not mine: fail('line 1 of script.json is not one of the candidates in hooks.txt')
 if mine['verdict'] < MIN_SCORE: fail(f"the hook scores {mine['verdict']} ({mine['band']}); it needs {MIN_SCORE}. Weakest: {min(mine['properties'], key=mine['properties'].get)}")
 if mine['verdict'] < res[0]['verdict'] - SLACK and not why: fail(f"a candidate scores {res[0]['verdict']} against the chosen {mine['verdict']}: use it, or say why in a '# why:' line")
+# ---- the 4 S's (Subject, Stakes, Simple, Super clear), on the hook and every line -------------------------------------
+import re
+script = json.load(open(os.path.join(FILM, 'script.json')))
+subj = [w.strip().lower() for l in why if l.lower().startswith('# subject:') for w in l.split(':', 1)[1].split(',') if w.strip()]
+keep = {int(m.group(1)) for l in why for m in [re.match(r'#\s*keep\s+(\d+)\s*:', l, re.I)] if m}
+first = re.split(r'(?<=[.?!])\s+', hook.strip())[0].lower()
+if not subj: fail("no '# subject: ...' line in hooks.txt: name the video's subject (Subject, the first of the 4 S's)")
+if not any(w in first for w in subj): fail(f"Subject: the hook's first sentence ('{first}') never names the subject ({', '.join(subj)})")
+if mine['properties'].get('STAKES', 100) < 40: fail(f"Stakes: the hook's stakes score is {mine['properties']['STAKES']} (needs 40): give the viewer an outcome they want or a pain they have")
+PASSIVE = re.compile(r"\b(?:is|are|was|were|be|been|being|get|gets|got|it's|they're)\s+(?:\w+ly\s+)?(\w+(?:ed|en)|made|told|sold|paid|held|kept|left|lost|caught|brought|bought|built|found|fed|thrown|known|seen|done|eaten|given|taken|written|born)\b", re.I)
+NOT_PASSIVE = {'need', 'seed', 'feed', 'speed', 'red', 'bed', 'shed', 'often', 'ten', 'then', 'when', 'even', 'seven', 'open', 'golden', 'hidden', 'garden', 'kitchen', 'chicken', 'children', 'women', 'men', 'happen', 'listen', 'eleven', 'heaven', 'oven', 'sudden', 'wooden', 'dozen', 'citizen', 'linen', 'kitten', 'mitten', 'broken'}
+def syl(w):
+    w = re.sub(r'[^a-z]', '', w.lower()); w = re.sub(r'(?:[^laeiouy]es|ed|[^laeiouy]e)$', '', w); w = re.sub(r'^y', '', w)
+    return max(1, len(re.findall(r'[aeiouy]{1,2}', w)))
+probs = []
+for n, line in enumerate(script, 1):
+    if n in keep: continue
+    for sent in re.split(r'(?<=[.?!])\s+', line.strip()):
+        words = sent.split()
+        if len(words) > 16: probs.append(f"line {n}: Super clear: {len(words)} words in one sentence (16 at most): \"{sent}\"")
+        for m in PASSIVE.finditer(sent):
+            if m.group(1).lower() not in NOT_PASSIVE: probs.append(f"line {n}: Super clear: passive voice \"{m.group(0)}\" (say who does it)")
+        for i, w in enumerate(words):
+            bare = re.sub(r"[^A-Za-z'-]", '', w)
+            if not bare or any(c.isdigit() for c in w) or (bare[0].isupper() and i > 0) or '-' in bare: continue
+            if syl(bare) >= 4: probs.append(f"line {n}: Simple: \"{bare}\" ({syl(bare)} syllables); find a plainer word")
+if probs: print('\n'.join(probs)); fail(f"{len(probs)} line(s) break the 4 S's: fix them, or keep one with a '# keep N: reason' line in hooks.txt")
+print("4 S's: subject named, stakes " + str(mine['properties'].get('STAKES')) + ", every line simple and super clear")
 print(f"\nHOOK GATE PASSED: {mine['verdict']} ({mine['band']}, {mine['formula']})")

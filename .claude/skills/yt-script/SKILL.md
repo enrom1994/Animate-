@@ -45,6 +45,17 @@ click the title promised, open a question the viewer cannot close, and prove the
    it: "that is the prompt, it is in the description".
 5. **The close.** One ask. Not three.
 
+## The 4 S's
+
+Every hook, and every line after it, passes four checks. `reels/hookgate.py` runs them in this repo.
+
+- **Subject.** The first sentence says what the video is about. If people can't tell, they don't opt in.
+- **Stakes.** A reason to keep watching: frame the outcome the viewer wants, or the pain they have. This is
+  the one most hooks miss. A clear subject with no stakes gets scrolled.
+- **Simple.** Third-grade words, so as many people as possible understand on the first hearing.
+- **Super clear.** Short, punchy sentences in active voice. Say who does what: "kids throw it to the sun",
+  not "it's thrown to the sun".
+
 ## What to hand back
 
 - the two best hooks with their scored panels

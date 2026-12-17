@@ -14,6 +14,13 @@ line 1 of `<film>/script.json`, and run `python3 reels/hookgate.py <film>`. It m
 within 5 points of it) and its `hooks_report.txt` stays with the film. Write the hook and the title as a pair: line 1 confirms
 what the title promises. Finished films are not reopened for their hooks; the gate exists so they never need to be.
 
+**The 4 S's, for every hook and every spoken line** (Subject, Stakes, Simple, Super clear). `hookgate.py` checks all four before any voice:
+- **Subject:** the hook's first sentence names what the video is about. `hooks.txt` declares it in a `# subject: word, word` line.
+- **Stakes:** the hook gives a reason to keep watching: an outcome the viewer wants, or a pain they have. The STAKES score must be 40 or more.
+- **Simple:** third-grade words. A word of four or more syllables fails, except names and numbers.
+- **Super clear:** short, punchy and active. A sentence over 16 words fails. Passive voice fails ("it was thrown", "it can be fed"): say who does it ("kids throw it").
+A line that has to break Simple or Super clear (a foreign name, say) is kept only with a `# keep N: reason` line in `hooks.txt`.
+
 **The research gate, for every new Short (before the hooks and the script).** Run
 `python3 reels/maps/tools_research.py find <film> "<query>" ...` and pick at least three reference Shorts with over 1,000,000 views, uploaded this year (the default; a decade-old video's lifetime views say little about today's Shorts feed).
 Fetch them as files (YouTube refuses downloads from cloud machines, so this is done on the user's computer or by upload, never by
