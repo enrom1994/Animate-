@@ -114,3 +114,13 @@ At least three Shorts with over 1,000,000 views each, transcribed locally (Parak
 
 
 </details>
+
+## Note on "How Parents React To Broken TVs" (read by eye, not by the tool)
+The file has no narration (music only) at 256×144, so the tool found no words and no cuts. Read frame by frame instead:
+- **Format:** a scrolling feed of country cards: flag, country name, one caption line, one cartoon picture. A new country
+  slides in about every 3.7 s; 28 countries in 110 s. No story, no turn, no ending: it simply stops.
+- **What we take:** the flag and name as the label for each place, and the steady one-place-per-beat rhythm.
+- **What we don't:** its pictures look AI-generated, and its captions are national stereotypes with nothing to check.
+  The structure for our script comes from "Who took your baby teeth?" (hook as a question, then place after place, a
+  "but" turn near the end, a last line that returns to the hook) and the Krampus video (question and answer, a quick
+  joke per place, cuts every 1.7 s).
