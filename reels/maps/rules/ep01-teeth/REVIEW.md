@@ -116,3 +116,25 @@ Format: **shot, time.** What is wrong. *Why it matters.* **Fix:** what would fix
 I found no claim on screen that SOURCES.md contradicts. The $5 (2025), AGE 8, 1894, 1908, the flags and the country list all match. Inventions such as the mouse's gift box, the coin and the magpie's GOOD LUCK! read as illustration.
 
 **The three faults a viewer would notice first: Tam's blank faceless head in shots 03, 12, 14, 15, 17, 21, 23 and 26; customs narrated but never acted out, with the tooth invisible (above all Spain's empty bed rail in 07 and the dead sun in 20); and the cat and chicken passing through Tam's body in 06 and 25.**
+
+## Answers (2026-12-17, before the full render)
+
+1. **No face.** Shared fix in `stick/stickman.js`: `rig.faceCam()` turns the head (and a little of the torso) toward the camera every frame unless the shot is a deliberate back view. Shots 14 (Korea) and 19 (sun throw) are also re-shot from the front or side.
+2. **Customs not acted.** Tam now slides the tooth under the pillow (5), drops it into a shoe (12), holds it to the dog's nose (21) and throws it in 15/17/18/20/23. Teeth are 2.6–3.6× bigger, and a yellow ring tracks a thrown or dropped tooth while it is under 30 px on screen.
+3. **Spain mouse.** Shot 7 is a low, still camera on the path with the mouse carrying the tooth in its mouth.
+4. **Bodies inside bodies.** The cat moved off Tam's path (6) and walks the bedroom floor (5); Tam holds the hen out in both hands (25). Tam no longer stands on the foot of the bed (5): he stands on the floor at the pillow end.
+5. **Hook paid off in 0.5 s.** A 1.3 s pause after "the next day" (voice re-assembled): the rooster crows, Tam lifts the hen.
+6. **Labels repeating captions.** RATONCITO PÉREZ, THE TOOTH MOUSE and NEXT DAY removed. The 1894 and 1908 stamps stay as the two dates the twist compares; 1908 moved off the fairy.
+7. **Counter vs hook.** The counter starts at 20 and drops on the first tooth (1.75 s).
+8. **Shared sets.** Korea now plays against the side wall and roof, away from the South Africa doorstep; the shoes are gone after South Africa. Spain's mouse stays out of France's frame.
+9. **Japan.** A low side camera, the label at y 560.
+10. **Sun shot.** Saturated tint; the tooth crosses the disc.
+11. **Fairy.** Bolder blue dress, opaque bun, clearer wings; she hovers clear of the barrel, the paper lands under her, and the tree no longer cuts her wing.
+12. **Labels on faces.** The Mongolia badge clears the head, and the South Africa flag moved to the lower right. The gate checks this on every frame.
+13. **Picture lags the narration.** The Mali cut moved to "And in Mali".
+14. **Haze.** Bloom 0.22 → 0.1, exposure 0.84; the dawn wide comes down to Tam.
+15. **Chicken wire.** Soft-blended wire with mipmaps (shared `props.js`): it greys out with distance instead of shimmering.
+16. **Frame cuts.** Shots 3, 5, 12, 14 and 17 reframed. Remaining HEAD-CUT warnings are 87–91% in-frame punch-ins.
+17. **Small faults.** The roof ball and the mouse's strap are removed, and the cat is out of the storybook shot (27). Not fixed: the dog's legs, the cat's tail and the bicycle haze are style limits, seen only briefly.
+
+**Gate:** 0 errors. The warnings are intended close-ups (BLOCKED), leaf clumps of one tree (Z-FIGHT) and punch-ins (HEAD-CUT); each was judged from a still.

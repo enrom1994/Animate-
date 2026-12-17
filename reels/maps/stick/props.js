@@ -229,8 +229,8 @@ Object.assign(P, {
     const gab = new THREE.Mesh(new THREE.ConeGeometry(0.85, 0.4, 3), w); gab.rotation.set(0, 0, 0); gab.scale.set(1, 1, 1.1); gab.position.set(0, 1.2, -0.9); gab.rotation.y = Math.PI; g.add(gab);
     const door = box(0.32, 0.38, 0.02, std({ color: '#2a1d14' })); door.position.set(0, 0.62, -0.39); g.add(door); g.userData.door = door;
     const ramp = box(0.3, 0.03, 0.62, dk); ramp.position.set(0, 0.24, -0.12); ramp.rotation.x = 0.68; g.add(ramp);
-    const mesh = std({ color: '#cfcfcf', transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, map: tex(128, 128, (x, W, Hh) => { x.clearRect(0, 0, W, Hh); x.strokeStyle = '#ddd'; x.lineWidth = 3; for (let i = 0; i <= W; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i - 64, Hh); x.stroke(); x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, Hh); x.stroke(); } }) });
-    mesh.map.wrapS = mesh.map.wrapT = THREE.RepeatWrapping; mesh.map.repeat.set(3, 2);
+    const mesh = std({ color: '#a8a8a8', transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide, map: tex(128, 128, (x, W, Hh) => { x.clearRect(0, 0, W, Hh); x.strokeStyle = '#ddd'; x.lineWidth = 3; for (let i = 0; i <= W; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i - 64, Hh); x.stroke(); x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, Hh); x.stroke(); } }) });
+    mesh.map.wrapS = mesh.map.wrapT = THREE.RepeatWrapping; mesh.map.repeat.set(3, 2); mesh.map.anisotropy = 8; mesh.map.minFilter = THREE.LinearMipmapLinearFilter; mesh.map.generateMipmaps = true;   // soft blend + mipmaps: wire greys out with distance instead of shimmering
     for (const [px, pz, wd, ry] of [[-0.8, 0.4, 1.2, Math.PI / 2], [0.8, 0.4, 1.2, Math.PI / 2]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(wd, 0.9), mesh); p.position.set(px, 0.45, pz); p.rotation.y = ry; g.add(p); }
     const fp = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.9), mesh); fp.position.set(0, 0.45, 1.0); g.add(fp);
     for (const [x, z] of [[-0.8, 1.0], [0.8, 1.0], [-0.8, -0.2], [0.8, -0.2]]) { const p = box(0.05, 0.95, 0.05, dk); p.position.set(x, 0.475, z); g.add(p); }
