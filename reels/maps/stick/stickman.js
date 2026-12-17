@@ -62,7 +62,11 @@ function drawFace(g, o) {
     g.beginPath(); g.moveTo(cx - ww, my - 10); g.quadraticCurveTo(cx, my - 4, cx + ww, my - 10); g.quadraticCurveTo(cx + ww * 0.6, my + hh * 1.6, cx, my + hh * 1.5); g.quadraticCurveTo(cx - ww * 0.6, my + hh * 1.6, cx - ww, my - 10); g.closePath();
     g.fillStyle = '#5a1f24'; g.fill(); g.lineWidth = 8; g.stroke();
     g.save(); g.clip(); g.fillStyle = '#e46a72'; g.beginPath(); g.ellipse(cx, my + hh * 1.45, ww * 0.55, hh * 0.6, 0, 0, 7); g.fill();
-    if (m === 'grin') { g.fillStyle = '#fff'; g.fillRect(cx - ww, my - 12, ww * 2, 12); } g.restore(); g.fillStyle = INK;
+    if (m === 'grin' && o.gap == null) { g.fillStyle = '#fff'; g.fillRect(cx - ww, my - 12, ww * 2, 12); }
+    else if ((m === 'grin' || m === 'open') && o.gap != null) {   // a row of 8 front teeth; o.gap of them missing, from the middle out (a child losing baby teeth)
+      const miss = [3, 4, 2, 5, 1, 6, 0, 7].slice(0, Math.min(8, o.gap)), tw = ww * 2 / 8;
+      for (let i = 0; i < 8; i++) if (!miss.includes(i)) { g.fillStyle = '#fff'; g.fillRect(cx - ww + i * tw + 1.5, my - 13, tw - 3, m === 'grin' ? 16 : 14); } }
+    g.restore(); g.fillStyle = INK;
   }
   if (o.blush) { g.fillStyle = 'rgba(240,110,110,0.35)'; g.beginPath(); g.ellipse(cx - 78, cy + 40, 22, 12, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx + 78, cy + 40, 22, 12, 0, 0, 7); g.fill(); }
   if (o.sweat) { g.fillStyle = '#7cc8f0'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 110, cy - 60); g.quadraticCurveTo(cx + 128, cy - 28, cx + 110, cy - 20); g.quadraticCurveTo(cx + 92, cy - 28, cx + 110, cy - 60); g.fill(); g.stroke(); }

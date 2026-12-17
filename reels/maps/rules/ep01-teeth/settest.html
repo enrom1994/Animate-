@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style> html, body { margin: 0; background: #000; } #stage canvas, #ov { width: 720px; height: 1280px; display: block; position: absolute; left: 0; top: 0; } </style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script type="module">
+// Teeth ep. 1 set test: the Tooth Yard with its life (hens, dog, cat, washing, smoke, birds, a cyclist on the lane) and the cast
+// (Tam, the tooth fairy, two mice, a magpie) in six views of different size and angle. Not the film: it proves the set first.
+import * as THREE from 'three';
+import { makeStage } from '/maps/stick/stage.js';
+import { stickman } from '/maps/stick/stickman.js';
+import { buildYard, MARK, SUN, LANE, HOUSE } from '/maps/stick/yard.js';
+import { makeLife } from '/maps/stick/life.js';
+import { P, H as HELD } from '/maps/stick/props.js';
+import { resetBoxes } from '/maps/stick/overlay.js';
+import { installProbe } from '/maps/stick/probe.js';
+import { settle } from '/maps/stick/ground.js';
+import { handheld } from '/maps/stick/camera.js';
+import { act } from '/maps/stick/acting.js';
+const W = 1080, H = 1920;
+const ST = await makeStage({ W, H, sun: SUN });
+const Y = await buildYard(ST.world);
+const L = makeLife(ST.world, { seed: 7 });
+// animals and small cast (non-solid, so they never block placement)
+const dog = P.dog(); dog.position.set(-3.5, 0, 5.4); dog.rotation.y = 0.9; ST.world.add(dog); L.sway(dog.userData.tail || dog.children[dog.children.length - 1], { amp: 0.5, freq: 2.2 });
+const run = Y.coop.userData.run; Y.coop.updateMatrixWorld(true); const runW = run.getWorldPosition(new THREE.Vector3());
+const hens = ['#a8582e', '#8a4a26', '#f2efe6'].map((c, i) => { const h = P.hen(c); h.position.set(runW.x + (i - 1) * 0.45, 0, runW.z + (i % 2 ? 0.3 : -0.2)); h.rotation.y = i * 2.1; ST.world.add(h); return h; });
+const cat = P.cat('#3a3a3a'); cat.position.set(-6.2, 0.1, -1.6); cat.rotation.y = 1.2; ST.world.add(cat);
+const fairy = P.fairy(); fairy.userData.air = true; ST.world.add(fairy);
+const mouseES = P.mouse('#c83a32'), mouseFR = P.mouse('#2f6fb0', '#a6a4a0'); const pw = Y.bed.userData.pillow.getWorldPosition(new THREE.Vector3());
+mouseES.position.set(pw.x - 0.15, pw.y + 0.06, pw.z + 0.05); mouseFR.position.set(pw.x + 0.15, pw.y + 0.06, pw.z + 0.05); [mouseES, mouseFR].forEach(m => { m.userData.air = true; m.rotation.y = 0.3; ST.world.add(m); });
+const magpie = P.magpie(); magpie.userData.air = true; magpie.position.copy(Y.roofSpot); magpie.rotation.y = 0.6; ST.world.add(magpie);
+Y.laundry.userData.cloths.forEach((c, i) => L.sway(c, { amp: 0.25, freq: 0.7 + i * 0.07, seed: 40 + i }));
+Y.trees.forEach((t, i) => L.sway(t.userData.crown, { amp: 0.02, freq: 0.4 + (i % 5) * 0.05, seed: i }));
+L.smoke([Y.chimney.x, Y.chimney.y, Y.chimney.z], { rise: 3, drift: [0.5, 0.6] });
+L.birds(4, { center: [0, 6], r: 18, y: 14 });
+// cast: Tam, about 1.2 m, and a cyclist on the lane
+const tam = stickman({ name: 'Tam', coat: '#3f9a5a', trim: '#f4f1ea', boot: '#c8302a' });
+const cyc = stickman({ name: 'cyclist', coat: '#e0b020' });
+const CAST = [tam, cyc]; CAST.forEach(c => ST.cast.add(c.root)); installProbe(ST, CAST);
+act(tam, 0, {}); tam.root.updateMatrixWorld(true); { const top = new THREE.Box3().setFromObject(tam.head).max.y; tam.root.scale.setScalar(1.25 / top); }
+const bike = P.bike('#2f5fa8'); bike.userData.air = true; ST.world.add(bike);
+const bm = L.mover(bike, [[-60, (LANE.z0 + LANE.z1) / 2], [60, (LANE.z0 + LANE.z1) / 2]], { loop: false, speed: 4, offset: 52, label: 'bike' });
+L.extra(cyc, { job: 'sit', ride: bm, rideAt: [0, 0.55, -0.1] });
+// shots: [t0, t1, camera(t, k)]
+const lerp = (a, b, k) => a + (b - a) * k, L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+const SH = [
+  [0, 3, k => ({ pos: L3([6, 7, 14], [3, 6.2, 13], k), look: [-1.5, 0.8, 1], fov: 44 })],                                       // wide, high: the whole yard
+  [3, 6, k => ({ pos: L3([1.6, 1.0, 6.2], [1.2, 0.95, 5.6], k), look: [MARK.x, 0.85, MARK.z], fov: 38 })],                        // medium, eye level: Tam on his mark
+  [6, 9, k => ({ pos: L3([-10.5, 1.6, -1.2], [-9.6, 1.5, -1.8], k), look: [-5.2, 0.8, -3.6], fov: 42 })],                         // into the bedroom through the open end
+  [9, 12, k => ({ pos: L3([-1.6, 0.25, 1.4], [-1.4, 0.3, 1.2], k), look: [MARK.x, 1.4, 12], fov: 40 })],                          // low, toward the sun: Tam against it
+  [12, 15, k => ({ pos: L3([2.2, 4.6, 2.6], [1.8, 4.5, 2.3], k), look: [Y.roofSpot.x, Y.roofSpot.y, Y.roofSpot.z], fov: 30 })],   // the roof and the magpie
+  [15, 18, k => ({ pos: L3([-1.8, 0.7, 6.4], [-2.2, 0.65, 6.0], k), look: [-4.2, 0.4, 4.6], fov: 40 })],                          // the kennel and the dog
+];
+window.DURATION = 18; window.SHOTS = SH.map(s => [s[0], s[1]]);
+window.renderAt = async t => {
+  const i = Math.max(0, SH.findIndex(s => t >= s[0] && t < s[1])), s = SH[i < 0 ? SH.length - 1 : i], k = (t - s[0]) / (s[1] - s[0]);
+  L.update(t);
+  hens.forEach((h, j) => { h.userData.head.rotation.x = Math.max(0, Math.sin(t * 2.3 + j * 2)) * 0.9; });
+  fairy.position.set(-5.6 + Math.sin(t) * 0.3, 1.3 + Math.sin(t * 2) * 0.05, -2.4); fairy.userData.wings.forEach((w, j) => w.rotation.y = (j ? 0.5 : -0.5) + Math.sin(t * 30) * 0.4 * (j ? 1 : -1));
+  tam.root.position.set(MARK.x, 0.02, MARK.z); tam.root.rotation.y = i === 3 ? Math.PI : 0.25;
+  act(tam, t, { beats: [[0, 'present'], [1.6, 'point'], [3.2, 'emph'], [4.8, 'shrug']], face: { eyes: 'normal', mouth: 'grin', gap: Math.floor(t / 2) }, seed: 2 });
+  for (const r of CAST) if (r.root.visible && !r.root.userData.air && !r.root.userData.seated) settle(r, [Y.group, L.group]);
+  const c = handheld(s[2](k), t, 0.6, i); ST.aim(c); ST.cam.updateMatrixWorld(); ST.render(t);
+  const g = document.getElementById('ov').getContext('2d'); g.clearRect(0, 0, W, H); resetBoxes();
+};
+window.done = true;
+</script></body></html>

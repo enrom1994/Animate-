@@ -17,7 +17,7 @@ const man = stickman({ name: 'man', coat: '#5a6a7a', hat: 'beanie', hatCol: '#3a
 act(man, 5, { energy: 0, face: { eyes: 'normal', mouth: 'smile' } }); man.root.updateMatrixWorld(true);
 const hb = new THREE.Box3().setFromObject(man.head), top = hb.max.y; man.root.scale.setScalar(1.75 / top);
 const rule = new THREE.Group(); ST.world.add(rule); for (let m = 0; m < 4; m++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1, 0.05), new THREE.MeshBasicMaterial({ color: m % 2 ? '#ffffff' : '#d8473b' })); s.position.y = m + 0.5; rule.add(s); }
-const NAMES = Object.keys(P), built = NAMES.map(k => { const o = P[k](); o.visible = false; ST.world.add(o); return o; });
+const ONLY = new URLSearchParams(location.search).get('only'), NAMES = Object.keys(P).filter(k => !ONLY || ONLY.split(',').includes(k)), built = NAMES.map(k => { const o = P[k](); o.visible = false; ST.world.add(o); return o; });
 const g = document.getElementById('ov').getContext('2d');
 window.DURATION = NAMES.length * 3; ST.setShadow(6);
 window.renderAt = async t => { const i = Math.floor(t / 3) % NAMES.length, k = Math.floor(t) % 3; built.forEach((o, j) => o.visible = j === i);

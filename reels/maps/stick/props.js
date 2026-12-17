@@ -199,3 +199,115 @@ Object.assign(P, {
     return fin(g, 'peat boat'); },
 });
 Object.assign(R, { cat: 0.3, dog: 0.45, laundry: 1.6, bus: 6.2, car: 2.0, filmcam: 0.45, hay: 1.9, breadbasket: 0.45, coffin: 1.05, garland: 0.7, peat: 0.15, peatstack: 0.55, barrow: 0.75, peatboat: 3.6 });
+
+// ---- the teeth episode (new channel ep. 1). Sizes in real metres; a few small things are shown larger than life, noted beside them. ----
+const gold = () => std({ color: '#e2b23a', metalness: 0.7, roughness: 0.3 });
+Object.assign(H, {
+  // a baby tooth: real ones are about 8 mm; shown at 3 cm so it reads on a phone (a cartoon liberty, not a claim)
+  tooth(s = 1) { const g = new THREE.Group(), m = std({ color: '#fbf8ef', roughness: 0.35 }); const c = new THREE.Mesh(new THREE.CapsuleGeometry(0.011 * s, 0.012 * s, 4, 10), m); c.scale.set(1.15, 1, 0.9); g.add(c);
+    for (const x of [-0.006, 0.006]) { const r = new THREE.Mesh(new THREE.ConeGeometry(0.005 * s, 0.014 * s, 6), m); r.rotation.x = Math.PI; r.position.set(x * s, -0.018 * s, 0); g.add(r); } g.name = 'tooth'; return g; },
+  // a coin, 2.6 cm across
+  coin() { const c = cyl(0.013, 0.013, 0.003, gold(), 20); c.rotation.x = Math.PI / 2; const g = new THREE.Group(); g.add(c); g.name = 'coin'; return g; },
+  // a small star wand, 0.2 m
+  wand() { const g = new THREE.Group(), s = cyl(0.003, 0.003, 0.2, std({ color: '#f4f0ff' }), 6); s.position.y = 0.1; g.add(s);
+    const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.02, 0), std({ color: '#fff4b0', emissive: '#ffe680', emissiveIntensity: 0.9 })); st.position.y = 0.21; g.add(st); g.name = 'wand'; return g; },
+});
+Object.assign(P, {
+  // a child's bed: 1.9 x 0.9 m, mattress top 0.5 m, headboard 0.95 m; userData.pillow is the pillow (things go under or on it)
+  bed(col = '#3f7fc8') { const g = new THREE.Group(), w = wood('#9a6a3e', 11, 5);
+    const fr = box(0.95, 0.3, 1.95, w); fr.position.y = 0.2; g.add(fr); const hb = box(0.95, 0.95, 0.06, w); hb.position.set(0, 0.475, -0.97); g.add(hb); const fb = box(0.95, 0.55, 0.06, w); fb.position.set(0, 0.275, 0.97); g.add(fb);
+    const mt = box(0.88, 0.16, 1.86, std({ color: '#f3f0e8' })); mt.position.y = 0.43; g.add(mt);
+    const bl = box(0.92, 0.06, 1.25, std({ color: col, map: tex(128, 128, (x, W, Hh) => { x.fillStyle = col; x.fillRect(0, 0, W, Hh); x.fillStyle = 'rgba(255,255,255,0.35)'; for (let i = 0; i < 8; i++) x.fillRect(0, i * 16, W, 5); }) }));
+    bl.position.set(0, 0.53, 0.3); g.add(bl); const fold = box(0.92, 0.07, 0.18, std({ color: '#f3f0e8' })); fold.position.set(0, 0.55, -0.3); g.add(fold);
+    const pl = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.42, 4, 10), std({ color: '#fbfaf6' })); pl.rotation.z = Math.PI / 2; pl.scale.set(1, 1, 2.0); pl.position.set(0, 0.56, -0.72); g.add(pl); g.userData.pillow = pl;
+    return fin(g, 'bed'); },
+  // a chicken coop: a henhouse 1.2 x 1.0 m on 0.4 m legs, ridge 1.5 m, with a wire run 1.6 x 1.2 m in front; userData.door, userData.run (the run's floor centre)
+  coop() { const g = new THREE.Group(), w = wood('#b5654a', 13, 6, true), dk = wood('#6e4a32', 14, 4), roof = std({ color: '#5b4a3a' });
+    for (const [x, z] of [[-0.55, -0.45], [0.55, -0.45], [-0.55, 0.45], [0.55, 0.45]]) { const l = box(0.07, 0.4, 0.07, dk); l.position.set(x, 0.2, z - 0.9); g.add(l); }
+    const hs = box(1.2, 0.75, 1.0, w); hs.position.set(0, 0.775, -0.9); g.add(hs);
+    for (const s of [1, -1]) { const r = box(0.7, 0.05, 1.15, roof); r.position.set(s * 0.3, 1.32, -0.9); r.rotation.z = -s * 0.62; g.add(r); }
+    const gab = new THREE.Mesh(new THREE.ConeGeometry(0.85, 0.4, 3), w); gab.rotation.set(0, 0, 0); gab.scale.set(1, 1, 1.1); gab.position.set(0, 1.2, -0.9); gab.rotation.y = Math.PI; g.add(gab);
+    const door = box(0.32, 0.38, 0.02, std({ color: '#2a1d14' })); door.position.set(0, 0.62, -0.39); g.add(door); g.userData.door = door;
+    const ramp = box(0.3, 0.03, 0.62, dk); ramp.position.set(0, 0.24, -0.12); ramp.rotation.x = 0.68; g.add(ramp);
+    const mesh = std({ color: '#cfcfcf', transparent: true, alphaTest: 0.5, side: THREE.DoubleSide, map: tex(128, 128, (x, W, Hh) => { x.clearRect(0, 0, W, Hh); x.strokeStyle = '#ddd'; x.lineWidth = 3; for (let i = 0; i <= W; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i - 64, Hh); x.stroke(); x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, Hh); x.stroke(); } }) });
+    mesh.map.wrapS = mesh.map.wrapT = THREE.RepeatWrapping; mesh.map.repeat.set(3, 2);
+    for (const [px, pz, wd, ry] of [[-0.8, 0.4, 1.2, Math.PI / 2], [0.8, 0.4, 1.2, Math.PI / 2]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(wd, 0.9), mesh); p.position.set(px, 0.45, pz); p.rotation.y = ry; g.add(p); }
+    const fp = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.9), mesh); fp.position.set(0, 0.45, 1.0); g.add(fp);
+    for (const [x, z] of [[-0.8, 1.0], [0.8, 1.0], [-0.8, -0.2], [0.8, -0.2]]) { const p = box(0.05, 0.95, 0.05, dk); p.position.set(x, 0.475, z); g.add(p); }
+    const run = new THREE.Object3D(); run.position.set(0, 0, 0.4); g.add(run); g.userData.run = run;
+    return fin(g, 'chicken coop'); },
+  // a hen: 0.4 m long, 0.42 m to the comb; userData.head (peck: rotate x), userData.legs
+  hen(col = '#a8582e') { const g = new THREE.Group(), m = std({ color: col }), red = std({ color: '#d8302a' }), yel = std({ color: '#e8b030' });
+    const b = sph(0.13, m, 1.0, 0.9, 1.35); b.position.y = 0.22; g.add(b); const tail = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.18, 6), m); tail.position.set(0, 0.32, -0.16); tail.rotation.x = -0.9; g.add(tail);
+    const hp = new THREE.Group(); hp.position.set(0, 0.28, 0.13); g.add(hp); g.userData.head = hp; const nk = cyl(0.04, 0.05, 0.12, m, 8); nk.position.y = 0.04; hp.add(nk);
+    const hd = sph(0.055, m); hd.position.set(0, 0.11, 0.02); hp.add(hd); const cb = box(0.015, 0.05, 0.07, red); cb.position.set(0, 0.17, 0.02); hp.add(cb);
+    const bk = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.05, 6), yel); bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.1, 0.085); hp.add(bk); const wt = sph(0.018, red, 0.7, 1.4, 0.7); wt.position.set(0, 0.065, 0.06); hp.add(wt);
+    for (const s of [-1, 1]) { const e = sph(0.011, std({ color: '#141414' })); e.position.set(s * 0.04, 0.125, 0.05); hp.add(e); }
+    g.userData.legs = []; for (const s of [-1, 1]) { const l = cyl(0.008, 0.008, 0.12, yel, 5); l.position.set(s * 0.04, 0.06, 0.02); g.add(l); g.userData.legs.push(l); }
+    return fin(g, 'hen', false); },
+  // a dog kennel: 0.9 x 1.1 m, ridge 0.95 m, an arched door
+  kennel() { const g = new THREE.Group(), w = wood('#c9a26a', 15, 6, true), roof = std({ color: '#a8432e' });
+    const bx = box(0.9, 0.6, 1.1, w); bx.position.y = 0.3; g.add(bx); for (const s of [1, -1]) { const r = box(0.6, 0.04, 1.2, roof); r.position.set(s * 0.24, 0.76, 0); r.rotation.z = -s * 0.72; g.add(r); }
+    const tri = new THREE.Shape([new THREE.Vector2(-0.45, 0), new THREE.Vector2(0.45, 0), new THREE.Vector2(0, 0.38)]);
+    for (const z of [-0.551, 0.551]) { const gb = new THREE.Mesh(new THREE.ShapeGeometry(tri), w); gb.position.set(0, 0.6, z); if (z < 0) gb.rotation.y = Math.PI; g.add(gb); }
+    const dr = new THREE.Mesh(new THREE.CircleGeometry(0.2, 16), std({ color: '#1e140c' })); dr.position.set(0, 0.32, 0.552); g.add(dr); const dr2 = box(0.4, 0.22, 0.01, std({ color: '#1e140c' })); dr2.position.set(0, 0.15, 0.552); g.add(dr2);
+    const bowl = cyl(0.1, 0.08, 0.06, std({ color: '#3a6ab0' }), 14); bowl.position.set(0.35, 0.03, 0.75); g.add(bowl);
+    return fin(g, 'kennel'); },
+  // a mouse: body 8 cm, tail 8 cm, with a small satchel; userData.tail
+  mouse(bag = '#c83a32', col = '#8c8a88') { const g = new THREE.Group(), m = std({ color: col }), pink = std({ color: '#e8a0a8' });
+    const b = sph(0.032, m, 0.9, 0.85, 1.4); b.position.y = 0.032; g.add(b); const hd = sph(0.022, m, 1, 0.95, 1.2); hd.position.set(0, 0.05, 0.05); g.add(hd);
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.016, 14), pink); e.position.set(s * 0.018, 0.074, 0.045); e.rotation.y = s * 0.3; g.add(e); const ey = sph(0.005, std({ color: '#111' })); ey.position.set(s * 0.011, 0.058, 0.072); g.add(ey); }
+    const no = sph(0.005, pink); no.position.set(0, 0.048, 0.077); g.add(no);
+    const tp = new THREE.Group(); tp.position.set(0, 0.025, -0.04); g.add(tp); const tl = cyl(0.003, 0.0015, 0.08, pink, 4); tl.rotation.x = Math.PI / 2 + 0.4; tl.position.z = -0.04; tp.add(tl); g.userData.tail = tp;
+    const sb = box(0.028, 0.026, 0.014, std({ color: bag })); sb.position.set(0.03, 0.03, 0.0); g.add(sb); const st = cyl(0.002, 0.002, 0.07, std({ color: bag }), 4); st.rotation.z = 0.7; st.position.set(0.012, 0.05, 0); g.add(st);
+    return fin(g, 'mouse', false); },
+  // a magpie: 0.45 m beak to tail tip, black and white, blue-green sheen on the wings and tail; userData.wings
+  magpie() { const g = new THREE.Group(), blk = std({ color: '#111418', roughness: 0.5 }), wh = std({ color: '#f4f4f0' }), sheen = std({ color: '#1d3e48', metalness: 0.3, roughness: 0.35 });
+    const b = sph(0.06, blk, 0.9, 0.85, 1.35); b.position.y = 0.12; g.add(b); const belly = sph(0.052, wh, 0.95, 0.75, 1.0); belly.position.set(0, 0.105, 0.0); g.add(belly);
+    const hd = sph(0.035, blk); hd.position.set(0, 0.175, 0.07); g.add(hd); const bk = new THREE.Mesh(new THREE.ConeGeometry(0.01, 0.045, 6), blk); bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.17, 0.115); g.add(bk);
+    for (const s of [-1, 1]) { const e = sph(0.006, std({ color: '#000' })); e.position.set(s * 0.022, 0.185, 0.09); g.add(e); }
+    const tl = box(0.035, 0.008, 0.22, sheen); tl.position.set(0, 0.13, -0.17); tl.rotation.x = -0.25; g.add(tl);
+    g.userData.wings = []; for (const s of [-1, 1]) { const wp = new THREE.Group(); wp.position.set(s * 0.045, 0.14, 0.0); g.add(wp); const wg = box(0.02, 0.06, 0.16, sheen); wg.position.set(s * 0.006, 0, -0.03); wp.add(wg);
+      const pt = box(0.022, 0.03, 0.06, wh); pt.position.set(s * 0.008, 0.012, 0.02); wp.add(pt); g.userData.wings.push(wp); }
+    for (const s of [-1, 1]) { const l = cyl(0.004, 0.004, 0.07, blk, 4); l.position.set(s * 0.015, 0.035, 0.0); g.add(l); }
+    return fin(g, 'magpie', false); },
+  // a pair of children's trainers, 18 cm long each
+  shoes(col = '#d8473b') { const g = new THREE.Group(), m = std({ color: col }), sole = std({ color: '#f2f0ea' });
+    for (const s of [-1, 1]) { const sh = new THREE.Group(); sh.position.set(s * 0.06, 0, 0); sh.rotation.y = s * 0.12; g.add(sh); const so = box(0.07, 0.02, 0.18, sole); so.position.y = 0.01; sh.add(so);
+      const up = sph(0.045, m, 0.8, 0.7, 2.0); up.position.set(0, 0.04, -0.005); sh.add(up); const op = new THREE.Mesh(new THREE.CircleGeometry(0.025, 12), std({ color: '#2a1d14' })); op.rotation.x = -Math.PI / 2; op.position.set(0, 0.072, -0.03); sh.add(op);
+      if (s > 0) g.userData.inside = op; }
+    return fin(g, 'shoes', false); },
+  // a storybook 0.24 x 0.32 m, 4 cm thick; userData.cover (open it: rotate y)
+  storybook(col = '#a3342c') { const g = new THREE.Group(); const pg = box(0.23, 0.035, 0.31, std({ color: '#f4ecd8' })); pg.position.y = 0.02; g.add(pg);
+    const bk = box(0.24, 0.006, 0.32, std({ color: col })); bk.position.y = 0.003; g.add(bk);
+    const cv = new THREE.Group(); cv.position.set(-0.12, 0.04, 0); g.add(cv); const c = box(0.24, 0.006, 0.32, std({ color: col, map: tex(128, 160, (x, W, Hh) => { x.fillStyle = col; x.fillRect(0, 0, W, Hh); x.strokeStyle = '#e2b23a'; x.lineWidth = 5; x.strokeRect(10, 10, W - 20, Hh - 20); x.fillStyle = '#e2b23a'; x.beginPath(); x.arc(W / 2, Hh / 2, 18, 0, 7); x.fill(); }) }));
+    c.position.x = 0.12; cv.add(c); g.userData.cover = cv; return fin(g, 'storybook', false); },
+  // a small crown, 12 cm across (a child's crown, gold with red stones)
+  crown() { const g = new THREE.Group(), m = gold(); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.035, 24, 1, true), std({ color: '#e2b23a', metalness: 0.7, roughness: 0.3, side: THREE.DoubleSide })); band.position.y = 0.0175; g.add(band);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, p = new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.04, 4), m); p.position.set(Math.cos(a) * 0.058, 0.055, Math.sin(a) * 0.058); g.add(p);
+      if (i % 2 === 0) { const r = sph(0.008, std({ color: '#c8202a', roughness: 0.2 })); r.position.set(Math.cos(a) * 0.062, 0.018, Math.sin(a) * 0.062); g.add(r); } }
+    return fin(g, 'crown', false); },
+  // a plain newspaper page 0.4 x 0.55 m: columns, "HOUSEHOLD HINTS", the date "1908" (no real paper's name or masthead)
+  newspaper() { const g = new THREE.Group(), m = std({ color: '#ffffff', side: THREE.DoubleSide, roughness: 1, map: tex(400, 550, (x, W, Hh) => { x.fillStyle = '#efe6cf'; x.fillRect(0, 0, W, Hh);
+      x.fillStyle = '#2a2622'; x.fillRect(16, 58, W - 32, 3); x.font = 'bold 34px serif'; x.textAlign = 'center'; x.fillText('1908', W / 2, 44); x.font = 'bold 30px serif'; x.fillText('HOUSEHOLD HINTS', W / 2, 108);
+      x.fillRect(16, 122, W - 32, 2); for (let c = 0; c < 3; c++) for (let l = 0; l < 30; l++) { x.fillStyle = `rgba(40,36,30,${0.35 + hash(c * 31 + l) * 0.3})`; x.fillRect(20 + c * 124, 140 + l * 13, 104 - hash(c + l * 7) * 30, 5); } }) });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.55, 6, 1), m); p.position.y = 0.275; g.add(p); return fin(g, 'newspaper', false); },
+  // a watering can, 0.3 m high
+  wateringcan(col = '#3f8a4e') { const g = new THREE.Group(), m = std({ color: col, metalness: 0.3, roughness: 0.5 }); const b = cyl(0.11, 0.12, 0.24, m, 16); b.position.y = 0.12; g.add(b);
+    const sp = cyl(0.012, 0.02, 0.3, m, 6); sp.rotation.z = -0.9; sp.position.set(0.2, 0.2, 0); g.add(sp); const hn = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.012, 6, 14, Math.PI), m); hn.position.set(-0.02, 0.25, 0); g.add(hn);
+    return fin(g, 'watering can'); },
+  // the tooth fairy: 0.3 m tall, pale blue dress, clear wings (userData.wings: flap on z), a soft glow; userData.wrist (hold the wand or a coin)
+  fairy() { const g = new THREE.Group(), skin = std({ color: '#fbfaf6', roughness: 0.6 }), dress = std({ color: '#9cc4ee', emissive: '#6fa8e8', emissiveIntensity: 0.06 }), ink = std({ color: '#141414' });
+    const d = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.15, 14), dress); d.position.y = 0.1; g.add(d);
+    const hd = sph(0.055, skin); hd.position.y = 0.215; g.add(hd); const bun = sph(0.025, std({ color: '#d8dbe2' })); bun.position.set(0, 0.275, -0.02); g.add(bun);
+    for (const s of [-1, 1]) { const e = sph(0.007, ink); e.position.set(s * 0.02, 0.225, 0.05); g.add(e); }
+    const sm = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.003, 4, 10, Math.PI), ink); sm.rotation.z = Math.PI; sm.position.set(0, 0.2, 0.053); g.add(sm);
+    const wm = std({ color: '#e8f4ff', transparent: true, opacity: 0.45, side: THREE.DoubleSide, emissive: '#cfe8ff', emissiveIntensity: 0.12, depthWrite: false });
+    g.userData.wings = []; for (const s of [-1, 1]) { const wp = new THREE.Group(); wp.position.set(s * 0.015, 0.17, -0.04); g.add(wp); const wg = new THREE.Mesh(new THREE.CircleGeometry(0.07, 16), wm); wg.scale.set(1, 1.4, 1); wg.position.set(s * 0.06, 0.04, 0); wp.add(wg);
+      const w2 = new THREE.Mesh(new THREE.CircleGeometry(0.04, 12), wm); w2.position.set(s * 0.045, -0.05, 0); wp.add(w2); wp.rotation.y = -s * 0.5; g.userData.wings.push(wp); }
+    for (const s of [-1, 1]) { const a = cyl(0.005, 0.005, 0.08, skin, 5); a.position.set(s * 0.045, 0.14, 0.01); a.rotation.z = s * 0.6; g.add(a); }
+    const wr = new THREE.Object3D(); wr.position.set(0.07, 0.115, 0.02); g.add(wr); g.userData.wrist = wr;
+    const glow = new THREE.PointLight('#cfe4ff', 0.12, 0.8); glow.position.y = 0.15; g.add(glow);
+    return fin(g, 'tooth fairy', false); },
+});
+Object.assign(R, { bed: 1.05, coop: 0.95, hen: 0.2, kennel: 0.75, mouse: 0.06, magpie: 0.2, shoes: 0.12, storybook: 0.2, crown: 0.07, newspaper: 0.3, wateringcan: 0.2, fairy: 0.1 });
