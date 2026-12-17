@@ -2,7 +2,8 @@
 # over 1,000,000 views apart (hook, pacing, twists) and write <film>/REFERENCES.md. The script is written from that file.
 # No AI images or generators anywhere: speech recognition is the local Parakeet model; cuts are measured with ffmpeg.
 #
-#   python3 tools_research.py find <film dir> "query one" "query two" ...     -> <film>/refs.json (candidates, best first)
+#   python3 tools_research.py find <film dir> "query one" "query two" ...     -> <film>/refs.json (candidates, best first;
+#                                                                                this year's uploads only, unless --any-date)
 #   python3 tools_research.py analyze <film dir> video1.mp4 video2.mp4 ...     -> <film>/REFERENCES.md (+ refs_analysis.json)
 #
 # YouTube refuses downloads from cloud machines, so the reference videos are fetched on your own computer (the links are in
@@ -11,12 +12,15 @@
 import json, os, re, sys, glob, subprocess, numpy as np
 
 MIN_VIEWS, MAX_DUR = 1_000_000, 180
-SHORT_FILTER = 'EgIYAQ%253D%253D'   # YouTube's "under 4 minutes" search filter
+SHORT_FILTER = 'EgIYAQ%253D%253D'   # YouTube's "under 4 minutes" search filter (any upload date)
+# "uploaded this year" + "under 4 minutes": the default since ep. 1 of the rules channel, whose three 1M+ references turned out to be
+# horizontal videos from a decade ago. Lifetime views on an old video say little about what the Shorts feed rewards now.
+RECENT_FILTER = 'EgQIBRgB'
 
-def find(film, queries):
+def find(film, queries, recent=True):
     seen, out = set(), []
     for q in queries:
-        url = f"https://www.youtube.com/results?search_query={q.replace(' ', '+')}&sp={SHORT_FILTER}"
+        url = f"https://www.youtube.com/results?search_query={q.replace(' ', '+')}&sp={RECENT_FILTER if recent else SHORT_FILTER}"
         r = subprocess.run(['yt-dlp', url, '--flat-playlist', '--playlist-end', '40', '-J'], capture_output=True, text=True, timeout=300)
         try: entries = json.loads(r.stdout).get('entries', [])
         except Exception: print('search failed:', q, r.stderr[-300:]); continue
@@ -99,4 +103,5 @@ def analyze(film, files):
 
 if __name__ == '__main__':
     cmd, film, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
-    find(film, rest) if cmd == 'find' else analyze(film, rest)
+    if cmd == 'find': find(film, [q for q in rest if q != '--any-date'], recent='--any-date' not in rest)
+    else: analyze(film, rest)
