@@ -5,7 +5,7 @@
 Tooth Yard: a small house with an open bedroom, roof, front step, kennel, chicken coop, washing line and apple tree. One presenter,
 Tam, tries every custom himself; each country is a flag badge, with no national costumes or caricatures. A TEETH LEFT counter drops
 from 20 as he loses a tooth per custom. Slow motion only on the four throws; the world freezes once, on "the tooth fairy is the new one".
-**File:** `ep01_teeth.mp4`: 1080×1920, 30 fps, 2,183 frames, 72.8 s, 88.2 MB, -14.3 LUFS (4 S's re-render of 17 Dec; joins checked frame by frame). Not in git (re-render with the commands at the bottom).
+**File:** `ep01_teeth.mp4`: 1080×1920, 30 fps, 2,183 frames, 72.8 s, 88.8 MB, -14.3 LUFS (re-render of 17 Dec with the Spain, Ratoncito and Korea shots fixed; joins checked frame by frame, whole cut reviewed at 2 fps). Not in git (re-render with the commands at the bottom).
 **Cover frame:** 0:01.2 (Tam's gap-toothed grin with the big "20"); `cover.png` is that frame. Pick it in the Shorts cover picker.
 **Captions:** upload `subtitles.srt` as English.
 
@@ -50,7 +50,7 @@ baby teeth, tooth fairy, lost tooth traditions, ratoncito perez, la petite souri
 - The 4 S's (17 Dec): every line passes Simple and Super clear in `hookgate.py`. Six lines were rewritten from passive voice or long sentences and re-voiced (America, the 1894 king, Japan, Iraq, Mongolia, Mali), and line 14 now reads "The oldest known record of her? 1908." The crown shot was rebuilt: a real crown (band, velvet cap, five points, gems), filmed low on the pillow.
 
 ## Layout gate (`stick/check.mjs`)
-0 errors, 20 warnings, each judged on a still. The BLOCKED warnings are the intended close-ups (pillow, crown, mouse, shoes, dog). The
+0 errors, 21 warnings, each judged on a still. The BLOCKED warnings are the intended close-ups (pillow, crown, mouse, shoes, dog). The
 Z-FIGHT warnings are two overlapping leaf clumps of the same apple tree, 11-25 px of the same green. The HEAD-CUT warnings are punch-ins
 with 87-91% of the head in frame. `gate_pass.json` stamps this version, and the renderer refuses a video of any other.
 
