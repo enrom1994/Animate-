@@ -20,7 +20,7 @@ import { P as PR, H as HELD } from '/maps/stick/props.js';
 import { caption, label, stamp, flagBadge, fade, ease, back, clamp, resetBoxes, markBox } from '/maps/stick/overlay.js';
 import { installProbe } from '/maps/stick/probe.js';
 import { settle } from '/maps/stick/ground.js';
-import { move, orbit, overhead, handheld, shake, swing, makeBlur, shutterFlow, imageFlow } from '/maps/stick/camera.js';
+import { move, orbit, overhead, handheld, shake, swing, creep, makeBlur, shutterFlow, imageFlow } from '/maps/stick/camera.js';
 import { act } from '/maps/stick/acting.js';
 const W = 1080, H = 1920, PI = Math.PI;
 const FILM = '/maps/rules/ep01-teeth';
@@ -166,34 +166,42 @@ const spin = (o, tw, r = 9) => o.rotation.set(tw * r, tw * r * 0.7, 0);
 const TYAW = 0.35;
 const grinCam = (k) => { const hd = head(tam); return { pos: [hd[0] + 0.7 - k * 0.15, hd[1] - 0.1, hd[2] + 2.45 - k * 0.35], look: [hd[0] + 0.05, hd[1] - 0.12, hd[2]], fov: 30 }; };
 // ---- shots ----
-const SH = []; const shot = (t0, t1, fn, meta = {}) => SH.push({ t0, t1, fn, meta });
+const SNAP = x => { if (x <= 0 || x >= E(14) + 0.95) return x; let b = x, d = 1e9; for (const w of WORDS) { const o = w.s - x; if (o >= -0.25 && o <= 0.3 && Math.abs(o) < d) { d = Math.abs(o); b = w.s; } } return b; };
+const SH = []; const shot = (t0, t1, fn, meta = {}) => SH.push({ t0: SNAP(t0), t1: SNAP(t1), fn, meta });
 // Line 1 ----------------------------------------------------------------------------------------------------------------------------
-// 1. "You lose 20 baby teeth." — Tam's grin, close; a wobbly tooth pops out and spins past the lens in slow motion; "20" drops in
+// 1. "You lose 20 baby teeth." — frame 0 shows the stake: the red hen low in the foreground, Tam grinning behind it by the coop;
+//    a wobbly tooth pops out and spins past the lens in slow motion; "20" drops in (SCROLL_STOP.md: frame 0, stakes by 3 s)
 const T1 = 0.42, T1b = 1.75;
-shot(0, We('teeth', 0) + 0.25, (t, k) => { put(tam, MARK.x, MARK.z, TYAW); tamAct(t, [[0, 'rest'], [Wl('baby', 0), 'emph']], { face: { ...tamFace(t), eyes: t > T1 && t < 1.5 ? 'wide' : 'happy' } });
-  if (t > T1) { const m = tamMouth(), c = grinCam(0).pos; ftooth.visible = true; ftooth.position.set(...arc(m, [c[0] + 0.25, c[1] + 0.12, c[2] - 0.15], 0.12, TK(t, T1, T1b))); spin(ftooth, TW(t)); }
-  return { cam: handheld(grinCam(k), t, 0.5), ov: () => { stamp(g, '20', W / 2 + 230, 520, { k: (t - Wl('20', 0)) / 0.25, size: 210 }); teethChip(t); } };
-}, { kind: 'close' });
+const OPEN = k => { const [tx, tz] = at(RF, 2.0, -0.9), [cx, cz] = at(RF, 0.05 + k * 0.1, -0.8); put(tam, tx, tz, faceTo(tx, tz, cx, cz)); const hd = head(tam);
+  return { pos: [cx, 0.72 + k * 0.05, cz], look: [hd[0], hd[1] - 0.42, hd[2]], fov: 46 }; };
+shot(0, We('teeth', 0) + 0.25, (t, k) => { const [sx, sz] = at(RF, 1.65, -1.12), oc = OPEN(k); tamAct(t, [[0, 'rest'], [Wl('baby', 0), 'emph']], { face: { ...tamFace(t), eyes: t > T1 && t < 1.5 ? 'wide' : 'happy' } });
+  if (t > T1) { const m = tamMouth(), c = OPEN(0).pos; ftooth.visible = true; ftooth.position.set(...arc(m, [c[0] + 0.25, c[1] + 0.12, c[2] - 0.15], 0.12, TK(t, T1, T1b))); spin(ftooth, TW(t)); }
+  return { cam: handheld(oc, t, 0.5), post: () => { star.position.set(sx, 0, sz); star.rotation.y = faceTo(sx, sz, oc.pos[0], oc.pos[2]) + Math.sin(t * 2.2) * 0.25; star.userData.head.rotation.z = Math.sin(t * 3.1) * 0.25; },
+    ov: () => { stamp(g, '20', W / 2 + 230, 520, { k: (t - Wl('20', 0)) / 0.25, size: 210 }); teethChip(t); } };
+}, { kind: 'close', stake: true });
 // 2. "In Mali, one could get you a chicken." — the coop; the hen outside it turns to the camera; Mali badge
 shot(We('teeth', 0) + 0.25, Wl('but', 0) - 0.1, (t, k) => { const [sx, sz] = at(RF, 0.9, -0.9);
   const c = [...at(RF, 3.4, -2.6)]; const cam = move(t, { pos: [c[0], 0.85, c[1]], look: [sx, 0.35, sz], fov: 42 }, [We('teeth', 0) + 0.3, 2, { pos: [c[0] + OUT.x * -0.8, 0.75, c[1] + OUT.z * -0.8], look: [sx, 0.3, sz], fov: 38 }]);
   return { cam: handheld(cam, t, 0.6), post: () => { star.rotation.y = faceTo(sx, sz, cam.pos[0], cam.pos[2]) * clamp((t - Wl('chicken', 0) + 0.3) / 0.3) + star.rotation.y * (1 - clamp((t - Wl('chicken', 0) + 0.3) / 0.3)); },
     ov: () => { badge('ml', 'MALI', W / 2, 360, Wl('mali', 0), t); teethChip(t); } };
-});
+}, { stake: true });
 // 3. "But how?" — Tam holds the tooth up to the hen; he shrugs, the hen cocks her head
 shot(Wl('but', 0) - 0.1, S(1) - 0.1, (t, k) => { const [sx, sz] = at(RF, 0.9, -0.9), [tx, tz] = at(RF, 2.0, -0.9); put(tam, tx, tz, faceTo(tx, tz, sx, sz)); handTooth.visible = true;
   tamAct(t, [[Wl('but', 0) - 0.1, 'rest'], [Wl('how', 0) - 0.1, 'shrug']], { base: { aR: [1.4, 0.2, -0.3] }, face: { ...tamFace(t), eyes: 'normal', mouth: 'o' } });
   const hd = head(tam), c = at(RF, 1.9, -3.4);
   return { cam: handheld({ pos: [c[0], 0.55, c[1]], look: [lerp(sx, hd[0], 0.55), 0.68, lerp(sz, hd[2], 0.55)], fov: 52 }, t, 0.7), post: () => { star.rotation.y = faceTo(sx, sz, tx, tz); star.userData.head.rotation.z = Math.sin(t * 3) * 0.3; },
     ov: () => teethChip(t) };
-});
+}, { stake: true });
 // Line 2 ----------------------------------------------------------------------------------------------------------------------------
-// 4. "Where your tooth goes depends on where you live." — the whole yard, craning up off Tam; seven badges over the places of the film
+// 4. "Where your tooth goes depends on where you live." — a low push in on Tam as he presents; the seven flags of the film fan out
+//    round his head one by one (no establishing shot before 10 s: SCROLL_STOP.md)
 shot(S(1) - 0.1, S(2) - 0.12, (t, k) => { put(tam, MARK.x, MARK.z, TYAW + 0.6); tamAct(t, [[S(1), 'present'], [Wl('depends', 1), 'pointOut']], { talk: true });
-  const cam = move(t, { pos: [MARK.x + 2.2, 1.5, MARK.z + 4.2], look: [MARK.x, 0.9, MARK.z], fov: 44 }, [S(1), 2.4, { pos: [6.5, 8.5, 15.5], look: [-1.8, 0.6, 0.5], fov: 46 }]);
-  const spots = [['us', [-5.2, 1.4, -4.0]], ['es', [-6.0, 0.5, -2.2]], ['za', [STEP.x, 0.6, STEP.z]], ['kr', [Y.roofSpot.x, Y.roofSpot.y + 0.6, Y.roofSpot.z]], ['jp', [MARK.x, 1.6, MARK.z]], ['mn', [DOG[0], 1.0, DOG[1]]], ['ml', [RF.x, 1.4, RF.z]]];
-  return { cam, ov: () => { spots.forEach(([kd, p], i) => { const s = scr(p); badge(kd, null, s[0], s[1] - 60, Wl('goes', 1) + i * 0.2, t, 118); }); teethChip(t); } };
-}, { kind: 'wide' });
+  const hd = head(tam), tg = [hd[0], hd[1] - 0.22, hd[2]];
+  const cam = move(t, orbit(tg, 2.7, TYAW + 0.85, -0.06, 46), [S(1), 2.4, orbit(tg, 2.05, TYAW + 0.35, 0.04, 44)]);
+  const fl = ['us', 'es', 'za', 'kr', 'jp', 'mn', 'ml'];
+  return { cam: handheld(cam, t, 0.6), ov: () => { const hp = scr(hd); fl.forEach((kd, i) => { const a = -Math.PI * (0.92 - i * 0.14), r = 360;
+      badge(kd, null, clamp(hp[0] + Math.cos(a) * r, 90, W - 90), hp[1] - 40 + Math.sin(a) * r, Wl('goes', 1) + i * 0.2, t, 118); }); teethChip(t); } };
+}, { kind: 'medium' });
 // Line 3 ----------------------------------------------------------------------------------------------------------------------------
 // 5. "In America, it goes under your pillow," — into the bedroom: Tam slides the tooth under the pillow; US badge
 const TAMBED = [Y.bed.position.x + 0.95, Y.bed.position.z - 0.3];
@@ -295,7 +303,7 @@ shot(Wl('if', 7) - 0.12, S(8) - 0.1, (t, k) => { const tw = TW(t), R = Y.roofSpo
   if (t < take + 0.2) show(ptooth, R.x, R.y + 0.015, R.z, 0); else { ptooth.visible = true; magpie.updateMatrixWorld(true); ptooth.position.copy(magpie.localToWorld(new THREE.Vector3(0, 0.17, 0.13))); }
   { const hp = (tw * 1.6) % 1, j = Math.floor(tw * 1.6), x = R.x + 0.75 - ((j % 6) < 3 ? (j % 3) : 3 - (j % 3)) * 0.12 - hp * 0.12 * ((j % 6) < 3 ? 1 : -1);
     show(magpie2, x, Y.roofY(x, R.z + 0.35) + Math.sin(hp * PI) * 0.06, R.z + 0.35, (j % 6) < 3 ? -PI / 2 : PI / 2); magpie2.userData.wings.forEach((w, i) => { w.rotation.z = Math.sin(hp * PI) * 0.5 * (i ? 1 : -1); }); }
-  return { cam: handheld({ pos: [R.x + 2.0, R.y + 0.9, R.z + 2.1], look: [R.x + 0.3, R.y + 0.15, R.z], fov: 32 }, t, 0.5),
+  return { hold: true, cam: handheld({ pos: [R.x + 2.0, R.y + 0.9, R.z + 2.1], look: [R.x + 0.3, R.y + 0.15, R.z], fov: 32 }, t, 0.5),
     ov: () => { if (t > take + 0.3) label(g, 'GOOD LUCK!', W / 2, 560, { size: 70, bg: '#ffd21f', k: (t - take - 0.3) / 0.25 }); teethChip(t); } };
 });
 // Line 9 ----------------------------------------------------------------------------------------------------------------------------
@@ -305,7 +313,7 @@ shot(S(8) - 0.1, Wl('a', 8) - 0.12, (t, k) => { const tw = TW(t); put(tam, MARK.
   tamAct(t, [[S(8), 'rest']], { base: { aR: [1.6 - w * 1.3, 0.2, -0.5 + w * 0.4], mix: 0.9 }, face: { ...tamFace(t), eyes: 'normal', mouth: 'grin' } });
   if (t >= THROWJ) { const q = clamp((t - THROWJ) / 0.3), h = tamHand(); show(ptooth, lerp(MARK.x + 0.25, MARK.x + 0.45, q), lerp(0.9, 0.02, q * q), lerp(MARK.z + 0.2, MARK.z + 0.35, q)); spin(ptooth, tw * (q < 1)); }
   const fw = [Math.sin(0.8), Math.cos(0.8)], sd = [fw[1], -fw[0]], cp = [MARK.x + sd[0] * lerp(2.5, 2.3, k) + fw[0] * 0.7, MARK.z + sd[1] * lerp(2.5, 2.3, k) + fw[1] * 0.7];
-  return { cam: handheld({ pos: [cp[0], 0.55, cp[1]], look: [MARK.x + fw[0] * 0.35, 0.78, MARK.z + fw[1] * 0.35], fov: 48 }, t, 0.5), ov: () => { badge('jp', 'JAPAN', W / 2, 360, Wl('japan', 8), t); label(g, 'UPPER TOOTH: DOWN', W / 2, 560, { size: 56, k: (t - Wl('upper', 8)) / 0.25 }); teethChip(t); } };
+  return { hold: true, cam: handheld({ pos: [cp[0], 0.55, cp[1]], look: [MARK.x + fw[0] * 0.35, 0.78, MARK.z + fw[1] * 0.35], fov: 48 }, t, 0.5), ov: () => { badge('jp', 'JAPAN', W / 2, 360, Wl('japan', 8), t); label(g, 'UPPER TOOTH: DOWN', W / 2, 560, { size: 56, k: (t - Wl('upper', 8)) / 0.25 }); teethChip(t); } };
 }, { kind: 'medium' });
 // 18. "A lower one, straight up." — from the ground, looking up at Tam; he throws one straight up; "LOWER: UP"
 const THROWU = Wl('straight', 8) - 0.1;
@@ -423,7 +431,7 @@ const WW = 0.16, WA = 0.75;
 window.WHIPS = [...WHIP.keys()].filter(i => i > 0 && i < SH.length).flatMap(i => [[SH[i].t0, SH[i].t0 + WW], [SH[i - 1].t1 - WW, SH[i - 1].t1]]);
 function camAtT(tt, force = -1) {
   let idx = force >= 0 ? force : SH.findIndex(s => tt >= s.t0 && tt < s.t1); if (idx < 0) idx = tt < SH[0].t0 ? 0 : SH.length - 1; const s = SH[idx];
-  resetAll(); const tw = TW(tt); L.update(tw); yardLife(tw); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.cam;
+  resetAll(); const tw = TW(tt); L.update(tw); yardLife(tw); const r = s.fn(tt, clamp((tt - s.t0) / (s.t1 - s.t0))); let c = r.hold ? r.cam : creep(r.cam, tt - s.t0);
   if (!r.back) CAST.forEach(ch => { if (ch.root.visible) ch.faceCam(c.pos); });   // faces turn to the lens (a true back view is left alone)
   if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
   if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));

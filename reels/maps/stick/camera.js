@@ -32,6 +32,10 @@ export function handheld(c, t, amt = 1, seed = 0) {
   const d = Math.hypot(...c.pos.map((v, i) => v - c.look[i])) * 0.006 * amt; const n = (f, p) => Math.sin(t * f + p + seed) * 0.6 + Math.sin(t * f * 2.3 + p * 1.7 + seed) * 0.4;
   return { ...c, pos: [c.pos[0] + n(0.9, 0) * d, c.pos[1] + n(0.7, 2) * d, c.pos[2] + n(0.8, 4) * d], look: [c.look[0] + n(1.1, 1) * d, c.look[1] + n(0.6, 3) * d, c.look[2] + n(1.0, 5) * d], roll: (c.roll ?? 0) + n(0.5, 6) * 0.006 * amt };
 }
+// a slow push in by narrowing the lens: dt seconds into the shot the fov is `rate` per second tighter (capped at `max`), so even a
+// held framing keeps moving and no shot freezes on screen (SCROLL_STOP.md: NO-STILL). It never moves the camera, so it cannot push
+// the lens into scenery; a shot that must hold still returns hold: true and the film skips it.
+export function creep(c, dt, rate = 0.04, max = 0.12) { return c.fov ? { ...c, fov: c.fov * (1 - Math.min(max, rate * Math.max(0, dt))) } : c; }
 // an impact: a sharp decaying shake starting at t0
 export function shake(c, t, t0, amt = 1, len = 0.45) {
   if (t < t0 || t > t0 + len) return c; const k = 1 - (t - t0) / len, d = Math.hypot(...c.pos.map((v, i) => v - c.look[i])) * 0.02 * amt * k * k;

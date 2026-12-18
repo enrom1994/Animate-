@@ -30,6 +30,8 @@ def load(name, af=None):   # 48 kHz stereo, levelled to an RMS of -20 dBFS
         cmd = ['ffmpeg', '-v', 'error', '-i', f] + (['-af', af] if af else []) + ['-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']
         a = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy(); _c[(name, af)] = a * (.1 / (np.sqrt(np.mean(a ** 2)) + 1e-9))
     return _c[(name, af)]
+def peak_at(name, af=None):   # seconds from the start of a sound to its loudest 10 ms: the moment a whoosh 'hits', placed on the cut
+    a = load(name, af).mean(1); hop = SR // 100; e = [float(np.mean(a[i:i + hop] ** 2)) for i in range(0, len(a) - hop, hop)]; return int(np.argmax(e)) * 0.01
 db = lambda g: 10 ** (g / 20); fx = np.zeros((N, 2), np.float32); cues = []
 def env(n, fi, fo):
     e = np.ones(n, np.float32); fi, fo = min(fi, n // 2), min(fo, n // 2)
@@ -64,7 +66,7 @@ for i in WHIPS:
     a = S(i)
     if a < 20: continue
     if i in (26,): continue                       # the freeze carries its own sound
-    one(WH if i in (12, 17, 23, 29) else WH3 if i % 2 else WH2, a, -15 if i in (12, 17, 23, 29) else -18, lead=.18)
+    w = WH if i in (12, 17, 23, 29) else WH3 if i % 2 else WH2; one(w, a, -15 if i in (12, 17, 23, 29) else -18, lead=peak_at(w))   # the whoosh peaks on the cut
 # line 1: the tooth pops out in slow motion (0.5-1.35 s, the world at 0.15), 20, Mali, the hen, "But how?"
 one(POP, 0.42, -10); one(STAMP, W('20'), -10)
 one(CLICK, W('mali'), -13); one(CLUCK, W('chicken') + .05, -14, dur=1.0, fo=.3); one(BOING, W('how') - .05, -17)
@@ -95,7 +97,7 @@ one(CLICK, W('mali', 2), -13); one(AIR, W('throw', 2) - .05, -14, SLOW(0.6), dur
 one(TUN, NIGHT[0] - .1, -15); one(ROOSTER, NIGHT[1] - .05, -15, dur=1.6, fo=.5); one(CLUCK, W('chicken', 3) + .1, -15, dur=0.9, fo=.3)
 # line 13: the twist; the world freezes (55.65-57.3); NEW
 one(BIG, W('twist') - .05, -11); one(TUN, FREEZE[0] - .05, -14, 'areverse'); one(FAIRY, W('new') - .3, -18); one(STAMP, W('new'), -10)
-one(WH, FREEZE[1] - .05, -15)
+one(WH, FREEZE[1] - .05, -15, lead=peak_at(WH))
 # line 14: 1894 again, the newspaper flutters in, 1908
 one(STAMP, W('1894', 2), -11); one(PAPER, S(28) + .1, -15); one(STAMP, W('1908'), -9)
 # line 15: five dollars, a magpie's luck, a chicken; the question

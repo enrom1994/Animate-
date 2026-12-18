@@ -1,0 +1,19 @@
+scroll-stop gate: reels/maps/rules/ep01-teeth  video ep01_teeth.mp4  (72.8 s)
+FAIL  FRAME0-STAKE  shot 1 is not tagged stake: frame 0 must show what the viewer could win or lose, not only the presenter
+FAIL  STAKE-BY-3S   first stake shot at None s (by 3.0 s)
+PASS  FRAME0-WORDS  first caption word at 0.00 s (on frame 0 means by 0.15 s)
+PASS  FRAME0-READS  frame 0 brightness 154, contrast 59 (needs > 35 and > 30: not dark, not flat)
+PASS  HOOK-LENGTH   hook spoken 0-4.98 s (max 5.5 s)
+PASS  HOOK-GAP      no silence over 0.6 s inside the hook
+PASS  FIRST-CUT     first cut at 2.38 s (by 2.5 s)
+FAIL  NO-ESTABLISH  shots showing the place before 10 s: [(4, 5.28)]
+FAIL  OPEN-MOTION   mean frame change in the first 3 s: 4.6 (needs 5.0)
+PASS  SHOT-PACE     30 shots, average 2.43 s (max 3.0 s for a Short)
+PASS  SHOT-MAX      no shot over 5 s (7 s when something changes inside it)
+FAIL  NO-STILL      near-still 1.2 s stretches start at [11.4, 15.7, 18.4, 22.7, 26.3, 32.8, 38.7, 42.4, 44.1, 46.7, 51.9, 53.1] (something must move: a face, a prop, the camera)
+PASS  MOTION        mean frame change over the film: 4.4 (human-made films: median 6.8, low quartile 4.4)
+FAIL  CUT-SYNC      8 of 29 cuts have a sound onset within 80 ms (28 %, needs 35 %)
+PASS  LOUDNESS      -14.4 LUFS (target -14)
+PASS  TRUE-PEAK     -1.9 dBTP (max -1.0)
+PASS  LOOP          last frame vs first frame correlation 0.65 (a loop wants about 0.55 or more)
+RESULT: FAIL (6)
