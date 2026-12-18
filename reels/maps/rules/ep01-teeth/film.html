@@ -184,13 +184,13 @@ const SH = []; const shot = (t0, t1, fn, meta = {}) => SH.push({ t0: SNAP(t0), t
 const capOff = (a, b) => t => t >= a && t < b;
 // Line 1: "You lose 20 baby teeth. In Mali, one could get you a chicken. But how?" ---------------------------------------------------
 // 1. frame 0 is the hook as a picture: Tam close, eyes open to the lens, a big tooth held up by his cheek, the red hen whole beside him
-const OPEN = k => { const [tx, tz] = at(RF, 2.0, -0.9), [cx, cz] = at(RF, 0.05 + k * 0.1, -0.8); put(tam, tx, tz, faceTo(tx, tz, cx, cz)); const hd = head(tam);
-  return { pos: [cx, 0.72 + k * 0.05, cz], look: [hd[0], hd[1] - 0.42, hd[2]], fov: 46 }; };
+const OPEN = k => { const [tx, tz] = at(RF, 2.0, -0.9), [cx, cz] = at(RF, 0.05 + k * 0.38, -0.8 + Math.sin(k * PI) * 0.12); put(tam, tx, tz, faceTo(tx, tz, cx, cz)); const hd = head(tam);   // a real push-in with a slight arc; frame 0 is unchanged
+  return { pos: [cx, 0.72 + k * 0.1, cz], look: [hd[0], hd[1] - 0.42, hd[2]], fov: 46 - k * 3 }; };
 const HEN0 = at(RF, 1.85, -1.08);
 const openPose = (t, k) => { const oc = OPEN(k); handTooth.visible = true; tamAct(t, [[0, 'rest']], { face: tamFace(t, 'wide', 'grin') }); toothUp(1); handTooth.scale.setScalar(1.45); handTooth.rotation.z = Math.sin(t * 7) * 0.25; return oc; };
 const henAt0 = (oc, t) => { star.position.set(HEN0[0], 0, HEN0[1]); star.rotation.y = faceTo(HEN0[0], HEN0[1], oc.pos[0], oc.pos[2]) + Math.sin(t * 2.2) * 0.25; star.userData.head.rotation.z = Math.sin(t * 3.1) * 0.25; };
 shot(0, We('teeth', 0) + 0.2, (t, k) => { const oc = openPose(t, k);
-  return { cam: handheld(oc, t, 0.5), capY: 1180, post: () => henAt0(oc, t), ov: () => stamp(g, '20', 200, 300, { k: (t - Wl('20', 0)) / 0.25, size: 200 }) };
+  return { cam: handheld(oc, t, 0.8), capY: 1180, post: () => henAt0(oc, t), ov: () => stamp(g, '20', 200, 300, { k: (t - Wl('20', 0)) / 0.25, size: 200 }) };
 }, { kind: 'close', stake: true });
 // 2. "In Mali, one could get you a chicken." — the coop; the hen outside it turns to the camera; Mali badge
 shot(We('teeth', 0) + 0.2, Wl('but', 0) - 0.1, (t, k) => { const [sx, sz] = at(RF, 0.9, -0.9);
@@ -253,7 +253,7 @@ shot(S(3) - 0.1, Wl('ratoncito', 3) - 0.15, (t, k) => { const tw = TW(t), t0 = S
 shot(Wl('ratoncito', 3) - 0.15, S(4) - 0.12, (t, k) => { const tw = TW(t), MP = [PIL.x - 0.06, PTOP + 0.03, PIL.z + 0.08], up = ease(clamp((t - Wl('ratoncito', 3) + 0.3) / 0.35)), pay = Wl('pays', 3);
   const yaw = PI * 0.35; mouseAt(mES, tw, MP, yaw); mouseTooth.position.set(0, 0, 0); mES.rotation.set(-1.05 * up, yaw + Math.sin(tw * 1.6) * 0.12, 0, 'YXZ'); mouseTooth.visible = true;
   if (t >= pay) { const d = clamp((t - pay) / 0.3), az = yaw - 0.3; show(coin, MP[0] + Math.sin(az) * 0.13 + Math.cos(az) * 0.05, PTOP + 0.012 + (1 - d) * 0.06, MP[2] + Math.cos(az) * 0.13 - Math.sin(az) * 0.05); coin.rotation.set(0, 0.4, 0); }
-  return { cam: handheld(orbit([MP[0], PTOP + 0.12, MP[2]], lerp(1.35, 1.15, k), yaw - 0.3, 0.14, 16), t, 0.3) };
+  return { cam: handheld(orbit([MP[0], PTOP + 0.12, MP[2]], lerp(1.35, 1.12, k), yaw - 0.5 + ease(k) * 0.5, 0.14 + k * 0.08, 16), t, 0.3) };
 }, { kind: 'close' });
 // Line 5: "France has a mouse too. La Petite Souris." ----------------------------------------------------------------------------------
 // 9. a second mouse (blue satchel) runs in beside the first; France badge; they bump, then both turn to us
@@ -315,7 +315,7 @@ shot(S(7) - 0.1, Wl('and', 7) - 0.12, (t, k) => { const tw = TW(t); put(tam, MAR
   tamAct(t, [[S(7), 'rest']], { face: tamFace(t, 'normal', 'grin') }); throwArm(t, THROWJ, 'down');
   if (t >= THROWJ) { const q = clamp((t - THROWJ) / 0.3), r0 = relPt('down'); show(ptooth, lerp(r0[0], MARK.x + 0.45, q), lerp(r0[1], 0.035, q * q), lerp(r0[2], MARK.z + 0.35, q)); spin(ptooth, tw * (q < 1)); ptooth.userData.loose = q >= 1; }
   const fw = [Math.sin(0.8), Math.cos(0.8)], sd = [-fw[1], fw[0]], cp = [MARK.x + sd[0] * lerp(2.5, 2.2, k) + fw[0] * 0.7, MARK.z + sd[1] * lerp(2.5, 2.2, k) + fw[1] * 0.7];
-  return { hold: true, cam: handheld({ pos: [cp[0], 0.55, cp[1]], look: [MARK.x + fw[0] * 0.35, 0.78, MARK.z + fw[1] * 0.35], fov: 48 }, t, 0.5), ov: () => badge('jp', 'JAPAN', W / 2, 360, Wl('japan', 7), t) };
+  return { cam: handheld({ pos: [cp[0], 0.55 + k * 0.3, cp[1]], look: [MARK.x + fw[0] * 0.35, 0.78, MARK.z + fw[1] * 0.35], fov: 48 }, t, 0.5), ov: () => badge('jp', 'JAPAN', W / 2, 360, Wl('japan', 7), t) };
 }, { kind: 'medium' });
 // 16. "and lower teeth up." — from the ground, looking up at Tam; he throws one straight up
 const THROWU = Wl('up', 7) - 0.12;
@@ -381,7 +381,7 @@ shot(S(10) - 0.1, Wl('they', 10) - 0.1, (t, k) => { const tw = TW(t); put(tam, .
   const fl = TW(t) - TW(LANDC - 0.1); feathers.visible = fl > 0 && fl < 1.6; feathers.children.forEach((f, i) => { const a = i * 2.4; f.position.set(RUN.x + Math.cos(a) * (0.1 + fl * 0.25), 0.2 + fl * (0.5 + (i % 3) * 0.15) - fl * fl * 0.25, RUN.z + Math.sin(a) * (0.1 + fl * 0.25)); f.rotation.set(fl * 3 + i, fl * 2, i); });
   if (fl > 0) hens.forEach((h, j) => { h.position.y = Math.max(0, Math.sin(clamp(fl / 0.5) * PI)) * 0.12 * (j % 2 ? 1 : 0.6); });
   const c = at(RF, 3.2, 3.4);
-  return { cam: handheld(move(t, { pos: [c[0], 1.0, c[1]], look: [lerp(RUN.x, TM_[0], 0.55), 0.8, lerp(RUN.z, TM_[1], 0.55)], fov: 56 }, [S(10), 2.4, { pos: [c[0] - OUT.x * 0.25, 0.95, c[1] - OUT.z * 0.25], look: [lerp(RUN.x, TM_[0], 0.5), 0.75, lerp(RUN.z, TM_[1], 0.5)], fov: 54 }]), t, 0.5),
+  return { cam: handheld(move(t, { pos: [c[0], 1.0, c[1]], look: [lerp(RUN.x, TM_[0], 0.55), 0.8, lerp(RUN.z, TM_[1], 0.55)], fov: 56 }, [S(10), 2.4, { pos: [c[0] - OUT.x * 0.25 - SIDE.x * 0.7, 1.05, c[1] - OUT.z * 0.25 - SIDE.z * 0.7], look: [lerp(RUN.x, TM_[0], 0.5), 0.75, lerp(RUN.z, TM_[1], 0.5)], fov: 54 }]), t, 0.5),
     ov: () => badge('ml', 'MALI', W / 2, 360, Wl('mali', 10), t) };
 });
 // 24. "They hope for a chicken the next day." — over the run: Tam waits outside it; on "chicken" the red hen inside flaps up at him;
