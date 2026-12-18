@@ -84,3 +84,11 @@ No AI image or video generators anywhere in the pipeline.
   overlay drawn outside overlay.js registers its box with `markBox()`.
 - Lines that lie on the ground (a border, a parallel) are 3D (`groundLine` in `stick/border.js`), never painted on the overlay, so
   people and buildings in front of them cover them.
+
+## Flat 2D stick-figure Shorts (the "rules in other countries" channel, e.g. `reels/maps/rules/ep01-teeth-2d/`)
+
+- Built on the 2D engine in `.claude/skills/stick-figure/engine` (copy its `template/web`, write `shots.js`). Each shot's `tr` is the
+  transition OUT of that shot. Tag shots with `meta: { stake, kind, change }` for the scroll-stop gate.
+- **The gate:** load `web/probe2d.js` after `main.js`, then `CHROME=/opt/pw-browsers/chromium node reels/maps/stick2d/check2d.mjs <film>`
+  must report **0 errors** (labels off the frame, on a face, on the caption or on each other; a face under the caption). It also writes
+  `shots.json` for `scrollstop.py`. Look at a still of every warning.

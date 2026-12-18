@@ -1,0 +1,118 @@
+{
+"tempo": 1.3,
+"duration": 56.595,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "You lose 20 baby teeth. In Mali, one could get you a chicken. But how?",
+"start": 0.0,
+"end": 4.291,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "What your tooth gets you depends on where you live.",
+"start": 4.56,
+"end": 6.594,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "In America, the tooth fairy pays about five dollars.",
+"start": 6.794,
+"end": 9.865,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "In Spain, a mouse called Ratoncito P\u00e9rez pays instead.",
+"start": 10.065,
+"end": 14.076,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "France has a mouse too. La Petite Souris.",
+"start": 14.276,
+"end": 17.217,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "In South Africa, kids leave it in a shoe. The Tooth Mouse swaps it for money.",
+"start": 17.417,
+"end": 20.988,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "In Korea, kids threw it up onto the roof. If a magpie found it, that meant good luck.",
+"start": 21.188,
+"end": 26.122,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "In Japan, kids threw upper teeth down and lower teeth up. The hope: new teeth grow in straight.",
+"start": 26.322,
+"end": 31.731,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.",
+"start": 31.931,
+"end": 36.839,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "In Mongolia, it might go to the dog.",
+"start": 37.039,
+"end": 39.12,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "And in Mali, kids throw it into the chicken coop. They hope for a chicken the next day.",
+"start": 39.32,
+"end": 43.414,
+"voiced": true
+},
+{
+"i": 11,
+"line": 12,
+"text": "But here's the twist. The tooth fairy is the new one.",
+"start": 43.875,
+"end": 46.254,
+"voiced": true
+},
+{
+"i": 12,
+"line": 13,
+"text": "A writer gave the mouse his story in 1894. The oldest record of her? 1908.",
+"start": 46.446,
+"end": 51.531,
+"voiced": true
+},
+{
+"i": 13,
+"line": 14,
+"text": "Money, luck, straight teeth, or a chicken. What did yours get you?",
+"start": 51.762,
+"end": 55.395,
+"voiced": true
+}
+]
+}
