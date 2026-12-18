@@ -124,13 +124,16 @@ function drawBedroom(ctx, cam, t, o = {}) {
   ctx.fillStyle = o.floor || '#8a5a3a'; ctx.fillRect(-1200, 1350, 3480, 1500);
   for (let i = 0; i < 9; i++) line(ctx, -1200, 1420 + i * 110, 2280, 1420 + i * 110, 5, 'rgba(50,25,10,.25)');
   ellipse(ctx, 520, 1640, 430, 95); fillStroke(ctx, o.rug || '#e0b04a', 8); ellipse(ctx, 520, 1640, 330, 65); fillStroke(ctx, null, 5, 'rgba(120,60,20,.5)');
-  for (const [sx, r] of [[300, -.15], [420, .1]]) { ctx.save(); ctx.translate(sx, 1560); ctx.rotate(r); rrect(ctx, -38, -18, 76, 36, 18); fillStroke(ctx, '#f28fa0', 6); rrect(ctx, -6, -18, 44, 36, 14); fillStroke(ctx, '#ffffff', 5); ctx.restore(); }
+
   // bed
   rrect(ctx, -60, 980, 900, 420, 30); fillStroke(ctx, '#7a4a2c', 10);
   rrect(ctx, -40, 1040, 860, 200, 40); fillStroke(ctx, '#f6f1e8', 9);
   if (o.under) o.under();
-  rrect(ctx, 330, 1080, 520, 260, 60); fillStroke(ctx, o.blanket || '#e0392f', 9);
-  ctx.save(); rrect(ctx, 330, 1080, 520, 260, 60); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 6; i++) ctx.fillRect(330 + i * 95, 1080, 40, 260); ctx.restore();
+  const bl = () => { ctx.beginPath(); ctx.moveTo(300, 1060); ctx.quadraticCurveTo(320, 990, 420, 985); ctx.quadraticCurveTo(560, 975, 640, 1010); ctx.quadraticCurveTo(760, 1040, 860, 1030); ctx.lineTo(875, 1330); ctx.quadraticCurveTo(580, 1360, 290, 1330); ctx.closePath(); };
+  bl(); fillStroke(ctx, o.blanket || '#e0392f', 9);
+  ctx.save(); bl(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.22)'; for (let i = 0; i < 7; i++) ctx.fillRect(300 + i * 90, 900, 40, 500);
+  ctx.fillStyle = 'rgba(30,10,40,.16)'; ctx.fillRect(280, 1230, 620, 140); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(298, 1065); ctx.quadraticCurveTo(310, 1010, 360, 995); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.stroke();
 }
 function drawPillow(ctx, x, y, s, lift = 0) {
   ctx.save(); ctx.translate(x, y - lift * 60); ctx.rotate(-lift * .12); ctx.scale(s, s);
@@ -140,7 +143,9 @@ function drawPillow(ctx, x, y, s, lift = 0) {
 function drawGlobe(ctx, x, y, r, rot) {
   ctx.save(); circle(ctx, x, y, r); ctx.fillStyle = '#3e9ee8'; ctx.fill(); circle(ctx, x, y, r); ctx.clip();
   const blobs = [[0, -.3, .35, .22], [.9, .1, .3, .4], [1.7, -.15, .4, .3], [2.6, .35, .25, .2], [3.4, -.05, .35, .35], [4.3, .3, .3, .2], [5.2, -.35, .3, .2]];
-  for (const [lon, lat, w, h] of blobs) { const a = lon + rot; const px = Math.sin(a); if (Math.cos(a) < -.1) continue; ellipse(ctx, x + px * r * .9, y + lat * r, w * r * Math.max(.2, Math.cos(a)), h * r, 0); fillStroke(ctx, '#57b85a', r * .02); }
+  blobs.forEach(([lon, lat, w, h], bi) => { const a = lon + rot; const px = Math.sin(a); if (Math.cos(a) < -.1) return; const cx = x + px * r * .9, cy = y + lat * r, sx = w * r * Math.max(.2, Math.cos(a)), sy = h * r; const R = rng(bi * 7 + 3);
+    const n = 14, pts = []; for (let i = 0; i < n; i++) { const an = i / n * TAU, k = .65 + R() * .5; pts.push([cx + Math.cos(an) * sx * k, cy + Math.sin(an) * sy * k]); }
+    ctx.beginPath(); ctx.moveTo((pts[0][0] + pts[n - 1][0]) / 2, (pts[0][1] + pts[n - 1][1]) / 2); for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; ctx.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); } ctx.closePath(); fillStroke(ctx, bi % 3 === 2 ? '#c9b46a' : '#57b85a', r * .02); });
   ctx.restore(); circle(ctx, x, y, r); fillStroke(ctx, null, r * .03);
   ctx.save(); circle(ctx, x, y, r); ctx.clip(); circle(ctx, x + r * .35, y + r * .3, r * 1.0); ctx.fillStyle = 'rgba(10,20,60,.18)'; ctx.fill(); ctx.restore();
 }
