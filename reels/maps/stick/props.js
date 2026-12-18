@@ -253,22 +253,30 @@ Object.assign(P, {
     const dr = new THREE.Mesh(new THREE.CircleGeometry(0.2, 16), std({ color: '#1e140c' })); dr.position.set(0, 0.32, 0.552); g.add(dr); const dr2 = box(0.4, 0.22, 0.01, std({ color: '#1e140c' })); dr2.position.set(0, 0.15, 0.552); g.add(dr2);
     const bowl = cyl(0.1, 0.08, 0.06, std({ color: '#3a6ab0' }), 14); bowl.position.set(0.35, 0.03, 0.75); g.add(bowl);
     return fin(g, 'kennel'); },
-  // a mouse: body 8 cm, tail 8 cm, with a small satchel; userData.tail
-  mouse(bag = '#c83a32', col = '#8c8a88') { const g = new THREE.Group(), m = std({ color: col }), pink = std({ color: '#e8a0a8' });
-    const b = sph(0.032, m, 0.9, 0.85, 1.4); b.position.y = 0.032; g.add(b); const hd = sph(0.022, m, 1, 0.95, 1.2); hd.position.set(0, 0.05, 0.05); g.add(hd);
-    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.016, 14), pink); e.position.set(s * 0.018, 0.074, 0.045); e.rotation.y = s * 0.3; g.add(e); const ey = sph(0.005, std({ color: '#111' })); ey.position.set(s * 0.011, 0.058, 0.072); g.add(ey); }
-    const no = sph(0.005, pink); no.position.set(0, 0.048, 0.077); g.add(no);
+  // a mouse: body 8 cm, tail 8 cm, with a small satchel; a cartoon face (white eyes with black pupils, big ears) so it reads in a close-up;
+  // front paws under the chin and userData.hold just in front of them for a tooth or a coin (it shows when the mouse sits up); userData.tail
+  mouse(bag = '#c83a32', col = '#8c8a88') { const g = new THREE.Group(), m = std({ color: col }), pink = std({ color: '#e8a0a8' }), wht = std({ color: '#fbfaf6', roughness: 0.4 }), blk = std({ color: '#111', roughness: 0.3 });
+    const b = sph(0.032, m, 0.9, 0.85, 1.4); b.position.y = 0.032; g.add(b); const hd = sph(0.026, m, 1, 0.95, 1.15); hd.position.set(0, 0.056, 0.05); g.add(hd);
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.019, 16), pink); e.position.set(s * 0.022, 0.084, 0.04); e.rotation.y = s * 0.3; g.add(e);
+      const ew = sph(0.0085, wht); ew.position.set(s * 0.011, 0.066, 0.072); g.add(ew); const pu = sph(0.0048, blk); pu.position.set(s * 0.011, 0.066, 0.0795); g.add(pu); }
+    const no = sph(0.006, pink); no.position.set(0, 0.052, 0.08); g.add(no);
+    for (const s of [-1, 1]) { const pw = sph(0.007, pink, 1, 0.8, 1.2); pw.position.set(s * 0.015, 0.007, 0.046); g.add(pw); }
+    // hold sits between the front paws: at the chest once the mouse sits up (rotation.x about -1), under the chin on all fours
+    const hold = new THREE.Group(); hold.position.set(0, 0.006, 0.05); g.add(hold); g.userData.hold = hold;
     const tp = new THREE.Group(); tp.position.set(0, 0.025, -0.04); g.add(tp); const tl = cyl(0.003, 0.0015, 0.08, pink, 4); tl.rotation.x = Math.PI / 2 + 0.4; tl.position.z = -0.04; tp.add(tl); g.userData.tail = tp;
     const sb = box(0.028, 0.026, 0.014, std({ color: bag })); sb.position.set(0.03, 0.03, 0.0); g.add(sb);
     return fin(g, 'mouse', false); },
-  // a magpie: 0.45 m beak to tail tip, black and white, blue-green sheen on the wings and tail; userData.wings
-  magpie() { const g = new THREE.Group(), blk = std({ color: '#111418', roughness: 0.5 }), wh = std({ color: '#f4f4f0' }), sheen = std({ color: '#1d3e48', metalness: 0.3, roughness: 0.35 });
-    const b = sph(0.06, blk, 0.9, 0.85, 1.35); b.position.y = 0.12; g.add(b); const belly = sph(0.052, wh, 0.95, 0.75, 1.0); belly.position.set(0, 0.105, 0.0); g.add(belly);
-    const hd = sph(0.035, blk); hd.position.set(0, 0.175, 0.07); g.add(hd); const bk = new THREE.Mesh(new THREE.ConeGeometry(0.01, 0.045, 6), blk); bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.17, 0.115); g.add(bk);
-    for (const s of [-1, 1]) { const e = sph(0.006, std({ color: '#000' })); e.position.set(s * 0.022, 0.185, 0.09); g.add(e); }
-    const tl = box(0.035, 0.008, 0.22, sheen); tl.position.set(0, 0.13, -0.17); tl.rotation.x = -0.25; g.add(tl);
-    g.userData.wings = []; for (const s of [-1, 1]) { const wp = new THREE.Group(); wp.position.set(s * 0.045, 0.14, 0.0); g.add(wp); const wg = box(0.02, 0.06, 0.16, sheen); wg.position.set(s * 0.006, 0, -0.03); wp.add(wg);
-      const pt = box(0.022, 0.03, 0.06, wh); pt.position.set(s * 0.008, 0.012, 0.02); wp.add(pt); g.userData.wings.push(wp); }
+  // a magpie: 0.45 m beak to tail tip, black and white, blue-green sheen on the wings and tail; a round body, white belly and shoulder
+  // patches, a long tail that widens to a rounded end, wings that lie along the body and lift from the shoulder; userData.wings
+  magpie() { const g = new THREE.Group(), blk = std({ color: '#111418', roughness: 0.5 }), wh = std({ color: '#f4f4f0' }), sheen = std({ color: '#1d3e48', metalness: 0.3, roughness: 0.35 }), ye = std({ color: '#3a2a10' });
+    const b = sph(0.06, blk, 0.85, 0.85, 1.3); b.position.y = 0.12; g.add(b); const belly = sph(0.054, wh, 0.88, 0.8, 1.0); belly.position.set(0, 0.11, 0.012); g.add(belly);
+    const hd = sph(0.036, blk); hd.position.set(0, 0.178, 0.072); g.add(hd); const bk = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.04, 8), blk); bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.172, 0.118); g.add(bk);
+    for (const s of [-1, 1]) { const ew = sph(0.008, wh); ew.position.set(s * 0.024, 0.186, 0.088); g.add(ew); const e = sph(0.0045, ye); e.position.set(s * 0.027, 0.186, 0.094); g.add(e); }
+    const tl = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.24, 12), sheen); tl.scale.set(1, 1, 0.22); tl.rotation.x = -Math.PI / 2 - 0.25; tl.position.set(0, 0.128, -0.18); g.add(tl);
+    const tip = sph(0.034, sheen, 1, 0.22, 0.6); tip.position.set(0, 0.099, -0.297); tip.rotation.x = -0.25; g.add(tip);
+    g.userData.wings = []; for (const s of [-1, 1]) { const wp = new THREE.Group(); wp.position.set(s * 0.046, 0.15, 0.03); g.add(wp);
+      const wg = sph(0.03, sheen, 0.28, 0.9, 2.6); wg.position.set(s * 0.004, -0.008, -0.05); wg.rotation.x = 0.12; wp.add(wg);
+      const pt = sph(0.02, wh, 0.32, 0.7, 1.4); pt.position.set(s * 0.008, 0.0, 0.005); wp.add(pt); g.userData.wings.push(wp); }
     for (const s of [-1, 1]) { const l = cyl(0.004, 0.004, 0.07, blk, 4); l.position.set(s * 0.015, 0.035, 0.0); g.add(l); }
     return fin(g, 'magpie', false); },
   // a pair of children's trainers, 18 cm long each

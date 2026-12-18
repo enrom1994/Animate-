@@ -3,67 +3,70 @@
   "line": 1,
   "text": "You lose 20 baby teeth. In Mali, one could get you a chicken. But how?",
   "voice": "You lose twenty baby teeth. In Mah-lee, one could get you a chicken. But how?",
-  "pause": 0.45
+  "pause": 0.35
  },
  {
   "line": 2,
   "text": "What your tooth gets you depends on where you live.",
   "voice": "What your tooth gets you depends on where you live.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 3,
   "text": "In America, the tooth fairy pays about five dollars.",
   "voice": "In America, the tooth fairy pays about five dollars.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 4,
   "text": "In Spain, a mouse called Ratoncito Pérez pays instead.",
   "voice": "In Spain, a mouse called Rah-ton-see-toe Peh-reth pays instead.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 5,
   "text": "France has a mouse too. La Petite Souris.",
   "voice": "France has a mouse too. La Puh-teet Soo-ree.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 6,
   "text": "In South Africa, kids leave it in a shoe. The Tooth Mouse swaps it for money.",
   "voice": "In South Africa, kids leave it in a shoe. The Tooth Mouse swaps it for money.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 7,
   "text": "In Korea, kids threw it up onto the roof. If a magpie found it, that meant good luck.",
   "voice": "In Korea, kids threw it up onto the roof. If a magpie found it, that meant good luck.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 8,
   "text": "In Japan, kids threw upper teeth down and lower teeth up. The hope: new teeth grow in straight.",
   "voice": "In Japan, kids threw upper teeth down, and lower teeth up. The hope? New teeth grow in straight.",
-  "pause": 0.3
+  "pause": 0.26
  },
  {
   "line": 9,
   "text": "In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.",
   "voice": "In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.",
-  "pause": 0.3
+  "pause": 0.26,
+  "seed": 11
  },
  {
   "line": 10,
   "text": "In Mongolia, it might go to the dog.",
   "voice": "In Mongolia, it might go to the dog.",
-  "pause": 0.3
+  "pause": 0.26,
+  "seed": 11
  },
  {
   "line": 11,
   "text": "And in Mali, kids throw it into the chicken coop. They hope for a chicken the next day.",
   "voice": "And in Mah-lee, kids throw it into the chicken coop. They hope for a chicken the next day.",
-  "pause": 1.0
+  "pause": 0.6,
+  "seed": 11
  },
  {
   "line": 12,
@@ -75,12 +78,13 @@
   "line": 13,
   "text": "A writer gave the mouse his story in 1894. The oldest record of her? 1908.",
   "voice": "A writer gave the mouse his story in eighteen ninety-four. The oldest record of her? Nineteen oh eight.",
-  "pause": 0.4
+  "pause": 0.3,
+  "seed": 11
  },
  {
   "line": 14,
   "text": "Money, luck, straight teeth, or a chicken. What did yours get you?",
   "voice": "Money, luck, straight teeth, or a chicken. What did yours get you?",
-  "pause": 0.3
+  "pause": 0.26
  }
 ]
