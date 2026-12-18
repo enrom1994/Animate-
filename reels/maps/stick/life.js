@@ -47,13 +47,15 @@ export function makeLife(world, { seed = 1 } = {}) {
     return g; };
 
   // birds: dark V-shaped gulls or crows wheeling over a spot, wings flapping then gliding
-  L.birds = (n, { center = [0, 0], r = 18, y = 14, col = INK, size = 0.5 } = {}) => {
+  // spread: how far above y they scatter (6 m suits birds; butterflies and moths want well under 1 m); bob: their up-and-down sway
+  L.birds = (n, { center = [0, 0], r = 18, y = 14, col = INK, size = 0.5, spread = 6, bob = 1.2, wide = 1 } = {}) => {
     for (let i = 0; i < n; i++) { const s = seed * 31 + i * 7.3, b = new THREE.Group(); b.name = name('bird'); b.userData.actor = b.name; b.userData.air = true; group.add(b);
       const m = toon(col), body = new THREE.Mesh(new THREE.CapsuleGeometry(0.05 * size / 0.5, 0.18 * size / 0.5, 3, 6), m); body.rotation.x = Math.PI / 2; b.add(body);
       const wings = [1, -1].map(sd => { const pv = new THREE.Group(); pv.position.x = 0.03 * sd; b.add(pv);
-        const wg = new THREE.Mesh(new THREE.BoxGeometry(0.42 * size / 0.5, 0.015, 0.12 * size / 0.5).translate(0.21 * sd * size / 0.5, 0, 0), m); pv.add(wg); return [pv, sd]; });
-      const rr = r * (0.6 + hash(s) * 0.6), w = (0.18 + hash(s + 1) * 0.12) * (hash(s + 2) > 0.5 ? 1 : -1), ph = hash(s + 3) * 6.28, yy = y + hash(s + 4) * 6;
-      jobs.push(t => { const a = ph + t * w; b.position.set(center[0] + Math.cos(a) * rr, yy + Math.sin(t * 0.7 + ph) * 1.2, center[1] + Math.sin(a) * rr);
+        const wg = new THREE.Mesh(wide > 1 ? new THREE.CylinderGeometry(0.5, 0.5, 0.015, 14).scale(0.42 * size / 0.5, 1, 0.12 * wide * size / 0.5).translate(0.21 * sd * size / 0.5, 0, 0)   // broad wings are ovals (butterflies, moths)
+          : new THREE.BoxGeometry(0.42 * size / 0.5, 0.015, 0.12 * size / 0.5).translate(0.21 * sd * size / 0.5, 0, 0), m); pv.add(wg); return [pv, sd]; });
+      const rr = r * (0.6 + hash(s) * 0.6), w = (0.18 + hash(s + 1) * 0.12) * (hash(s + 2) > 0.5 ? 1 : -1), ph = hash(s + 3) * 6.28, yy = y + hash(s + 4) * spread;
+      jobs.push(t => { const a = ph + t * w; b.position.set(center[0] + Math.cos(a) * rr, yy + Math.sin(t * 0.7 + ph) * bob, center[1] + Math.sin(a) * rr);
         b.rotation.set(0, -a + (w > 0 ? 0 : Math.PI), w > 0 ? -0.25 : 0.25);
         const glide = Math.sin(t * 0.9 + ph) > 0.4, f = glide ? 0.15 : Math.sin(t * 11 + ph) * 0.7; for (const [pv, sd] of wings) pv.rotation.z = f * sd; }); }
   };

@@ -39,7 +39,10 @@ const R2D = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..
 const { spawn } = await import('node:child_process'); const JOBS = Number(process.env.JOBS || 4);
 const tj = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, '')), 'timing.json');
 const total = fs.existsSync(tj) ? Math.ceil(JSON.parse(fs.readFileSync(tj, 'utf8')).duration * fps) + 1 : 0;
-const parts = total && JOBS > 1 ? [...Array(JOBS)].map((_, i) => [Math.floor(total * i / JOBS), Math.floor(total * (i + 1) / JOBS)]) : [null];
+// SPAN=a:b (seconds) checks only that stretch, for quick re-checks while fixing; it never writes the pass stamp
+const SPAN = process.env.SPAN ? process.env.SPAN.split(':').map(x => Math.round(Number(x) * fps)) : null;
+const [f0, f1] = SPAN || [0, total];
+const parts = total && JOBS > 1 ? [...Array(JOBS)].map((_, i) => [f0 + Math.floor((f1 - f0) * i / JOBS), f0 + Math.floor((f1 - f0) * (i + 1) / JOBS)]) : [null];
 const runs = parts.map((rg, i) => new Promise(res => { const tmp = path.join(os.tmpdir(), `probe_${process.pid}_${i}.json`); let log = '';
   const p = spawn('node', [R2D, page, 'probe', String(fps), tmp], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, SIZE: '1080x1920', GL: process.env.GL || 'swiftshader', ...(rg ? { RANGE: rg.join(':') } : {}) } });
   p.stdout.on('data', d => log += d); p.on('close', () => res({ tmp, log })); }));
@@ -129,5 +132,6 @@ console.log(`\n${F.length} frames at ${fps} fps: ${err.length} errors, ${warn.le
 // the pass stamp: render2d.mjs refuses a video of this film unless the stamp's fingerprint matches the files as they are now
 const filmDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, ''))), stamp = path.join(filmDir, 'gate_pass.json');
 if (err.length) { if (fs.existsSync(stamp)) fs.unlinkSync(stamp); console.log('gate FAILED: no video can be rendered until it reports 0 errors'); }
+else if (SPAN) console.log('partial check (SPAN): 0 errors in this stretch; run the whole film for the pass stamp');
 else { const { filmHash } = await import('./gatehash.mjs'); fs.writeFileSync(stamp, JSON.stringify({ hash: filmHash(filmDir), when: new Date().toISOString(), fps, frames: F.length, warnings: warn.length }, null, 1) + '\n'); console.log(`gate passed: ${path.relative(process.cwd(), stamp)} written`); }
 process.exit(err.length ? 1 : 0);

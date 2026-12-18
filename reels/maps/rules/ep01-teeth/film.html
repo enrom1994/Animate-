@@ -65,10 +65,11 @@ Y.curtains.forEach((c, i) => L.sway(c, { amp: 0.12, freq: 0.5 + i * 0.1, seed: 6
 L.smoke([Y.chimney.x, Y.chimney.y, Y.chimney.z], { rise: 3, drift: [0.5, 0.6] });
 L.birds(4, { center: [0, 6], r: 18, y: 14 });
 L.birds(3, { center: [6, 30], r: 10, y: 22, seed: 3 });
-L.birds(3, { center: [MARK.x + 0.6, MARK.z - 0.8], r: 1.8, y: 1.15, size: 0.11, col: '#f0a23a' });   // butterflies round the path and the step
-L.birds(2, { center: [STEP.x + 0.6, STEP.z + 1.0], r: 0.9, y: 0.8, size: 0.11, col: '#f0a23a' });
-L.birds(2, { center: [Y.roofSpot.x + 0.8, Y.roofSpot.z + 0.5], r: 0.45, y: Y.roofSpot.y + 0.4, size: 0.11, col: '#f0a23a', seed: 7 });   // butterflies over the roof shot
+L.birds(3, { center: [MARK.x + 0.6, MARK.z - 0.8], r: 1.8, y: 1.15, size: 0.11, col: '#5b9be8', wide: 3.2, spread: 0.35, bob: 0.12 });   // butterflies round the path and the step
+L.birds(2, { center: [STEP.x + 0.4, STEP.z + 0.55], r: 0.45, y: 0.55, size: 0.11, col: '#5b9be8', wide: 3.2, spread: 0.35, bob: 0.12 });   // close to the shoes, inside shot 10's frame
+L.birds(2, { center: [Y.roofSpot.x + 0.8, Y.roofSpot.z + 0.5], r: 0.45, y: Y.roofSpot.y + 0.4, size: 0.11, col: '#5b9be8', wide: 3.2, seed: 7, spread: 0.35, bob: 0.12 });   // butterflies over the roof shot
 L.birds(3, { center: [Y.roofSpot.x, Y.roofSpot.z - 1.0], r: 2.6, y: Y.roofSpot.y + 1.6, size: 0.3 });
+L.birds(1, { center: [PIL.x + 0.45, PIL.z + 0.35], r: 0.14, y: PTOP + 0.5, size: 0.045, col: '#d9cfb0', wide: 2.6, seed: 13, spread: 0.35, bob: 0.12 });   // a moth round the bedside lamp
 // ---- cast (CAST.md) ----
 const tam = stickman({ name: 'Tam', coat: '#3f9a5a', trim: '#f4f1ea', boot: '#c8302a' });
 const cyc = stickman({ name: 'cyclist', coat: '#e0b020' }); cyc.root.userData.air = true;
@@ -220,9 +221,9 @@ const TAMPIL = [PIL.x + 0.74, PIL.z + 0.3];
 shot(S(2) - 0.12, Wl('tooth', 2) - 0.12, (t, k) => { put(tam, ...TAMPIL, faceTo(...TAMPIL, PIL.x, PIL.z)); handTooth.visible = t < S(2) + 0.62;
   const r = ease(clamp((t - S(2)) / 0.5)); tamAct(t, [[S(2), 'present']], { base: { lean: r * 0.3, mix: r * 0.9 }, face: tamFace(t) });
   if (r > 0) { tam.root.updateMatrixWorld(true); const hi = V([PIL.x + 0.3, PTOP + 0.3, PIL.z + 0.15]), lo = V([PIL.x + 0.12, PTOP - 0.04, PIL.z + 0.02]); tam.reach(1, tam.torso.worldToLocal(hi.lerp(lo, r)), handTooth.position); }
-  cat.visible = false;
-  const fc = [lerp(PIL.x, TAMPIL[0], 0.6), lerp(PIL.z, TAMPIL[1], 0.6)];
-  const cam = move(t, { pos: [fc[0] + 1.3, 1.25, fc[1] + 2.6], look: [fc[0] - 0.1, 0.75, fc[1]], fov: 46 }, [S(2) - 0.1, 0.9, { pos: [fc[0] + 1.1, 1.2, fc[1] + 2.3], look: [fc[0] - 0.1, 0.72, fc[1]], fov: 44 }]);
+  cat.position.set(BLANKET[0] - 0.15, BLANKET[1] + 0.04, BLANKET[2] + 0.35); cat.rotation.y = 2.6 + Math.sin(t * 1.3) * 0.3;   // curled at the foot of the bed, in frame
+  const fc = [lerp(PIL.x, TAMPIL[0], 0.8), lerp(PIL.z, TAMPIL[1], 0.8)];
+  const cam = move(t, { pos: [fc[0] + 0.2, 1.35, fc[1] + 2.1], look: [fc[0] - 0.15, 0.75, fc[1]], fov: 50 }, [S(2) - 0.1, 0.9, { pos: [fc[0] + 0.15, 1.3, fc[1] + 1.85], look: [fc[0] - 0.15, 0.72, fc[1]], fov: 48 }]);   // from the foot of the bed: Tam whole beside it
   return { cam: handheld(cam, t, 0.5), ov: () => badge('us', 'USA', W / 2, 360, Wl('america', 2), t) };
 });
 // 6. "the tooth fairy pays about five dollars." — close on the pillow: Tam asleep; the fairy flutters down, takes the tooth, leaves a big
@@ -272,7 +273,7 @@ shot(S(5) - 0.1, Wl('the', 5) - 0.12, (t, k) => { const t0 = S(5) - 0.1, sp = SH
   if (r > 0) { tam.root.updateMatrixWorld(true); tam.reach(1, tam.torso.worldToLocal(V([sp.x, sp.y + lerp(0.5, 0.2, r), sp.z])), handTooth.position); }
   if (t >= drop) { const q = clamp((t - drop) / 0.3), hp = handTooth.getWorldPosition(new THREE.Vector3()); show(ptooth, lerp(hp.x, sp.x, q), lerp(hp.y, sp.y + 0.01, q * q), lerp(hp.z, sp.z, q)); ptooth.userData.loose = q >= 1; }
   return { cam: handheld(move(t, { pos: [sp.x + 2.0, 1.75, sp.z + 2.5], look: [sp.x - 0.12, 0.42, sp.z + 0.2], fov: 44 }, [t0, 2.0, { pos: [sp.x + 1.75, 1.6, sp.z + 2.2], look: [sp.x - 0.1, 0.38, sp.z + 0.2], fov: 42 }]), t, 0.6),
-    ov: () => badge('za', 'SOUTH AFRICA', 850, 560, Wl('south', 5), t) };
+    ov: () => badge('za', 'SOUTH AFRICA', 850, 300, Wl('south', 5), t) };
 });
 // 11. "The Tooth Mouse swaps it for money." — the mouse climbs up out of the shoe's opening, hops onto the step and holds up a coin
 shot(Wl('the', 5) - 0.12, S(6) - 0.1, (t, k) => { const tw = TW(t), sp = SHOE(), t0 = Wl('mouse', 5) - 0.2, rise = clamp((t - t0) / 0.35), hop = clamp((t - t0 - 0.4) / 0.4), sit = ease(clamp((t - Wl('money', 5) + 0.25) / 0.3));
@@ -286,7 +287,7 @@ shot(Wl('the', 5) - 0.12, S(6) - 0.1, (t, k) => { const tw = TW(t), sp = SHOE(),
 const KT = [0.6, 2.3];
 shot(S(6) - 0.1, Wl('it', 6) - 0.12, (t, k) => { put(tam, ...KT, PI - 0.15); handTooth.visible = true; const w = clamp((t - Wl('threw', 6) + 0.4) / 0.4);
   tamAct(t, [[S(6), 'rest']], { base: { lean: -w * 0.12 }, face: tamFace(t, 'normal', 'grin') }); throwArm(t, THROWK, 'up');
-  return { cam: handheld(move(t, { pos: [KT[0] + 2.1, 1.15, KT[1] + 1.3], look: [KT[0] - 0.2, 1.2, KT[1] - 0.4], fov: 46 }, [S(6), 1.2, { pos: [KT[0] + 1.8, 1.1, KT[1] + 1.1], look: [KT[0] - 0.2, 1.25, KT[1] - 0.4], fov: 44 }]), t, 0.6), ov: () => badge('kr', 'KOREA', W / 2, 360, Wl('korea', 6), t) };
+  return { cam: handheld(move(t, { pos: [KT[0] + 2.9, 1.2, KT[1] + 1.4], look: [KT[0] - 0.45, 1.45, KT[1] - 0.45], fov: 56 }, [S(6), 1.2, { pos: [KT[0] + 2.6, 1.2, KT[1] + 1.25], look: [KT[0] - 0.45, 1.45, KT[1] - 0.42], fov: 54 }]), t, 0.6), ov: () => badge('kr', 'KOREA', W / 2, 360, Wl('korea', 6), t) };
 });
 // 13. "it up onto the roof." — the tooth's arc over the gutter onto the tiles, in slow motion
 shot(Wl('it', 6) - 0.12, Wl('if', 6) - 0.12, (t, k) => { const tw = TW(t); put(tam, ...KT, PI - 0.15); const w = clamp((t - THROWK) / 0.2);
@@ -391,8 +392,8 @@ shot(Wl('they', 10) - 0.1, We('day', 10) + 0.05, (t, k) => { const tw = TW(t), n
   const [tx, tz] = at(RF, 1.5, 0.45); put(tam, tx, tz, faceTo(tx, tz, RUN.x, RUN.z));
   tamAct(t, [[Wl('they', 10), 'think'], [Wl('day', 10) - 0.05, 'cheer']], { face: tamFace(t, t > Wl('day', 10) - 0.05 ? 'happy' : 'normal', t > Wl('day', 10) - 0.05 ? 'grin' : 'smile') });
   const ch = Wl('chicken', 10, 2), f = Math.max(0, Math.sin(clamp((t - ch + 0.05) / 0.45) * PI));
-  const c = at(RUN, -1.5, 1.3), mid = [lerp(RUN.x, tx, 0.55), lerp(RUN.z, tz, 0.55)];
-  return { cam: handheld(move(t, { pos: [c[0], 2.7, c[1]], look: [mid[0], 0.45, mid[1]], fov: 44 }, [Wl('they', 10), 1.4, { pos: [c[0] + OUT.x * 0.4, 2.35, c[1] + OUT.z * 0.4], look: [mid[0], 0.5, mid[1]], fov: 42 }]), t, 0.4),
+  const c = at(RUN, -1.5, 1.3), mid = [lerp(RUN.x, tx, 0.64), lerp(RUN.z, tz, 0.64)];
+  return { cam: handheld(move(t, { pos: [c[0], 2.7, c[1]], look: [mid[0], 0.45, mid[1]], fov: 44 }, [Wl('they', 10), 1.4, { pos: [c[0] + OUT.x * 0.25, 2.45, c[1] + OUT.z * 0.25], look: [mid[0], 0.6, mid[1]], fov: 43 }]), t, 0.4),
     post: () => { hens[2].visible = false; star.position.set(HENRUN[0], 0.02 + f * 0.22, HENRUN[1]);   // the white hen sat blurred across the lens (review 42.1 s)
       star.rotation.y = faceTo(HENRUN[0], HENRUN[1], tx, tz); star.userData.head.rotation.x = -f * 0.4;
       if (star.userData.wings) star.userData.wings.forEach((w, j) => { w.rotation.z = f * Math.sin(tw * 30) * 0.8 * (j ? 1 : -1); }); } };
