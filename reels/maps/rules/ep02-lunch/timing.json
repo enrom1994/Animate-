@@ -1,0 +1,110 @@
+{
+"tempo": 1.4,
+"duration": 55.155,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "You never chose your school lunch. In America, a rule lets pizza count as a vegetable. How?",
+"start": 0.0,
+"end": 4.773,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "It's the sauce. The rule counts tomato paste as the fresh tomatoes that went into it.",
+"start": 4.987,
+"end": 9.128,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "So two tablespoons of paste on a slice count as a serving of veggies.",
+"start": 9.256,
+"end": 12.633,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "In 2011, America's food office tried to change that. Congress stopped it.",
+"start": 12.761,
+"end": 16.843,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "That same year, France went the other way. School lunch there has four or five courses.",
+"start": 16.993,
+"end": 21.315,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "And cheese is on the menu at least eight days out of twenty.",
+"start": 21.444,
+"end": 24.461,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "Pizza wasn't America's first fight. In 1981, a plan tried to make pickle relish a vegetable.",
+"start": 24.633,
+"end": 29.926,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "After an uproar, they dropped it.",
+"start": 30.055,
+"end": 31.574,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "In Japan, kids do the serving. They dish out lunch to their own class, in white coats.",
+"start": 31.746,
+"end": 36.37,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "So is the pizza rule gone? No. Schools still count the paste this way today.",
+"start": 36.52,
+"end": 40.609,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "And here's the twist. Tomato is the only puree that gets this deal.",
+"start": 40.759,
+"end": 45.672,
+"voiced": true
+},
+{
+"i": 11,
+"line": 12,
+"text": "In Finland, there's no deal to make. School lunch has been free since 1948.",
+"start": 45.822,
+"end": 49.872,
+"voiced": true
+},
+{
+"i": 12,
+"line": 13,
+"text": "Cheese, white coats, free lunch, or pizza. Which one would you choose?",
+"start": 50.044,
+"end": 54.027,
+"voiced": true
+}
+]
+}
