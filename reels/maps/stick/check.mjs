@@ -47,7 +47,7 @@ const runs = parts.map((rg, i) => new Promise(res => { const tmp = path.join(os.
 { const dirs = [path.resolve(path.dirname(new URL(import.meta.url).pathname)), path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', path.dirname(page.replace(/^\/maps\//, '')))];
   let bad = 0; for (const d of dirs) for (const fn of fs.readdirSync(d).filter(n => /\.(js|mjs|html)$/.test(n))) fs.readFileSync(path.join(d, fn), 'utf8').split('\n').forEach((l, i) => {
     const m = l.match(/^(.*?[;{}])\s*\/\/(?!\/)(.*)$/); if (!m || /['"`]/.test(m[1].slice(-1)) || /https?:$/.test(m[1])) return;
-    if (/;\s*[\w$.\[\]]+\s*(=[^=]|\+=|\()|\b(const|let|for|if|return)\b[^;]*;/.test(m[2])) { bad++; console.log(`COMMENTED-OUT  ${fn}:${i + 1}  code after '//': ${m[2].trim().slice(0, 90)}`); } });
+    if (/;\s*[\w$.\[\]]+\s*(=[^=]|\+=|\()|\b(const|let|for|if|return)\b[^;]*;|\b[\w$]+(\.[\w$]+)+\s*(=[^=>]|\+=|-=)[^;]*;|\b[\w$]+(\.[\w$]+)+\([^)]*\);/.test(m[2])) { bad++; console.log(`COMMENTED-OUT  ${fn}:${i + 1}  code after '//': ${m[2].trim().slice(0, 90)}`); } });
   if (bad) { console.log(`gate FAILED: ${bad} line(s) with code after a mid-line comment`); process.exit(1); } }
 const F = [];
 for (const { tmp, log } of await Promise.all(runs)) { for (const l of log.split('\n')) if (l.includes('[pageerror]')) console.log(l);

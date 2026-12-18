@@ -403,7 +403,7 @@ shot(FRZ, S(12) - 0.1, (t, k) => { const tw = TW(t), t0 = FRZ; fairyAt(tw, FZ, -
 });
 // Line 13: "A writer gave the mouse his story in 1894. The oldest record of her? 1908." -------------------------------------------------
 // 27. the storybook open on the bed, the Spanish mouse sitting up on its pages; "1894"
-shot(S(12) - 0.1, Wl('the', 12, 2) - 0.12, (t, k) => { const tw = TW(t); show(book, ...BLANKET, 0.3); book.userData.cover.rotation.z = clamp((t - S(12)) / 0.5) * 3.05;   // up and over to the left, not down through the blanket cat.visible = false;
+shot(S(12) - 0.1, Wl('the', 12, 2) - 0.12, (t, k) => { const tw = TW(t); show(book, ...BLANKET, 0.3); book.userData.cover.rotation.z = clamp((t - S(12)) / 0.5) * 3.05; cat.visible = false;   // the cover opens up and over to the left, not down through the blanket
   const p = [BLANKET[0] + 0.05, BLANKET[1] + 0.11, BLANKET[2] - 0.02]; mouseAt(mES, tw, p, -0.4); mES.rotation.set(-1.05, -0.4 + Math.sin(tw * 1.3) * 0.25, 0, 'YXZ');   // sat up on the open page: lifted so his rump stays on the paper
   const u = ease(clamp((t - S(12) + 0.1) / (Wl('the', 12, 2) - S(12) - 0.1)));
   return { cam: handheld(orbit([BLANKET[0] + 0.03, BLANKET[1] + 0.08, BLANKET[2] - 0.02], lerp(1.1, 0.9, u), lerp(-1.5, -0.5, u), lerp(0.75, 0.22, u), lerp(30, 24, u)), t, 0.3), noCap: capOff(Wl('1894', 12) - 0.05, 99),

@@ -64,7 +64,7 @@ export const P = {
     const floor = box(B - 0.08, 0.08, L - 0.06, w); floor.position.y = 0.14; g.add(floor);
     for (const sd of [1, -1]) { const side = box(0.08, 0.42, L - 0.04, m); side.position.set((B / 2 - 0.04) * sd, 0.3, 0); g.add(side); }   // 2 cm short of the bow's flat face: no flicker
     for (const z of [-L / 2]) { const end = box(B - 0.17, 0.4, 0.08, m); end.position.set(0, 0.29, z); g.add(end); }   // the stern board sits between the sides: no shared faces
-    const bow = new THREE.Mesh(new THREE.CylinderGeometry(B / 2, B / 2, 0.4, 16, 1, false, 0, Math.PI), m); bow.scale.set(1, 1, 0.95); bow.rotation.y = Math.PI / 2; bow.position.set(0, 0.29, L / 2);   // top 1 cm under the sides' tops: no flicker g.add(bow);
+    const bow = new THREE.Mesh(new THREE.CylinderGeometry(B / 2, B / 2, 0.4, 16, 1, false, 0, Math.PI), m); bow.scale.set(1, 1, 0.95); bow.rotation.y = Math.PI / 2; bow.position.set(0, 0.29, L / 2); g.add(bow);   // top 1 cm under the sides' tops: no flicker
     for (const z of [-1.6, 0, 1.4]) { const b = box(B - 0.1, 0.06, 0.35, w); b.position.set(0, 0.52, z); g.add(b); }
     const deck = floor; deck.userData.deck = true; return fin(g, 'boat'); },
   // a wooden arched footbridge: span metres, 1.4 m wide, 1.0 m rise, rails 1.0 m
@@ -208,6 +208,18 @@ Object.assign(H, {
     for (const x of [-0.006, 0.006]) { const r = new THREE.Mesh(new THREE.ConeGeometry(0.005 * s, 0.014 * s, 6), m); r.rotation.x = Math.PI; r.position.set(x * s, -0.018 * s, 0); g.add(r); } g.name = 'tooth'; return g; },
   // a coin, 2.6 cm across
   coin() { const c = cyl(0.013, 0.013, 0.003, gold(), 20); c.rotation.x = Math.PI / 2; const g = new THREE.Group(); g.add(c); g.name = 'coin'; return g; },
+  // a five-dollar bill, 15.6 x 6.6 cm (real size): a cartoon note, pale green with a big 5 in the corners and the middle, no real design
+  bill() { const t = tex(256, 108, (x, W, Hh) => { x.fillStyle = '#d9e6c8'; x.fillRect(0, 0, W, Hh); x.strokeStyle = '#4f7a4a'; x.lineWidth = 6; x.strokeRect(6, 6, W - 12, Hh - 12);
+      x.fillStyle = '#c3d6ad'; x.beginPath(); x.ellipse(W / 2, Hh / 2, 34, 38, 0, 0, 7); x.fill(); x.fillStyle = '#3f6a3c'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = 'bold 54px sans-serif'; x.fillText('5', W / 2, Hh / 2 + 3); x.font = 'bold 30px sans-serif'; for (const [a, b] of [[26, 26], [W - 26, 26], [26, Hh - 24], [W - 26, Hh - 24]]) x.fillText('5', a, b); });
+    const g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(0.156, 0.0015, 0.066), [0, 0, 1, 1, 0, 0].map(f => std({ color: f ? '#ffffff' : '#c3d6ad', map: f ? t : null })));
+    g.add(m); g.name = 'bill'; return g; },
+  // a quill pen, 0.26 m: a white feather on a dark shaft, a black nib
+  quill() { const g = new THREE.Group(), w = std({ color: '#f6f2e8', roughness: 0.8, side: THREE.DoubleSide });
+    const sh = cyl(0.002, 0.0035, 0.24, std({ color: '#3a2f28' }), 6); sh.position.y = 0.12; g.add(sh);
+    const nib = new THREE.Mesh(new THREE.ConeGeometry(0.004, 0.022, 6), std({ color: '#141414', metalness: 0.4 })); nib.rotation.x = Math.PI; nib.position.y = -0.011; g.add(nib);
+    const vane = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), w); vane.scale.set(0.9, 3.2, 0.12); vane.position.set(0.012, 0.16, 0); vane.rotation.z = -0.12; g.add(vane);
+    g.name = 'quill'; return g; },
   // a small star wand, 0.2 m
   wand() { const g = new THREE.Group(), s = cyl(0.003, 0.003, 0.2, std({ color: '#f4f0ff' }), 6); s.position.y = 0.1; g.add(s);
     const st = new THREE.Mesh(new THREE.OctahedronGeometry(0.02, 0), std({ color: '#fff4b0', emissive: '#ffe680', emissiveIntensity: 0.9 })); st.position.y = 0.21; g.add(st); g.name = 'wand'; return g; },
