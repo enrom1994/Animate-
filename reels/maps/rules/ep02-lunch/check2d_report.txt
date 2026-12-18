@@ -1,0 +1,8 @@
+check2d ep02-lunch: 0 errors, 7 warnings
+WARN  FACE-UNDER-CAPTION 31.00-31.50 s  caption covers 12% of person's face
+WARN  FACE-CUT           32.00-32.33 s  person's face is 85% off the frame
+WARN  FACE-CUT           34.67-36.00 s  person's face is 92% off the frame
+WARN  FACE-CUT           46.17-47.50 s  person's face is 72% off the frame
+WARN  FACE-CUT           48.50-48.67 s  person's face is 78% off the frame
+WARN  FACE-UNDER-CAPTION 49.00-49.00 s  caption covers 24% of person's face
+WARN  FACE-CUT           49.50-49.83 s  person's face is 38% off the frame

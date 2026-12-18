@@ -94,13 +94,14 @@ SHOTS.push({ start: 4.99, end: 6.22, tr: 'cut', meta: { change: true }, draw(ctx
 
 // 5. The rule counts tomato paste as the fresh tomatoes that went into it. (rewind: paste back into the tube, the tube back into tomatoes)
 SHOTS.push({ start: 6.22, end: 9.26, tr: 'whip', meta: { change: true }, draw(ctx, lt, t) {
-  const h = handheld(t, 5); const cam = { x: 540 + h[0] + lt * 25, y: 980 + h[1] - lt * 20, z: 1.05 + ease(clamp(lt / 3)) * .2, r: Math.sin(t * .7) * .015 };
+  const h = handheld(t, 7); const zo = easeOut(clamp(lt / 1.2)); const cam = { x: 540 + h[0] + lt * 25 - (1 - zo) * 120, y: 980 + h[1] - lt * 20, z: 1.55 - zo * .5 + ease(clamp((lt - 1.2) / 1.8)) * .2, r: (1 - zo) * -.12 + Math.sin(t * .7) * .015 };
   drawCafe(ctx, cam, t, { wall: '#fdf0dc', tile: '#f4dcbc', trim: '#e0392f', window: false, board: false, counter: false, floor: '#e8d2a8' });
   applyCam(ctx, cam, 1);
   const back = ease(clamp(lt / 1.0));
   const burstK = clamp((lt - 1.45) / .35);
   if (burstK < 1) {
-    ctx.save(); ctx.globalAlpha = 1 - burstK; drawTube(ctx, 540, 1060, 620, -.25, (1 - back) * .6); ctx.restore();
+    const rat = back < 1 ? Math.sin(t * 40) * .06 * (1 - back) : 0; ctx.save(); ctx.globalAlpha = 1 - burstK; drawTube(ctx, 540, 1060, 620 * (1 + (1 - back) * .08), -.25 + rat, (1 - back) * .6); ctx.restore();
+    if (back < 1) for (let i = 0; i < 6; i++) { const yy = ((t * 900 + i * 320) % 1920); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, yy, W, 14); ctx.restore(); }
     if (back < 1) { const nx = 540 + Math.cos(-.25) * .42 * 620, ny = 1060 + Math.sin(-.25) * .42 * 620; const len = (1 - back) * 280; ctx.beginPath(); ctx.moveTo(nx, ny); ctx.quadraticCurveTo(nx + 90, ny + len * .3, nx + 60, ny + len); ctx.lineWidth = 50; ctx.strokeStyle = '#c0281f'; ctx.lineCap = 'round'; ctx.stroke(); ellipse(ctx, nx + 60, ny + len + 20, 90 * (1 - back), 26 * (1 - back)); ctx.fillStyle = '#c0281f'; ctx.fill(); }
   }
   if (burstK > 0) {
@@ -279,7 +280,8 @@ SHOTS.push({ start: 33.76, end: 36.52, tr: 'whip', meta: {}, draw(ctx, lt, t) {
 SHOTS.push({ start: 36.52, end: 38.71, tr: 'whip', meta: { stake: true }, draw(ctx, lt, t) {
   const ghost = clamp((lt - .8) / .4) * (1 - clamp((lt - 1.67) / .1));
   const no = lt > 1.67 ? Math.sin((lt - 1.67) * 22) * Math.exp(-(lt - 1.67) * 3) * .18 : 0;
-  trayShot(ctx, t, trayCam(t, .4 + lt * .2), { ghost, tilt: no, face: lt < 1.67 ? { eyes: 'normal', look: [0, .6], mouth: 'flat', browUp: 1 } : { eyes: 'squint', look: [0, .3], mouth: 'smirk' } });
+  const sw = Math.sin(lt * 3.2); const cm = trayCam(t, .3 + ease(clamp(lt / 1.6)) * .9); cm.x += sw * 70; cm.r += sw * .05;
+  trayShot(ctx, t, cm, { ghost, tilt: no + (lt < 1.67 ? Math.sin(lt * 7) * .08 : 0), face: lt < 1.67 ? { eyes: 'normal', look: [Math.sin(lt * 7) * .8, .5], mouth: 'flat', browUp: 1 } : { eyes: 'squint', look: [0, .3], mouth: 'smirk' } });
   if (lt > 1.67) burst(ctx, 426, 966, 220 * (1 - clamp((lt - 1.67) / .3)) + 1, 12, '#ffd23a', 5);
   qmark(ctx, 880, 420, .9, pop(lt, 1.0, .2) * (1 - pop(lt, 1.6, .1)));
   tag(ctx, 'NO.', 540, 240, pop(lt, 1.67, .15), '#e0392f', 100);
@@ -338,8 +340,8 @@ SHOTS.push({ start: 47.83, end: 50.04, tr: 'whip', meta: {}, draw(ctx, lt, t) {
   drawPriceSign(ctx, 760, 760, 480, '€0', 'FREE', fk);
   if (fk > .5) { const R = rng(5); for (let i = 0; i < 5; i++) sparkle(ctx, 560 + R() * 400, 560 + R() * 300, 28 + Math.sin(t * 9 + i) * 8, 1); }
   const x = lerp(1400, 300, ease(clamp(lt / 2.2)));
-  drawStick(ctx, { x, y: 1760, s: 760, cols: [KIDS[0][0], KIDS[0][1]], hat: 'none', belt: false, flip: -1, legs: walkLegs(t, 8, .35), face: { eyes: 'happy', look: [-.4, 0], mouth: 'grin' }, arms: { L: { ik: [.3, -.5], bend: 1 }, R: { ik: [.3, -.5], bend: -1 } } });
-  drawTray(ctx, x - .3 * 760 - 40, 1760 - .5 * 760, 250, { pizza: false, col: '#3a8fd9' });
+  drawStick(ctx, { x, y: 1690, s: 760, cols: [KIDS[0][0], KIDS[0][1]], hat: 'none', belt: false, flip: -1, legs: walkLegs(t, 8, .35), face: { eyes: 'happy', look: [-.4, 0], mouth: 'grin' }, arms: { L: { ik: [.3, -.5], bend: 1 }, R: { ik: [.3, -.5], bend: -1 } } });
+  drawTray(ctx, x - .3 * 760 - 40, 1690 - .5 * 760, 250, { pizza: false, col: '#3a8fd9' });
   stamp(ctx, '1948', 300, 430, pop(lt, 1.31, .2), '#002f6c');
 } });
 

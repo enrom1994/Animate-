@@ -1,0 +1,20 @@
+scroll-stop gate: reels/maps/rules/ep02-lunch  video ep02_lunch.mp4  (55.2 s)
+PASS  FRAME0-STAKE  the thing at stake is on screen at frame 0
+PASS  STAKE-BY-3S   first stake shot at 0 s (by 3.0 s)
+PASS  FRAME0-WORDS  first caption word at 0.00 s (on frame 0 means by 0.15 s)
+PASS  FRAME0-READS  frame 0 brightness 171, contrast 49 (needs > 35 and > 30: not dark, not flat)
+PASS  HOOK-LENGTH   hook spoken 0-4.77 s (max 5.5 s)
+PASS  HOOK-GAP      no silence over 0.6 s inside the hook
+PASS  WORD-RATE     3.35 words a second over the voiced span (needs 3.3; the references run 3.6 to 4.6): raise the tempo in film.json or cut words
+PASS  FIRST-CUT     first cut at 1.72 s (by 2.5 s)
+PASS  NO-ESTABLISH  no wide, establishing, aerial or map shot before 10 s
+PASS  OPEN-MOTION   mean frame change in the first 3 s: 5.8 (needs 5.0)
+PASS  SHOT-PACE     24 shots, average 2.30 s (max 3.0 s for a Short)
+PASS  SHOT-MAX      no shot over 5 s (7 s when something changes inside it)
+PASS  NO-STILL      nothing freezes for 1.2 s
+PASS  MOTION        mean frame change over the film: 5.9 (human-made films: median 6.8, low quartile 4.4)
+PASS  CUT-SYNC      10 of 23 cuts have a sound onset within 80 ms (43 %, needs 35 %)
+PASS  LOUDNESS      -14.6 LUFS (target -14)
+PASS  TRUE-PEAK     -3.2 dBTP (max -1.0)
+PASS  LOOP          last frame vs first frame correlation 0.89 (a loop wants about 0.55 or more)
+RESULT: PASS
