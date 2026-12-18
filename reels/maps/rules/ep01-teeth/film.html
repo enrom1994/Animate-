@@ -381,7 +381,7 @@ shot(S(10) - 0.1, Wl('they', 10) - 0.1, (t, k) => { const tw = TW(t); put(tam, .
   const fl = TW(t) - TW(LANDC - 0.1); feathers.visible = fl > 0 && fl < 1.6; feathers.children.forEach((f, i) => { const a = i * 2.4; f.position.set(RUN.x + Math.cos(a) * (0.1 + fl * 0.25), 0.2 + fl * (0.5 + (i % 3) * 0.15) - fl * fl * 0.25, RUN.z + Math.sin(a) * (0.1 + fl * 0.25)); f.rotation.set(fl * 3 + i, fl * 2, i); });
   if (fl > 0) hens.forEach((h, j) => { h.position.y = Math.max(0, Math.sin(clamp(fl / 0.5) * PI)) * 0.12 * (j % 2 ? 1 : 0.6); });
   const c = at(RF, 3.2, 3.4);
-  return { cam: handheld(move(t, { pos: [c[0], 1.0, c[1]], look: [lerp(RUN.x, TM_[0], 0.55), 0.8, lerp(RUN.z, TM_[1], 0.55)], fov: 56 }, [S(10), 2.4, { pos: [c[0] - OUT.x * 0.25 - SIDE.x * 0.7, 1.05, c[1] - OUT.z * 0.25 - SIDE.z * 0.7], look: [lerp(RUN.x, TM_[0], 0.5), 0.75, lerp(RUN.z, TM_[1], 0.5)], fov: 54 }]), t, 0.5),
+  return { cam: handheld(move(t, { pos: [c[0], 1.0, c[1]], look: [lerp(RUN.x, TM_[0], 0.55), 0.8, lerp(RUN.z, TM_[1], 0.55)], fov: 56 }, [S(10), 2.4, { pos: [c[0] - OUT.x * 0.25 - SIDE.x * 0.7, 1.05, c[1] - OUT.z * 0.25 - SIDE.z * 0.7], look: [lerp(RUN.x, TM_[0], 0.66), 0.8, lerp(RUN.z, TM_[1], 0.66)], fov: 54 }]), t, 0.5),
     ov: () => badge('ml', 'MALI', W / 2, 360, Wl('mali', 10), t) };
 });
 // 24. "They hope for a chicken the next day." — over the run: Tam waits outside it; on "chicken" the red hen inside flaps up at him;
