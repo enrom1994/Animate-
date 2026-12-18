@@ -62,6 +62,10 @@ keep = {int(m.group(1)) for l in why for m in [re.match(r'#\s*keep\s+(\d+)\s*:',
 first = re.split(r'(?<=[.?!])\s+', hook.strip())[0].lower()
 if not subj: fail("no '# subject: ...' line in hooks.txt: name the video's subject (Subject, the first of the 4 S's)")
 if not any(w in first for w in subj): fail(f"Subject: the hook's first sentence ('{first}') never names the subject ({', '.join(subj)})")
+# ---- the through-line and frame 0, written with the hook (SCROLL_STOP.md; the tooth film's script review, Dec 2026) ----
+decl = lambda k: next((l.split(':', 1)[1].strip() for l in why if l.lower().startswith(f'# {k}:')), '')
+if len(decl('through-line').split()) < 4: fail("no '# through-line: ...' line in hooks.txt: one sentence every beat answers (a price list, a countdown, a ranking); a list of facts with no through-line loses the middle")
+if len(decl('frame0').split()) < 4: fail("no '# frame0: ...' line in hooks.txt: what is on screen at 0.0 s (a face and the thing at stake); a hook is a line and a frame")
 if mine['properties'].get('STAKES', 100) < 40: fail(f"Stakes: the hook's stakes score is {mine['properties']['STAKES']} (needs 40): give the viewer an outcome they want or a pain they have")
 PASSIVE = re.compile(r"\b(?:is|are|was|were|be|been|being|get|gets|got|it's|they're)\s+(?:\w+ly\s+)?(\w+(?:ed|en)|made|told|sold|paid|held|kept|left|lost|caught|brought|bought|built|found|fed|thrown|known|seen|done|eaten|given|taken|written|born)\b", re.I)
 NOT_PASSIVE = {'need', 'seed', 'feed', 'speed', 'red', 'bed', 'shed', 'often', 'ten', 'then', 'when', 'even', 'seven', 'open', 'golden', 'hidden', 'garden', 'kitchen', 'chicken', 'children', 'women', 'men', 'happen', 'listen', 'eleven', 'heaven', 'oven', 'sudden', 'wooden', 'dozen', 'citizen', 'linen', 'kitten', 'mitten', 'broken'}

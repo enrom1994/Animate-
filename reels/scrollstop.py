@@ -88,6 +88,8 @@ def main():
     hw = [w for w in words if w['e'] <= hook_end + 0.05]
     gaps = [(a['e'], b['s'] - a['e']) for a, b in zip(hw, hw[1:]) if b['s'] - a['e'] > LIMITS['hook_gap']]
     rep(not gaps, 'HOOK-GAP', 'no silence over 0.6 s inside the hook' if not gaps else f'gaps inside the hook: {gaps}')
+    span = timing[-1]['end'] - timing[0]['start']; wps = len(words) / max(1e-6, span)
+    rep(wps >= 3.3, 'WORD-RATE', f'{wps:.2f} words a second over the voiced span (needs 3.3; the references run 3.6 to 4.6): raise the tempo in film.json or cut words')
     # 3. the first ten seconds
     rep(shots[0][1] <= LIMITS['first_cut'], 'FIRST-CUT', f'first cut at {shots[0][1]:.2f} s (by {LIMITS["first_cut"]} s)')
     wide = [(i + 1, round(a, 2)) for i, ((a, b), m) in enumerate(zip(shots, meta)) if a < LIMITS['no_wide_before'] and m.get('kind') in ('wide', 'establish', 'aerial', 'map')]

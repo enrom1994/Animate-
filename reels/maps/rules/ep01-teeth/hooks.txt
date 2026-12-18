@@ -9,3 +9,5 @@ The tooth fairy is younger than a Spanish mouse. So who took your teeth before 1
 You lost 20 baby teeth. Where did they go? Depends where you were born.
 # subject: baby teeth, baby tooth, tooth, teeth
 # keep 4: "Ratoncito Pérez" is the mouse's name
+# through-line: what a lost baby tooth gets you depends on where you live: money, luck, straight teeth, nothing, or a chicken
+# frame0: Tam close, eyes open to the lens, holding a big tooth up, the red hen whole beside him, "YOU LOSE 20"

@@ -39,11 +39,14 @@ click the title promised, open a question the viewer cannot close, and prove the
 2. **The turn** (0:15-0:45). Say what the video is going to do, in one sentence, and start doing it.
    No channel intro, no "before we get started", no subscribe pitch. Those are the single most
    common cause of the 0:30 cliff.
-3. **The body.** One idea per beat. Mark each beat with what is ON SCREEN, not just what is said -
+3. **The through-line.** Before the body, write one sentence that every beat answers (a price list, a countdown, a
+   ranking, a before-and-after). Nine facts joined by nothing is a list, and a list loses the middle. Cut any beat that
+   does not answer it, and any detour that only sets up a later beat.
+4. **The body.** One idea per beat. Mark each beat with what is ON SCREEN, not just what is said -
    a talking head with nothing to look at is a podcast.
-4. **The payoff.** Deliver the thing the hook promised, explicitly, and say that you are delivering
+5. **The payoff.** Deliver the thing the hook promised, explicitly, and say that you are delivering
    it: "that is the prompt, it is in the description".
-5. **The close.** One ask. Not three.
+6. **The close.** One ask. Not three. Reuse the hook's key words, so the end loops into the start.
 
 ## The 4 S's
 

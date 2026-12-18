@@ -40,6 +40,14 @@ can measure, so a film can be audited before it is rendered in full.
 - **A stated rule of our own by the middle of the film** (money and how-to films; a fact Short like the tooth film has no stance to give), not only in the last line: a stance the viewer can use ("an emergency
   fund is the cheapest loan you'll ever take"), sourced and labelled a rule of thumb, then repeated at the end. Facts alone are
   what every channel says; the usable take is what makes ours worth following.
+- **One through-line, not a list.** Before the script, write one sentence every beat answers (`# through-line:` in hooks.txt:
+  a price list, a countdown, a ranking, a before-and-after). Every item pays something new toward it; a beat that does not is cut
+  or moved. No detour that only sets up a later fact: tell it there, once. (The tooth film was nine countries joined by nothing,
+  with a 1894 detour in the middle; the reviewer swiped at 18 s.)
+- **The hook is a line and a frame:** `# frame0:` in hooks.txt says what is on screen at 0.0 s.
+- **Pace: 3.3 words a second or more** across the voiced span (references 3.6 to 4.6); set the tempo in `film.json`.
+- **The mute test:** every line names something the camera can show on its word, and the shot list says what that is.
+- **The last line loops:** it reuses the hook's key words and asks a question the viewer answers in a comment.
 - **Open on the impossible-sounding fact**, in the first sentence, then explain why it is true. No scene-setting first. The
   fact can live on screen (a card over the first shot) while the voice carries the hook.
 - State the stakes (who loses what) inside the first 15 s, and the question the video answers inside 30 s.

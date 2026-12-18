@@ -28,6 +28,7 @@ The fresh-eyes reviewer (`reels/maps/REVIEWER.md`) judges the rules no script ca
 | **The stakes on screen by 3 s** | Ten Years On ep. 1 vs ep. 2 retention curves | `STAKE-BY-3S` |
 | **A new picture by 2.5 s** | reference ads: a new framing about every second | `FIRST-CUT` |
 | **Title and line 1 are a pair:** the line confirms what the title promised, in other words | CLAUDE.md hook gate | `hookgate.py`, reviewer |
+| **The hook is written with its frame:** `# frame0:` in hooks.txt says what is on screen at 0.0 s | the tooth film's first cut: right words, a frame with no stake | `hookgate.py` |
 | **At least one desire hook among the candidates** (an outcome the viewer wants) beside the fact and warning hooks | EDITING.md §2 | `hookgate.py` report |
 
 ## 3. The first 10 seconds: a reason to stay
@@ -45,6 +46,9 @@ The fresh-eyes reviewer (`reels/maps/REVIEWER.md`) judges the rules no script ca
 | **Nothing freezes for 1.2 s.** Every shot moves: the camera pushes, orbits or creeps (`creep()` in `stick/camera.js` narrows the lens on every shot), people act on every word, life moves behind them | the tooth film's 12 near-still holds (Dec 2026); reference ads | `NO-STILL`, `MOTION` (warn) |
 | **Shots average 3 s or less, none over 5 s** (7 s when something changes inside it: a count, a fill, a reveal) | reference ad 2: about 30 framings in 37 s | `SHOT-PACE`, `SHOT-MAX` |
 | **A new framing on every key word** inside a shot (wide, medium, close; punch-ins), whip pans between set-ups | reference ad 1, frame by frame | reviewer, `stick/STYLE.md` |
+| **One through-line, not a list:** every beat answers the same question (a price list, a countdown, a ranking), declared as `# through-line:` in hooks.txt. No detour that only sets up a later beat | the 6.6M-view tooth reference ("an old tooth for a stronger one"); our tooth film's 1894 detour, where the reviewer would have swiped (Dec 2026) | `hookgate.py`, reviewer |
+| **Pace 3.3 words a second or more** over the voiced span | the references run 3.6 to 4.6; our tooth film ran 2.8 | `WORD-RATE` |
+| **The mute test:** every line names something the camera shows on its word | REVIEW.md 8 on the tooth film | reviewer |
 | **A turn every 10 to 15 s** ("But here's the twist", a new country, a number that lands): a reset that re-earns attention | all three tooth references; reference ad 2's freeze/rewind beats | reviewer |
 | **Slow motion and freezes only on action beats**, as a ramp (full speed, near stop, snap back) | the user's rule; reference ad 2 | reviewer |
 | **Captions one or two words at a time**, mid-frame, the key word in colour | reference ads 1 and 2 | built into `caption()` |
