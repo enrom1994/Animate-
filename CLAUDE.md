@@ -68,7 +68,7 @@ No AI image or video generators anywhere in the pipeline.
   faces cut by the frame, and scenery inside scenery (ep. 3's maples stood in the houses' porches). Open a still of every warning
   and judge it.
 - **Scenery checks run on every frame, always:** scenery inside scenery, a person inside scenery (a wall, a step, a trunk), feet
-  floating above or sunk into the ground, floor, step or porch under them, scenery hanging in the air, a tree on a road, pavement or
+  floating above or sunk into the ground, floor, step or porch under them, a held thing or creature sunk into a body (PROP-IN-BODY), a limb through a prop or animal (LIMB-IN-PROP), a creature or held thing inside the scenery (ACTOR-IN-SET), scenery hanging in the air, a tree on a road, pavement or
   driveway. A set tags its hard surfaces `userData.hard`; anything meant to be in the air (a swimmer, a jumper, a bird) sets `userData.air`.
   People stand by rule too: the page calls `settle()` (`stick/ground.js`) on every standing character each frame, so feet land on the
   kerb, step, tread or porch under them; a typed height is only a hint.

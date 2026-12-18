@@ -11,6 +11,9 @@
 //               Not during a whip pan (the page's window.WHIPS), where faces are meant to swing out.
 //   PERSON-IN   a character's body inside a piece of scenery (a wall, a step, a tree trunk)
 //   ARM-IN-BODY a forearm or mitt inside the character's own head or coat that the rig's resolver (stickman.js) could not clear
+//   PROP-IN-BODY a prop or creature (a hen, a tooth, a dog) sinks more than 4 cm into a character's head or coat
+//   LIMB-IN-PROP a character's mitt, forearm or leg passes through a prop or creature (a mitt inside the hen, a dog in the legs)
+//   ACTOR-IN-SET a creature or loose prop sits inside scenery (a pole up the fairy's skirt, a mouse growing out of a shoe); userData.loose opts out
 //   FLOAT/SUNK  a character's lowest foot above or below the surface under it (ground, floor, step, porch) by over 0.1 / 0.08 m
 //   FLOATING    a piece of scenery (a top-level object of the set, or a solid) hanging over 0.15 m above what is under it
 //   TREE-ROAD   a tree standing on a road, pavement or driveway (meshes a set tags userData.hard)
@@ -72,6 +75,9 @@ for (const f of F) {
   for (const c of (f.clash || [])) add(f, 'error', 'CLASH', `scenery inside scenery: ${c}`);
   for (const c of (f.personIn || [])) add(f, 'error', 'PERSON-IN', `person inside scenery: ${c}`);
   for (const c of (f.armIn || [])) add(f, 'error', 'ARM-IN-BODY', `an arm passes through its own head or body: ${c}`);
+  for (const c of (f.propIn || [])) add(f, 'error', 'PROP-IN-BODY', `a thing sinks into a body: ${c}`);
+  for (const c of (f.limbIn || [])) add(f, 'error', 'LIMB-IN-PROP', `a limb passes through a thing: ${c}`);
+  for (const c of (f.inScen || [])) add(f, 'error', 'ACTOR-IN-SET', `a creature or held thing is inside the scenery: ${c}`);
   for (const c of (f.feet || [])) add(f, 'error', c.gap > 0 ? 'FLOAT' : 'SUNK', `${c.name}'s feet ${c.gap > 0 ? 'above' : 'below'} the ${c.on} by ${Math.abs(c.gap)} m`);
   for (const c of (f.floating || [])) add(f, 'error', 'FLOATING', `scenery in the air: ${c}`);
   for (const c of (f.treeHard || [])) add(f, 'error', 'TREE-ROAD', `tree on a hard surface: ${c}`);
@@ -94,7 +100,7 @@ for (const [shot, fs0] of byShot) { const kind = meta[shot]?.kind || 'scene';
   // smoke, a listener's reaction). The camera's own motion does not count. A shot of under a second needs 2.
   const ok = fs0.filter((f, i) => f.life && !f.life.first && i > 0);
   const need = fs0.length >= 4 ? 3 : 2, win = Math.min(4, ok.length);
-  if (kind === 'scene') for (let i = 0; i + win <= ok.length; i++) { const names = new Set(); for (let j = i; j < i + win; j++) for (const m of ok[j].life.moved) names.add(m.name);
+  if (kind === 'scene' && win > 0) for (let i = 0; i + win <= ok.length; i++) { const names = new Set(); for (let j = i; j < i + win; j++) for (const m of ok[j].life.moved) names.add(m.name);
     if (names.size < need) add(ok[i], psev, 'LIFELESS', `only ${names.size} thing${names.size === 1 ? '' : 's'} move${names.size === 1 ? 's' : ''} in this second${names.size ? ` (${[...names].join(', ')})` : ''}: add life (extras, wind, traffic, birds, reactions)`); }
   // BARE-SET: every frame of a scene shows at least 3 pieces of set dressing (userData.prop) in at least 2 depth layers around the subject
   if (kind === 'scene') for (const f of fs0) { if (!f.life || f.whip) continue; const pr = f.life.props.filter(p => p.px >= 20), hh = f.life.subj?.hh ?? 0, close = hh >= 600, top = (f.life.cam?.pitch ?? 0) < -1.2;

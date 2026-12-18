@@ -167,6 +167,11 @@ export function stickman(o = {}) {
   const wristPoint = (a, q = new THREE.Vector3(0, -0.03, 0)) => { a.shoulder.updateMatrix(); a.elbow.updateMatrix(); a.wrist.updateMatrix();
     _m.multiplyMatrices(a.shoulder.matrix, a.elbow.matrix).multiply(a.wrist.matrix); return q.clone().applyMatrix4(_m); };
   // pose: angles in radians. arms: [sx, sz, ex] per side (shoulder forward/out, elbow bend); legs: [hx, kx] (hip forward, knee bend)
+  // how deep a world point sits inside this figure's head or coat (metres; 0 or less = outside). For the gate's PROP-IN-BODY check:
+  // a hen, a tooth or a coin may touch a body, never sink into it.
+  const _iw = new THREE.Matrix4(), _q = new THREE.Vector3();
+  rig.inside = wp => { torso.updateWorldMatrix(true, false); _iw.copy(torso.matrixWorld).invert(); _q.copy(wp).applyMatrix4(_iw);
+    return Math.max(0.28 * 0.95 - _q.distanceTo(HC), inCoat(_q)); };
   rig.pose = (p = {}) => {
     const A = [p.aL || [0, 0.18, -0.2], p.aR || [0, 0.18, -0.2]];
     arms.forEach((a, i) => { const s = i ? -1 : 1; let [sx, sz, ex] = A[i];

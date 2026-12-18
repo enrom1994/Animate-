@@ -106,7 +106,7 @@ export function installProbe(ST, cast) {
     // every visible piece of the set, not only tagged solids (seats, a stage, a wall, a curtain's frame); not ground or terrain over 40 m
     const nameOf = m => { for (let p = m; p && p !== ST.world; p = p.parent) if (p.name) return p.name; return null; };
     const solMesh = []; for (const m of worldMeshes) { if (airUp(m)) continue; { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-      const lb = m.geometry.boundingBox.clone(), sc = m.getWorldScale(new THREE.Vector3()); lb.min.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), 0.05); lb.max.addScaledVector(new THREE.Vector3(1 / sc.x, 1 / sc.y, 1 / sc.z), -0.05);
+      const lb = m.geometry.boundingBox.clone(), sc = m.getWorldScale(new THREE.Vector3()), ls = lb.getSize(new THREE.Vector3()), sh = new THREE.Vector3(Math.min(0.05 / sc.x, ls.x * 0.25), Math.min(0.05 / sc.y, ls.y * 0.25), Math.min(0.05 / sc.z, ls.z * 0.25)); lb.min.add(sh); lb.max.sub(sh);   // shave 5 cm, or a quarter of a thin part (a pole)
       const wb = new THREE.Box3().setFromObject(m), ws = wb.getSize(new THREE.Vector3()); if (!lb.isEmpty() && Math.max(ws.x, ws.z) < 40 && !m.userData.ground) solMesh.push([m, lb, m, wb]); } }
     const inMesh = (m, lb, wb, core) => { if (!wb.intersectsBox(core)) return false; inv.copy(m.matrixWorld).invert(); const q = new THREE.Box3();
       for (let i = 0; i < 8; i++) q.expandByPoint(v.set(i & 1 ? core.max.x : core.min.x, i & 2 ? core.max.y : core.min.y, i & 4 ? core.max.z : core.min.z).applyMatrix4(inv)); return lb.intersectsBox(q); };
@@ -146,10 +146,33 @@ export function installProbe(ST, cast) {
         if (hs.length && within(hs[0].object, o)) { const hd = hs.find(h => !within(h.object, o) && h.point.y < bx.min.y + 0.5); if (hd) { n++; what.add(hardOf(hd.object)); } } }
       if (n) onRoad.push(`${o.name || 'a building'} stands on the ${[...what].join(', ')} (${n} footprint points)`); }
     for (const [o] of sol) if (o.userData.solid === 'tree') { const p = o.getWorldPosition(new THREE.Vector3()); const h = under(p.x, p.y + 0.4, p.z, m => within(m, o)); const hd = h && hardOf(h.object); if (hd) treeHard.push(`${o.name} on the ${hd}`); }
+    // held and nearby things inside bodies, limbs inside things, creatures inside scenery (the tooth film's review, Dec 2026: a hen's head
+    // in the kid's chest, his mitt inside the hen, a dog in his legs, a clothesline pole up the fairy's skirt, a mouse growing out of a shoe).
+    // A thing meant to sit inside another (a tooth in a shoe, a coin under a pillow) sets userData.loose.
+    const tagged = o => { for (let p = o; p && p !== ST.world && p !== ST.cast; p = p.parent) if (p.userData.prop || p.userData.actor) return p; return null; };
+    const things = []; for (const o of ST.world.children) { if (!shown(o) || o === ST.dome || o.isLight || o.isSprite || o.userData.loose || o.userData.ground) continue;
+      if (!(o.userData.prop || o.userData.actor || o.userData.air)) continue; const bb = new THREE.Box3().setFromObject(o); if (bb.isEmpty() || !fr.intersectsBox(bb)) continue;
+      const sz = bb.getSize(new THREE.Vector3()); if (Math.max(sz.x, sz.y, sz.z) > 3 || Math.max(sz.x, sz.y, sz.z) < 0.04) continue; things.push([o, bb]); }
+    const shrunk = (m, k = 0.3) => { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone(), c = b.getCenter(new THREE.Vector3()), h = b.getSize(new THREE.Vector3()).multiplyScalar(0.5 * (1 - k)); return new THREE.Box3(c.clone().sub(h), c.clone().add(h)); };
+    const inLocal = (m, b, p) => { inv.copy(m.matrixWorld).invert(); return b.containsPoint(v.copy(p).applyMatrix4(inv)); };
+    const verts = (o, n = 40) => { const out = []; o.traverseVisible(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.material?.side === THREE.BackSide) return; const pa = m.geometry.attributes.position, st = Math.max(1, Math.floor(pa.count / n));
+      for (let i = 0; i < pa.count; i += st) out.push(new THREE.Vector3().fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld)); }); return out; };
+    const propIn = [], limbIn = [], inScen = [];
+    for (const r of cast) { if (!shown(r.root) || !r.inside) continue; const nm = r.root.name || 'stick', rb = new THREE.Box3().setFromObject(r.root).expandByScalar(0.3);
+      const held = new Set(); (r.arms || []).forEach(a => a.wrist.children.forEach(c => { if (!c.isMesh || c.userData.held === false) held.add(c); }));
+      for (const [o, bb] of things) { if (!bb.intersectsBox(rb)) continue; const nmO = tagged(o)?.userData.prop || tagged(o)?.userData.actor || o.name || label(o);
+        const deep = Math.max(0, ...verts(o).map(p => r.inside(p))); if (deep > 0.04) propIn.push(`${nmO} ${Math.round(deep * 100)} cm inside ${nm}'s head or coat`);
+        const meshes = []; o.traverseVisible(m => { if (m.isMesh && m.material?.side !== THREE.BackSide) meshes.push([m, shrunk(m)]); });
+        const limbs = [...(r.arms || []).map((a, i) => [`${i ? 'right' : 'left'} mitt`, [a.wrist.localToWorld(new THREE.Vector3(0, -0.03, 0)), a.elbow.localToWorld(new THREE.Vector3(0, -0.12, 0))]]),
+          ...(r.root.userData.seated ? [] : (r.legs || []).map((l, i) => [`${i ? 'right' : 'left'} leg`, [l.knee.localToWorld(new THREE.Vector3(0, 0.12, 0)), l.knee.localToWorld(new THREE.Vector3(0, -0.15, 0))]]))];
+        for (const [ln, pts] of limbs) if (pts.some(p => meshes.some(([m, b]) => inLocal(m, b, p)))) limbIn.push(`${nm}'s ${ln} inside ${nmO}`); } }
+    for (const [o, bb] of things) { if (!airUp(o)) continue; const nmO = o.userData.prop || o.userData.actor || o.name || label(o);
+      o.traverseVisible(m => { if (!m.isMesh || inScen.some(x => x.startsWith(nmO + ' '))) return; const wb = new THREE.Box3().setFromObject(m), c = wb.getCenter(new THREE.Vector3()), h = wb.getSize(new THREE.Vector3()).multiplyScalar(0.35);
+        const core = new THREE.Box3(c.clone().sub(h), c.clone().add(h)); for (const [sm, lb, , swb] of solMesh) if (!within(sm, o) && inMesh(sm, lb, swb, core)) { inScen.push(`${nmO} inside ${nameOf(sm) || label(sm)}`); break; } }); }
     const zf = zfight();
     // an arm still inside its own head or coat after the rig's resolver (stickman.js rig.pose): the resolver could not clear it
     const armIn = []; for (const r of cast) { if (!shown(r.root)) continue; (r.arms || []).forEach((a, i) => { if ((a.pen ?? 0) > 0.01) armIn.push(`${r.root.name || 'stick'} ${i ? 'right' : 'left'} arm ${Math.round(a.pen * 100)} cm in`); }); }
     const lf = life();
-    return { life: lf, armIn, mpx: globalThis.__mpx ?? null, smear: globalThis.__smear ?? null, zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
+    return { life: lf, armIn, propIn: [...new Set(propIn)], limbIn: [...new Set(limbIn)], inScen: [...new Set(inScen)], mpx: globalThis.__mpx ?? null, smear: globalThis.__smear ?? null, zf, feet, personIn: [...new Set(personIn)], floating, treeHard, onRoad, clash, solids: sol.length, heads, bodies, inside: [...new Set(inside)].slice(0, 6), near: { frac: hit / n, what: [...near].slice(0, 6) }, block: { frac: blk / n, what: [...bw].slice(0, 4) }, boxes: (globalThis.__ovBoxes || []).map(b => ({ ...b })) };
   };
 }
