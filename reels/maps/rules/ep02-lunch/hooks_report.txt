@@ -12,9 +12,9 @@ hook gate · ep02-lunch · line 1: You never chose your school lunch. In America
  36 WEAK      Unclassified             SPEC 52  ADDR 26  STAK 22  CURI 24  BREV 100  |  In France, school lunch has a cheese course. In America, pizza is a vegetable.
  34 WEAK      The Superlative          SPEC 24  ADDR 26  STAK 22  CURI 41  BREV 100  |  Which country has the best school lunch? It comes down to one rule.
 # subject: school lunch, lunch, pizza, vegetable
-# through-line: what goes on a school lunch tray depends on the rules where you live
+# through-line: America's fight over what counts as a vegetable (the pizza rule), with France, Japan and Finland as contrasts at each turn
 # frame0: the kid close, holding a lunch tray with a pizza slice on it, a big green "VEGETABLE?" tag on the slice
 # why: the chosen hook ties with the top scorer and is shorter to say; its last word set up the loop ending ("Which one would you choose?" -> "You never chose...")
 # title: In America, Pizza Counts as a Vegetable
 # keep 1: "vegetable" is the subject and the claim (the 2011 rule is about what counts as a vegetable); "veggie" would weaken it
-# keep 13: "vegetable" quotes the 1981 plan, same word as the hook
+# keep 7: "vegetable" quotes the 1981 plan, same word as the hook

@@ -10,9 +10,9 @@ You never chose your school lunch. In America, a rule lets pizza count as a vege
 Before you eat school pizza in America, know this: it can count as a vegetable. How?
 In America, a rule lets school pizza count as a vegetable. You never had a say. Why?
 # subject: school lunch, lunch, pizza, vegetable
-# through-line: what goes on a school lunch tray depends on the rules where you live
+# through-line: America's fight over what counts as a vegetable (the pizza rule), with France, Japan and Finland as contrasts at each turn
 # frame0: the kid close, holding a lunch tray with a pizza slice on it, a big green "VEGETABLE?" tag on the slice
 # why: the chosen hook ties with the top scorer and is shorter to say; its last word set up the loop ending ("Which one would you choose?" -> "You never chose...")
 # title: In America, Pizza Counts as a Vegetable
 # keep 1: "vegetable" is the subject and the claim (the 2011 rule is about what counts as a vegetable); "veggie" would weaken it
-# keep 13: "vegetable" quotes the 1981 plan, same word as the hook
+# keep 7: "vegetable" quotes the 1981 plan, same word as the hook
