@@ -14,6 +14,12 @@ line 1 of `<film>/script.json`, and run `python3 reels/hookgate.py <film>`. It m
 within 5 points of it) and its `hooks_report.txt` stays with the film. Write the hook and the title as a pair: line 1 confirms
 what the title promises. Finished films are not reopened for their hooks; the gate exists so they never need to be.
 
+**The scroll-stop gate, for every Short, on every channel.** `reels/SCROLL_STOP.md` holds every lesson we have on stopping the
+scroll (frame 0, the first 3 and 10 seconds, pace, sound, the loop), each with its evidence. The director tags each shot in the page
+(`stake: true` when the thing at stake is on screen; `kind: 'wide'|'establish'|'aerial'|'map'`; `change: true`), and after the render
+`python3 reels/scrollstop.py <film>` must report PASS on the finished video before it is delivered. Its `scroll_report.txt` stays with the film.
+A new lesson (a retention curve, a reference, a fault we shipped) goes into SCROLL_STOP.md with its source, and into the check when it can be measured.
+
 **The 4 S's, for every hook and every spoken line** (Subject, Stakes, Simple, Super clear). `hookgate.py` checks all four before any voice:
 - **Subject:** the hook's first sentence names what the video is about. `hooks.txt` declares it in a `# subject: word, word` line.
 - **Stakes:** the hook gives a reason to keep watching: an outcome the viewer wants, or a pain they have. The STAKES score must be 40 or more.

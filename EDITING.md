@@ -20,6 +20,9 @@ can measure, so a film can be audited before it is rendered in full.
 
 ## 2. Script
 
+- **Every Short also follows `reels/SCROLL_STOP.md`** (frame 0, the first 3 and 10 seconds, pace, sound, the loop) and passes
+  `python3 reels/scrollstop.py <film>` on the finished video.
+
 - **The hook gate comes first.** Five or more candidate hooks against the 21 formulas (`.claude/skills/yt-script/hooks.json`),
   scored by `python3 reels/hookgate.py <film>` before the voice is recorded; the chosen line needs 60+. A flat fact scores about
   35: it gives the viewer nothing to stay for. The first line says *you*, names what it costs, and leaves a question open.
@@ -34,7 +37,7 @@ can measure, so a film can be audited before it is rendered in full.
   - **the stakes are on screen by about 3 s**: a moving number, or the people facing the choice, not scenery.
 - **At least one desire hook among the candidates:** the outcome the viewer wants, tied to a character ("Here's how Theo paid a
   $600 repair without a cent of interest"), beside the warning and fact hooks; the scorer picks. Track which type holds viewers.
-- **A stated rule of our own by the middle of the film**, not only in the last line: a stance the viewer can use ("an emergency
+- **A stated rule of our own by the middle of the film** (money and how-to films; a fact Short like the tooth film has no stance to give), not only in the last line: a stance the viewer can use ("an emergency
   fund is the cheapest loan you'll ever take"), sourced and labelled a rule of thumb, then repeated at the end. Facts alone are
   what every channel says; the usable take is what makes ours worth following.
 - **Open on the impossible-sounding fact**, in the first sentence, then explain why it is true. No scene-setting first. The
@@ -47,7 +50,7 @@ can measure, so a film can be audited before it is rendered in full.
 
 | Rule | Target |
 |---|---|
-| Shot length | 3–5 s average; 7 s is the ceiling unless something inside the shot changes (a count, a fill, a reveal) |
+| Shot length | **Shorts:** 3 s average or less, none over 5 s (7 s when something inside the shot changes), a new picture by 2.5 s. **Long films:** 3–5 s average, 7 s ceiling unless something inside the shot changes (a count, a fill, a reveal) |
 | Camera | never static: every shot travels (push, crane, orbit, track). A hold is a choice, used once or twice a film |
 | Depth | three layers in frame where the shot type allows: something in front, the subject, a background; background softer than the subject |
 | Subject position | the thing to look at sits within about 10% of where the last shot's subject was. Centre-frame through the first 30 s; break it on purpose afterwards |
@@ -68,6 +71,8 @@ can measure, so a film can be audited before it is rendered in full.
   count for the first 20 s. Sound comes from the place: wind, water, ice, breath, rotor, monitors. It changes when the place
   changes (above or under the ice, outdoors or indoors). Hits are kept for the few lines that turn the story, and silence is used
   on purpose under the heaviest lines. Approved on the look A test of One Bad Day film 1 (December 2026).
+- **Cuts land on a sound:** at least 35% of cuts within 80 ms of an onset (a spoken word, a hit, a whoosh's attack). Stick films snap
+  shot boundaries to word starts (`SNAP` in the page). Measured by `reels/scrollstop.py` (CUT-SYNC).
 - Target: 8–13 cues in the first 20 s, then at least one cue per cut or reveal. Every cut that moves gets a whoosh;
   every number that lands gets a hit.
 - Real recorded sounds only (see the `real-sfx` skill). The cue list is written with the shot list.

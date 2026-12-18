@@ -12,7 +12,7 @@ A film is a pipeline film once its folder has `SHOTLIST.md`; the gate then fails
 | 1 | Producer | `BRIEF.md` | the research gate (`tools_research.py`, `REFERENCES.md` says "Enough to write the script") |
 | 2 | Researcher | `SOURCES.md` | every number and claim marked with its source; conflicts written down and not used |
 | 3 | Writer | `hooks.txt`, `script.json` | the hook gate (`reels/hookgate.py`) |
-| 4 | Director | `SHOTLIST.md` | each shot has a change inside it, a feeling, and a size/angle that differs from the shot before |
+| 4 | Director | `SHOTLIST.md`, shot meta in the page | each shot has a change inside it, a feeling, and a size/angle that differs from the shot before; shots tagged `stake`/`kind`/`change` for `reels/scrollstop.py` (`reels/SCROLL_STOP.md`) |
 | 5 | Production designer | `SETS.md` | the gate's BARE-SET: 3+ props on screen in 2+ depth layers; props from `stick/props.js`, placed by rule |
 | 6 | Costume and make-up | `CAST.md` | one look per character for the whole film; nothing on a real person's likeness; no brand or military markings |
 | 7 | Blocking and acting | the "Life" column of `SHOTLIST.md` | the gate's LIFELESS: 3+ things move in every second (`stick/life.js`) |
@@ -20,7 +20,7 @@ A film is a pipeline film once its folder has `SHOTLIST.md`; the gate then fails
 | 9 | Builder | `film.html`, the sets | the gate (`stick/check.mjs`): 0 errors |
 | 10 | Editor and sound | timing, captions, `audio/mix.wav` | `EDITING.md` section 5 |
 | 11 | Fresh-eyes reviewer | `REVIEW.md` | every fault answered (fixed, or why not) before the full render |
-| 12 | Producer | `UPLOAD.md` | the render's frame count, length, loudness, true peak (-1 dBTP or lower) and joins checked |
+| 12 | Producer | `UPLOAD.md` | the render's frame count, length, loudness, true peak (-1 dBTP or lower) and joins checked; `reels/scrollstop.py` PASS |
 
 ## 1. Producer: `BRIEF.md`
 The topic and why it can win (the research numbers), the length (55-80 s), the question the title raises and where the film
