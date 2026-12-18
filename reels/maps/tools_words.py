@@ -6,6 +6,39 @@ D = os.path.abspath(sys.argv[1]); items = json.load(open(D + '/lines.json')); T 
 m = glob.glob(os.path.join(os.path.dirname(__file__), '..', '..', '.claude', 'kit', 'models', 'sherpa-onnx-nemo-parakeet*'))[0]
 rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f'{m}/encoder.int8.onnx', decoder=f'{m}/decoder.int8.onnx', joiner=f'{m}/joiner.int8.onnx', tokens=f'{m}/tokens.txt', model_type='nemo_transducer')
 norm = lambda w: re.sub(r'[^a-z0-9]', '', w.lower()); words = []; grp = 0
+# caption groups (the reviewer's rule): break at punctuation; never leave a filler word alone or at a group's end (it binds to the
+# word after it); never split a name (a run of capitalised words: Ratoncito Pérez, South Africa); then pack into groups of 2 or 3
+# by a small DP that avoids one-word groups, and allows 4 only when nothing else fits
+FILL = {'a', 'an', 'the', 'in', 'on', 'of', 'to', 'for', 'and', 'or', 'onto', 'into', 'at', 'by', 'with', 'your', 'his', 'her', 'their', 'is', 'was'}
+def groups(ws):
+    out, gi, phrases, cur = [0] * len(ws), 0, [], []
+    for j, w in enumerate(ws):
+        cur.append(j)
+        if w.endswith(('.', '?', ',', ':', '!', ';')): phrases.append(cur); cur = []
+    if cur: phrases.append(cur)
+    bare = lambda w: w.strip('.,?!:;"\'').lower()
+    cap = lambda w: w[:1].isupper() or w[:1].isdigit()
+    for ph in phrases:
+        units, u = [], [ph[0]]
+        for a, b in zip(ph, ph[1:]):
+            if bare(ws[a]) in FILL or (cap(ws[a]) and cap(ws[b])): u.append(b)
+            else: units.append(u); u = [b]
+        units.append(u)
+        cost = {1: 3.0, 2: 0.0, 3: 0.4, 4: 2.5}
+        best = [0.0] + [1e9] * len(units); prev = [0] * (len(units) + 1)
+        for e in range(1, len(units) + 1):
+            for st in range(e - 1, -1, -1):
+                sz = sum(len(x) for x in units[st:e])
+                if sz > 4 and e - st > 1: break
+                c = best[st] + cost.get(sz, 5.0)
+                if c < best[e]: best[e], prev[e] = c, st
+        cuts, e = [], len(units)
+        while e > 0: cuts.append((prev[e], e)); e = prev[e]
+        for st, e in reversed(cuts):
+            for x in units[st:e]:
+                for j in x: out[j] = gi
+            gi += 1
+    return out
 def trimmed_offset(a, thr=250 / 32768):
     i = 0
     while i < len(a) and abs(a[i]) < thr: i += 1
@@ -26,10 +59,10 @@ for k, it in enumerate(items):
     st, en = T['items'][k]['start'], T['items'][k]['end']
     # caption words are the written text; spread them over the recognised word times (numbers are spoken as several words)
     times = [max(0, t - lead) / TEMPO + st for _, t in got] or [st]
-    n = len(want)
+    n = len(want); gs = groups(want)
     for j, w in enumerate(want):
         t0 = times[min(len(times) - 1, round(j * len(times) / n))]; t1 = times[min(len(times) - 1, round((j + 1) * len(times) / n))] if j + 1 < n else en
-        if j % 3 == 0 or (words and words[-1]['w'].endswith(('.', '?', ',', ':'))): grp += 1
+        if j == 0 or gs[j] != gs[j - 1]: grp += 1
         words.append({'w': w, 's': round(t0, 3), 'e': round(max(t1, t0 + .12), 3), 'g': grp})
     grp += 1
 json.dump(words, open(D + '/words.json', 'w'), indent=0); print(len(words), 'words')
