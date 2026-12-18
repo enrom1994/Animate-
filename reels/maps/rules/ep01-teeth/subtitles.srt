@@ -1,108 +1,99 @@
 1
-00:00:00,000 --> 00:00:02,132
+00:00:00,000 --> 00:00:01,837
 You lose 20 baby teeth.
 
 2
-00:00:02,132 --> 00:00:04,418
+00:00:01,837 --> 00:00:03,806
 In Mali, one could get you a chicken.
 
 3
-00:00:04,418 --> 00:00:04,980
+00:00:03,806 --> 00:00:04,291
 But how?
 
 4
-00:00:05,382 --> 00:00:07,900
-Where your tooth goes depends on where you live.
+00:00:04,560 --> 00:00:06,594
+What your tooth gets you depends on where you live.
 
 5
-00:00:08,212 --> 00:00:12,878
-In America, it goes under your pillow, and the tooth fairy pays about five dollars.
+00:00:06,794 --> 00:00:09,865
+In America, the tooth fairy pays about five dollars.
 
 6
-00:00:13,146 --> 00:00:15,801
-In Spain, a mouse takes it.
+00:00:10,065 --> 00:00:14,076
+In Spain, a mouse called Ratoncito Pérez pays instead.
 
 7
-00:00:15,801 --> 00:00:17,096
-Ratoncito Pérez.
-
-8
-00:00:17,364 --> 00:00:21,234
-In 1894, a writer made up his story for a king.
-
-9
-00:00:21,234 --> 00:00:24,016
-The king was eight, and he'd just lost a tooth.
-
-10
-00:00:24,435 --> 00:00:26,221
+00:00:14,330 --> 00:00:15,868
 France has a mouse too.
 
-11
-00:00:26,221 --> 00:00:27,787
+8
+00:00:15,868 --> 00:00:17,217
 La Petite Souris.
 
-12
-00:00:28,055 --> 00:00:32,412
-In South Africa, some kids leave the tooth in a shoe, for the Tooth Mouse.
+9
+00:00:17,417 --> 00:00:19,520
+In South Africa, kids leave it in a shoe.
 
-13
-00:00:32,680 --> 00:00:35,477
+10
+00:00:19,520 --> 00:00:20,988
+The Tooth Mouse swaps it for money.
+
+11
+00:00:21,188 --> 00:00:23,598
 In Korea, kids threw it up onto the roof.
 
-14
-00:00:35,477 --> 00:00:38,406
+12
+00:00:23,598 --> 00:00:26,122
 If a magpie found it, that meant good luck.
 
+13
+00:00:26,322 --> 00:00:29,779
+In Japan, kids threw upper teeth down and lower teeth up.
+
+14
+00:00:29,779 --> 00:00:31,731
+The hope: new teeth grow in straight.
+
 15
-00:00:38,674 --> 00:00:42,185
-In Japan, kids threw an upper tooth down to the ground.
-
-16
-00:00:42,185 --> 00:00:43,805
-A lower one, straight up.
-
-17
-00:00:44,010 --> 00:00:49,091
+00:00:31,931 --> 00:00:36,839
 In Iraq, Jordan, Egypt and Sudan, kids throw it up into the sky, to the sun.
 
-18
-00:00:49,359 --> 00:00:51,604
+16
+00:00:37,039 --> 00:00:39,120
 In Mongolia, it might go to the dog.
 
-19
-00:00:51,872 --> 00:00:55,253
+17
+00:00:39,374 --> 00:00:42,020
 And in Mali, kids throw it into the chicken coop.
 
-20
-00:00:55,253 --> 00:00:57,018
+18
+00:00:42,020 --> 00:00:43,432
 They hope for a chicken the next day.
 
-21
-00:00:58,580 --> 00:00:59,603
+19
+00:00:43,875 --> 00:00:44,756
 But here's the twist.
 
-22
-00:00:59,603 --> 00:01:01,341
+20
+00:00:44,756 --> 00:00:46,254
 The tooth fairy is the new one.
 
+21
+00:00:46,446 --> 00:00:49,322
+A writer gave the mouse his story in 1894.
+
+22
+00:00:49,322 --> 00:00:50,676
+The oldest record of her?
+
 23
-00:01:01,564 --> 00:01:04,583
-The mouse got his story in 1894.
-
-24
-00:01:04,583 --> 00:01:06,726
-The oldest known record of her?
-
-25
-00:01:06,726 --> 00:01:07,553
+00:00:50,676 --> 00:00:51,531
 1908.
 
-26
-00:01:07,955 --> 00:01:10,915
-Five dollars, a magpie's luck, or a chicken.
+24
+00:00:51,816 --> 00:00:54,524
+Money, luck, straight teeth, or a chicken.
 
-27
-00:01:10,915 --> 00:01:11,782
-Where did yours go?
-
+25
+00:00:54,524 --> 00:00:55,444
+What did yours get you?
