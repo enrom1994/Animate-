@@ -1,0 +1,20 @@
+hook gate · ep02-lunch · line 1: You never chose your school lunch. In America, a rule lets pizza count as a vegetable. How?
+
+ 62 WORKABLE  The Question             SPEC 52  ADDR 96  STAK 48  CURI 59  BREV 100  |  You never picked your school lunch. A rule did. In America, it lets pizza count as a vegetable. How?
+ 62 WORKABLE  The Question             SPEC 52  ADDR 96  STAK 48  CURI 59  BREV 100  |  You never chose your school lunch. In America, a rule lets pizza count as a vegetable. How?
+ 60 WORKABLE  The Question             SPEC 46  ADDR 76  STAK 48  CURI 76  BREV 100  |  Before you eat school pizza in America, know this: it can count as a vegetable. How?
+ 55 WORKABLE  The Question             SPEC 52  ADDR 46  STAK 48  CURI 59  BREV 100  |  In America, a rule lets school pizza count as a vegetable. You never had a say. Why?
+ 51 WEAK      The Question             SPEC 68  ADDR 46  STAK 36  CURI 59  BREV 100  |  Kids in Finland have eaten free school lunch since 1948. Why not you?
+ 41 WEAK      Unclassified             SPEC 46  ADDR 76  STAK 22  CURI 24  BREV 100  |  Your school lunch was made by a rule. In America, pizza counts as a vegetable.
+ 39 WEAK      The Question             SPEC 46  ADDR 26  STAK 22  CURI 59  BREV 100  |  In American school lunch, pizza can count as a vegetable. How?
+ 39 WEAK      The Question             SPEC 46  ADDR 26  STAK 22  CURI 59  BREV 100  |  In Japan, kids serve school lunch to their own class. Why?
+ 37 WEAK      The Question             SPEC 46  ADDR 26  STAK 22  CURI 42  BREV 100  |  In America, school pizza counts as a vegetable. Who decided that?
+ 36 WEAK      Unclassified             SPEC 52  ADDR 26  STAK 22  CURI 24  BREV 100  |  In France, school lunch has a cheese course. In America, pizza is a vegetable.
+ 34 WEAK      The Superlative          SPEC 24  ADDR 26  STAK 22  CURI 41  BREV 100  |  Which country has the best school lunch? It comes down to one rule.
+# subject: school lunch, lunch, pizza, vegetable
+# through-line: what goes on a school lunch tray depends on the rules where you live
+# frame0: the kid close, holding a lunch tray with a pizza slice on it, a big green "VEGETABLE?" tag on the slice
+# why: the chosen hook ties with the top scorer and is shorter to say; its last word set up the loop ending ("Which one would you choose?" -> "You never chose...")
+# title: In America, Pizza Counts as a Vegetable
+# keep 1: "vegetable" is the subject and the claim (the 2011 rule is about what counts as a vegetable); "veggie" would weaken it
+# keep 13: "vegetable" quotes the 1981 plan, same word as the hook

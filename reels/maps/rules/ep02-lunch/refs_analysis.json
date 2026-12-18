@@ -1,0 +1,393 @@
+[
+ {
+  "id": "yIMz0_ECMus",
+  "title": "Did Margaret Thatcher Ruin School Lunch?",
+  "views": 3459588,
+  "url": "https://www.youtube.com/shorts/yIMz0_ECMus",
+  "file": "/tmp/claude-0/-home-user-Animate-/98a041f0-4a4e-56eb-966f-299cbe3e5220/scratchpad/ep2refs_1797618672/yIMz0_ECMus.mp4",
+  "duration": 71.7,
+  "words": 226,
+  "wps": 3.15,
+  "words_first_5s": 18,
+  "hook": "Did Margaret Thatcher ruin school dinners before Jamie Oliver got the blame?",
+  "hook_ends_at": 3.3,
+  "hook_is_question": true,
+  "cuts": 29,
+  "avg_shot": 2.39,
+  "cuts_first_5s": 0,
+  "twists": [
+   {
+    "t": 22.9,
+    "markers": [
+     "but"
+    ],
+    "text": "But in 1971, Margaret Thatcher, then Education Secretary, ended free milk for most older primary school children."
+   },
+   {
+    "t": 38.6,
+    "markers": [
+     "but"
+    ],
+    "text": "The flavours might be simple, but it's It's a pretty solid meal."
+   }
+  ],
+  "ending": "I mean, the kids eating this are definitely not better off, so I guess that answers the question.",
+  "loops_to_hook": 0.0,
+  "sentences": [
+   {
+    "t": 0.0,
+    "text": "Did Margaret Thatcher ruin school dinners before Jamie Oliver got the blame?"
+   },
+   {
+    "t": 3.3,
+    "text": "Back in 1970, your average school dinner could have looked something like this."
+   },
+   {
+    "t": 7.0,
+    "text": "Meat pie, mashed potatoes, cabbage, and pineapple chunks drowning in custard."
+   },
+   {
+    "t": 11.4,
+    "text": "Basically, your nans cooking served by a dinner lady that's considerably less pleased to see you."
+   },
+   {
+    "t": 16.2,
+    "text": "Before the budget cuts, primary school children also got a third of a pint."
+   },
+   {
+    "t": 20.2,
+    "text": "Of milk for free during the school day."
+   },
+   {
+    "t": 22.9,
+    "text": "But in 1971, Margaret Thatcher, then Education Secretary, ended free milk for most older primary school children."
+   },
+   {
+    "t": 29.7,
+    "text": "And she earned herself the name Thatcher Thatcher Milk Snatcher, which is an unusual career move."
+   },
+   {
+    "t": 35.4,
+    "text": "Most people don't put mugged an eight-year-old on their CV."
+   },
+   {
+    "t": 38.6,
+    "text": "The flavours might be simple, but it's It's a pretty solid meal."
+   },
+   {
+    "t": 41.2,
+    "text": "Pie and mash, you can't go wrong."
+   },
+   {
+    "t": 42.9,
+    "text": "Then in 1980, now Prime Minister, her government removed national nutritional requirements for school meals in England and Wales, giving councils more control over what they served and charged."
+   },
+   {
+    "t": 53.3,
+    "text": "And so school lunches slowly morphed into something like a burger, chips, baked bean, a muffin, and a sugary drink."
+   },
+   {
+    "t": 60.2,
+    "text": "Is a familiar sight from my school days."
+   },
+   {
+    "t": 62.6,
+    "text": "When did beans take over school lunch?"
+   },
+   {
+    "t": 64.6,
+    "text": "You can almost taste the disdain for children."
+   },
+   {
+    "t": 67.4,
+    "text": "I mean, the kids eating this are definitely not better off, so I guess that answers the question."
+   }
+  ]
+ },
+ {
+  "id": "tcgrBF1Rfo8",
+  "title": "The Best School Lunch in the World? \ud83e\udd2f",
+  "views": 1025917,
+  "url": "https://www.youtube.com/shorts/tcgrBF1Rfo8",
+  "file": "/tmp/claude-0/-home-user-Animate-/98a041f0-4a4e-56eb-966f-299cbe3e5220/scratchpad/ep2refs_1797618672/tcgrBF1Rfo8.mp4",
+  "duration": 130.0,
+  "words": 446,
+  "wps": 3.43,
+  "words_first_5s": 16,
+  "hook": "How tasty and nutritious are student lunches from different countries around the world?",
+  "hook_ends_at": 4.3,
+  "hook_is_question": true,
+  "cuts": 59,
+  "avg_shot": 2.17,
+  "cuts_first_5s": 6,
+  "twists": [
+   {
+    "t": 17.4,
+    "markers": [
+     "but"
+    ],
+    "text": "But there are barely any vegetables and not much protein."
+   },
+   {
+    "t": 45.2,
+    "markers": [
+     "but"
+    ],
+    "text": "The portions are light, so you may not feel very full, but the benefits outweigh that, earning it a high score."
+   },
+   {
+    "t": 65.0,
+    "markers": [
+     "however"
+    ],
+    "text": "However, it's a little high in fat, so it's not considered ideal for long-term health."
+   },
+   {
+    "t": 82.9,
+    "markers": [
+     "but"
+    ],
+    "text": "The cheesy chicken is golden and crispy outside, but tender and juicy inside."
+   }
+  ],
+  "ending": "Tell us in the comments.",
+  "loops_to_hook": 0.0,
+  "sentences": [
+   {
+    "t": 0.0,
+    "text": "How tasty and nutritious are student lunches from different countries around the world?"
+   },
+   {
+    "t": 4.3,
+    "text": "After trying them, we'll rate each one."
+   },
+   {
+    "t": 6.2,
+    "text": "First up is the U.S."
+   },
+   {
+    "t": 7.4,
+    "text": "school lunch with a cheeseburger, french fries, and tomato ketchup."
+   },
+   {
+    "t": 10.6,
+    "text": "For dessert, there's a chocolate donut along with a carbonated drink."
+   },
+   {
+    "t": 13.6,
+    "text": "It's high in calories, sugar, fat, and carbs."
+   },
+   {
+    "t": 16.0,
+    "text": "It fills you up and tastes good."
+   },
+   {
+    "t": 17.4,
+    "text": "But there are barely any vegetables and not much protein."
+   },
+   {
+    "t": 20.2,
+    "text": "Eating this regularly isn't considered healthy long term, so it didn't score very well."
+   },
+   {
+    "t": 24.2,
+    "text": "Japan's school lunch includes a salmon rice ball, tofu, egg, and seaweed miso soup, an orange and milk."
+   },
+   {
+    "t": 30.1,
+    "text": "The salmon is soft and delicious with a clear ocean flavor."
+   },
+   {
+    "t": 33.1,
+    "text": "The miso soup is warm and fragrant, while the tofu, egg, and seaweed are both tasty and nutritious."
+   },
+   {
+    "t": 38.7,
+    "text": "Finishing with milk makes the meal."
+   },
+   {
+    "t": 40.3,
+    "text": "Feel complete."
+   },
+   {
+    "t": 40.9,
+    "text": "It has plenty of protein, fiber, and essential nutrients that support students' growth."
+   },
+   {
+    "t": 45.2,
+    "text": "The portions are light, so you may not feel very full, but the benefits outweigh that, earning it a high score."
+   },
+   {
+    "t": 50.2,
+    "text": "Mexico's school lunch includes tacos, corn chips, guacamole, and milk tea."
+   },
+   {
+    "t": 54.4,
+    "text": "The soft corn tortilla is filled with seasoned, marinated beef that's spicy and delicious."
+   },
+   {
+    "t": 59.0,
+    "text": "Every bite is packed with."
+   },
+   {
+    "t": 60.2,
+    "text": "Flavor and the plate disappears fast."
+   },
+   {
+    "t": 62.1,
+    "text": "The mix of meat and vegetables makes it tasty and filling."
+   },
+   {
+    "t": 65.0,
+    "text": "However, it's a little high in fat, so it's not considered ideal for long-term health."
+   },
+   {
+    "t": 69.0,
+    "text": "That's why it didn't score too high."
+   },
+   {
+    "t": 70.6,
+    "text": "Italy's lunch includes pasta, baked chicken with parmesan, pesto salad, cheesy bread, grapes, and mineral water."
+   },
+   {
+    "t": 76.8,
+    "text": "The tomato sauce is delicious, while the pasta is soft."
+   },
+   {
+    "t": 80.1,
+    "text": "Slightly chewy and full of authentic Mediterranean flavor."
+   },
+   {
+    "t": 82.9,
+    "text": "The cheesy chicken is golden and crispy outside, but tender and juicy inside."
+   },
+   {
+    "t": 86.8,
+    "text": "The pesto salad adds freshness while the cheesy bread is soft and lightly salty, matching the rest of the meal perfectly."
+   },
+   {
+    "t": 92.9,
+    "text": "It has a great balance of flavor and nutrition, so it also earned a high score."
+   },
+   {
+    "t": 96.5,
+    "text": "China's school lunch includes dumplings, white rice with braised chicken."
+   },
+   {
+    "t": 100.2,
+    "text": "Green vegetables, a salted egg, an orange, and pu'er tea."
+   },
+   {
+    "t": 103.4,
+    "text": "The dumplings and hot rice taste just like a homemade meal."
+   },
+   {
+    "t": 106.2,
+    "text": "The braised chicken is golden red and covered in a delicious sauce, which tastes even better with the rice."
+   },
+   {
+    "t": 111.1,
+    "text": "The salted egg is rich and slightly chewy, while the green vegetables add freshness and crunch."
+   },
+   {
+    "t": 116.0,
+    "text": "The whole meal feels neither too oily nor too heavy, so it's easy to finish."
+   },
+   {
+    "t": 119.5,
+    "text": "It has a great balance of meat, vegetables, and carbs."
+   },
+   {
+    "t": 122.5,
+    "text": "It's tasty, nutritious, and filling, making this lunch one of the best balanced meals overall."
+   },
+   {
+    "t": 127.2,
+    "text": "Which country's lunch did you like the most?"
+   },
+   {
+    "t": 129.0,
+    "text": "Tell us in the comments."
+   }
+  ]
+ },
+ {
+  "id": "sJnkrxf_L4I",
+  "title": "Countries With The Worst School Food!",
+  "views": 1299416,
+  "url": "https://www.youtube.com/shorts/sJnkrxf_L4I",
+  "file": "/tmp/claude-0/-home-user-Animate-/98a041f0-4a4e-56eb-966f-299cbe3e5220/scratchpad/ep2refs_1797618672/sJnkrxf_L4I.mp4",
+  "duration": 24.9,
+  "words": 97,
+  "wps": 3.89,
+  "words_first_5s": 21,
+  "hook": "The country with the worst school food pizza is the United States.",
+  "hook_ends_at": 3.4,
+  "hook_is_question": false,
+  "cuts": 9,
+  "avg_shot": 2.49,
+  "cuts_first_5s": 2,
+  "twists": [
+   {
+    "t": 3.4,
+    "markers": [
+     "but"
+    ],
+    "text": "But the country with the best school food pizza is Italy."
+   },
+   {
+    "t": 9.0,
+    "markers": [
+     "but"
+    ],
+    "text": "But the country with the best school food fries is the Netherlands."
+   },
+   {
+    "t": 15.8,
+    "markers": [
+     "but"
+    ],
+    "text": "But the country with the best school food mac and cheese is Denmark."
+   },
+   {
+    "t": 18.9,
+    "markers": [
+     "but"
+    ],
+    "text": "The country with the worst school food soup is the United States, but the country with the best school food soup is Sweden."
+   }
+  ],
+  "ending": "The country with the worst school food soup is the United States, but the country with the best school food soup is Sweden.",
+  "loops_to_hook": 0.88,
+  "sentences": [
+   {
+    "t": 0.2,
+    "text": "The country with the worst school food pizza is the United States."
+   },
+   {
+    "t": 3.4,
+    "text": "But the country with the best school food pizza is Italy."
+   },
+   {
+    "t": 5.9,
+    "text": "The country with the worst school food fries is the United States."
+   },
+   {
+    "t": 9.0,
+    "text": "But the country with the best school food fries is the Netherlands."
+   },
+   {
+    "t": 12.2,
+    "text": "The country with the worst school food mac and cheese is the United States."
+   },
+   {
+    "t": 15.8,
+    "text": "But the country with the best school food mac and cheese is Denmark."
+   },
+   {
+    "t": 18.9,
+    "text": "The country with the worst school food soup is the United States, but the country with the best school food soup is Sweden."
+   }
+  ]
+ }
+]

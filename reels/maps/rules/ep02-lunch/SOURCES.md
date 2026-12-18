@@ -1,0 +1,21 @@
+# Sources: ep02-lunch (what decides a school lunch in other countries)
+
+Every rule and number in the script, with where it comes from (read 2026-12-18). A claim with no source here is not in the film.
+
+| Script claim | Source | What it says |
+|---|---|---|
+| US: two tablespoons of tomato paste on a slice count as a serving of vegetables | NPR, "Pizza As A Vegetable? It Depends On The Sauce" (2011-11-15) https://www.npr.org/sections/thesalt/2011/11/15/142360146/pizza-as-a-vegetable-it-depends-on-the-sauce ; Reason (2011) https://reason.com/?p=155126 | USDA wanted to raise the tomato-paste serving from 2 tablespoons to ½ cup, so a slice would no longer count; the existing rule lets the paste count as one vegetable serving |
+| 2011: the food office (USDA) tried to change it; Congress stopped it | Education Week (2011-11) https://edweek.org/education/is-pizza-a-vegetable-in-school-lunches-congress-says-yes/2011/11 ; PolitiFact (2011-11-22) https://www.politifact.com/factchecks/2011/nov/22/democratic-national-committee/republicans-pizza-vegetable-school-lunch/ | the late-2011 spending bill told USDA to keep the existing tomato-paste rule |
+| France: four or five courses | Connexion France, "Chips and salt are off school menus" https://www.connexionfrance.com/news/chips-and-salt-are-off-school-menus/632629 ; decree 2011-1227 of 30 Sept 2011 | the decree specifies four or five courses, one with vegetables, one with milk products |
+| France: cheese at least 8 days out of 20 | EU JRC school food policy factsheet, France https://joint-research-centre.ec.europa.eu/system/files/2017-07/jrc-school-food-policy-factsheet-france_en.pdf | at least 8 of 20 meals must include cheese with at least 150 mg calcium a portion |
+| Japan: kids on duty serve lunch to their class in white coats and caps, eat in the classroom, help clean up | Kids Web Japan (Japanese government) https://web-japan.org/kidsweb/cool/17/kyushoku.html ; Global Voices (2015) https://globalvoices.org/2015/09/24/how-school-lunch-plays-a-central-role-in-education-in-japan/ ; Wikipedia, "School lunch in Japan" | duty rotates; students on duty wear a white kappogi (apron coat) and cap, serve classmates, eat in the classroom, and do part of the clean-up |
+| Finland: school lunch free since 1948 | Finnish Food Authority, "School meals in Finland" https://www.ruokavirasto.fi/globalassets/teemat/terveytta-edistava-ruokavalio/ravitsemus--ja-ruokasuositukset/eng/school_meals_in_finland.pdf ; City of Espoo https://www.espoo.fi/en/welcome-espoo-catering/school-meal-system-finnish-innovation-be-proud | a 1943 law gave five years to serve free meals to all primary pupils; 1948 is taken as the start year. (The script does not say "first country": that comes only from Finnish sources.) |
+| Brazil: the law sends at least 30% of the food money to family farms | Law 11.947/2009, art. 14 (Georgetown Global Food Laws) https://globalfoodlaws.georgetown.edu/documents/law-no-11-947-school-meals-pnae/ ; Hawkes et al. 2016, Rev. Saúde Pública https://www.scielo.br/j/rsp/a/7qRs7bdtkSNhYbMgSgbrSTv/?lang=en | at least 30% of federal school-meal funds must buy food directly from family farms |
+| India: a free hot lunch feeds about 110 million kids | Govt of India, PIB (Ministry of Education) https://pib.gov.in/PressReleasePage.aspx?PRID=1759256 ; Lokmat Times https://www.lokmattimes.com/technology/pm-poshan-scheme-covers-about-11-cr-children-in-over-1035-lakh-schools-centre-2/amp/ | PM POSHAN: one hot cooked meal; 11.80 crore (118 m) children in one release, about 11 crore (110 m) in a later one; the script uses the lower, later figure |
+| 1981: a plan tried to make pickle relish a vegetable | Wikipedia, "Ketchup as a vegetable" https://en.wikipedia.org/wiki/Ketchup_as_a_vegetable | 1981 USDA rules used pickle relish as an example of an item that could count as a vegetable; ketchup was not named but became the symbol; the proposal was withdrawn |
+
+**Left out, on purpose:**
+- France "banned ketchup" (2011): widely reported, but disputed; the decree limits fried food and sauces rather than naming ketchup.
+- Finland was the "first country" with free school meals: only Finnish sources say so.
+- India's is the "largest school meal programme": no source found.
+- The UK "milk snatcher" story: it is reference 2's story; we take its structure, not its content.
