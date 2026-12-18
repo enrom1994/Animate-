@@ -50,7 +50,7 @@ const at = (v, o = 0, s = 0) => [v.x + OUT.x * o + SIDE.x * s, v.z + OUT.z * o +
 // the kennel's door faces east, toward the path
 const KD = Y.kennel.localToWorld(new THREE.Vector3(0, 0, 0.56)), KOUT = new THREE.Vector3(Math.sin(Y.kennel.rotation.y), 0, Math.cos(Y.kennel.rotation.y));
 // the bed and its pillow (the bedroom is open on the house's west end)
-const PIL = Y.bed.userData.pillow.getWorldPosition(new THREE.Vector3()), PTOP = PIL.y + 0.07, BLANKET = [Y.bed.position.x, Y.bed.position.y + 0.56, Y.bed.position.z + 0.3];
+const PIL = Y.bed.userData.pillow.getWorldPosition(new THREE.Vector3()), PTOP = PIL.y + 0.07, BLANKET = [Y.bed.position.x, Y.bed.position.y + 0.69, Y.bed.position.z + 0.3];
 const bench = Y.props.find(o => o.userData.prop === 'bench') || Y.props[0];
 // ---- life (SHOTLIST "Life" column) ----
 const dog = PR.dog('#b07a3a'); dog.userData.air = true; ST.world.add(dog);
@@ -98,7 +98,7 @@ const zaCoin = HELD.coin(); zaCoin.scale.setScalar(2.4 / MS); zaCoin.rotation.x 
 const coin = HELD.coin(); coin.scale.setScalar(2.4); coin.userData.air = true; coin.name = 'coin'; ST.world.add(coin);   // coins drawn big enough to read
 const fairyCoin = HELD.coin(); fairyCoin.scale.setScalar(1.8); fairy.userData.wrist.add(fairyCoin);
 const book = PR.storybook(); book.userData.air = true; ST.world.add(book);
-const paper = PR.newspaper(); paper.userData.air = true; ST.world.add(paper);
+const paper = PR.newspaper(); paper.rotation.order = 'YXZ'; paper.userData.air = true; ST.world.add(paper);
 const shoes = PR.shoes(); shoes.position.set(STEP.x + 0.35, STEP.y, STEP.z + 0.05); shoes.rotation.y = 0.15; ST.world.add(shoes);
 const bigCoin = HELD.coin(); bigCoin.scale.setScalar(7); bigCoin.userData.air = true; ST.world.add(bigCoin);   // the recap's coin, shown big as a pop-in
 const bigTooth = HELD.tooth(TOOTH * TS * 2.4); bigTooth.name = 'recap tooth'; bigTooth.userData.air = true; ST.world.add(bigTooth);   // the recap's straight tooth
@@ -202,8 +202,8 @@ shot(S(1) - 0.1, S(2) - 0.12, (t, k) => { put(tam, MARK.x, MARK.z, TYAW + 0.6); 
   const hd = head(tam), tg = [hd[0], hd[1] - 0.22, hd[2]];
   const cam = move(t, orbit(tg, 2.7, TYAW + 0.85, -0.06, 46), [S(1), 2.0, orbit(tg, 2.05, TYAW + 0.35, 0.04, 44)]);
   const fl = ['us', 'es', 'fr', 'za', 'kr', 'jp', 'iq', 'mn', 'ml'];
-  return { cam: handheld(cam, t, 0.6), ov: () => { const hp = scr(hd); fl.forEach((kd, i) => { const a = -Math.PI * (0.94 - i * 0.11), r = 370;
-      badge(kd, null, clamp(hp[0] + Math.cos(a) * r, 70, W - 70), hp[1] - 40 + Math.sin(a) * r, Wl('tooth', 1) + i * 0.14, t, 100); }); } };
+  return { cam: handheld(cam, t, 0.6), ov: () => { const hp = scr(hd), cx = clamp(hp[0], 370 + 80, W - 370 - 80), cy = clamp(hp[1] - 40, 370 + 90, H); fl.forEach((kd, i) => { const a = -Math.PI * (0.94 - i * 0.11), r = 370;
+      badge(kd, null, cx + Math.cos(a) * r, cy + Math.sin(a) * r, Wl('tooth', 1) + i * 0.14, t, 100); }); } };
 }, { kind: 'medium' });
 // Line 3: "In America, the tooth fairy pays about five dollars." ---------------------------------------------------------------------
 // 5. into the bedroom: Tam slides the tooth under the pillow; US badge
@@ -234,17 +234,17 @@ shot(Wl('tooth', 2) - 0.12, S(3) - 0.1, (t, k) => { const tw = TW(t), t0 = Wl('t
 // Line 4: "In Spain, a mouse called Ratoncito Pérez pays instead." --------------------------------------------------------------------
 // 7. floor level: the mouse runs to the bed leg, the tooth in his front paws; Spain badge
 shot(S(3) - 0.1, Wl('ratoncito', 3) - 0.15, (t, k) => { const tw = TW(t), t0 = S(3) - 0.1, q = clamp((t - t0) / (Wl('ratoncito', 3) - 0.35 - t0));
-  const b = [Y.bed.position.x - 0.42, 0.1, Y.bed.position.z + 0.75], a = L3([-6.95, 0.1, -1.6], b, 0.8), mp = L3(a, b, ease(q) * 0.75);
+  const b = [Y.bed.position.x - 0.8, 0.1, Y.bed.position.z + 0.75], a = L3([-6.95, 0.1, -1.6], b, 0.8), mp = L3(a, b, ease(q) * 0.75);
   mouseAt(mES, tw, mp, faceTo(a[0], a[2], b[0], b[2]), Math.abs(Math.sin(tw * 14)) * 0.015 * (q < 1)); mouseTooth.visible = true; mouseTooth.position.set(0, 0.04, 0.042);
   const dv = V(b).sub(V(a)).setY(0).normalize(), sd = new THREE.Vector3(dv.z, 0, -dv.x), cp = V(b).addScaledVector(dv, 0.55).addScaledVector(sd, 0.6);
   return { cam: handheld({ pos: [cp.x, 0.24, cp.z], look: [mp[0], 0.16, mp[2]], fov: 26 }, t, 0.15),
     ov: () => badge('es', 'SPAIN', W / 2, 360, Wl('spain', 3), t) };
 }, { kind: 'close' });
 // 8. "Ratoncito Pérez pays instead." — on the pillow he sits up facing us, holds the tooth up, then sets a big coin down for it
-shot(Wl('ratoncito', 3) - 0.15, S(4) - 0.12, (t, k) => { const tw = TW(t), MP = [PIL.x - 0.06, PTOP, PIL.z + 0.08], up = ease(clamp((t - Wl('ratoncito', 3) + 0.3) / 0.35)), pay = Wl('pays', 3);
+shot(Wl('ratoncito', 3) - 0.15, S(4) - 0.12, (t, k) => { const tw = TW(t), MP = [PIL.x - 0.06, PTOP + 0.03, PIL.z + 0.08], up = ease(clamp((t - Wl('ratoncito', 3) + 0.3) / 0.35)), pay = Wl('pays', 3);
   const yaw = PI * 0.35; mouseAt(mES, tw, MP, yaw); mouseTooth.position.set(0, 0, 0); mES.rotation.set(-1.05 * up, yaw + Math.sin(tw * 1.6) * 0.12, 0, 'YXZ'); mouseTooth.visible = true;
   if (t >= pay) { const d = clamp((t - pay) / 0.3); show(coin, MP[0] + Math.cos(yaw) * 0.09 + Math.sin(yaw) * 0.05, PTOP + 0.012 + (1 - d) * 0.06, MP[2] - Math.sin(yaw) * 0.09 + Math.cos(yaw) * 0.05); coin.rotation.set(0, 0.4, 0); }
-  return { cam: handheld(orbit([MP[0], PTOP + 0.09, MP[2]], lerp(0.95, 0.8, k), yaw - 0.3, 0.14, 22), t, 0.3) };
+  return { cam: handheld(orbit([MP[0], PTOP + 0.12, MP[2]], lerp(1.35, 1.15, k), yaw - 0.3, 0.14, 16), t, 0.3) };
 }, { kind: 'close' });
 // Line 5: "France has a mouse too. La Petite Souris." ----------------------------------------------------------------------------------
 // 9. a second mouse (blue satchel) runs in beside the first; France badge; they bump, then both turn to us
@@ -268,9 +268,9 @@ shot(S(5) - 0.1, Wl('the', 5) - 0.12, (t, k) => { const t0 = S(5) - 0.1, sp = SH
 });
 // 11. "The Tooth Mouse swaps it for money." — the mouse climbs up out of the shoe's opening, hops onto the step and holds up a coin
 shot(Wl('the', 5) - 0.12, S(6) - 0.1, (t, k) => { const tw = TW(t), sp = SHOE(), t0 = Wl('mouse', 5) - 0.2, rise = clamp((t - t0) / 0.35), hop = clamp((t - t0 - 0.4) / 0.4), sit = ease(clamp((t - Wl('money', 5) + 0.25) / 0.3));
-  const out = [sp.x + 0.16, sp.y - 0.06, sp.z + 0.14], p = hop > 0 ? arc([sp.x, sp.y + 0.02, sp.z], out, 0.08, hop) : [sp.x, lerp(sp.y - 0.07, sp.y + 0.02, rise), sp.z];
+  const out = [sp.x + 0.16, Y.step.position.y * 2 + 0.005, sp.z + 0.14], p = hop > 0 ? arc([sp.x, sp.y + 0.02, sp.z], out, 0.08, hop) : [sp.x, lerp(sp.y - 0.07, sp.y + 0.02, rise), sp.z];
   const cp = [sp.x + 0.5, sp.y + 0.3, sp.z + 0.95], yaw = faceTo(p[0], p[2], cp[0], cp[2]);
-  mouseAt(mZA, tw, p, yaw); mZA.rotation.set(-1.05 * sit, yaw, 0, 'YXZ'); mZA.userData.loose = hop < 1; zaCoin.visible = rise > 0.5; show(ptooth, sp.x, sp.y + 0.01, sp.z); ptooth.visible = rise < 0.4; ptooth.userData.loose = true;
+  mouseAt(mZA, tw, [p[0], p[1] + 0.04 * sit, p[2]], yaw); mZA.rotation.set(-1.05 * sit, yaw, 0, 'YXZ'); mZA.userData.loose = hop < 1; zaCoin.visible = rise > 0.5; show(ptooth, sp.x, sp.y + 0.01, sp.z); ptooth.visible = rise < 0.4; ptooth.userData.loose = true;
   return { cam: handheld({ pos: cp, look: [sp.x + 0.08, sp.y + 0.02, sp.z + 0.07], fov: 26 }, t, 0.3) };
 }, { kind: 'close' });
 // Line 7: "In Korea, kids threw it up onto the roof. If a magpie found it, that meant good luck." --------------------------------------
@@ -283,16 +283,16 @@ shot(S(6) - 0.1, Wl('it', 6) - 0.12, (t, k) => { put(tam, ...KT, PI - 0.15); han
 // 13. "it up onto the roof." — the tooth's arc over the gutter onto the tiles, in slow motion
 shot(Wl('it', 6) - 0.12, Wl('if', 6) - 0.12, (t, k) => { const tw = TW(t); put(tam, ...KT, PI - 0.15); const w = clamp((t - THROWK) / 0.2);
   tamAct(t, [[Wl('it', 6) - 0.12, 'rest']], { base: { aR: [-0.4 + w * 3.2, 0.3, -1.2 + w * 1.1], lean: w * 0.1, mix: 0.92 }, face: tamFace(t, 'wide', 'o') });
-  handTooth.visible = t < THROWK; if (t >= THROWK) { ftooth.visible = true; ftooth.position.set(...arc([KT[0], 1.45, KT[1] - 0.2], [Y.roofSpot.x, Y.roofSpot.y, Y.roofSpot.z], 1.2, TK(t, THROWK, LANDK))); spin(ftooth, tw); }
+  handTooth.visible = t < THROWK; if (t >= THROWK) { ftooth.visible = true; ftooth.position.set(...arc([KT[0], 1.45, KT[1] - 0.2], [Y.roofSpot.x, Y.roofY(Y.roofSpot.x, Y.roofSpot.z) + 0.05, Y.roofSpot.z], 1.2, TK(t, THROWK, LANDK))); spin(ftooth, tw); }
   return { cam: move(t, { pos: [KT[0] + 2.1, 0.45, KT[1] + 2.9], look: [KT[0] - 0.3, 1.85, KT[1] - 0.9], fov: 54 }, [THROWK, 0.7, { pos: [KT[0] + 2.4, 0.55, KT[1] + 3.3], look: [lerp(KT[0], Y.roofSpot.x, 0.7), lerp(1.4, Y.roofSpot.y, 0.62), lerp(KT[1], Y.roofSpot.z, 0.7)], fov: 64 }]) };
 }, { kind: 'wide' });
 // 14. "If a magpie found it, that meant good luck." — the roof: a magpie lands, hops to the tooth, takes it; sparkles on "luck"
 shot(Wl('if', 6) - 0.12, S(7) - 0.1, (t, k) => { const tw = TW(t), R = Y.roofSpot, land = Wl('magpie', 6) + 0.2, take = Wl('found', 6) + 0.2;
-  const a = [R.x + 2.4, R.y + 1.4, R.z + 0.6], b = [R.x + 0.22, R.y, R.z + 0.02], q = clamp((t - (land - 0.7)) / 0.7);
+  const a = [R.x + 2.4, R.y + 1.4, R.z + 0.6], b = [R.x + 0.22, Y.roofY(R.x + 0.22, R.z + 0.02), R.z + 0.02], q = clamp((t - (land - 0.7)) / 0.7);
   show(magpie, ...(q < 1 ? arc(a, b, 0.2, ease(q)) : b), -PI / 2 - 0.3); magpie.userData.wings.forEach((w, j) => { w.rotation.z = q < 1 ? Math.sin(tw * 26) * 0.9 * (j ? 1 : -1) : 0; });
-  if (t > take) { const h = clamp((t - take) / 0.2); magpie.position.x = lerp(b[0], R.x + 0.08, h); }
-  const off = Wl('luck', 6) + 0.15; if (t > off) { const f = clamp((t - off) / 1.0); magpie.position.set(R.x + 0.08 - f * 1.6, b[1] + f * f * 1.4 + f * 0.3, R.z - f * 0.9); magpie.userData.wings.forEach((w, j) => { w.rotation.z = Math.sin(tw * 26) * 0.9 * (j ? 1 : -1); }); }
-  if (t < take + 0.2) show(ptooth, R.x, R.y + 0.015, R.z, 0); else { ptooth.visible = true; magpie.updateMatrixWorld(true); ptooth.position.copy(magpie.localToWorld(new THREE.Vector3(0, 0.17, 0.14))); }
+  if (t > take) { const h = clamp((t - take) / 0.2); magpie.position.x = lerp(b[0], R.x + 0.08, h); magpie.position.y = Y.roofY(magpie.position.x, b[2]); }
+  const off = Wl('luck', 6) + 0.15; if (t > off) { const f = clamp((t - off) / 1.0); { const mx = R.x + 0.08 - f * 1.6, mz = R.z - f * 0.9; magpie.position.set(mx, Math.max(b[1] + f * f * 1.4 + f * 0.3, Y.roofY(mx, mz) + 0.08 * Math.min(1, f * 8)), mz); } magpie.userData.wings.forEach((w, j) => { w.rotation.z = Math.sin(tw * 26) * 0.9 * (j ? 1 : -1); }); }
+  if (t < take + 0.2) show(ptooth, R.x, Y.roofY(R.x, R.z) + 0.05, R.z, 0); else { ptooth.visible = true; magpie.updateMatrixWorld(true); ptooth.position.copy(magpie.localToWorld(new THREE.Vector3(0, 0.17, 0.14))); }
   ptooth.userData.loose = true;
   { const hp = (tw * 1.6) % 1, j = Math.floor(tw * 1.6), x = R.x + 0.75 - ((j % 6) < 3 ? (j % 3) : 3 - (j % 3)) * 0.12 - hp * 0.12 * ((j % 6) < 3 ? 1 : -1);
     show(magpie2, x, Y.roofY(x, R.z + 0.35) + Math.sin(hp * PI) * 0.06, R.z + 0.35, (j % 6) < 3 ? -PI / 2 : PI / 2); magpie2.userData.wings.forEach((w, i) => { w.rotation.z = Math.sin(hp * PI) * 0.5 * (i ? 1 : -1); }); }
@@ -327,7 +327,7 @@ const SYAW = Math.atan2(ST.toSun.x, ST.toSun.z), THROWS = Wl('throw', 8) - 0.05;
 const sunH = new THREE.Vector3(ST.toSun.x, 0, ST.toSun.z).normalize(), sunS = new THREE.Vector3(sunH.z, 0, -sunH.x);
 shot(S(8) - 0.1, Wl('kids', 8) - 0.12, (t, k) => { put(tam, MARK.x, MARK.z, SYAW); handTooth.visible = true;
   tamAct(t, [[S(8), 'present']], { face: tamFace(t, 'happy', 'grin') });
-  const cam = move(t, { pos: [MARK.x + sunH.x * 3.4 + sunS.x * 1.3, 1.9, MARK.z + sunH.z * 3.4 + sunS.z * 1.3], look: [MARK.x, 1.15, MARK.z], fov: 46 }, [S(8), 2.6, { pos: [MARK.x + sunH.x * 2.8 + sunS.x * 0.9, 1.6, MARK.z + sunH.z * 2.8 + sunS.z * 0.9], look: [MARK.x, 1.2, MARK.z], fov: 46 }]);
+  const cam = move(t, { pos: [MARK.x + sunH.x * 3.6 + sunS.x * 1.3, 3.5, MARK.z + sunH.z * 3.6 + sunS.z * 1.3], look: [MARK.x, 0.95, MARK.z], fov: 46 }, [S(8), 2.6, { pos: [MARK.x + sunH.x * 3.1 + sunS.x * 0.9, 3.0, MARK.z + sunH.z * 3.1 + sunS.z * 0.9], look: [MARK.x, 1.0, MARK.z], fov: 46 }]);   // high, looking down: not a second eye-level close-up after the grin
   return { cam: handheld(cam, t, 0.5), ov: () => { [['iq', 'IRAQ', 'iraq'], ['jo', 'JORDAN', 'jordan'], ['eg', 'EGYPT', 'egypt'], ['sd', 'SUDAN', 'sudan']].forEach(([kd, nm, wd], i) => badge(kd, nm, 175 + i * 243, 340, Wl(wd, 8), t, 150)); } };
 }, { kind: 'medium' });
 // 19. "kids throw it up into the sky," — low behind Tam, the sun ahead: he throws with his arm up high
@@ -372,7 +372,7 @@ shot(S(10) - 0.1, Wl('they', 10) - 0.1, (t, k) => { const tw = TW(t); put(tam, .
   const fl = TW(t) - TW(LANDC - 0.1); feathers.visible = fl > 0 && fl < 1.6; feathers.children.forEach((f, i) => { const a = i * 2.4; f.position.set(RUN.x + Math.cos(a) * (0.1 + fl * 0.25), 0.2 + fl * (0.5 + (i % 3) * 0.15) - fl * fl * 0.25, RUN.z + Math.sin(a) * (0.1 + fl * 0.25)); f.rotation.set(fl * 3 + i, fl * 2, i); });
   if (fl > 0) hens.forEach((h, j) => { h.position.y = Math.max(0, Math.sin(clamp(fl / 0.5) * PI)) * 0.12 * (j % 2 ? 1 : 0.6); });
   const c = at(RF, 3.2, 3.4);
-  return { cam: handheld(move(t, { pos: [c[0], 0.85, c[1]], look: [lerp(RUN.x, TM_[0], 0.55), 0.55, lerp(RUN.z, TM_[1], 0.55)], fov: 52 }, [S(10), 2.4, { pos: [c[0] - OUT.x * 0.4, 0.75, c[1] - OUT.z * 0.4], look: [lerp(RUN.x, TM_[0], 0.5), 0.5, lerp(RUN.z, TM_[1], 0.5)], fov: 48 }]), t, 0.5),
+  return { cam: handheld(move(t, { pos: [c[0], 1.0, c[1]], look: [lerp(RUN.x, TM_[0], 0.55), 0.8, lerp(RUN.z, TM_[1], 0.55)], fov: 56 }, [S(10), 2.4, { pos: [c[0] - OUT.x * 0.25, 0.95, c[1] - OUT.z * 0.25], look: [lerp(RUN.x, TM_[0], 0.5), 0.75, lerp(RUN.z, TM_[1], 0.5)], fov: 54 }]), t, 0.5),
     ov: () => badge('ml', 'MALI', W / 2, 360, Wl('mali', 10), t) };
 });
 // 24. "They hope for a chicken the next day." — the yard from up high; a short time-lapse (sun down, a dusk, sun up); Tam waits, then cheers
@@ -414,7 +414,7 @@ const NP = [MARK.x + 0.7, MARK.z + 1.0];
 shot(Wl('the', 12, 2) - 0.12, S(13) - 0.12, (t, k) => { const tw = TW(t), t0 = Wl('the', 12, 2) - 0.12, q = ease(clamp((t - t0) / 1.0));
   const cp = [NP[0] - 0.45, 0.95, NP[1] + 1.75], fp = [NP[0] + 0.1, 1.05, NP[1] - 0.35], yaw = faceTo(fp[0], fp[2], cp[0], cp[2]);
   fairy.scale.setScalar(2.0); fairyAt(tw, fp, yaw);
-  show(paper, lerp(NP[0] - 0.9, fp[0] + Math.sin(yaw) * 0.12, q), lerp(2.4, 0.02, q) + Math.sin(q * 9) * 0.06 * (1 - q), lerp(NP[1] - 0.6, fp[2] + Math.cos(yaw) * 0.12, q), yaw + (1 - q) * 1.6); paper.rotation.x = lerp(Math.sin(q * 8) * 0.9, -PI / 2, q * q);
+  show(paper, lerp(NP[0] - 0.9, fp[0] + Math.sin(yaw) * 0.12, q), lerp(2.4, 0.035, q) + Math.sin(q * 9) * 0.06 * (1 - q), lerp(NP[1] - 0.6, fp[2] + Math.cos(yaw) * 0.12, q), yaw + (1 - q) * 1.6); paper.rotation.x = lerp(Math.sin(q * 8) * 0.9, -PI / 2, q * q);
   return { cam: handheld(move(t, { pos: cp, look: [fp[0], 0.9, fp[2] + 0.2], fov: 50 }, [Wl('1908', 12) - 0.3, 0.8, { pos: [cp[0] - 0.1, 1.05, cp[2] + 0.15], look: [fp[0], 0.85, fp[2] + 0.2], fov: 50 }]), t, 0.5), noCap: capOff(Wl('1908', 12) - 0.05, 99),
     ov: () => stamp(g, '1908', W / 2, 1150, { k: (t - Wl('1908', 12)) / 0.25, size: 150, sub: 'OLDEST RECORD' }) };
 });
@@ -427,7 +427,7 @@ shot(S(13) - 0.12, Wl('what', 13) - 0.12, (t, k) => { const tw = TW(t); put(tam,
   if (pt > 0) { show(bigTooth, MARK.x + 0.5, 1.45, MARK.z + 0.25, tw * 0.8); bigTooth.scale.setScalar(pt); }
   const hd = head(tam), az = TYAW + lerp(-0.35, 0.35, k);
   return { cam: handheld(orbit([hd[0], hd[1] - 0.4, hd[2]], 2.7, az, 0.42, 46), t, 0.5),
-    post: () => { if (ph > 0) { star.position.set(MARK.x + 0.1, 0, MARK.z + 0.62); star.scale.setScalar(ph); star.rotation.y = TYAW; } else star.scale.setScalar(1); },
+    post: () => { if (ph > 0) { star.position.set(MARK.x + 0.1, 0.021, MARK.z + 0.62); star.scale.setScalar(ph); star.rotation.y = TYAW; } else star.scale.setScalar(1); },
     ov: () => { if (pt > 0) sparkle(scr([MARK.x + 0.5, 1.45, MARK.z + 0.25]), (t - Wl('straight', 13)) / 0.8, 90); } };
 }, { kind: 'medium' });
 // 30. "What did yours get you?" — back to frame 0: Tam close with the tooth up and the hen beside him; the question stays on screen
@@ -458,6 +458,7 @@ function toothRing() { for (const o of [ftooth, ptooth]) { if (!o.visible) conti
 window.renderAt = async t => {
   const mo = shutterFlow(ST, camAtT, t);
   const FL = flowAt(t); window.__mpx = FL ? FL.len : 0; const cur = camAtT(t);
+  for (const m of [mES, mFR, mZA]) m.userData.tail.rotation.x = Math.max(0, -m.rotation.x);   // a mouse sitting up keeps its tail lying back, not down into the pillow
   ST.world.updateMatrixWorld(true);
   for (const r of CAST) if (r.root.visible && !r.root.userData.air && !r.root.userData.seated) settle(r, [Y.group, L.group]);
   if (cur.r && cur.r.post) cur.r.post(t); placeSun();
