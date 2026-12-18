@@ -20,3 +20,9 @@ on the pillow, the body under a draped blanket); the pillow was hidden by the he
 (the tooth now sits on the free end of the pillow, the mice land there); slippers that read as pills (removed); the teeth arc ran
 off the frame; the hen was bigger than its coop; the globe's land was plain ovals (now irregular coastlines). The fairy no longer
 reaches across the room: she swaps the tooth with a trail of sparkles from her wand. Motion after the fixes: first 3 s 5.25, whole clip 4.08.
+
+## Round 3: the last two weak shots
+- The Spanish mouse's coin spun edge-on to a sliver; it now never narrows below 60% width, is bigger, and sparkles when it lands.
+- The bedroom shots: a dolly and push-in for America, a camera that follows the mouse in and pushes in on the pillow for Spain,
+  a slow arc for France; the blanket rises and falls with the sleeper's breath and the stars twinkle.
+  Motion: whole clip 4.08 to 4.54; America 3.48, Spain 3.35, France 2.26; stillest 1.2 s window 1.76 (the check's floor is 1.2).

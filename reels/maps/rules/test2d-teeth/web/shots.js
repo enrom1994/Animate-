@@ -84,7 +84,7 @@ SHOTS.push({ start: 4.56, end: 6.79, tr: 'whip', draw(ctx, lt, t) {
 
 // 5. In America, the tooth fairy pays about five dollars
 SHOTS.push({ start: 6.79, end: 10.06, tr: 'whip', draw(ctx, lt, t) {
-  const h = handheld(t, 6); const cam = { x: 300 + h[0] + lt * 25, y: 1060 + h[1], z: 1.08 + lt * .09, r: 0 };
+  const h = handheld(t, 6); const cam = { x: 230 + h[0] + lt * 55, y: 1110 + h[1] - lt * 20, z: 1.0 + ease(clamp(lt / 3.27)) * .32, r: Math.sin(t * .8) * .02 };
   const swap = lt > 1.75;
   drawBedroom(ctx, cam, t, { under: () => { drawPillow(ctx, 215, 1030, 420); if (!swap) drawTooth(ctx, 75, 1015, 34, .3); else drawBill(ctx, 80, 1020, 150, .15); sleepingKid(ctx, t); } });
   const fx = kf(lt, [[.45, 1300], [1.3, 330], [2.5, 330], [3.2, 1350]]), fy = kf(lt, [[.45, 700], [1.3, 760], [2.5, 760], [3.2, 380]]) + Math.sin(t * 4) * 14;
@@ -109,12 +109,12 @@ SHOTS.push({ start: 10.06, end: 14.28, tr: 'whip', draw(ctx, lt, t) {
   const h = handheld(t, 6);
   const mx = kf(lt, [[0, -520], [.9, -70], [1.45, 60], [3.3, 60], [3.6, -60], [4.2, -600]], x => x), up = kf(lt, [[1.0, 0], [1.45, 1], [3.3, 1], [3.6, 0]]);
   const my = lerp(1390, 1005, up) - Math.sin(clamp((lt - 1.0) / .45) * Math.PI) * 160 * (lt < 1.45 ? 1 : 0);
-  const cam = { x: lerp(160, 330, ease(clamp(lt / 3))) + h[0], y: 1110 + h[1], z: 1.2 + lt * .07, r: 0 };
+  const cam = { x: kf(lt, [[0, -60], [1.45, 140], [3.2, 170], [4.2, 20]]) + h[0], y: kf(lt, [[0, 1250], [1.45, 1080], [4.2, 1060]]) + h[1], z: kf(lt, [[0, 1.05], [1.45, 1.35], [3.2, 1.6], [4.2, 1.4]]), r: Math.sin(t * .9) * .025 };
   const took = lt > 1.75, paid = lt > 3.28;
   drawBedroom(ctx, cam, t, { wall: ['#3d2a5c', '#5c4386'], blanket: '#3fa35b', under: () => {
     drawPillow(ctx, 215, 1030, 420);
     if (!took) drawTooth(ctx, 75, 1015, 34, .3);
-    if (paid) drawCoin(ctx, 75, 1015, 26 * backOut(pop(lt, 3.28, .2)), t * 4);
+    if (paid) { drawCoin(ctx, 75, 1005, 36 * backOut(pop(lt, 3.28, .2)), t * 1.6); sparkle(ctx, 100, 975, 30 * (1 - pop(lt, 3.6, .4)), 1); }
     sleepingKid(ctx, t);
   } });
   applyCam(ctx, cam, 1);
@@ -126,7 +126,7 @@ SHOTS.push({ start: 10.06, end: 14.28, tr: 'whip', draw(ctx, lt, t) {
 
 // 7. France has a mouse too. La Petite Souris
 SHOTS.push({ start: 14.28, end: 17.6, tr: 'cut', draw(ctx, lt, t) {
-  const h = handheld(t, 6); const cam = { x: 170 + h[0], y: 1010 + h[1], z: 1.6 + lt * .12, r: Math.sin(t * .9) * .025 };
+  const h = handheld(t, 6); const cam = { x: 250 - lt * 35 + h[0], y: 1040 - lt * 12 + h[1], z: 1.35 + ease(clamp(lt / 3.3)) * .45, r: -.04 + lt * .02 };
   const peek = easeOut(clamp((lt - .55) / .4));
   drawBedroom(ctx, cam, t, { wall: ['#1f4f5c', '#2f7a7a'], blanket: '#2f63c9', under: () => {
     drawMouse(ctx, 50, lerp(1110, 985, peek), 150, t, { flip: 1, tooth: lt > 1.0 });

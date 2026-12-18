@@ -85,7 +85,7 @@ function drawBill(ctx, x, y, s, rot = 0) {
   ctx.restore(); text(ctx, '$5', x + Math.cos(rot) * 0, y + 2, s * .18, '#1f5a2a', '#fff', 0, 'Poppins', 700);
 }
 function drawCoin(ctx, x, y, r, spin = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(.12, Math.abs(Math.cos(spin))), 1);
+  ctx.save(); ctx.translate(x, y); ctx.scale(.6 + .4 * Math.abs(Math.cos(spin)), 1);
   circle(ctx, 0, 0, r); fillStroke(ctx, '#f2b52a', r * .14); circle(ctx, 0, 0, r * .68); fillStroke(ctx, '#ffd65a', r * .07, '#b07a10');
   ctx.restore();
 }
@@ -118,7 +118,7 @@ function drawBedroom(ctx, cam, t, o = {}) {
   // window with moon
   rrect(ctx, 600, 260, 360, 420, 20); fillStroke(ctx, '#0f1640', 14, '#e8d9b6');
   ctx.save(); rrect(ctx, 600, 260, 360, 420, 20); ctx.clip(); circle(ctx, 830, 380, 60); ctx.fillStyle = '#fff6c4'; ctx.fill();
-  for (let i = 0; i < 9; i++) { const R = rng(i + 3); star5(ctx, 620 + R() * 320, 290 + R() * 360, 8 + R() * 6, t * .3 + i, '#fff6c4'); } ctx.restore();
+  for (let i = 0; i < 9; i++) { const R = rng(i + 3); star5(ctx, 620 + R() * 320, 290 + R() * 360, (8 + R() * 6) * (.6 + .5 * Math.abs(Math.sin(t * 2.5 + i * 1.7))), t * .3 + i, '#fff6c4'); } ctx.restore();
   line(ctx, 780, 260, 780, 680, 12, '#e8d9b6'); line(ctx, 600, 470, 960, 470, 12, '#e8d9b6');
   applyCam(ctx, cam, 1);
   ctx.fillStyle = o.floor || '#8a5a3a'; ctx.fillRect(-1200, 1350, 3480, 1500);
@@ -129,7 +129,7 @@ function drawBedroom(ctx, cam, t, o = {}) {
   rrect(ctx, -60, 980, 900, 420, 30); fillStroke(ctx, '#7a4a2c', 10);
   rrect(ctx, -40, 1040, 860, 200, 40); fillStroke(ctx, '#f6f1e8', 9);
   if (o.under) o.under();
-  const bl = () => { ctx.beginPath(); ctx.moveTo(300, 1060); ctx.quadraticCurveTo(320, 990, 420, 985); ctx.quadraticCurveTo(560, 975, 640, 1010); ctx.quadraticCurveTo(760, 1040, 860, 1030); ctx.lineTo(875, 1330); ctx.quadraticCurveTo(580, 1360, 290, 1330); ctx.closePath(); };
+  const br = Math.sin(t * 1.3) * 12; const bl = () => { ctx.beginPath(); ctx.moveTo(300, 1060); ctx.quadraticCurveTo(320, 990 - br, 420, 985 - br); ctx.quadraticCurveTo(560, 975 - br * 1.4, 640, 1010 - br * .6); ctx.quadraticCurveTo(760, 1040, 860, 1030); ctx.lineTo(875, 1330); ctx.quadraticCurveTo(580, 1360, 290, 1330); ctx.closePath(); };
   bl(); fillStroke(ctx, o.blanket || '#e0392f', 9);
   ctx.save(); bl(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.22)'; for (let i = 0; i < 7; i++) ctx.fillRect(300 + i * 90, 900, 40, 500);
   ctx.fillStyle = 'rgba(30,10,40,.16)'; ctx.fillRect(280, 1230, 620, 140); ctx.restore();
