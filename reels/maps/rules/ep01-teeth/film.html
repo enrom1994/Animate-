@@ -65,11 +65,12 @@ Y.curtains.forEach((c, i) => L.sway(c, { amp: 0.12, freq: 0.5 + i * 0.1, seed: 6
 L.smoke([Y.chimney.x, Y.chimney.y, Y.chimney.z], { rise: 3, drift: [0.5, 0.6] });
 L.birds(4, { center: [0, 6], r: 18, y: 14 });
 L.birds(3, { center: [6, 30], r: 10, y: 22, seed: 3 });
-L.birds(3, { center: [MARK.x + 0.6, MARK.z - 0.8], r: 1.8, y: 1.15, size: 0.11, col: '#5b9be8', wide: 3.2, spread: 0.35, bob: 0.12 });   // butterflies round the path and the step
-L.birds(2, { center: [STEP.x + 0.4, STEP.z + 0.55], r: 0.45, y: 0.55, size: 0.11, col: '#5b9be8', wide: 3.2, spread: 0.35, bob: 0.12 });   // close to the shoes, inside shot 10's frame
-L.birds(2, { center: [Y.roofSpot.x + 0.8, Y.roofSpot.z + 0.5], r: 0.45, y: Y.roofSpot.y + 0.4, size: 0.11, col: '#5b9be8', wide: 3.2, seed: 7, spread: 0.35, bob: 0.12 });   // butterflies over the roof shot
+const BF = [];
+BF.push(...L.birds(3, { center: [MARK.x + 0.6, MARK.z - 0.8], r: 1.8, y: 1.15, size: 0.075, col: '#3f7fd6', wide: 2.6, spread: 0.35, bob: 0.12 }));   // butterflies round the path and the step
+BF.push(...L.birds(2, { center: [STEP.x + 0.4, STEP.z + 0.55], r: 0.45, y: 0.55, size: 0.075, col: '#3f7fd6', wide: 2.6, spread: 0.35, bob: 0.12 }));   // close to the shoes, inside shot 10's frame
+BF.push(...L.birds(2, { center: [Y.roofSpot.x + 0.8, Y.roofSpot.z + 0.5], r: 0.45, y: Y.roofSpot.y + 0.4, size: 0.075, col: '#3f7fd6', wide: 2.6, seed: 7, spread: 0.35, bob: 0.12 }));   // butterflies over the roof shot
 L.birds(3, { center: [Y.roofSpot.x, Y.roofSpot.z - 1.0], r: 2.6, y: Y.roofSpot.y + 1.6, size: 0.3 });
-L.birds(1, { center: [PIL.x + 0.45, PIL.z + 0.35], r: 0.14, y: PTOP + 0.5, size: 0.045, col: '#d9cfb0', wide: 2.6, seed: 13, spread: 0.35, bob: 0.12 });   // a moth round the bedside lamp
+BF.push(...L.birds(1, { center: [PIL.x + 0.45, PIL.z + 0.35], r: 0.14, y: PTOP + 0.5, size: 0.045, col: '#d9cfb0', wide: 2.6, seed: 13, spread: 0.35, bob: 0.12 }));   // a moth round the bedside lamp
 // ---- cast (CAST.md) ----
 const tam = stickman({ name: 'Tam', coat: '#3f9a5a', trim: '#f4f1ea', boot: '#c8302a' });
 const cyc = stickman({ name: 'cyclist', coat: '#e0b020' }); cyc.root.userData.air = true;
@@ -444,15 +445,15 @@ shot(S(13) - 0.12, Wl('what', 13) - 0.12, (t, k) => { const tw = TW(t), yaw = TY
   const hd = head(tam), fw = [Math.sin(yaw), Math.cos(yaw)], sd = [fw[1], -fw[0]]; tam.root.updateMatrixWorld(true); const htop = new THREE.Box3().setFromObject(tam.head).max.y;
   const pc = back(clamp((t - Wl('money', 13) - 0.12) / 0.3)), pm = back(clamp((t - Wl('luck', 13)) / 0.3)), pt = back(clamp((t - Wl('straight', 13)) / 0.3)), ph = back(clamp((t - Wl('chicken', 13)) / 0.3));
   const CP = [hd[0] + sd[0] * 0.37 + fw[0] * 0.15, hd[1] + 0.12, hd[2] + sd[1] * 0.37 + fw[1] * 0.15], TP = [hd[0] - sd[0] * 0.37 + fw[0] * 0.15, hd[1] + 0.12, hd[2] - sd[1] * 0.37 + fw[1] * 0.15];   // inside the frame's 0.57 m half-width at this distance
-  if (pc > 0) { show(bigCoin, ...CP, yaw + Math.sin(tw * 2) * 0.35); bigCoin.scale.setScalar(7 * pc); }
+  if (pc > 0) { show(bigCoin, ...TP, yaw + Math.sin(tw * 2) * 0.35); bigCoin.scale.setScalar(7 * pc); }
   if (pm > 0) { show(magpie, hd[0], htop + 0.01, hd[2], yaw + 1.2); magpie.scale.setScalar(pm); }
-  if (pt > 0) { show(bigTooth, ...TP, tw * 0.8); bigTooth.scale.setScalar(pt * 2.4); }
+  if (pt > 0) { show(bigTooth, ...CP, tw * 0.8); bigTooth.scale.setScalar(pt * 2.4); }
   const HP = [hd[0] + fw[0] * 0.5, hd[1] - 0.72, hd[2] + fw[1] * 0.5];
   if (ph > 0) { for (const [i, sg] of [[0, 1], [1, -1]]) tam.reach(i, tam.torso.worldToLocal(V([HP[0] + sd[0] * 0.21 * sg, HP[1] + 0.12, HP[2] + sd[1] * 0.21 * sg])), new THREE.Vector3(0, -0.07, 0.03)); }
   const az = yaw + lerp(-0.2, 0.2, k);
   return { cam: handheld(orbit([hd[0], hd[1] - 0.32, hd[2]], 2.4, az, 0.06, 46), t, 0.5),
     post: () => { if (ph > 0) { star.position.set(...HP); star.scale.setScalar(ph); star.rotation.y = yaw; } else star.visible = false; },
-    ov: () => { if (pt > 0) sparkle(scr(TP), (t - Wl('straight', 13)) / 0.8, 90); } };
+    ov: () => { if (pt > 0) sparkle(scr(CP), (t - Wl('straight', 13)) / 0.8, 90); } };
 }, { kind: 'medium' });
 // 30. "What did yours get you?" — back to frame 0: Tam close with the tooth up and the hen beside him; the question stays on screen
 shot(Wl('what', 13) - 0.12, DUR, (t, k) => { const oc = openPose(t, 0.6 * (1 - ease(k))); tamAct(t, [[Wl('what', 13) - 0.1, 'rest']], { talk: true, face: tamFace(t, 'wide', t > E(13) ? 'grin' : 'talk') }); toothUp(1);
@@ -469,6 +470,7 @@ function camAtT(tt, force = -1) {
   if (!r.back) CAST.forEach(ch => { if (ch.root.visible) ch.faceCam(c.pos); });   // faces turn to the lens (a true back view is left alone)
   if (WHIP.has(idx + 1) && tt > s.t1 - WW) c = swing(c, WHIP.get(idx + 1) * WA * Math.pow((tt - (s.t1 - WW)) / WW, 2));
   if (WHIP.has(idx) && tt < s.t0 + WW) c = swing(c, -WHIP.get(idx) * WA * Math.pow(1 - (tt - s.t0) / WW, 2));
+  for (const b of BF) b.visible = Math.hypot(b.position.x - c.pos[0], b.position.y - c.pos[1], b.position.z - c.pos[2]) > 1.6;   // a butterfly at the lens reads as a blue blob
   return { r, c, idx };
 }
 const blur = makeBlur(ST, W, H);
