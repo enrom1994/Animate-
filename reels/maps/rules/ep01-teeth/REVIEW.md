@@ -1,140 +1,160 @@
-## Reviewer (2026-12-17)
+# Fresh-eyes review (cut of 18 Dec 2026)
 
-What I looked at: the 4 contact sheets, the full-size stills of 26 of the 30 shots, script.json and SOURCES.md. I read no maker files.
-Format: **shot, time.** What is wrong. *Why it matters.* **Fix:** what would fix it.
+## Reviewer, 18 Dec 2026
 
-### 1. Tam has no face for about a third of the film
-- **03 (4.5–5.4 s), 12 (25.9–29.2 s), 14 (30.5–32.0 s), 15 (32.0–33.3 s), 17 (36.5–39.8 s), 21 (46.9–48.9 s), 23 (49.9–52.6 s), 26 (55.2–57.7 s).** Whenever Tam turns three-quarters or more away from the camera, his head becomes a plain white disc. The face is drawn only on the front, so in a 3/4 view nothing shows. At most a single eye-dot sits on the rim (12b, 26b). In 17 the camera looks straight down and he is just a white circle on a path. 19 is a deliberate back view, but in the run 12 → 14 → 15 → 17 → 19 → 21 → 23 the presenter has no face for most of 25 seconds.
-  *Why it matters:* the big ink face is the whole look and the only way to read Tam's reactions. A blank ball reads as unfinished, or as a different, faceless character. It is the most frequent fault in the film.
-  **Fix:** turn Tam at least 3/4 toward the camera in every shot where he is the subject, or let the face wrap round to show in profile. Re-angle 17 so it is not straight down (see 4).
+What I had: sheets 1 to 4 and the full-size stills of shots 1 to 30, `script.json` and `SOURCES.md`. Nothing else.
+Faults are listed most serious first, each as: shot, time, what is wrong, why it matters to a viewer, what would fix it.
 
-### 2. The film never shows Tam doing the customs, and the tooth is not visible in most shots
-- **05–06 USA (8.2–12.0 s):** his hand rests on the nightstand, not under the pillow. The only tooth-like thing is a small yellow dot on the pillow (06c).
-- **12 South Africa (25.9–29.2 s):** he bows a metre away from the shoes on the step. His hand is empty and he puts nothing in a shoe.
-- **14–15 Korea (30.5–33.3 s):** he stands still at the door, then appears small and from behind. The throw onto the roof is not in any still. Something yellow sits on the roof (see 15).
-- **17–18 Japan (36.5–41.8 s):** 17 is a top-down disc. In 18 the "lower tooth up" is a white speck in the top-left sky (18b, 18c), and Tam looks at the camera, not up at it.
-- **19–20 Iraq/Jordan/Egypt/Sudan (41.8–46.9 s):** he stands with his back to us. In 20 the tooth is a grey pebble beside a washed-out sun.
-- **21–22 Mongolia (46.9–49.9 s):** he looks at the dog, then we cut to the dog's face. No tooth is fed to it.
-- **23 Mali (49.9–52.6 s):** he stands at the coop with empty hands. No throw.
+1. **Shot 1, 0.00 to 2.4 s (frame 0 = shot_01_a).** Frame 0 shows no tooth at all. The stake (the chicken) is a brown blob
+   cut off by the bottom-right corner, with its legs out of frame. The kid's eyes are shut in a generic grin, so he never meets
+   the lens. Behind him is a busy yard with a tree, a dog, a doghouse, a bike and a fence, so the frame has no single subject.
+   **Why it matters:** the title promises "this baby tooth", and the thing that should stop the thumb (a tooth beside a chicken)
+   isn't on screen. A smiling stick kid in a yard looks like every other stick-figure Short. **Fix:** open close on the kid's
+   1b face (wide eyes, mouth open, looking at the lens) holding a big readable tooth up to camera, with the chicken big and
+   whole beside him (in his arm, or its head poking into frame). Keep the plain sky behind. Move the "20" sticker off the face.
 
-  *Why it matters:* we were told Tam tries each custom himself and the tooth is drawn oversized so it reads on a phone. In the stills the oversized tooth appears only in 01, 08 and 10, and in no still does Tam visibly put down, throw or feed a tooth. The narration says "thrown", "fed" and "leave", and the picture shows a man standing still. The TEETH LEFT counter goes down with nothing on screen causing it.
-  **Fix:** give every custom one clear action beat with the big tooth in his hand in close or medium shot: hand under the pillow, tooth dropped into the shoe, a throw with the tooth arcing onto the roof, down to the ground, up to the sky, tossed to the dog, into the coop. Time each counter drop to that beat.
+2. **Shots 7 to 11, 13.3 to 28.2 s.** For 15 seconds there is no human face. The grey mice are faceless: in 7b/7c the mouse
+   lies on its side with the tooth fused into its face, and in 8b and 27c Ratoncito Pérez is seen from behind. Every shot is the
+   same brown wood wall and white sheet. The 1894 tangent (9 and 10: an empty bed with "1894" and a caption reading "A", then a
+   crown held about 4 s) pushes the chicken answer further away. **Why it matters:** this is where retention dies. Nothing new
+   to look at, no expression, no progress toward "but how?". **Fix:** turn the mouse to camera with a real face (eyes, whiskers,
+   a grin, the tooth carried in its paws, not stuck to its head). Cut the bed-and-crown run to one 1.5 s beat. Put the kid's
+   reaction face in between. Give Spain and France a set that is not the American bedroom.
 
-### 3. Spain: the shot that introduces the mouse shows no mouse
-- **07, 12.1–14.6 s ("In Spain, a mouse takes it").** 07a and 07b are a brown smear of motion blur. 07c is a static close-up of a bed rail, with the mouse hidden under the bed: only a red fleck and a pink tail tip show.
-  *Why it matters:* this is the first appearance of the film's other main character, and the viewer sees wood. The SPAIN badge floats over nothing.
-  **Fix:** hold the camera still for at least half the shot and frame the mouse with the tooth in clear view, before it runs under the bed.
+3. **Shot 25, 57.4 to 59.1 s (25a/25b/25c).** The payoff image is broken. The chicken's head and comb go into the kid's neck
+   and chin, his left mitten is inside the chicken's body, and the chicken's yellow legs hang out of his coat. The chicken reads
+   as a shapeless brown lump with captions ("THE NEXT DAY", "BUT HERE'S THE") on top of it. **Why it matters:** this is the
+   moment the whole film promised. A viewer who stayed 57 s gets a clipping mess. **Fix:** pose the hen held out at chest height
+   in both hands, head clear of the kid's face, side-on so it reads as a chicken. Keep captions off it. Hold it 1.5 s with a
+   push-in.
 
-### 4. Bodies inside bodies
-- **06a, 06c (10.3, 11.8 s).** The black cat stands at Tam's hip with its body and head in the same place as his torso and hand. He looks as if he is sitting on, or impaled by, the cat.
-- **25b (54.8 s).** The chicken Tam holds passes through his chest. Both forearms go through it, and its tail spike sticks through his left arm.
-  *Why it matters:* these are the clipping faults that make 3D look cheap, and 25 is the hook's payoff moment.
-  **Fix:** in 06, move the cat to the floor a body-length clear of Tam. In 25, put the chicken in front of the chest with the hands under it, or hold it out at arm's length.
+4. **The tooth, all film (1b, 3b, 5b, 7b/c, 8b, 12b, 14b, 16b, 21c, 23c).** The film's subject is never shown the same way
+   twice. In hands it is a 10-pixel white speck (3b, 5b, 12b, 14b, 21c). On creatures it is a blob bigger than their heads,
+   fused into them: on top of the kid's head in 1b (reads as a white hair tuft), through the mouse's face in 7b/7c, on the
+   mouse's head in 8b, merged into the magpie in 16b. **Why it matters:** the viewer can't follow "it" from country to country,
+   and the giant fused versions look like rendering errors. **Fix:** one tooth prop at one readable scale (about a thumb's size
+   next to the kid's mitten, outlined like the cast), always held or carried, never sitting inside a body. Punch in on it for
+   every throw.
 
-### 5. The hook is paid off in about half a second
-- **25, 54.6–55.0 s.** The line "One could get you a chicken" (shot 01) is answered by a shot about 0.4–0.5 s long, and the narration is already on "But here's the twist".
-  *Why it matters:* the question the film opens on gets no satisfying answer. Most viewers will miss the moment.
-  **Fix:** give the chicken reveal at least 1.5 s, with the hug clean (see 4), before the twist line.
+5. **Text on faces and subjects.** In 1b/1c the yellow "20" sits on the kid's right eye and cheek. In 1c the "TEETH LEFT"
+   counter covers the top of his head. In 17c the "UPPER TOOTH: DOWN" label touches the top of his head. In 15b "ONTO THE ROOF"
+   runs across his chin and neck, and in 26c "NEW ONE" does the same. In 12b/12c the shoes (the subject) sit under the caption
+   and the flag label. In 16c "MEANT GOOD LUCK" covers the only magpie. In 27c the "1894" stamp sits on the mouse's head. In
+   29b the caption covers the kid's feet. **Why it matters:** the face and the object are what the eye goes to, and text on
+   them reads as sloppy. **Fix:** move stamps and labels into clear sky or wall, and reframe so the subject sits above the
+   caption band.
 
-### 6. Text on screen repeats the caption word for word
-- **08b/c (15.3–15.9 s)** RATONCITO PÉREZ label over the caption RATONCITO PÉREZ. **13b/c (29.7–30.2 s)** THE TOOTH MOUSE twice. **24c (54.4 s)** NEXT DAY over THE NEXT DAY. **09c (18.4 s), 27c (59.9 s)** 1894 sticker over the caption 1894. **28c (63.3 s)** 1908 over 1908.
-  *Why it matters:* the same words twice on a small screen are clutter and look like a mistake. The label in 13 also covers the shoe the mouse sits in.
-  **Fix:** let a label add information the caption does not have (e.g. 13: "AFRIKAANS: TANDEMUIS"), or drop it while the caption says the same thing.
+6. **Every country is the same three sets.** South Africa (12), Korea (14 and 15), Japan (18), Iraq/Jordan/Egypt/Sudan (19)
+   and Mongolia (21) all use the same white cottage with a green door and orange roof. The USA (5 and 6), Spain (7 to 10) and
+   France (11) all use one bedroom (Spain's 1894 king gets the American kid's bed, cat and red book). Japan (17) and Mali (23)
+   share the opening yard. **Why it matters:** "a new country" is the film's turn every 4 to 5 s, but only the flag changes.
+   After the third one it feels like a list read over the same picture. **Fix:** at least one distinct cue per country (a
+   hanok roof edge for Korea, a stoep and Afrikaans-style shoe rack for South Africa, a flat roof and strong sun for the
+   Middle East group, a ger and steppe for Mongolia, a mud-brick coop for Mali), shown in close shots rather than wides.
 
-### 7. The counter contradicts the hook
-- **01b, 1.2 s.** A big "20" pops beside Tam's head while the chip already reads TEETH LEFT: 19. The drop comes at "baby teeth", with no tooth being given away. The USA custom (05–06) then costs no tooth, since the chip stays at 19.
-  *Why it matters:* in the first second the two numbers on screen disagree, and a sharp viewer stops trusting the counter.
-  **Fix:** hold the chip at 20 through shot 01 and make the first drop the USA pillow beat.
+7. **Bodies inside things.** 13a/13b: the Tooth Mouse comes out of the toe of the shoe, with its body inside the shoe and its
+   head on top like a bust. 26b and 28c: the clothesline pole runs straight up into the fairy's skirt, so she looks stuck on a
+   stick. 17b/17c: the dog stands in the kid's legs and its head vanishes into his body. 24c: his mitten is inside his own
+   face, two white bars stick out of his chest, and a third mitten shows behind his head. 23b/23c: the white hen pokes through
+   the coop mesh and post. 6a: the cat's tail is a straight stick through the bed edge. 21c: the dog's back leg stands in its
+   water bowl. **Why it matters:** each one is a "that's broken" moment that breaks trust in the picture. **Fix:** move the
+   pole clear of the fairy, put the dog beside the kid, have the mouse climb out of the shoe's opening, and repose 24c (one
+   hand on the chin, the other at his side).
 
-### 8. Two countries share one set, and two shots look the same
-- **12 vs 14 (25.9–29.2 s vs 30.5–32.0 s).** South Africa and Korea are the same doorstep from almost the same angle, with Tam in the same spot and pose and the South African red shoes still on the step. Only the flag badge changes.
-  *Why it matters:* it reads as a jump cut, and viewers will think we are still in South Africa.
-  **Fix:** shoot Korea from the yard with the roof in frame, as 15 does, and remove the shoes.
-- **07/08/11 (12.1–25.9 s).** Spain and France are the same bed and the same grey mouse. In 11b the Spanish mouse is still in frame, cut off at the left edge, beside the French one.
-  *Why it matters:* France looks like a continuation of Spain.
-  **Fix:** remove the Spanish mouse from 11 and change the bed or the angle for France.
+8. **The picture doesn't show what the narration says.** 24b "FOR A CHICKEN" has no chicken, only a small blurred kid by the
+   house. 6a "TOOTH FAIRY PAYS" has no fairy visible; she is a faint ghost behind the ceiling mobile, and in 6b she is
+   see-through on the headboard. 9 "a writer made up his story" shows no writer. 10c "lost a tooth" shows no tooth. 19c "SKY":
+   the kid stands with arms down, not throwing or looking up. 22 "THE DOG": the dog stares for 1.5 s and nothing happens to a
+   tooth. 29a "FIVE DOLLARS" shows no money. 5b "UNDER YOUR PILLOW": the kid is at the far end of the bed from the pillow.
+   **Why it matters:** on mute (most of the feed) these shots carry no information. **Fix:** show the noun on the word: a coin
+   or bill under the pillow, a quill and book for the writer, the arm going up on "sky", the dog sniffing the tooth, a $5 chip
+   in the recap.
 
-### 9. Japan's top-down shot is unreadable, and its label sits under the Shorts UI
-- **17, 36.5–39.8 s.** Looking straight down shows a white circle and a brown dot on a gravel strip: no face and no throw. The UPPER TOOTH: DOWN label sits at about y 1650–1730, in the band YouTube covers with the title, channel name and buttons.
-  *Why it matters:* viewers cannot tell what they are looking at, and the one label that explains the custom will be hidden on a phone.
-  **Fix:** use a low side angle showing the arm throwing down and the tooth hitting the ground, and raise the label above the caption, as 18 does.
+9. **Duplicated text.** 27c shows "1894" as a stamp and "1894" as the caption at once. 28c does the same with "1908". 11c
+   reads "LA PETITE SOURIS" in a label above "PETITE SOURIS" in the caption. 16b/16c put "GOOD LUCK!" above "MEANT GOOD LUCK".
+   18 puts "LOWER TOOTH: UP" above "LOWER ONE … UP". **Why it matters:** two copies of the same word look like a mistake and
+   double the reading load. **Fix:** keep one. The stamp wins on numbers, so drop the caption word or show the caption's next
+   word instead.
 
-### 10. The sun shot is dead and muddy
-- **20, 45.9–46.9 s.** A pale beige disc in grey-blue haze, with a pebble-like tooth beside it. Nothing moves across the three stills, and a green leaf is cut off in the corner.
-  *Why it matters:* it looks like a lens flare error, not "thrown to the sun".
-  **Fix:** show a clean, saturated sun with the oversized tooth arcing up toward it (a trail helps), or cut it and keep the throw in 19.
+10. **The counter, 0 to 73 s.** "TEETH LEFT" starts at 20 and stops at 10. The script says "you lose 20". The counter never
+    reaches 0 and never pays off. The last frame says 10 while frame 0 says 20, so the loop has a visible seam. It also drops
+    to 19 at 2.2 s before any tooth is lost on screen, and at 15b it jumps left and turns yellow. **Why it matters:** an on-screen
+    number that goes nowhere feels like an unfinished bit. **Fix:** either count countries down to the last one, or make the
+    final tick land on the end line. Keep the badge in one place.
 
-### 11. The tooth fairy looks like a ghost and collides with the scenery
-- **06a/c (10.3–11.8 s).** She is a faint translucent shape on the wall by the mobile, invisible on a phone, right as the narration says "the tooth fairy pays".
-- **26b (56.3 s).** She is a large semi-transparent figure whose wing is sunk into the tree canopy.
-- **28 (60.2–63.6 s).** Her dress ends inside a barrel, so she seems to stand in it, and the words FIRST KNOWN MENTION run across her face.
-  *Why it matters:* the "new one" of the twist is a washed-out ghost that sits in the scenery.
-  **Fix:** make her opaque, or nearly so, keep her clear of the tree, barrel and house, and move the 1908 sticker off her face.
+11. **Shots 15b, 18b and 26b/26c: the magpies.** In flight the magpies are black T-shapes. In 18b the one beside the thrown
+    tooth reads as a handgun in the sky, and in 15b as two hammers. On the roof (16b) and in the recap (29) they are blue-black
+    boxes. **Why it matters:** a gun shape next to a child is the wrong read, and the "magpie" beat (the good-luck payoff) is
+    unrecognisable. **Fix:** give the bird a rounded body, a long tail, a beak and clear black-and-white patches, with flapping
+    wings in flight.
 
-### 12. Labels touching faces
-- **21b/c (47.8–48.6 s).** The MONGOLIA badge text touches the top of Tam's head.
-- **28c (63.3 s).** FIRST KNOWN MENTION over the fairy's eye.
-  *Why it matters:* text on a face is the first thing a viewer notices.
-  **Fix:** move the badges or reframe.
+12. **Shot 3, 4.57 to 5.4 s.** On "BUT HOW?" the kid is pushed to the right edge with his head cut by the frame, the chicken is
+    cut on the left, and the middle is a bench and a fence. The question beat, the most important line of the hook, sits on a
+    wide shot with no subject. **Fix:** a tight shrug close-up (both hands up, "?" face) on the kid, centred, or a whip to the
+    chicken staring at the lens.
 
-### 13. Picture lags the narration
-- **22c (49.6 s).** "AND IN MALI" plays over the Mongolian dog's face. **20a (45.9 s).** "THE SKY" plays over the sun.
-  *Why it matters:* the viewer hears Mali while seeing a dog. It is small, but it adds to the sense that the pictures are not doing what the voice says.
-  **Fix:** cut to 23 on "And in Mali".
+13. **Shot 24c, 57.1 s, and shot 20, 48.6 to 49.4 s: the look.** 24c is dark and grey, as if lit for night, unlike any other
+    shot, and the deadpan face fights "they hope for a chicken". Shot 20 (the sun) is a washed-out pastel haze with a pale,
+    see-through tooth: muddy and unfinished-looking. Large empty dark-grass bottom thirds in 2c, 23b/23c and 26b, and empty
+    grey bottom halves in 8b, 13a/13b and 16c, waste the frame. **Fix:** relight 24c to match. Give 20 a saturated sky, a hard
+    sun disc and an outlined tooth crossing it. Frame lower, or fill the bottom with the subject.
 
-### 14. Look: haze, blur and a frame that is too dark
-- **Milky haze:** 04 (5.4–8.2 s), 12, 14, 18 and 21 sit under a white bloom that washes the house wall and Tam into a beige fog, and half the outdoor shots look overexposed.
-- **Soft throughout:** 15 (heavy depth-of-field blur), 23c, 26c and 28 stay soft well past the whip at the cut.
-- **Too dark:** 24c (54.4 s) is a dim night frame with Tam about 150 px tall in the top-left corner, while the label says NEXT DAY.
-  *Why it matters:* it looks muddy next to the crisp interiors (09, 10, 13). In 24 the subject is unreadable and the picture contradicts the label.
-  **Fix:** cut the bloom/fog strength roughly in half outdoors and limit the blur to the whip frames. Make 24 a dawn or morning frame with Tam at least a third of the frame tall.
+14. **Near-still holds.** On the sheets, 3a/3b/3c, 8a/8b/8c, 13b/13c, 22a/22b/22c and 30b/30c are near-identical. The dog
+    close-up (22) and the mouse-from-behind (8) are 1.3 to 1.6 s with nothing moving but a creep. **Why it matters:** these are
+    the dead spots inside an already slow middle. **Fix:** give each a punch-in or an action on the word (the dog snaps up the
+    tooth, the mouse turns and grins, the kid's shrug).
 
-### 15. Chicken wire shimmers
-- **02 (2.5–4.5 s), 23 (49.9–52.6 s), 26b (56.3 s).** The coop mesh is drawn as thick white crosses with moiré, and the hens behind it break into pixel noise. In 02b it is the most prominent thing in frame after the hen.
-  *Why it matters:* it will crawl and flicker in motion, especially after YouTube's compression.
-  **Fix:** use a thinner, darker, lower-contrast mesh, or a texture with mipmapping, and don't put a coop fence across the frame in a close shot.
+15. **Things cut by the frame.** Chickens: 1a, 3b, 14b (just a comb at the bottom edge), 15c and 23b. The second mouse in 11c.
+    The recap chicken and magpie at the bottom corners in 29b/29c. The kid's arm runs off the left edge in 4c. A hanging red
+    ornament is cut at the top right of 5b. The doghouse is cut on the left of 21c. **Fix:** keep anything the narration names
+    fully inside the frame. Drop the half-chickens that are only there as filler.
 
-### 16. Things cut by the frame
-- **03 (4.5–5.4 s, all three stills).** Tam's head is cut by the right edge, and the shot barely changes across a, b and c.
-- **11b (23.9 s).** The second mouse is cut by the left edge.
-- **14c (31.7 s).** The hen is cut in the bottom-right corner.
-  **Fix:** reframe 03 so his whole head is in frame and give it some action. Clear the strays from 11 and 14.
+16. **Shot 12, 28.2 to 31.5 s (South Africa).** In 12b the kid seems to stand on one leg, with the second hand poking out from
+    under his coat. In 12c he bends forward with his hand 300 px above the shoes, putting nothing in them. The flag and its
+    label sit low beside the shoes, not in the top-centre slot every other country uses. **Fix:** kneel him at the shoe, show
+    the tooth going in, and move the flag up.
 
-### 17. Small faults a careful viewer will catch
-- **08b (15.3 s).** The tooth hangs in the air about 10 cm above the mouse's head instead of in its mouth or paws. A red rod sticks out of the mouse's back, and a blue one out of the French mouse in 11. They read as pins.
-- **22b (49.3 s).** A short fifth leg (the hind leg) hangs between the dog's front legs and ends well above the grass.
-- **05c (10.0 s).** The cat's tail is a straight black pole standing up from its back.
-- **12b/c, 18b, 21c.** A grey translucent silhouette (the bicycle seen through the haze) stands behind Tam like a ghost.
-- **04c, 15b, 26c.** A yellow blob sits on the roof. If it is the tooth, it is the wrong colour; if it is not, it looks like a lemon.
-- **05, 06, 09 (bed).** The top sheet is a raised slab with a rectangular notch cut out beside the pillow, which looks unfinished.
-- **16b (34.7 s).** The second magpie sits under the caption.
-- **10b (20.3 s).** The caption EIGHT-YEAR-OLD KING WHO is set noticeably smaller than every other caption, and the caption covers the tooth on the pillow.
-- **19b (43.7 s).** The Sudan flag is half-size and out of line with the other three.
-- **04c (7.9 s).** Nine flags hang in mid-air over one house. The Japan flag sits right over Tam's head, and the top edge of the frame shows the ground ending in grey.
+17. **End, 71.1 to 73 s (shot 30).** The question "DID YOURS GO?" is gone by 30c, so the last frame has no words. The closing
+    close-up is against a different wall from frame 0's yard, and the counter (10 against 20) breaks the loop. **Fix:** hold
+    "WHERE DID YOURS GO?" to the last frame, end in the same yard and framing as frame 0, with the tooth back in his hand.
 
-### Truth
-I found no claim on screen that SOURCES.md contradicts. The $5 (2025), AGE 8, 1894, 1908, the flags and the country list all match. Inventions such as the mouse's gift box, the coin and the magpie's GOOD LUCK! read as illustration.
+18. **Shot 10, 20.45 to 24.3 s.** The crown is broken: in 10a the right spike is a loose pole standing apart from the band,
+    and the band has a jagged notch. It is also held about 4 s, the longest static object in the film. **Fix:** rebuild the
+    crown, and cut the shot to 1.5 s.
 
-**The three faults a viewer would notice first: Tam's blank faceless head in shots 03, 12, 14, 15, 17, 21, 23 and 26; customs narrated but never acted out, with the tooth invisible (above all Spain's empty bed rail in 07 and the dead sun in 20); and the cat and chicken passing through Tam's body in 06 and 25.**
+19. **Shot 6, 10.7 to 13.3 s.** The kid smirks (half-lidded) on "TOOTH FAIRY PAYS". The payment is a yellow speck under the
+    pillow. An unexplained red book lies on the bed and comes back in shots 9 and 27. **Fix:** a delighted face, a bill or coin
+    big enough to read, and drop the book or make it the 1894 storybook on purpose.
 
-## Answers (2026-12-17, before the full render)
+20. **Shot 4b, 6.8 s.** The caption chunk "GOES DEPENDS ON" splits the sentence in the wrong place. The flag arc in 4c shows 7
+    flags and leaves out France and the four Middle East countries the film names. **Fix:** chunk as "WHERE YOUR TOOTH GOES /
+    DEPENDS ON / WHERE YOU LIVE". Either show every country's flag or fewer, on purpose.
 
-1. **No face.** Shared fix in `stick/stickman.js`: `rig.faceCam()` turns the head (and a little of the torso) toward the camera every frame unless the shot is a deliberate back view. Shots 14 (Korea) and 19 (sun throw) are also re-shot from the front or side.
-2. **Customs not acted.** Tam now slides the tooth under the pillow (5), drops it into a shoe (12), holds it to the dog's nose (21) and throws it in 15/17/18/20/23. Teeth are 2.6–3.6× bigger, and a yellow ring tracks a thrown or dropped tooth while it is under 30 px on screen.
-3. **Spain mouse.** Shot 7 is a low, still camera on the path with the mouse carrying the tooth in its mouth.
-4. **Bodies inside bodies.** The cat moved off Tam's path (6) and walks the bedroom floor (5); Tam holds the hen out in both hands (25). Tam no longer stands on the foot of the bed (5): he stands on the floor at the pillow end.
-5. **Hook paid off in 0.5 s.** A 1.3 s pause after "the next day" (voice re-assembled): the rooster crows, Tam lifts the hen.
-6. **Labels repeating captions.** RATONCITO PÉREZ, THE TOOTH MOUSE and NEXT DAY removed. The 1894 and 1908 stamps stay as the two dates the twist compares; 1908 moved off the fairy.
-7. **Counter vs hook.** The counter starts at 20 and drops on the first tooth (1.75 s).
-8. **Shared sets.** Korea now plays against the side wall and roof, away from the South Africa doorstep; the shoes are gone after South Africa. Spain's mouse stays out of France's frame.
-9. **Japan.** A low side camera, the label at y 560.
-10. **Sun shot.** Saturated tint; the tooth crosses the disc.
-11. **Fairy.** Bolder blue dress, opaque bun, clearer wings; she hovers clear of the barrel, the paper lands under her, and the tree no longer cuts her wing.
-12. **Labels on faces.** The Mongolia badge clears the head, and the South Africa flag moved to the lower right. The gate checks this on every frame.
-13. **Picture lags the narration.** The Mali cut moved to "And in Mali".
-14. **Haze.** Bloom 0.22 → 0.1, exposure 0.84; the dawn wide comes down to Tam.
-15. **Chicken wire.** Soft-blended wire with mipmaps (shared `props.js`): it greys out with distance instead of shimmering.
-16. **Frame cuts.** Shots 3, 5, 12, 14 and 17 reframed. Remaining HEAD-CUT warnings are 87–91% in-frame punch-ins.
-17. **Small faults.** The roof ball and the mouse's strap are removed, and the cat is out of the storybook shot (27). Not fixed: the dog's legs, the cat's tail and the bicycle haze are style limits, seen only briefly.
+No truth faults found: every number on screen ($5 in 2025, age 8, 1894, 1908, 20 teeth) and every custom matches
+`SOURCES.md`. The film shows the Mali kid actually getting the chicken where the script says "hope", but that reads as
+illustration and the source says "to receive a chicken the following day".
 
-**Gate:** 0 errors. The warnings are intended close-ups (BLOCKED), leaf clumps of one tree (Z-FIGHT) and punch-ins (HEAD-CUT); each was judged from a still.
+## Would I stop scrolling? (brief point 7, `reels/SCROLL_STOP.md`)
+
+- **Frame 0:** fails on the stake and the face. Words are there ("YOU LOSE 20"), but no tooth, and the chicken is a cropped
+  corner blob. The face is big but shows a shut-eyed, ordinary grin, not a strong expression to the lens. The frame is busy:
+  tree, dog, doghouse, bike, fence, counter. It reads in half a second as "a cartoon kid smiling" and nothing more. I would not
+  have stopped for it. The 1b frame (wide eyes, "20" popping, tooth) is the better cover if the sticker and the head-blob are
+  fixed.
+- **No establishing shot before 10 s:** passes. Shot 3 (4.6 s) comes close: a wide yard with the kid cut off at the edge on the
+  hook's key line.
+- **Question inside 10 s, answered at the end:** passes. "But how?" lands at 4.6 s and is answered at 52 to 57 s. But nothing
+  on screen tracks progress toward it, so the 47-second gap feels like a list.
+- **Turns every 10 to 15 s:** a new country comes every 4 to 5 s and the twist lands at 57 s, so this passes on paper. In the
+  picture the turns are weak, because the sets repeat (fault 6).
+- **Numbers as objects:** the counter and the $5/1894/1908/AGE 8 stamps are there, but the counter goes nowhere and the stamps
+  duplicate the captions.
+- **Loop:** half there. The same kid closes the film, but in a different place, with no words on the last frame and the
+  counter at 10 against 20.
+- **Comment hook:** "Where did yours go?" is good.
+
+**I would have swiped away at about 18 s:** shot 9, an empty bed seen from above with "1894" and the single caption word "A",
+after five seconds of a faceless grey mouse. The film had stopped moving toward the chicken and had nothing to look at.
+
+**The three faults a viewer would notice first:** no tooth and a cropped chicken on frame 0 (1); the faceless brown-room
+mouse stretch from 13 to 28 s (2); the chicken clipping into the kid's neck at the payoff (3).
