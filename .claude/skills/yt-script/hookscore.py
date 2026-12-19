@@ -37,9 +37,22 @@ def specificity(t):
     vague = sum(1 for x in w if x in VAGUE)
     filler = sum(1 for x in w if x in FILLER)
     s = 34 + nums * 22 - vague * 16 - filler * 5
-    # proper nouns that are not sentence-initial read as named things
-    s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
+    s += min(18, 6 * len(named_things(t)))
     return max(0, min(100, s))
+
+# A capital letter only marks a name when it is not the first word of a sentence: "In", "How" and "But" after a full
+# stop are not names, and counting them rewarded capitals instead of clarity (lower-casing a hook cost it 8 points).
+# A name at the start of a sentence ("Japan has...") is missed on purpose: without a dictionary it cannot be told
+# from an ordinary word ("Pizza wasn't..."). "I" and its contractions are never names.
+def named_things(t):
+    toks = t.split(); out = []
+    for i, x in enumerate(toks):
+        bare = x.strip("\"'()[]")
+        if not bare[:1].isupper(): continue
+        if i == 0 or re.search(r"[.?!:]['\")\]]*$", toks[i - 1]): continue
+        if re.match(r"^I('|\u2019|$)", bare): continue
+        out.append(bare.rstrip(".,?!:;"))
+    return out
 
 def address(t):
     n = len(YOU.findall(t))

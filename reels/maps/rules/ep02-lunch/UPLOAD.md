@@ -45,7 +45,7 @@ school lunch, pizza vegetable, school lunch around the world, tomato paste veget
 - Category: Education. Language: English. Captions: English (upload the .srt).
 
 ## Gates this cut passed
-- **Hook gate** (`hooks_report.txt`): 62 (WORKABLE, "The Question"), hook spoken in 4.8 s, all four S's, with `# subject`, `# through-line` and `# frame0` lines. Weaker than ep. 1's 74: the stake rests on "never".
+- **Hook gate** (`hooks_report.txt`): 62 (WORKABLE, "The Question"), hook spoken in 4.8 s, all four S's, with `# subject`, `# through-line` and `# frame0` lines. Weaker than ep. 1's 74: the stake rests on "never". Under the scorer fixed on 19 Dec (sentence-initial capitals like "In" and "How" no longer count as names), this hook scores 57 and would fail the gate; the film is finished and, by CLAUDE.md, not reopened for its hook. Its retention after upload is the real test.
 - **Research gate** (`REFERENCES.md`): three references over 1M views analysed (upload dates not confirmed).
 - **2D gate** (`check2d_report.txt`): 0 errors. 7 warnings, each judged on a frame: six are people walking in or out at the frame edge (the server entering at 32 s, the classmates' line at 35 s, the Finnish line at 46 s, the kid passing the FREE sign at 48-50 s); at 49.0 s the caption touches the passing kid's cheek for one sample, not his eyes or mouth.
 - **Scroll-stop gate** (`scroll_report.txt`): PASS. Stake on frame 0, first cut at 1.72 s, 24 shots averaging 2.3 s, nothing near-still for 1.2 s, 43% of cuts on a sound onset, 3.35 words a second, -14.6 LUFS, the last frame loops into the first.
