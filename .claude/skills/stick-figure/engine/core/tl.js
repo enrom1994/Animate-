@@ -134,17 +134,41 @@ function drawFigureTargets(f) {
   const o = {}; for (const k of ['L', 'R']) o[k] = [nx + p.hands[k][0] * armL * s * fl, ny + p.hands[k][1] * armL * s]; return o;
 }
 
-// ---- camera: keys [[t, {x, y, z, r}, ease]]; (x, y) is the world point at the frame's centre
+// ---- camera: keys [[t, {x, y, z, r} | {follow: actor, dx, dy, z}, ease]]; (x, y) is the world point at the frame centre.
+//   .hit(t, amp, dur)    shake on an impact          .punch(t, amt, dur)   a quick zoom-in that settles back
+//   .apply(ctx, t, depth) depth < 1 for far layers (they move less: parallax), > 1 for near ones
+//   .frame(actor, t, {z, head})  a key value that frames an actor (head room above, feet in shot)
 function camera(keys, opt = {}) {
-  const T = track(keys.map(k => [k[0], Object.assign({ r: 0 }, k[1]), k[2]]));
-  const hits = [];
+  const res = (v, t) => { if (!v.follow) return Object.assign({ r: 0 }, v); const a = v.follow; return { x: a.x(t) + (v.dx || 0), y: a.y(t) - (v.dy ?? a.o.s * .5), z: v.z || 1, r: v.r || 0 }; };
+  const K = keys.slice().sort((a, b) => a[0] - b[0]);
+  const base = t => {
+    if (t <= K[0][0]) return res(K[0][1], t);
+    for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const a = res(K[i - 1][1], t), b = res(K[i][1], t); return mix(a, b, ezf(K[i][2])((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))); }
+    return res(K[K.length - 1][1], t);
+  };
+  const hits = [], punches = [];
   const C = {
     hit(t, amp = 18, dur = .35) { hits.push([t, amp, dur]); return C; },
+    punch(t, amt = .12, dur = .35) { punches.push([t, amt, dur]); return C; },
     shakeAt(t) { let x = 0, y = 0, r = 0; for (const [ht, a, d] of hits) { const u = t - ht; if (u >= 0 && u < d) { const k = a * Math.pow(1 - u / d, 2); x += Math.sin(u * 61 + ht) * k; y += Math.cos(u * 53 + ht * 2) * k * .8; r += Math.sin(u * 47) * k * .0009; } } return { x, y, r }; },
-    at(t) { const c = T.at(t); const sh = C.shakeAt(t); const dr = opt.drift ?? 1; const hx = (Math.sin(t * 1.3) * 5 + Math.sin(t * 3.1) * 1.6) * dr, hy = Math.cos(t * 1.1) * 4 * dr; return { x: c.x + sh.x + hx, y: c.y + sh.y + hy, z: c.z, r: c.r + sh.r + Math.sin(t * .9) * .003 * dr }; },
-    apply(ctx, t) { const c = C.at(t); ctx.translate(W / 2, H / 2); ctx.rotate(c.r); ctx.scale(c.z, c.z); ctx.translate(-c.x, -c.y); return c; },
+    at(t) {
+      const c = base(t), sh = C.shakeAt(t), dr = opt.drift ?? 1;
+      let z = c.z; for (const [pt, amt, d] of punches) { const u = t - pt; if (u >= 0 && u < d) z *= 1 + amt * (u < .06 ? u / .06 : Math.pow(1 - (u - .06) / (d - .06), 2)); }
+      const hx = (Math.sin(t * 1.3) * 5 + Math.sin(t * 3.1) * 1.6) * dr, hy = Math.cos(t * 1.1) * 4 * dr;
+      return { x: c.x + sh.x + hx, y: c.y + sh.y + hy, z, r: c.r + sh.r + Math.sin(t * .9) * .003 * dr };
+    },
+    apply(ctx, t, depth = 1) {
+      const c = C.at(t), ax = opt.anchor ? opt.anchor[0] : W / 2, ay = opt.anchor ? opt.anchor[1] : H / 2;
+      const z = 1 + (c.z - 1) * depth, x = ax + (c.x - ax) * depth, y = ay + (c.y - ay) * depth;
+      ctx.translate(W / 2, H / 2); ctx.rotate(c.r * depth); ctx.scale(z, z); ctx.translate(-x, -y); return c;
+    },
+    frame(a, t, o = {}) { const s = a.o.s; return { x: a.x(t) + (o.dx || 0), y: a.y(t) - s * (o.head ?? .55), z: o.z || (H * .42) / s }; },
   };
   return C;
+}
+// parallax layers: layers = [{ depth, blur, draw(ctx) }] drawn far to near through one camera
+function layers(ctx, cam, t, L) {
+  for (const l of L) { ctx.save(); cam.apply(ctx, t, l.depth ?? 1); if (l.blur) ctx.filter = `blur(${l.blur}px)`; l.draw(ctx); ctx.restore(); }
 }
 // sound cues the film wants (read by the shared sound tool): cue(t, 'splash')
 window.CUES = window.CUES || [];

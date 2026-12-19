@@ -1,5 +1,5 @@
 // ---------- core/main.js: the shared compositor (shots, transitions, captions, title, grade) ----------
-// A film defines SHOTS = [{ start, end, tr: 'cut'|'whip', dir: 'left'|'right'|'up'|'down', meta, draw(ctx, localT, t) }],
+// A film defines SHOTS = [{ start, end, tr: 'cut'|'whip'|'zoom'|'flash', dir: 'left'|'right'|'up'|'down', meta, draw(ctx, localT, t) }],
 // optional WORDS (captions), TITLE (a title card held throughout) and GRADE ({ vignette, grain }).
 const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H;
 const out = canvas.getContext('2d');
@@ -45,6 +45,7 @@ function renderShot(ctx, i, t) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   ctx.save(); s.draw(ctx, t - s.start, t); ctx.restore();
 }
+let _zb = null; const zoomBuf = () => { if (!_zb) { _zb = document.createElement('canvas'); _zb.width = W; _zb.height = H; } return _zb; };
 function blit(src, dx, blur, vert) {
   // motion blur along the whip by averaging shifted copies; wraps so the frame is never empty
   const n = blur > 2 ? 9 : 1, L = vert ? H : W;
@@ -70,7 +71,15 @@ function renderFrame(f) {
   const prev = SHOTS[i - 1];
   if (prev && prev.tr === 'whip' && t < s.start + WT) { const [sg, v] = WHIP_SIGN[prev.dir || 'left']; vert = v; const p = 1 - easeOut((t - s.start) / WT); dx = -sg * p * 420; blur = p * 260; }
   renderShot(bctx, i, t);
+  // zoom cut: the outgoing shot rushes in over its last 0.15 s, the next one settles from a little in
+  const ZT = .15; let zk = 1;
+  if (s.tr === 'zoom' && i < SHOTS.length - 1 && t > s.end - ZT) zk = 1 + .35 * easeIn((t - (s.end - ZT)) / ZT);
+  if (prev && prev.tr === 'zoom' && t < s.start + ZT) zk = 1 + .12 * (1 - easeOut((t - s.start) / ZT));
+  if (zk !== 1) { bctx.save(); bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.globalAlpha = 1; const tmp = zoomBuf(); tmp.getContext('2d').drawImage(buf, 0, 0); bctx.translate(W / 2, H / 2); bctx.scale(zk, zk); bctx.drawImage(tmp, -W / 2, -H / 2); bctx.restore(); }
   blit(buf, dx, blur, vert);
+  // flash cut: white flash over the cut (2 frames up, 4 down); FLASHES = [t] adds flashes anywhere
+  const fl = []; if (s.tr === 'flash' && i < SHOTS.length - 1) fl.push(s.end); if (prev && prev.tr === 'flash') fl.push(s.start);
+  for (const ft of fl.concat(window.FLASHES || [])) { const u = t - ft; const a = u < 0 ? clamp(1 + u / .07) : clamp(1 - u / .14); if (a > 0) { out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = a * .9; out.fillStyle = '#fff'; out.fillRect(0, 0, W, H); out.restore(); } }
   // grade: vignette + grain
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
   const g = out.createRadialGradient(W / 2, H * .47, Math.min(W, H) * .46, W / 2, H / 2, Math.max(W, H) * .65); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.32)'); out.fillStyle = g; out.fillRect(0, 0, W, H);

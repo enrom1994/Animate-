@@ -1,0 +1,78 @@
+[
+{
+"t": 1,
+"name": "hit",
+"gain": 0.45,
+"auto": true
+},
+{
+"t": 2,
+"name": "hit",
+"gain": 0.45,
+"auto": true
+},
+{
+"t": 5.79,
+"name": "whoosh",
+"gain": 0.8,
+"auto": true
+},
+{
+"t": 9.79,
+"name": "whoosh",
+"gain": 0.8,
+"auto": true
+},
+{
+"t": 14.6,
+"name": "splash",
+"gain": 0.9
+},
+{
+"t": 15.799999999999999,
+"name": "bubble",
+"gain": 0.6
+},
+{
+"t": 16.8,
+"name": "bubble",
+"gain": 0.6
+},
+{
+"t": 18.6,
+"name": "boom",
+"gain": 0.7,
+"auto": true
+},
+{
+"t": 19.55,
+"name": "hit",
+"gain": 1
+},
+{
+"t": 19.55,
+"name": "crack",
+"gain": 0.8
+},
+{
+"t": 20.400000000000002,
+"name": "ding",
+"gain": 0.5
+},
+{
+"t": 21.39,
+"name": "whoosh",
+"gain": 0.8,
+"auto": true
+},
+{
+"t": 23.85,
+"name": "sting",
+"gain": 0.9
+},
+{
+"t": 23.85,
+"name": "cheer",
+"gain": 0.5
+}
+]

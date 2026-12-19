@@ -4,7 +4,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(path.resolve('.claude/kit/node_modules') + '/')('playwright');
 const film = path.resolve(process.argv[2]); const FPS = +(process.argv[3] || 6);
-const W = 1080, H = 1920, CAP_Y = 1345;
+let W = 1080, H = 1920; const CAP_Y = 1345;
+const wide = fs.existsSync(path.join(film, 'web/format.js')) && /16:9/.test(fs.readFileSync(path.join(film, 'web/format.js'), 'utf8')); if (wide) { W = 1920; H = 1080; }
 const br = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
 const pg = await br.newPage({ viewport: { width: W, height: H } });
 const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
@@ -26,6 +27,20 @@ for (let t = 0; t < info.dur; t += 1 / FPS) {
     for (const C of cap) if (ov(L, C) > 0) add('error', 'LABEL-ON-CAPTION', t, `"${L.name}" overlaps the caption`);
     for (const M of labels) if (M !== L && L.name < M.name && ov(L, M) > 0) add('error', 'LABEL-ON-LABEL', t, `"${L.name}" overlaps "${M.name}"`);
   }
+  // limbs: an arm through another figure's head (or its own face), heads on top of each other, a hand on another body
+  const segD = (px, py, x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l)); return Math.hypot(px - x1 - u * dx, py - y1 - u * dy); };
+  const segSeg = (a, b) => Math.min(segD(a[0], a[1], b[0], b[1], b[2], b[3]), segD(a[2], a[3], b[0], b[1], b[2], b[3]), segD(b[0], b[1], a[0], a[1], a[2], a[3]), segD(b[2], b[3], a[0], a[1], a[2], a[3]));
+  const LB = B.filter(b => b.type === 'limbs');
+  for (const A of LB) for (const arm of A.arms) {
+    const up = arm.slice(0, 4), fore = arm.slice(2, 6);
+    for (const Bf of LB) {
+      const [hx, hy, hr] = Bf.head, own = Bf === A;
+      const d = Math.min(own ? 1e9 : segD(hx, hy, ...up), segD(hx, hy, ...fore));
+      if (d < hr * (own ? .7 : .8)) add('error', 'LIMB-IN-HEAD', t, own ? `${A.name}'s arm crosses its own face` : `${A.name}'s arm goes through ${Bf.name}'s head`);
+      if (!own && segSeg(fore, Bf.torso) < (A.w + Bf.w) * .5) add('warn', 'LIMB-ON-BODY', t, `${A.name}'s hand is on ${Bf.name}'s body (fine if meant: a push, a hug)`);
+    }
+  }
+  for (const A of LB) for (const Bf of LB) if (A.name < Bf.name) { const d = Math.hypot(A.head[0] - Bf.head[0], A.head[1] - Bf.head[1]); if (d < (A.head[2] + Bf.head[2]) * .8) add('warn', 'HEADS-OVERLAP', t, `${A.name}'s and ${Bf.name}'s heads overlap`); }
   for (const F of faces) {
     for (const C of cap) { const a = ov(F, C) / ((F.x1 - F.x0) * (F.y1 - F.y0)); if (a > .12) add(a > .35 ? 'error' : 'warn', 'FACE-UNDER-CAPTION', t, `caption covers ${(a * 100) | 0}% of ${F.name}'s face`); }
     const vis = (Math.min(F.x1, W) - Math.max(F.x0, 0)) * (Math.min(F.y1, H) - Math.max(F.y0, 0)) / ((F.x1 - F.x0) * (F.y1 - F.y0));

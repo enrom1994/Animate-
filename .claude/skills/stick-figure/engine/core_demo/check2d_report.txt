@@ -1,0 +1,1 @@
+check2d core_demo: 0 errors, 0 warnings

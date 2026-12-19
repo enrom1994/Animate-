@@ -13,6 +13,11 @@ const fs = require('fs');
   await page.goto('file://' + process.cwd() + '/web/index.html');
   await page.evaluate(async () => { await document.fonts.load('700 40px Poppins'); await document.fonts.load('700 40px Lora'); await document.fonts.load('600 40px Lora'); });
   const total = await page.evaluate(() => window.TOTAL_FRAMES);
+  if (mode === 'cues') {   // for core/sound.py: the cues the shots recorded, the shot spans and their transitions
+    const c = await page.evaluate(() => { const seen = new Set(); const cues = (window.CUES || []).filter(q => { const k = q.t.toFixed(3) + q.name; if (seen.has(k)) return false; seen.add(k); return true; });
+      return { cues, shots: window.SHOT_SPANS || SHOTS.map(s => [s.start, s.end]), tr: SHOTS.map(s => s.tr || 'cut'), dur: window.DUR }; });
+    fs.writeFileSync('cues.json', JSON.stringify(c, null, 1)); console.log('cues.json:', c.cues.length, 'cues,', c.shots.length, 'shots,', c.dur.toFixed(2), 's'); await browser.close(); return;
+  }
   if (mode === 'count') { console.log('SHOTS', await page.evaluate(() => (window.SHOT_SPANS || SHOTS).length)); await browser.close(); return; }
   if (mode === 'stills') {
     const times = process.argv[3].split(',').map(Number);

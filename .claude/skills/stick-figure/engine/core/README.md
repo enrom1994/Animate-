@@ -8,9 +8,11 @@ which writes `web/index.html` pointing here and a stub `web/shots.js`. A fix mad
 |---|---|
 | `lib.js` | canvas size, easing, shapes, text, puffs, bursts, stars, sweat |
 | `rig.js` | the stick figure: skeleton, IK, styles, `POSES`, `CYCLES`, `MOODS`, hats, faces |
-| `tl.js` | `track`, `actor`, `camera`, `cue` |
-| `main.js` | the compositor: shots, cuts, whips (left/right/up/down), captions, title, grade |
-| `probe2d.js` | lists faces, labels and captions per frame for `reels/maps/stick2d/check2d.mjs` |
+| `tl.js` | `track`, `actor`, `camera` (follow, shake, punch-in, parallax), `layers`, `cue` |
+| `fx.js` | particles and presets (dust, splash, sparks, debris, confetti, smoke, bubbles, drips), water, stream, fire, light shaft, speed lines, motion trail, stamps, counters |
+| `sound.py` | the sound library (22 effects and two music beds, made in code) and the mixer |
+| `main.js` | the compositor: shots, cuts, whips (left/right/up/down), zoom and flash cuts, captions, title, grade |
+| `probe2d.js` | lists faces, limbs, labels and captions per frame for `reels/maps/stick2d/check2d.mjs` |
 
 ## Actors
 ```js
@@ -40,11 +42,33 @@ push, pull, carry, punch, crouch, jumpCrouch, jumpAir, kneel, sit, sitChair, slu
 ```js
 const cam = camera([[0, { x: 540, y: 1000, z: 1 }], [2, { x: 420, y: 900, z: 1.4 }, 'inout']], { drift: 1 }).hit(1.65, 22);
 // in a shot: cam.apply(ctx, t)  -> (x, y) is the world point at the frame centre; hit() shakes on impact
+cam.punch(t, .25, .3);                                     // a quick punch-in on a beat
+camera([[0, { follow: runner, dx: 120, dy: -300, z: 1.2 }]]); // a key can follow an actor (with an offset)
+cam.frame(actor, t, { z: 1.5 })                            // a key that frames an actor's head
+layers(ctx, cam, t, [{ depth: .25, draw: farHills }, { depth: .6, draw: trees }, { depth: 1, draw: action }, { depth: 1.5, draw: grass }]);
+// parallax: depth < 1 moves slower than the action, > 1 faster (foreground)
 ```
+## Effects (`fx.js`)
+Every effect is a function of time, so any frame renders on its own (seekable, deterministic).
+`particles(ctx, t, { t0, x, y, ...FX.splash })`, or the presets `FX.dust|splash|sparks|debris|confetti|smoke|bubbles|drips`
+(set `n`, `s`, `spread`, `floor`, `rate` to taste). `water(ctx, t, { x0, x1, top, bottom })` returns the surface height at x;
+`stream`, `fire`, `shaft`, `speedLines`, `trail(ctx, actor, t)`. `stamp(ctx, t, t0, 'ESCAPED', x, y, col)` and
+`counter(ctx, x, y, value, max, col, label)` register their boxes for the 2D check.
+
+## Sound
+Write `cue(t, 'splash', gain)` where a sound belongs, then from the film folder:
+`node <engine>/tools/render.js cues` (writes `cues.json`) and `python3 <engine>/core/sound.py . --mux silent.mp4 out.mp4`.
+`film.json` sets the music (`"music": { "style": "tense"|"playful"|"none", "bpm", "gain", "silence": [[t0, t1]] }`) and beds
+(`"beds": [{ "name": "water_loop", "t0", "t1", "gain" }]`). Every cut without a sound within 0.1 s gets one (whip: whoosh,
+zoom: swish, flash: boom, cut: hit). The mix is lifted to about -14 LUFS. Effects: whoosh, swish, hit, thud, pop, click,
+tick, clank, snap, boom, splash, drip, bubble, water_loop, riser, sting, ding, fail, boing, step, crack, cheer.
 ## Shots
-`SHOTS = [{ start, end, tr: 'cut'|'whip', dir: 'left'|'right'|'up'|'down', meta: { stake, kind, change }, draw(ctx, localT, t) }]`.
+`SHOTS = [{ start, end, tr: 'cut'|'whip'|'zoom'|'flash', dir: 'left'|'right'|'up'|'down', meta: { stake, kind, change }, draw(ctx, localT, t) }]`.
 Optional globals: `WORDS` (captions), `TITLE` (held title card). `cue(t, 'splash')` records a sound cue in `window.CUES`.
 
 ## Check the rig
-`core_demo/` renders the pose sheet (0.5 s), the mood sheet (1.5 s) and an acting test (2–14.6 s):
+The rig keeps both arms off the head by itself (it flips the elbow or swings the hand round the shoulder); a hand gripped
+to a point cannot move, so stage the gripped thing where the arm can reach it without crossing the face.
+The 2D check now fails on LIMB-IN-HEAD (an arm through any head) and warns on LIMB-ON-BODY and HEADS-OVERLAP.
+`core_demo/` renders the pose sheet (0.5 s), the mood sheet (1.5 s), an acting test (2–14.6 s) and the effects (14.6–25.2 s):
 `cd engine/core_demo && node ../tools/render.js stills 0.5,1.5`. Look at both sheets after any change to `rig.js`.

@@ -134,16 +134,33 @@ function drawFigure(ctx, f) {
     hands[k] = h;
     feet[k] = (f.feetW && f.feetW[k]) || tgt(hipX, hipY, p.feet[k], legL, 'F' + k);
   }
+  // arms never cross the head: flip the elbow, or swing the hand round the shoulder away from the head
+  const segDist = (px, py, x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy || 1, u = clamp(((px - x1) * dx + (py - y1) * dy) / l, 0, 1); return Math.hypot(px - x1 - u * dx, py - y1 - u * dy); };
+  const armQ = {};
+  for (const k of ['L', 'R']) {
+    const l1 = st.arm[0] * s, l2 = st.arm[1] * s, need = hr * 1.04, gripped = !!(f.grip && f.grip[k]);
+    const clear = (q) => Math.min(segDist(headX, headY, q[0], q[1], q[2], q[3]), segDist(headX, headY, shX, shY, q[0], q[1]) + hr * .25);
+    let best = null;
+    const tryIt = (hh, b) => { const q = ik2(shX, shY, hh[0], hh[1], l1, l2, b); const c = clear(q); if (!best || c > best.c + 1e-6) best = { q, c, h: hh }; return c >= need; };
+    let ok = tryIt(hands[k], fl) || tryIt(hands[k], -fl);
+    if (!ok && !gripped) {
+      const h = hands[k], a0 = Math.atan2(h[1] - shY, h[0] - shX), r = Math.hypot(h[0] - shX, h[1] - shY);
+      const side = Math.sign(h[0] - headX) || (k === 'L' ? -fl : fl);
+      for (let i = 1; i <= 26 && !ok; i++) { const a = a0 + side * .06 * i, hh = [shX + Math.cos(a) * r, shY + Math.sin(a) * r]; ok = tryIt(hh, fl) || tryIt(hh, -fl); }
+    }
+    armQ[k] = best.q; hands[k] = [best.q[2], best.q[3]];
+  }
   const ink = f.style === 'trait' ? TRAIT_COL(f) : INK;
   const far = f.style === 'trait' ? TRAIT_DARK(f) : INK;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const limb = (ax, ay, t, l, bend, col, w) => { const q = ik2(ax, ay, t[0], t[1], l[0] * s, l[1] * s, bend); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); return q; };
   const lw = st.limbW * s;
+  const arm = (q, col) => { ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); return q; };
   const foot = (q, col) => { if (f.style === 'classic') { ellipse(ctx, q[2] + fl * .022 * s, q[3] + .004 * s, .042 * s, .022 * s); ctx.fillStyle = col; ctx.fill(); } };
   const hand = (q, col) => { if (f.style === 'classic') { circle(ctx, q[2], q[3], .03 * s); ctx.fillStyle = col; ctx.fill(); } };
   // far side
   foot(limb(hipX - fl * .03 * s, hipY, feet.L, st.leg, -fl, far, lw), far);
-  const qa = limb(shX, shY, hands.L, st.arm, fl, far, lw); hand(qa, far);
+  const qa = arm(armQ.L, far); hand(qa, far);
   if (f.propBehind) f.propBehind(ctx, hands, fl);
   // body
   if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
@@ -157,10 +174,14 @@ function drawFigure(ctx, f) {
   circle(ctx, headX, headY, hr); ctx.lineWidth = st.outline * s; ctx.strokeStyle = f.style === 'trait' ? ink : INK; ctx.stroke();
   drawFace(ctx, headX, headY, hr, f.face, fl, f);
   ctx.restore();
-  const qb = limb(shX, shY, hands.R, st.arm, fl, ink, lw); hand(qb, ink);
+  const qb = arm(armQ.R, ink); hand(qb, ink);
   if (f.prop) f.prop(ctx, hands, fl);
+  // register the head and limbs for the 2D check (inside the body transform, so lying and squashed figures report true positions)
+  if ((f.alpha == null || f.alpha > .05) && f.name !== '_ghost') {
+    if (window.markFace) window.markFace(ctx, headX, headY, hr, f.name || 'figure');
+    if (window.markLimbs) window.markLimbs(ctx, f.name || 'figure', { head: [headX, headY, hr], torso: [hipX, hipY, neckX, neckY], arms: [[shX, shY, qa[0], qa[1], qa[2], qa[3]], [shX, shY, qb[0], qb[1], qb[2], qb[3]]], w: lw });
+  }
   ctx.restore();
-  if (window.markFace && (f.alpha == null || f.alpha > .05)) window.markFace(ctx, headX, headY, hr, f.name || 'figure');
   return { head: [headX, headY, hr], hands, feet, hip: [hipX, hipY], neck: [neckX, neckY] };
 }
 const TRAIT_COL = f => f.col || '#3d7be8';

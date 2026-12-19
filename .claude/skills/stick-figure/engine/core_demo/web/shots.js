@@ -34,7 +34,7 @@ max.pose(T1, 'run').move(T1, T1 + .9, 300, null, 'linear').face(T1, 'determined'
    .jump(T1 + 1.05, T1 + 1.65, 760, 260).face(T1 + 1.0, 'shock').face(T1 + 1.7, 'happy')
    .pose(T1 + 2.0, 'cheerJump', { blend: .2 }).face(T1 + 2.0, 'laugh').flip(T1 + 1.9, -1);
 // ladder + wheel
-const LX = 640, TOPY = 520, WHEEL = [LX + 6, 455];
+const LX = 640, TOPY = 520, WHEEL = [LX - 10, 585];
 const red = actor({ name: 'red', style: 'trait', s: 330, x: 280, y: FLOOR, col: '#e8413a' });
 const T2 = T1 + 4;
 red.pose(T2, 'walk').move(T2, T2 + .8, LX - 70, null, 'out').face(T2, 'determined')
@@ -52,3 +52,58 @@ const box = (ctx) => { rrect(ctx, 470, FLOOR - 150, 170, 150, 10); fillStroke(ct
 SHOTS.push({ start: T1, end: T2, tr: 'whip', dir: 'left', meta: { change: true }, draw(ctx, lt, t) { cam2.apply(ctx, t); room(ctx, '#d8e9f3', '#8fa0b0'); box(ctx); max.draw(ctx, t); } });
 const cam3 = camera([[T2, { x: 500, y: 1050, z: .95 }], [T2 + 2.4, { x: 600, y: 700, z: 1.2 }, 'inout'], [T2 + 4.6, { x: 610, y: 690, z: 1.35 }]]);
 SHOTS.push({ start: T2, end: T2 + 4.6, tr: 'cut', meta: { change: true }, draw(ctx, lt, t) { cam3.apply(ctx, t); room(ctx, '#e7e0d3', '#9b8c78'); ladder(ctx); wheel(ctx, t); red.draw(ctx, t); } });
+
+// ================= effects, camera and sound showcase (items 4-7) =================
+SHOTS[SHOTS.length - 1].tr = 'zoom';
+const T3 = T2 + 4.6;   // 14.6: the flood room
+const WTOP = t => FLOOR - 520 * EASES.inout(clamp((t - T3) / 3.6));
+const blue = actor({ name: 'blue', style: 'trait', s: 300, x: 560, y: FLOOR, col: '#3d7be8' });
+blue.pose(T3, 'scared').face(T3, 'shock').pose(T3 + .9, 'tread', { blend: .3 }).face(T3 + .9, 'scared').face(T3 + 2.8, 'determined');
+cue(T3, 'splash', .9); cue(T3 + 1.2, 'bubble', .6); cue(T3 + 2.2, 'bubble', .6);
+const cam5 = camera([[T3, { x: 540, y: 1050, z: 1.05 }], [T3 + 4, { x: 560, y: 900, z: 1.25 }, 'inout']]);
+SHOTS.push({ start: T3, end: T3 + 4, tr: 'flash', meta: { change: true }, draw(ctx, lt, t) {
+  cam5.apply(ctx, t); room(ctx, '#5d6673', '#3b424c');
+  rrect(ctx, 0, 760, 70, 60, 8); fillStroke(ctx, '#8a8f96', 8);                 // the burst pipe
+  const top = WTOP(t);
+  stream(ctx, t, 70, 790, top, 40, 1);
+  shaft(ctx, 760, 300, 150, 1300, Math.PI / 2 + .12, .3);
+  const surfY = top + Math.sin(t * 3) * 6;
+  blue.draw(ctx, t, { y: Math.min(FLOOR, surfY + 280) });
+  water(ctx, t, { x0: -200, x1: 1300, top, bottom: FLOOR + 600, amp: 10 });
+  FX.bubbles(ctx, t, 560, FLOOR - 40, T3 + .5, T3 + 4, 300);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  counter(ctx, 70, 330, (FLOOR - top) / 160, 4, '#3d7be8', 'WATER m ');
+} });
+// impact: a punch breaks a crate
+const T4 = T3 + 4;
+const puncher = actor({ name: 'puncher', style: 'classic', s: 520, x: 300, y: FLOOR, cols: ['#e0392f', '#e0392f'], hat: 'headband', hatCol: '#222' });
+puncher.pose(T4, 'stand').face(T4, 'determined').pose(T4 + .55, 'jumpCrouch', { blend: .2 }).pose(T4 + .9, 'punch', { blend: .08, arms: 'back' }).face(T4 + .9, 'shout')
+  .pose(T4 + 1.8, 'flex', { blend: .3 }).face(T4 + 1.8, 'proud');
+const HIT = T4 + .95; cue(HIT, 'hit', 1); cue(HIT, 'crack', .8); cue(T4 + 1.8, 'ding', .5);
+const cam6 = camera([[T4, { x: 470, y: 1060, z: 1.2 }], [T4 + 3, { x: 520, y: 1060, z: 1.3 }]]).hit(HIT, 34, .5).punch(HIT, .14, .4);
+SHOTS.push({ start: T4, end: T4 + 3, tr: 'whip', dir: 'right', meta: { change: true }, draw(ctx, lt, t) {
+  cam6.apply(ctx, t); room(ctx, '#f0d9b5', '#b9875a');
+  if (t < HIT) { rrect(ctx, 500, FLOOR - 220, 220, 220, 10); fillStroke(ctx, '#d9a35a', 9); line(ctx, 500, FLOOR - 150, 720, FLOOR - 150, 7); }
+  FX.debris(ctx, t, 610, FLOOR - 110, HIT, 3, ['#d9a35a', '#b07a3a', '#e8c07a']);
+  FX.dust(ctx, t, 610, FLOOR - 20, HIT, 2.2);
+  FX.sparks(ctx, t, 505, FLOOR - 140, HIT, 1.4);
+  puncher.draw(ctx, t);
+  speedLines(ctx, t, 640, 880, clamp(1 - (t - HIT) / .35) * (t >= HIT ? 1 : 0));
+} });
+// parallax + follow camera + trail + stamp + confetti
+const T5 = T4 + 3;
+const runner = actor({ name: 'runner', style: 'trait', s: 320, x: -100, y: FLOOR, col: '#3fbf5a' });
+runner.pose(T5, 'run').move(T5, T5 + 2.2, 1500, null, 'out').face(T5, 'determined').pose(T5 + 2.2, 'cheerJump', { blend: .25 }).face(T5 + 2.2, 'laugh');
+cue(T5 + 2.25, 'sting', .9); cue(T5 + 2.25, 'cheer', .5);
+const cam7 = camera([[T5, { follow: runner, dx: 120, dy: 250, z: 1.1 }], [T5 + 2.2, { follow: runner, dx: 0, dy: 260, z: 1.25 }], [T5 + 3.6, { follow: runner, dx: 0, dy: 280, z: 1.35 }]], { anchor: [540, 1000] });
+SHOTS.push({ start: T5, end: T5 + 3.6, tr: 'cut', meta: { change: true }, draw(ctx, lt, t) {
+  ctx.fillStyle = '#9fd3f0'; ctx.fillRect(0, 0, W, H);
+  layers(ctx, cam7, t, [
+    { depth: .25, blur: 2, draw: c => { c.fillStyle = '#7fa6c4'; for (let i = -3; i < 12; i++) { c.beginPath(); c.moveTo(i * 380, FLOOR - 50); c.lineTo(i * 380 + 190, FLOOR - 520 - 120 * hash(i)); c.lineTo(i * 380 + 380, FLOOR - 50); c.fill(); } c.fillStyle = '#86b874'; c.fillRect(-3000, FLOOR - 60, 9000, 1400); } },
+    { depth: .6, draw: c => { c.fillStyle = '#78b866'; c.fillRect(-3000, FLOOR - 10, 9000, 1400); for (let i = -3; i < 16; i++) { const x = i * 260; c.fillStyle = '#5a3d26'; c.fillRect(x - 12, FLOOR - 260, 24, 260); circle(c, x, FLOOR - 300, 95 + 20 * hash(i + 4)); c.fillStyle = '#3f9a52'; c.fill(); } fire(c, t, 900, FLOOR - 20, 170, 260); FX.smoke(c, t, 900, FLOOR - 260, T5 - 2, T5 + 4, 1.6); } },
+    { depth: 1, draw: c => { c.fillStyle = '#6fbf5f'; c.fillRect(-3000, FLOOR, 8000, 900); if (t < T5 + 2.2) trail(c, runner, t, 3); runner.draw(c, t); FX.confetti(c, t, runner.x(T5 + 2.2), FLOOR - 500, T5 + 2.2); FX.dust(c, t, runner.x(T5 + 2.2), FLOOR, T5 + 2.2, .8); } },
+    { depth: 1.5, draw: c => { c.fillStyle = '#4f9f43'; for (let i = -6; i < 30; i++) { const x = i * 140; c.beginPath(); c.moveTo(x, FLOOR + 420); c.lineTo(x + 30, FLOOR + 230); c.lineTo(x + 60, FLOOR + 420); c.fill(); } } },
+  ]);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  stamp(ctx, t, T5 + 2.25, 'ESCAPED', 540, 520, '#2fa84f', 120);
+} });
