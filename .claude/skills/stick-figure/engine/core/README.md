@@ -35,6 +35,8 @@ dez.pose(2, 'walk').move(2, 3.6, 520, null, 'out')      // walk in; feet phased 
 - Looks: `hat`: beanie, cap, hair, hood, headband, long, ponytail (swings), bun, spiky, tophat, helmet (colour `hatCol`).
   `outfit: 'dress'|'skirt'` (colour `dressCol` for the skirt), `pants` (classic legs in that colour), `shoes` (either style).
   Classic arms hang from the edges of the body, never across it; limbs bend in a smooth curve; trait limbs have an ink outline.
+  A hat or hair covers the head's outline (it is drawn on top of it); a dress or skirt hides the top of both legs.
+- `turn` (or `.turn(t, v)`): 0 faces the camera, .35 three-quarter (default), 1 a full side view with one eye, a nose and the mouth at the front.
   `core_demo/cast_sheet.jpg` shows every look.
 
 **POSES:** stand, relaxed, handsHips, armsCrossed, cheer, point, pointUp, think, shrug, facepalm, scared, flex, yawn, reachUp,

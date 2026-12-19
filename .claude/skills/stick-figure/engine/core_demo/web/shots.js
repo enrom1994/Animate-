@@ -118,14 +118,18 @@ const CAST = [
   ['tophat', { style: 'classic', hat: 'tophat', hatCol: '#2a2a2a', cols: ['#7a4fc9', '#7a4fc9'] }],
   ['helmet', { style: 'classic', hat: 'helmet', hatCol: '#f2c230', cols: ['#e8762c', '#e8762c'], pants: '#4b5a7a', shoes: '#5a3a22' }],
   ['trait', { style: 'trait', col: '#e8413a' }],
-  ['trait + dress', { style: 'trait', col: '#3fae8a', hat: 'ponytail', hatCol: '#6b3e26', outfit: 'dress', shoes: '#fff' }],
+  ['trait + dress', { style: 'trait', col: '#3fae8a', hat: 'ponytail', hatCol: '#6b3e26', outfit: 'dress', dressCol: '#e86fa3', shoes: '#fff' }],
   ['trait + shoes', { style: 'trait', col: '#4a7fe0', hat: 'cap', hatCol: '#222', shoes: '#ffffff' }],
+  ['side view', { style: 'classic', hat: 'hood', hatCol: '#5b6b7a', cols: ['#5b6b7a', '#5b6b7a'], turn: 1 }],
+  ['side, talking', { style: 'classic', hat: 'ponytail', hatCol: '#e2b04a', cols: ['#e86fa3', '#e86fa3'], outfit: 'dress', turn: 1 }],
+  ['trait side', { style: 'trait', col: '#f2a33a', turn: 1 }],
 ].map(([label, o], i) => {
-  const a = actor(Object.assign({ name: label, s: o.style === 'trait' ? 300 : 330, x: 190 + (i % 3) * 350, y: 560 + Math.floor(i / 3) * 560 }, o));
-  a.pose(T6, i % 2 ? 'relaxed' : 'stand').face(T6, ['happy', 'calm', 'grin', 'smirk', 'proud', 'determined', 'calm', 'laugh', 'happy'][i]);
+  const a = actor(Object.assign({ name: label, s: o.style === 'trait' ? 250 : 270, x: 190 + (i % 3) * 350, y: 400 + Math.floor(i / 3) * 450 }, o));
+  a.pose(T6, i % 2 ? 'relaxed' : 'stand').face(T6, ['happy', 'calm', 'grin', 'smirk', 'proud', 'determined', 'calm', 'laugh', 'happy', 'calm', 'happy', 'determined'][i]);
+  if (o.turn) a.turn(T6, o.turn); if (i === 10) a.say(T6, T6 + 1);
   return [label, a];
 });
 SHOTS.push({ start: T6, end: T6 + 1, tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#f4ede0'; ctx.fillRect(0, 0, W, H);
-  for (const [label, a] of CAST) { a.draw(ctx, t); text(ctx, label, a.x(t), a.y(t) + 58, 34, INK); }
+  for (const [label, a] of CAST) { a.draw(ctx, t); text(ctx, label, a.x(t), a.y(t) + 50, 30, INK); }
 } });
