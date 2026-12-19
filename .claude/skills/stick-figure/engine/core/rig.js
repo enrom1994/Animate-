@@ -8,9 +8,15 @@
 
 const RIG_HEAD = '#f6f2ea', RIG_HEAD_SH = '#dcd5ca';
 const STYLES = {
-  classic: { hip: .31, torso: .225, headOff: .23, headR: .19, arm: [.19, .175], leg: [.155, .155], limbW: .028, outline: .017 },
-  trait: { hip: .46, torso: .33, headOff: .14, headR: .125, arm: [.17, .17], leg: [.23, .23], limbW: .065, outline: .035 },
+  classic: { hip: .31, torso: .225, headOff: .23, headR: .19, arm: [.19, .175], leg: [.155, .155], limbW: .028, outline: .017, curve: .85, legCurve: .5, sh: [.105, -.07], limbLine: 0 },
+  trait: { hip: .46, torso: .33, headOff: .14, headR: .125, arm: [.17, .17], leg: [.23, .23], limbW: .065, outline: .035, curve: .45, legCurve: .3, sh: [0, 0], limbLine: .018 },
 };
+// shoulder k ('L' far, 'R' near) in world space: on the body's edge, not its middle, so a hanging arm does not cross the body
+function shoulderAt(st, s, fl, hipX, hipY, neckX, neckY, k) {
+  const len = Math.hypot(neckX - hipX, neckY - hipY) || 1, dx = (neckX - hipX) / len, dy = (neckY - hipY) / len;
+  const off = (k === 'R' ? st.sh[0] : st.sh[1]) * s * fl, down = (st.sh[0] ? .045 : .02) * s;
+  return [neckX - dy * off - dx * down, neckY + dx * off - dy * down];
+}
 
 // ---- poses: hands {L,R} from the shoulder (arm units), feet {L,R} from the hip (leg units),
 // root [dx, dy] hip offset (leg units, +dy = hip drops), lean (rad, + forward), head (rad), rot (whole body, rad)
@@ -108,6 +114,12 @@ function drawFigure(ctx, f) {
   const legL = st.leg[0] + st.leg[1], armL = st.arm[0] + st.arm[1];
   ctx.save();
   if (f.alpha != null) ctx.globalAlpha *= f.alpha;
+  // contact shadow on the ground under the figure; it shrinks and fades as the figure leaves the ground
+  if (f.shadow !== false && !f.dry && f.name !== '_ghost') {
+    const gy = f.ground != null ? f.ground : f.y, air = Math.max(0, gy - f.y), k = 1 / (1 + air / (.35 * s));
+    const lying = p.root[1] > .5, rx = (f.style === 'trait' ? .2 : .19) * s * k * (lying ? 2.2 : 1);
+    ctx.save(); ellipse(ctx, f.x + (lying ? p.root[0] * s * fl * .3 : 0), gy + .004 * s, rx, rx * .2); ctx.fillStyle = `rgba(20,14,30,${(.2 * k).toFixed(3)})`; ctx.fill(); ctx.restore();
+  }
   // the hip in world space; squash scales about the feet
   const sq = f.squash || 1;
   ctx.translate(f.x, f.y); ctx.scale(1 / Math.sqrt(sq), sq); ctx.translate(-f.x, -f.y);
@@ -118,7 +130,7 @@ function drawFigure(ctx, f) {
   const ha = p.lean + p.head;
   const headX = neckX + Math.sin(ha) * fl * st.headOff * s, headY = neckY - Math.cos(ha) * st.headOff * s;
   const hr = st.headR * s;
-  const shX = neckX, shY = neckY + (f.style === 'trait' ? .02 * s : .01 * s);
+  const sh = { L: shoulderAt(st, s, fl, hipX, hipY, neckX, neckY, 'L'), R: shoulderAt(st, s, fl, hipX, hipY, neckX, neckY, 'R') };
   // targets in world space (body frame follows lean for hands)
   const tgt = (anchorX, anchorY, v, len, k) => {
     const w = f.grip && f.grip[k];
@@ -127,7 +139,7 @@ function drawFigure(ctx, f) {
   };
   const hands = {}, feet = {};
   for (const k of ['L', 'R']) {
-    let h = tgt(shX, shY, p.hands[k], armL, k);
+    let h = tgt(sh[k][0], sh[k][1], p.hands[k], armL, k);
     // never through the head: push the hand out to the head's edge
     const dx = h[0] - headX, dy = h[1] - headY, d = Math.hypot(dx, dy), m = hr * 1.12;
     if (d < m && !(f.grip && f.grip[k])) { const u = d > 1e-3 ? [dx / d, dy / d] : [fl, 0]; h = [headX + u[0] * m, headY + u[1] * m]; }
@@ -139,6 +151,7 @@ function drawFigure(ctx, f) {
   const armQ = {};
   for (const k of ['L', 'R']) {
     const l1 = st.arm[0] * s, l2 = st.arm[1] * s, need = hr * 1.04, gripped = !!(f.grip && f.grip[k]);
+    const [shX, shY] = sh[k];
     const clear = (q) => Math.min(segDist(headX, headY, q[0], q[1], q[2], q[3]), segDist(headX, headY, shX, shY, q[0], q[1]) + hr * .25);
     let best = null;
     const tryIt = (hh, b) => { const q = ik2(shX, shY, hh[0], hh[1], l1, l2, b); const c = clear(q); if (!best || c > best.c + 1e-6) best = { q, c, h: hh }; return c >= need; };
@@ -150,36 +163,59 @@ function drawFigure(ctx, f) {
     }
     armQ[k] = best.q; hands[k] = [best.q[2], best.q[3]];
   }
+  if (f.dry) { ctx.restore(); return { hands, feet, head: [headX, headY, hr] }; }
   const ink = f.style === 'trait' ? TRAIT_COL(f) : INK;
   const far = f.style === 'trait' ? TRAIT_DARK(f) : INK;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const limb = (ax, ay, t, l, bend, col, w) => { const q = ik2(ax, ay, t[0], t[1], l[0] * s, l[1] * s, bend); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); return q; };
-  const lw = st.limbW * s;
-  const arm = (q, col) => { ctx.beginPath(); ctx.moveTo(shX, shY); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); return q; };
-  const foot = (q, col) => { if (f.style === 'classic') { ellipse(ctx, q[2] + fl * .022 * s, q[3] + .004 * s, .042 * s, .022 * s); ctx.fillStyle = col; ctx.fill(); } };
-  const hand = (q, col) => { if (f.style === 'classic') { circle(ctx, q[2], q[3], .03 * s); ctx.fillStyle = col; ctx.fill(); } };
+  const lw = st.limbW * s, ol = st.limbLine * s;
+  const path = (ax, ay, q, k) => { ctx.beginPath(); ctx.moveTo(ax, ay); if (k > 0) { const mx = (ax + q[2]) / 2, my = (ay + q[3]) / 2; ctx.quadraticCurveTo(q[0] + k * (q[0] - mx), q[1] + k * (q[1] - my), q[2], q[3]); } else { ctx.lineTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); } };
+  const strokeLimb = (ax, ay, q, k, col, w, edge) => {
+    if (edge) { path(ax, ay, q, k); ctx.strokeStyle = INK; ctx.lineWidth = w + edge * 2; ctx.stroke(); }
+    path(ax, ay, q, k); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke();
+  };
+  const pants = f.pants && f.style === 'classic' ? f.pants : null;
+  const limb = (ax, ay, t, l, bend, col, w) => {
+    const q = ik2(ax, ay, t[0], t[1], l[0] * s, l[1] * s, bend);
+    if (pants) strokeLimb(ax, ay, q, st.legCurve, pants, w * 2.4, st.outline * s * .8);
+    else strokeLimb(ax, ay, q, st.legCurve, col, w, ol);
+    return q;
+  };
+  const arm = (k, col) => { const q = armQ[k]; strokeLimb(sh[k][0], sh[k][1], q, st.curve, col, lw, ol); return q; };
+  const foot = (q, col) => {
+    const sx = q[2] + fl * .022 * s, sy = q[3] + .004 * s;
+    if (f.style === 'classic') { ellipse(ctx, sx, sy, .045 * s, .024 * s); ctx.fillStyle = f.shoes || col; ctx.fill(); if (f.shoes) { ctx.lineWidth = st.outline * s * .7; ctx.strokeStyle = INK; ctx.stroke(); } }
+    else if (f.shoes) { ellipse(ctx, q[2] + fl * .03 * s, q[3], .05 * s, .03 * s); ctx.fillStyle = f.shoes; ctx.fill(); ctx.lineWidth = ol; ctx.strokeStyle = INK; ctx.stroke(); }
+  };
+  const hand = (q, col) => {
+    if (f.style === 'classic') { circle(ctx, q[2], q[3], .03 * s); ctx.fillStyle = col; ctx.fill(); }
+  };
   // far side
   foot(limb(hipX - fl * .03 * s, hipY, feet.L, st.leg, -fl, far, lw), far);
-  const qa = arm(armQ.L, far); hand(qa, far);
+  const qa = arm('L', far); hand(qa, far);
   if (f.propBehind) f.propBehind(ctx, hands, fl);
   // body
   if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
-  else { ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(neckX, neckY); ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.25; ctx.stroke(); }
+  else {
+    if (ol) { ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(neckX, neckY); ctx.strokeStyle = INK; ctx.lineWidth = lw * 1.25 + ol * 2; ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(neckX, neckY); ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.25; ctx.stroke();
+    if (f.outfit === 'dress' || f.outfit === 'skirt') { const w = .15 * s, top = f.outfit === 'dress' ? .55 : .1; ctx.beginPath(); ctx.moveTo(lerp(hipX, neckX, top) - w * .35, lerp(hipY, neckY, top)); ctx.lineTo(lerp(hipX, neckX, top) + w * .35, lerp(hipY, neckY, top)); ctx.lineTo(hipX + w, hipY + .09 * s); ctx.lineTo(hipX - w, hipY + .09 * s); ctx.closePath(); ctx.fillStyle = f.dressCol || ink; ctx.fill(); ctx.lineWidth = ol || st.outline * s; ctx.strokeStyle = INK; ctx.stroke(); }
+  }
   foot(limb(hipX + fl * .03 * s, hipY, feet.R, st.leg, -fl, ink, lw), ink);
   // head
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY);
+  if (f.hat) drawHairBack(ctx, f.hat, headX, headY, hr, f.hatCol || '#3a2a20', fl, st.outline * s, f.seed || 0);
   circle(ctx, headX, headY, hr); ctx.fillStyle = RIG_HEAD; ctx.fill();
   if (f.style === 'classic') { ctx.save(); circle(ctx, headX, headY, hr); ctx.clip(); ctx.beginPath(); ctx.arc(headX, headY, hr + 1, 0, TAU); ctx.arc(headX - fl * hr * .24, headY - hr * .22, hr, 0, TAU, true); ctx.fillStyle = RIG_HEAD_SH; ctx.fill(); ctx.restore(); }
   if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);
   circle(ctx, headX, headY, hr); ctx.lineWidth = st.outline * s; ctx.strokeStyle = f.style === 'trait' ? ink : INK; ctx.stroke();
   drawFace(ctx, headX, headY, hr, f.face, fl, f);
   ctx.restore();
-  const qb = arm(armQ.R, ink); hand(qb, ink);
+  const qb = arm('R', ink); hand(qb, ink);
   if (f.prop) f.prop(ctx, hands, fl);
   // register the head and limbs for the 2D check (inside the body transform, so lying and squashed figures report true positions)
   if ((f.alpha == null || f.alpha > .05) && f.name !== '_ghost') {
     if (window.markFace) window.markFace(ctx, headX, headY, hr, f.name || 'figure');
-    if (window.markLimbs) window.markLimbs(ctx, f.name || 'figure', { head: [headX, headY, hr], torso: [hipX, hipY, neckX, neckY], arms: [[shX, shY, qa[0], qa[1], qa[2], qa[3]], [shX, shY, qb[0], qb[1], qb[2], qb[3]]], w: lw });
+    if (window.markLimbs) window.markLimbs(ctx, f.name || 'figure', { head: [headX, headY, hr], torso: [hipX, hipY, neckX, neckY], arms: [[sh.L[0], sh.L[1], qa[0], qa[1], qa[2], qa[3]], [sh.R[0], sh.R[1], qb[0], qb[1], qb[2], qb[3]]], w: lw });
   }
   ctx.restore();
   return { head: [headX, headY, hr], hands, feet, hip: [hipX, hipY], neck: [neckX, neckY] };
@@ -191,18 +227,35 @@ function drawBean(ctx, hx, hy, nx, ny, s, f, fl) {
   const ang = Math.atan2(nx - hx, -(ny - hy)), len = Math.hypot(nx - hx, ny - hy);
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
   const w = .25 * s, top = -len - .08 * s, bot = .04 * s;
-  const shape = () => { ctx.beginPath(); ctx.roundRect(-w / 2, top, w, bot - top, [.1 * s, .1 * s, .12 * s, .12 * s]); };
+  const dress = f.outfit === 'dress', skirt = f.outfit === 'skirt';
+  const shape = () => { ctx.beginPath(); if (dress) { const r0 = .1 * s, b2 = bot + .1 * s; ctx.moveTo(-w / 2, top + r0); ctx.quadraticCurveTo(-w / 2, top, -w / 2 + r0, top); ctx.lineTo(w / 2 - r0, top); ctx.quadraticCurveTo(w / 2, top, w / 2, top + r0); ctx.lineTo(w / 2, top + (bot - top) * .45); ctx.lineTo(w * .95, b2); ctx.quadraticCurveTo(0, b2 + .03 * s, -w * .95, b2); ctx.lineTo(-w / 2, top + (bot - top) * .45); ctx.closePath(); } else ctx.roundRect(-w / 2, top, w, bot - top, [.1 * s, .1 * s, .12 * s, .12 * s]); };
   const cols = f.cols || ['#e0392f', '#e0392f'];
   shape(); ctx.fillStyle = cols[0]; ctx.fill();
   if (cols[1] && cols[1] !== cols[0]) { ctx.save(); shape(); ctx.clip(); ctx.fillStyle = cols[1]; for (let i = 0; i < 6; i++) ctx.fillRect(-w, top + .035 * s + i * .07 * s, w * 2, .035 * s); ctx.restore(); }
   ctx.save(); shape(); ctx.clip(); ctx.fillStyle = 'rgba(30,10,40,.16)'; ctx.fillRect(fl > 0 ? w * .12 : -w, top, w, bot - top + 1); ctx.restore();
   shape(); ctx.lineWidth = .017 * s; ctx.strokeStyle = INK; ctx.stroke();
+  if (skirt) { const b2 = bot + .08 * s; ctx.beginPath(); ctx.moveTo(-w * .5, bot - .07 * s); ctx.lineTo(w * .5, bot - .07 * s); ctx.lineTo(w * .85, b2); ctx.quadraticCurveTo(0, b2 + .03 * s, -w * .85, b2); ctx.closePath(); ctx.fillStyle = f.dressCol || '#2f3a5a'; ctx.fill(); ctx.lineWidth = .017 * s; ctx.stroke(); }
+  ctx.restore();
+}
+// hair that falls behind the head (drawn before the head): long hair, a ponytail that swings
+function drawHairBack(ctx, kind, x, y, r, col, fl, lw, seed) {
+  if (kind !== 'long' && kind !== 'ponytail') return;
+  ctx.save(); ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.fillStyle = col;
+  if (kind === 'long') { ctx.beginPath(); ctx.moveTo(x - r * 1.05, y - r * .2); ctx.quadraticCurveTo(x - r * 1.25, y + r * .9, x - r * .95 - fl * r * .1, y + r * 1.35); ctx.lineTo(x + r * .95 - fl * r * .1, y + r * 1.35); ctx.quadraticCurveTo(x + r * 1.25, y + r * .9, x + r * 1.05, y - r * .2); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  else { const sw = Math.sin((window.__T || 0) * 5 + seed) * .25, bx = x - fl * r * 1.0, by = y - r * .35;
+    ctx.beginPath(); ctx.moveTo(bx, by - r * .2); ctx.quadraticCurveTo(bx - fl * r * (.75 + sw * .3), by + r * .2, bx - fl * r * (.45 + sw), by + r * 1.05); ctx.quadraticCurveTo(bx - fl * r * .2, by + r * .4, bx + fl * r * .1, by + r * .1); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   ctx.restore();
 }
 function drawHat(ctx, kind, x, y, r, col, fl, lw) {
   ctx.save(); ctx.lineWidth = lw; ctx.strokeStyle = INK;
-  if (kind === 'beanie') { ctx.beginPath(); ctx.arc(x, y - r * .42, r * .98, Math.PI * 1.0, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); rrect(ctx, x - r * 1.04, y - r * .6, r * 2.08, r * .26, r * .12); ctx.fillStyle = shadeHex(col, -.15); ctx.fill(); ctx.stroke(); circle(ctx, x, y - r * 1.42, r * .17); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
-  else if (kind === 'cap') { ctx.beginPath(); ctx.arc(x, y - r * .12, r * .98, Math.PI, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x + fl * r * .85, y - r * .14, r * .6, r * .12, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
+  const fringe = () => { ctx.beginPath(); ctx.arc(x, y, r * 1.02, Math.PI * 1.05, -Math.PI * .05); ctx.quadraticCurveTo(x + fl * r * .3, y - r * .55, x - fl * r * .2, y - r * .45); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); };
+  if (kind === 'long' || kind === 'ponytail') fringe();
+  else if (kind === 'bun') { fringe(); circle(ctx, x - fl * r * .15, y - r * 1.12, r * .34); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
+  else if (kind === 'spiky') { ctx.beginPath(); const n = 10; for (let i = 0; i <= n; i++) { const a = Math.PI * (1.04 + .92 * i / n), rr = r * (i % 2 ? 1.4 : 1.0); ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.quadraticCurveTo(x + fl * r * .2, y - r * .5, x - r * .99, y - r * .12); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
+  else if (kind === 'tophat') { rrect(ctx, x - r * 1.15, y - r * .82, r * 2.3, r * .2, r * .08); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); rrect(ctx, x - r * .7, y - r * 1.85, r * 1.4, r * 1.08, r * .08); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c23a3a'; ctx.fillRect(x - r * .7, y - r * 1.0, r * 1.4, r * .16); }
+  else if (kind === 'helmet') { ctx.beginPath(); ctx.arc(x, y - r * .05, r * 1.1, Math.PI * 1.02, -Math.PI * .02); ctx.lineTo(x + fl * r * 1.35, y - r * .05); ctx.lineTo(x - fl * r * 1.12, y - r * .05); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y - r * 1.15); ctx.lineTo(x, y - r * .1); ctx.stroke(); }
+  else if (kind === 'beanie') { ctx.beginPath(); ctx.arc(x, y - r * .42, r * .98, Math.PI * 1.0, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); rrect(ctx, x - r * 1.04, y - r * .6, r * 2.08, r * .26, r * .12); ctx.fillStyle = shadeHex(col, -.15); ctx.fill(); ctx.stroke(); circle(ctx, x, y - r * 1.42, r * .17); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
+  else if (kind === 'cap') { ctx.beginPath(); ctx.ellipse(x, y - r * .4, r * 1.0, r * .66, 0, Math.PI, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x + fl * r * .85, y - r * .42, r * .6, r * .12, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
   else if (kind === 'hair') { ctx.beginPath(); ctx.arc(x, y, r * 1.02, Math.PI * 1.05, -Math.PI * .05); ctx.quadraticCurveTo(x + fl * r * .3, y - r * .55, x - fl * r * .2, y - r * .45); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
   else if (kind === 'hood') { ctx.beginPath(); ctx.arc(x, y, r * 1.22, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
   else if (kind === 'headband') { rrect(ctx, x - r * 1.02, y - r * .62, r * 2.04, r * .26, r * .1); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - fl * r, y - r * .5); ctx.quadraticCurveTo(x - fl * r * 1.5, y - r * .3, x - fl * r * 1.7, y + r * .1); ctx.lineWidth = r * .14; ctx.strokeStyle = col; ctx.stroke(); }
@@ -212,7 +265,7 @@ function drawFace(ctx, x, y, r, fc, fl, f) {
   if (!fc) fc = MOODS.calm;
   const turn = f.turn != null ? f.turn : .35, lk = f.look || [0, 0];
   const cx = x + fl * turn * r * .32 + lk[0] * r * .12, cy = y - r * .06 + lk[1] * r * .1;
-  const sp = r * .33 * (1 - Math.abs(turn) * .18), er = r * .12;
+  const sp = r * .33 * (1 - Math.abs(turn) * .18), er = r * .13;
   const t = window.__T || 0;
   const blink = f.blink || 0;
   const eye = (fc.eye || 0) * (1 - blink);
@@ -229,6 +282,8 @@ function drawFace(ctx, x, y, r, fc, fl, f) {
     ctx.lineWidth = r * .1; ctx.beginPath(); ctx.moveTo(ex - sd * er * 1.4, by + tilt); ctx.lineTo(ex + sd * er * 1.35, by - tilt * .55); ctx.stroke();   // inner end, outer end
   }
   if (fc.tear) { ctx.fillStyle = '#6ec3ff'; for (const sd of [-1, 1]) { const ty = cy + er * 1.5 + ((t * 1.6 + (sd + 1) * .3) % 1) * r * .5; ellipse(ctx, cx + sd * sp, ty, er * .45, er * .65); ctx.fill(); } ctx.fillStyle = INK; }
+  // blush on warm faces
+  if ((fc.curve || 0) > .45 && (fc.brow || 0) < .3 && !fc.crazy) { ctx.fillStyle = `rgba(240,110,120,${Math.min(.35, (fc.curve - .45) * .9).toFixed(3)})`; for (const sd of [-1, 1]) { ellipse(ctx, cx + sd * sp * 1.25, cy + er * 1.9, er * 1.1, er * .6); ctx.fill(); } ctx.fillStyle = INK; }
   // mouth
   const mx = cx + (fc.asym ? fl * r * .06 : 0), my = y + r * .4, mw = r * .3, open = clamp((fc.open || 0) + (f.talk || 0) * .55, 0, 1.2), cv = fc.curve || 0;
   ctx.lineWidth = r * .11;
@@ -236,7 +291,9 @@ function drawFace(ctx, x, y, r, fc, fl, f) {
     ctx.beginPath();
     if (fc.round) ellipse(ctx, mx, my + r * .02, mw * .55 * open, r * .2 * open);
     else { ctx.moveTo(mx - mw, my - cv * r * .08); ctx.quadraticCurveTo(mx, my + r * (.05 + .38 * open) + cv * r * .1, mx + mw, my - cv * r * .08 - (fc.asym ? r * .06 : 0)); ctx.quadraticCurveTo(mx, my + r * .02 * open - cv * r * .05, mx - mw, my - cv * r * .08); }
-    ctx.fillStyle = '#5a1e24'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#5a1e24'; ctx.fill();
+    if (open > .55 && !fc.round) { ctx.save(); ctx.clip(); ellipse(ctx, mx + fl * mw * .1, my + r * (.05 + .38 * open) + cv * r * .1 - r * .03, mw * .5, r * .1 * open); ctx.fillStyle = '#e8616e'; ctx.fill(); ctx.restore(); }
+    ctx.stroke();
   } else {
     ctx.beginPath(); ctx.moveTo(mx - mw * .85, my - cv * r * .12); ctx.quadraticCurveTo(mx, my + cv * r * .26, mx + mw * .85, my - cv * r * .12 - (fc.asym ? r * .1 : 0)); ctx.stroke();
   }

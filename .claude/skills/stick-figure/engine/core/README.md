@@ -29,7 +29,13 @@ dez.pose(2, 'walk').move(2, 3.6, 520, null, 'out')      // walk in; feet phased 
 - `s`: pixels per body unit (a classic figure is about 0.95 s tall).
 - Pose overrides per key: `.pose(t, 'point', { hands: { R: [.9, -.2] }, lean: .1 })` (hands from the shoulder in arm lengths, feet from the hip in leg lengths).
 - `blend` is the transition time into the key; arms overshoot slightly (`arms: 'back'|'soft'|'inout'`), the head arrives 0.06 s later.
-- Automatic: breathing, seeded blinks, talking mouth during `say`, a forward tip when a walk stops, hands kept out of the head.
+- Automatic: breathing, seeded blinks, talking mouth during `say`, a forward tip when a walk stops, arms kept off the head,
+  a contact shadow that shrinks in a jump (none while climbing, swimming or treading; `shadow: false` turns it off), and a smear
+  (two faint copies a beat behind) on fast moves (`smear: false` turns it off).
+- Looks: `hat`: beanie, cap, hair, hood, headband, long, ponytail (swings), bun, spiky, tophat, helmet (colour `hatCol`).
+  `outfit: 'dress'|'skirt'` (colour `dressCol` for the skirt), `pants` (classic legs in that colour), `shoes` (either style).
+  Classic arms hang from the edges of the body, never across it; limbs bend in a smooth curve; trait limbs have an ink outline.
+  `core_demo/cast_sheet.jpg` shows every look.
 
 **POSES:** stand, relaxed, handsHips, armsCrossed, cheer, point, pointUp, think, shrug, facepalm, scared, flex, yawn, reachUp,
 push, pull, carry, punch, crouch, jumpCrouch, jumpAir, kneel, sit, sitChair, slump, tired, lieBack, lieFront.

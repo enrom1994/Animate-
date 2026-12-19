@@ -112,8 +112,10 @@ function actor(o) {
       grip[g.k] = { pt: g.fn(t), w };
     }
     const face = A.faceAt(t);
-    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), flip: fl, pose: p, face, look: looks.at(t), turn: turns.at(t), alpha: alphas.at(t),
-      blink: face.eye > .15 ? A.blinkAt(t) : 0, talk, squash: sq, seed }, extra);
+    let ki = 0; while (ki + 1 < poses.length && poses[ki + 1].t <= t) ki++;
+    const offGround = poses.length && ['climb', 'swim', 'tread'].includes(poses[ki].name);
+    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn: turns.at(t), alpha: alphas.at(t),
+      blink: face.eye > .15 ? A.blinkAt(t) : 0, talk, squash: sq, seed }, offGround ? { shadow: false } : {}, extra);
     // a grip pulls the hand target toward a world point, blended in and out
     if (Object.keys(grip).length) {
       const free = drawFigureTargets(f);
@@ -122,7 +124,16 @@ function actor(o) {
     for (const [a, b, fn] of props) if (t >= a && t <= b) { const prev = f.prop; f.prop = (ctx, hands, fl2) => { prev && prev(ctx, hands, fl2); fn(ctx, hands, fl2, t); }; }
     return f;
   };
-  A.draw = (ctx, t, extra) => { const f = A.state(t, extra); if (f.alpha <= .001) return null; return drawFigure(ctx, f); };
+  // fast moves leave a smear: two faint copies a beat behind (off with smear: false on the actor)
+  A.draw = (ctx, t, extra = {}) => {
+    const f = A.state(t, extra); if (f.alpha <= .001) return null;
+    if (A.o.smear !== false && f.name !== '_ghost' && !f.dry) {
+      const a = drawFigure(ctx, Object.assign({}, f, { dry: true })), b = drawFigure(ctx, Object.assign({}, A.state(t - 1 / 30, extra), { dry: true }));
+      const v = Math.max(...['L', 'R'].map(k => Math.hypot(a.hands[k][0] - b.hands[k][0], a.hands[k][1] - b.hands[k][1]))) / A.o.s;
+      if (v > .09) { const k = Math.min(1, (v - .09) / .12); for (const [dt, al] of [[2 / 60, .16], [1 / 60, .3]]) drawFigure(ctx, Object.assign({}, A.state(t - dt, extra), { name: '_ghost', shadow: false, alpha: (f.alpha ?? 1) * al * k })); }
+    }
+    return drawFigure(ctx, f);
+  };
   return A;
 }
 // where the hands would be without grips (world space), for blending a grip in
@@ -131,7 +142,7 @@ function drawFigureTargets(f) {
   const legL = st.leg[0] + st.leg[1], armL = st.arm[0] + st.arm[1];
   const hipX = f.x + p.root[0] * legL * s * fl, hipY = f.y - (st.hip - p.root[1] * legL) * s;
   const nx = hipX + Math.sin(p.lean) * fl * st.torso * s, ny = hipY - Math.cos(p.lean) * st.torso * s;
-  const o = {}; for (const k of ['L', 'R']) o[k] = [nx + p.hands[k][0] * armL * s * fl, ny + p.hands[k][1] * armL * s]; return o;
+  const o = {}; for (const k of ['L', 'R']) { const sh = shoulderAt(st, s, fl, hipX, hipY, nx, ny, k); o[k] = [sh[0] + p.hands[k][0] * armL * s * fl, sh[1] + p.hands[k][1] * armL * s]; } return o;
 }
 
 // ---- camera: keys [[t, {x, y, z, r} | {follow: actor, dx, dy, z}, ease]]; (x, y) is the world point at the frame centre.

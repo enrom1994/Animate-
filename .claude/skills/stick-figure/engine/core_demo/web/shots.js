@@ -107,3 +107,25 @@ SHOTS.push({ start: T5, end: T5 + 3.6, tr: 'cut', meta: { change: true }, draw(c
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   stamp(ctx, t, T5 + 2.25, 'ESCAPED', 540, 520, '#2fa84f', 120);
 } });
+
+// cast sheet (25.2-26.2 s): hair, hats and outfits on both styles
+const T6 = T5 + 3.6;
+const CAST = [
+  ['long', { style: 'classic', hat: 'long', hatCol: '#6b3e26', cols: ['#e86fa3', '#e86fa3'], outfit: 'dress' }],
+  ['ponytail', { style: 'classic', hat: 'ponytail', hatCol: '#e2b04a', cols: ['#3fae8a', '#3fae8a'], pants: '#2e3f6e', shoes: '#ffffff' }],
+  ['bun', { style: 'classic', hat: 'bun', hatCol: '#2b2b2b', cols: ['#f2c14e', '#f2c14e'], outfit: 'skirt', dressCol: '#3b4c8c' }],
+  ['spiky', { style: 'classic', hat: 'spiky', hatCol: '#d9542b', cols: ['#4a7fe0', '#2e5bb5'], pants: '#3a3a3a', shoes: '#d33' }],
+  ['tophat', { style: 'classic', hat: 'tophat', hatCol: '#2a2a2a', cols: ['#7a4fc9', '#7a4fc9'] }],
+  ['helmet', { style: 'classic', hat: 'helmet', hatCol: '#f2c230', cols: ['#e8762c', '#e8762c'], pants: '#4b5a7a', shoes: '#5a3a22' }],
+  ['trait', { style: 'trait', col: '#e8413a' }],
+  ['trait + dress', { style: 'trait', col: '#3fae8a', hat: 'ponytail', hatCol: '#6b3e26', outfit: 'dress', shoes: '#fff' }],
+  ['trait + shoes', { style: 'trait', col: '#4a7fe0', hat: 'cap', hatCol: '#222', shoes: '#ffffff' }],
+].map(([label, o], i) => {
+  const a = actor(Object.assign({ name: label, s: o.style === 'trait' ? 300 : 330, x: 190 + (i % 3) * 350, y: 560 + Math.floor(i / 3) * 560 }, o));
+  a.pose(T6, i % 2 ? 'relaxed' : 'stand').face(T6, ['happy', 'calm', 'grin', 'smirk', 'proud', 'determined', 'calm', 'laugh', 'happy'][i]);
+  return [label, a];
+});
+SHOTS.push({ start: T6, end: T6 + 1, tr: 'cut', draw(ctx, lt, t) {
+  ctx.fillStyle = '#f4ede0'; ctx.fillRect(0, 0, W, H);
+  for (const [label, a] of CAST) { a.draw(ctx, t); text(ctx, label, a.x(t), a.y(t) + 58, 34, INK); }
+} });
