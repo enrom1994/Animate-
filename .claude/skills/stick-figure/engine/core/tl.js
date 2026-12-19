@@ -46,6 +46,8 @@ function actor(o) {
   A.flip = (t, v) => { flips.push([t, v]); flips.sort((a, b) => a[0] - b[0]); return A; };
   A.look = (t, v, e) => { looks.add(t, v, e); return A; };
   A.turn = (t, v, e) => { turns.add(t, v, e); return A; };
+  const emotes = [];
+  A.emote = (t, kind, dur = 1.3) => { emotes.push([t, kind, dur]); return A; };   // a reaction symbol by the head (see drawEmote)
   A.alpha = (t, v, e) => { alphas.add(t, v, e); return A; };
   A.say = (t0, t1) => { says.push([t0, t1]); return A; };
   A.grip = (t0, t1, k, fn, blend = .15) => { grips.push({ t0, t1, k, fn, blend }); return A; };
@@ -70,8 +72,8 @@ function actor(o) {
       else ph = (t - k.t) * r;
       base = CYCLES[k.name](ph + (k.ph || 0), t);
     } else base = POSES.stand;
-    if (k.hands || k.feet || k.root || k.lean != null || k.head != null || k.rot != null) {
-      base = Object.assign({}, base, { hands: Object.assign({}, base.hands, k.hands || {}), feet: Object.assign({}, base.feet, k.feet || {}) });
+    if (k.hands || k.feet || k.root || k.hand || k.lean != null || k.head != null || k.rot != null) {
+      base = Object.assign({}, base, { hands: Object.assign({}, base.hands, k.hands || {}), feet: Object.assign({}, base.feet, k.feet || {}), hs: Object.assign({}, base.hs || {}, k.hand || {}) });
       for (const q of ['root', 'lean', 'head', 'rot']) if (k[q] != null) base[q] = k[q];
     }
     return base;
@@ -114,7 +116,10 @@ function actor(o) {
     const face = A.faceAt(t);
     let ki = 0; while (ki + 1 < poses.length && poses[ki + 1].t <= t) ki++;
     const offGround = poses.length && ['climb', 'swim', 'tread'].includes(poses[ki].name);
-    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn: turns.at(t), alpha: alphas.at(t),
+    // moving across the frame turns the face to a side view, and back to three-quarter on stopping (autoTurn: false keeps the typed turn)
+    let turn = turns.at(t);
+    if (A.o.autoTurn !== false) { const sp = Math.abs(X.at(t + .12) - X.at(t - .12)) / .24 / A.o.s, w = EASES.inout(clamp((sp - .25) / .55)); turn = lerp(turn, turn < 0 ? -1 : 1, w); }
+    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn, alpha: alphas.at(t),
       blink: face.eye > .15 ? A.blinkAt(t) : 0, talk, squash: sq, seed }, offGround ? { shadow: false } : {}, extra);
     // a grip pulls the hand target toward a world point, blended in and out
     if (Object.keys(grip).length) {
@@ -129,10 +134,14 @@ function actor(o) {
     const f = A.state(t, extra); if (f.alpha <= .001) return null;
     if (A.o.smear !== false && f.name !== '_ghost' && !f.dry) {
       const a = drawFigure(ctx, Object.assign({}, f, { dry: true })), b = drawFigure(ctx, Object.assign({}, A.state(t - 1 / 30, extra), { dry: true }));
-      const v = Math.max(...['L', 'R'].map(k => Math.hypot(a.hands[k][0] - b.hands[k][0], a.hands[k][1] - b.hands[k][1]))) / A.o.s;
-      if (v > .09) { const k = Math.min(1, (v - .09) / .12); for (const [dt, al] of [[2 / 60, .16], [1 / 60, .3]]) drawFigure(ctx, Object.assign({}, A.state(t - dt, extra), { name: '_ghost', shadow: false, alpha: (f.alpha ?? 1) * al * k })); }
+      // limb speed relative to the body, so travelling alone does not smear
+      const mx = a.hip[0] - b.hip[0], my = a.hip[1] - b.hip[1];
+      const v = Math.max(...['L', 'R'].map(k => Math.hypot(a.hands[k][0] - b.hands[k][0] - mx, a.hands[k][1] - b.hands[k][1] - my))) / A.o.s;
+      if (v > .07) { const k = Math.min(1, (v - .07) / .1); for (const [dt, al] of [[2 / 60, .16], [1 / 60, .3]]) drawFigure(ctx, Object.assign({}, A.state(t - dt, extra), { name: '_ghost', limbsOnly: true, shadow: false, alpha: (f.alpha ?? 1) * al * k })); }
     }
-    return drawFigure(ctx, f);
+    const out = drawFigure(ctx, f);
+    if (out && f.name !== '_ghost') for (const [t0, kind, dur] of emotes) drawEmote(ctx, kind, out.head[0], out.head[1], out.head[2], t - t0, dur, f.flip || 1);
+    return out;
   };
   return A;
 }

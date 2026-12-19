@@ -36,11 +36,15 @@ dez.pose(2, 'walk').move(2, 3.6, 520, null, 'out')      // walk in; feet phased 
   `outfit: 'dress'|'skirt'` (colour `dressCol` for the skirt), `pants` (classic legs in that colour), `shoes` (either style).
   Classic arms hang from the edges of the body, never across it; limbs bend in a smooth curve; trait limbs have an ink outline.
   A hat or hair covers the head's outline (it is drawn on top of it); a dress or skirt hides the top of both legs.
-- `turn` (or `.turn(t, v)`): 0 faces the camera, .35 three-quarter (default), 1 a full side view with one eye, a nose and the mouth at the front.
+- `turn` (or `.turn(t, v)`): 0 faces the camera, .35 three-quarter (default), 1 a full side view with one eye, a nose and the mouth at the front. Walking or running across
+  the frame turns the face to the side view by itself and back on stopping (`autoTurn: false` on the actor keeps the typed turn).
+- Hands: fist, open (mitten), point and thumb, chosen by the pose (point, wave, cheer, shrug, push, thumbsUp...); override per key
+  with `.pose(t, 'carry', { hand: { R: 'open' } })`. **Reactions:** `.emote(t, kind, dur)` pops a symbol by the head:
+  `!`, `?`, anger, sweat, love, idea, zzz, stars, sparkle, music, shock. `core_demo/reaction_sheet.jpg` shows them all.
   `core_demo/cast_sheet.jpg` shows every look.
 
 **POSES:** stand, relaxed, handsHips, armsCrossed, cheer, point, pointUp, think, shrug, facepalm, scared, flex, yawn, reachUp,
-push, pull, carry, punch, crouch, jumpCrouch, jumpAir, kneel, sit, sitChair, slump, tired, lieBack, lieFront.
+push, pull, carry, punch, thumbsUp, crouch, jumpCrouch, jumpAir, kneel, sit, sitChair, slump, tired, lieBack, lieFront.
 **CYCLES:** walk and run (phased by distance), climb (by height), tread, swim, cheerJump, wave, explain, pound, shiver (by time; `rate` overrides).
 **MOODS:** calm, happy, laugh, grin, smirk, proud, sad, cry, angry, shout, shock, scared, tired, sleep, out, determined, crazy, disgust, bored
 (numeric, so they blend; `.face(t, 'sad', { set: { tear: 1 } })` adjusts one).

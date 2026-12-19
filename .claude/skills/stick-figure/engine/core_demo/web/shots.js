@@ -133,3 +133,21 @@ SHOTS.push({ start: T6, end: T6 + 1, tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#f4ede0'; ctx.fillRect(0, 0, W, H);
   for (const [label, a] of CAST) { a.draw(ctx, t); text(ctx, label, a.x(t), a.y(t) + 50, 30, INK); }
 } });
+
+// reactions and hands sheet (26.2-27.2 s)
+const T7 = T6 + 1;
+const EMO = ['!', '?', 'anger', 'sweat', 'love', 'idea', 'zzz', 'stars', 'sparkle', 'music', 'shock'];
+const EMO_MOOD = { '!': 'shock', '?': 'calm', anger: 'angry', sweat: 'scared', love: 'happy', idea: 'grin', zzz: 'sleep', stars: 'out', sparkle: 'proud', music: 'happy', shock: 'shock' };
+const EMOS = EMO.map((k, i) => {
+  const a = actor({ name: 'e' + i, style: 'classic', s: 210, x: 150 + (i % 4) * 260, y: 430 + Math.floor(i / 4) * 400, cols: ['#4a7fe0', '#4a7fe0'] });
+  a.pose(T7, 'stand').face(T7, EMO_MOOD[k]).emote(T7 - .5, k, 3); return [k, a];
+});
+const HANDSET = [['point', 'point'], ['thumbsUp', 'thumbs up'], ['shrug', 'open'], ['punch', 'fist']].map(([p, label], i) => {
+  const a = actor({ name: 'h' + i, style: i % 2 ? 'trait' : 'classic', s: i % 2 ? 230 : 250, x: 150 + i * 260, y: 1700, cols: ['#e8762c', '#e8762c'], col: '#3fae8a' });
+  a.pose(T7, p); return [label, a];
+});
+SHOTS.push({ start: T7, end: T7 + 1, tr: 'cut', draw(ctx, lt, t) {
+  ctx.fillStyle = '#f4ede0'; ctx.fillRect(0, 0, W, H);
+  for (const [k, a] of EMOS) { a.draw(ctx, t); text(ctx, k, a.x(t), a.y(t) + 42, 28, INK); }
+  for (const [k, a] of HANDSET) { a.draw(ctx, t); text(ctx, k, a.x(t), a.y(t) + 42, 28, INK); }
+} });

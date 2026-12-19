@@ -50,19 +50,25 @@ const POSES = {
   slump: P({ hands: { L: [.4, .95], R: [.55, .9] }, feet: { L: [.75, .3], R: [.8, .26] }, root: [0, .8], lean: .45, head: .45 }),
   tired: P({ hands: { L: [.42, .72], R: [.58, .62] }, feet: { L: [-.24, .9], R: [.26, .9] }, lean: .42, head: .2, root: [0, .1] }),
   lieBack: P({ hands: { L: [-.3, .95], R: [.3, .9] }, feet: { L: [-.08, .98], R: [.08, .98] }, rot: -Math.PI / 2, root: [0, .88] }),
+  thumbsUp: P({ hands: { L: [-.2, .92], R: [.62, -.12] }, feet: STAND_FEET, head: .06 }),
   lieFront: P({ hands: { L: [.4, -.9], R: [.5, -.88] }, feet: { L: [-.05, .98], R: [.05, .98] }, rot: Math.PI / 2, root: [0, .88] }),
 };
+// hand shapes: fist (a ball), open (a mitten with a thumb), point (one finger), thumb (thumbs up)
+const HANDS = { point: { R: 'point' }, pointUp: { R: 'point' }, cheer: { L: 'open', R: 'open' }, shrug: { L: 'open', R: 'open' },
+  push: { L: 'open', R: 'open' }, reachUp: { L: 'open', R: 'open' }, scared: { L: 'open', R: 'open' }, jumpAir: { L: 'open', R: 'open' },
+  thumbsUp: { R: 'thumb' }, facepalm: { R: 'open' }, yawn: { R: 'open' } };
+for (const n in HANDS) POSES[n].hs = HANDS[n];
 // ---- cycles: functions of phase p (cycles) and time t -> pose. Walk and run are phased by distance (no foot slide).
 const S = p => Math.sin(p * TAU), Cs = p => Math.cos(p * TAU);
 const CYCLES = {
-  walk: (p) => P({ hands: { L: [.32 * S(p), .9], R: [-.32 * S(p), .9] }, feet: { L: [-.36 * S(p), .98 - .14 * Math.max(0, Cs(p))], R: [.36 * S(p), .98 - .14 * Math.max(0, -Cs(p))] }, root: [0, .045 - .045 * Math.abs(Cs(p))], lean: .05 }),
+  walk: (p) => P({ hands: { L: [.32 * S(p), .9], R: [-.32 * S(p), .9] }, feet: { L: [-.36 * S(p), .98 - .14 * Math.max(0, Cs(p))], R: [.36 * S(p), .98 - .14 * Math.max(0, -Cs(p))] }, root: [0, .045 - .045 * Math.abs(Cs(p))], lean: .05, head: .035 * Cs(p * 2) }),
   run: (p) => P({ hands: { L: [.55 * S(p) + .15, .42], R: [-.55 * S(p) + .15, .42] }, feet: { L: [-.6 * S(p), .9 - .38 * Math.max(0, Cs(p))], R: [.6 * S(p), .9 - .38 * Math.max(0, -Cs(p))] }, root: [0, .1 - .08 * Math.abs(S(p))], lean: .22 }),
   climb: (p) => P({ hands: { L: [.42, -.55 - .3 * S(p)], R: [.48, -.55 + .3 * S(p)] }, feet: { L: [.3, .62 + .22 * S(p)], R: [.36, .62 - .22 * S(p)] }, root: [0, .04], lean: -.04, head: -.12 }),
   tread: (p) => P({ hands: { L: [-.6 - .25 * S(p), .2 + .12 * Cs(p)], R: [.6 + .25 * S(p), .2 + .12 * Cs(p)] }, feet: { L: [-.2 + .15 * S(p * 2), .9], R: [.2 - .15 * S(p * 2), .9] }, head: -.08 }),
   swim: (p) => P({ hands: { L: [.9 * Cs(p), -.8 * S(p) + .1], R: [-.9 * Cs(p), .8 * S(p) + .1] }, feet: { L: [-.1, .98 + .0 * S(p)], R: [.1 + .12 * S(p * 2), .96] }, rot: 1.35, head: -.6 }),
   cheerJump: (p) => P({ hands: { L: [-.42, -.88 + .25 * Math.abs(S(p))], R: [.42, -.88 + .25 * Math.abs(S(p))] }, feet: { L: [-.22, .97 - .2 * Math.max(0, S(p))], R: [.22, .97 - .2 * Math.max(0, S(p))] }, root: [0, -.12 * Math.max(0, S(p))], head: -.12 }),
-  wave: (p) => P({ hands: { L: [-.25, .92], R: [.55 + .22 * S(p), -.72] }, feet: STAND_FEET, head: .05 }),
-  explain: (p) => P({ hands: { L: [.35 + .08 * S(p), .4 + .06 * Cs(p * 2)], R: [.62 + .12 * S(p + .3), .3 + .1 * Cs(p)] }, feet: STAND_FEET, lean: .03 + .02 * S(p) }),
+  wave: (p) => P({ hands: { L: [-.25, .92], R: [.55 + .22 * S(p), -.72] }, feet: STAND_FEET, head: .05, hs: { R: 'open' } }),
+  explain: (p) => P({ hs: { L: 'open', R: 'open' },  hands: { L: [.35 + .08 * S(p), .4 + .06 * Cs(p * 2)], R: [.62 + .12 * S(p + .3), .3 + .1 * Cs(p)] }, feet: STAND_FEET, lean: .03 + .02 * S(p) }),
   pound: (p) => P({ hands: { L: [.3, -.85 + .35 * Math.max(0, S(p))], R: [.4, -.85 + .35 * Math.max(0, -S(p))] }, feet: STAND_FEET, head: -.25 }),
   shiver: (p) => P({ hands: { L: [.42 + .04 * S(p * 6), .72], R: [.58 + .04 * S(p * 6 + .5), .62] }, feet: { L: [-.24, .9], R: [.26, .9] }, lean: .42, head: .2, root: [0, .1] }),
 };
@@ -104,7 +110,7 @@ const lerp2 = (a, b, w) => [lerp(a[0], b[0], w), lerp(a[1], b[1], w)];
 function blendPose(a, b, w, wh = w) {
   if (w <= 0) return a; if (w >= 1 && wh >= 1) return b;
   return { hands: { L: lerp2(a.hands.L, b.hands.L, wh), R: lerp2(a.hands.R, b.hands.R, wh) }, feet: { L: lerp2(a.feet.L, b.feet.L, w), R: lerp2(a.feet.R, b.feet.R, w) },
-    root: lerp2(a.root, b.root, w), lean: lerp(a.lean, b.lean, w), head: lerp(a.head, b.head, w), rot: lerp(a.rot, b.rot, w) };
+    root: lerp2(a.root, b.root, w), lean: lerp(a.lean, b.lean, w), head: lerp(a.head, b.head, w), rot: lerp(a.rot, b.rot, w), hs: wh > .5 ? b.hs : a.hs };
 }
 function blendFace(a, b, w) { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) o[k] = lerp(a[k] || 0, b[k] || 0, w); return o; }
 
@@ -163,7 +169,8 @@ function drawFigure(ctx, f) {
     }
     armQ[k] = best.q; hands[k] = [best.q[2], best.q[3]];
   }
-  if (f.dry) { ctx.restore(); return { hands, feet, head: [headX, headY, hr] }; }
+  if (f.dry) { ctx.restore(); return { hands, feet, head: [headX, headY, hr], hip: [hipX, hipY] }; }
+  const limbsOnly = !!f.limbsOnly;   // a smear copy: arms and legs only
   const ink = f.style === 'trait' ? TRAIT_COL(f) : INK;
   const far = f.style === 'trait' ? TRAIT_DARK(f) : INK;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -186,19 +193,18 @@ function drawFigure(ctx, f) {
     if (f.style === 'classic') { ellipse(ctx, sx, sy, .045 * s, .024 * s); ctx.fillStyle = f.shoes || col; ctx.fill(); if (f.shoes) { ctx.lineWidth = st.outline * s * .7; ctx.strokeStyle = INK; ctx.stroke(); } }
     else if (f.shoes) { ellipse(ctx, q[2] + fl * .03 * s, q[3], .05 * s, .03 * s); ctx.fillStyle = f.shoes; ctx.fill(); ctx.lineWidth = ol; ctx.strokeStyle = INK; ctx.stroke(); }
   };
-  const hand = (q, col) => {
-    if (f.style === 'classic') { circle(ctx, q[2], q[3], .03 * s); ctx.fillStyle = col; ctx.fill(); }
-  };
+  const hand = (q, col, k) => drawHand(ctx, (p.hs && p.hs[k]) || 'fist', q, col, f.style === 'classic' ? .036 * s : lw * .55, f.style === 'classic' ? 0 : ol, fl, f.style === 'classic');
   // far side
   foot(limb(hipX - fl * .03 * s, hipY, feet.L, st.leg, -fl, far, lw), far);
-  const qa = arm('L', far); hand(qa, far);
+  const qa = arm('L', far); hand(qa, far, 'L');
   if (f.propBehind) f.propBehind(ctx, hands, fl);
   // a dress or skirt hides the top of both legs: the near leg goes under it
   const dressed = f.outfit === 'dress' || f.outfit === 'skirt';
   const nearLeg = () => foot(limb(hipX + fl * .03 * s, hipY, feet.R, st.leg, -fl, ink, lw), ink);
   if (dressed) nearLeg();
   // body
-  if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
+  if (limbsOnly) { /* no body */ }
+  else if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
   else {
     if (ol) { ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(neckX, neckY); ctx.strokeStyle = INK; ctx.lineWidth = lw * 1.25 + ol * 2; ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(neckX, neckY); ctx.strokeStyle = ink; ctx.lineWidth = lw * 1.25; ctx.stroke();
@@ -216,6 +222,7 @@ function drawFigure(ctx, f) {
   }
   if (!dressed) nearLeg();
   // head
+  if (!limbsOnly) {
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY);
   if (f.hat) drawHairBack(ctx, f.hat, headX, headY, hr, f.hatCol || '#3a2a20', fl, st.outline * s, f.seed || 0);
   circle(ctx, headX, headY, hr); ctx.fillStyle = RIG_HEAD; ctx.fill();
@@ -224,7 +231,8 @@ function drawFigure(ctx, f) {
   if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
   drawFace(ctx, headX, headY, hr, f.face, fl, f, st.outline * s, f.style === 'trait' ? ink : INK);
   ctx.restore();
-  const qb = arm('R', ink); hand(qb, ink);
+  }
+  const qb = arm('R', ink); hand(qb, ink, 'R');
   if (f.prop) f.prop(ctx, hands, fl);
   // register the head and limbs for the 2D check (inside the body transform, so lying and squashed figures report true positions)
   if ((f.alpha == null || f.alpha > .05) && f.name !== '_ghost') {
@@ -237,6 +245,73 @@ function drawFigure(ctx, f) {
 const TRAIT_COL = f => f.col || '#3d7be8';
 const TRAIT_DARK = f => f.dark || shadeHex(f.col || '#3d7be8', -.38);
 function shadeHex(h, k) { const n = parseInt(h.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; const m = v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return '#' + [m(r), m(g), m(b)].map(v => v.toString(16).padStart(2, '0')).join(''); }
+// a hand at the end of the forearm q = [elbowX, elbowY, handX, handY], oriented along it; u is the fist radius
+function drawHand(ctx, shape, q, col, u, edge, fl, classic) {
+  if (!classic && shape === 'fist') return;   // trait limbs end in a round cap already
+  const a = Math.atan2(q[3] - q[1], q[2] - q[0]);
+  ctx.save(); ctx.translate(q[2], q[3]); ctx.rotate(a); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineCap = 'round';
+  const fin = () => { if (edge) { ctx.lineWidth = edge * 2 + ctx.lineWidth; ctx.strokeStyle = INK; } };
+  if (shape === 'open') {
+    ellipse(ctx, u * .9, 0, u * 1.55, u * 1.05); ctx.fill(); if (edge) { ctx.lineWidth = edge; ctx.stroke(); }
+    ellipse(ctx, u * .35, -u * 1.0 * fl, u * .75, u * .42); ctx.fill(); if (edge) { ctx.lineWidth = edge; ctx.stroke(); }
+  } else if (shape === 'point') {
+    ctx.beginPath(); ctx.moveTo(u * .4, 0); ctx.lineTo(u * 2.6, 0); if (edge) { ctx.lineWidth = u * .9 + edge * 2; ctx.strokeStyle = INK; ctx.stroke(); } ctx.lineWidth = u * .9; ctx.strokeStyle = col; ctx.stroke();
+    circle(ctx, u * .5, 0, u * 1.1); ctx.fill(); if (edge) { ctx.lineWidth = edge; ctx.strokeStyle = INK; ctx.stroke(); }
+  } else if (shape === 'thumb') {
+    ctx.rotate(-a);   // the thumb points up on screen whatever the arm does
+    ctx.beginPath(); ctx.moveTo(0, -u * .4); ctx.lineTo(0, -u * 2.3); if (edge) { ctx.lineWidth = u * .9 + edge * 2; ctx.strokeStyle = INK; ctx.stroke(); } ctx.lineWidth = u * .9; ctx.strokeStyle = col; ctx.stroke();
+    rrect(ctx, -u * 1.1, -u * .7, u * 2.2, u * 1.6, u * .5); ctx.fill(); if (edge) { ctx.lineWidth = edge; ctx.strokeStyle = INK; ctx.stroke(); }
+  } else { circle(ctx, u * .15, 0, u * 1.12); ctx.fill(); if (edge) { ctx.lineWidth = edge; ctx.stroke(); } }
+  ctx.restore();
+}
+// reaction symbols beside the head: '!', '?', 'anger', 'sweat', 'love', 'idea', 'zzz', 'stars', 'sparkle', 'music', 'shock'
+// age = seconds since it started, dur = how long it stays; (x, y, r) = the head; side = which side of the head (+1 right)
+function drawEmote(ctx, kind, x, y, r, age, dur, side) {
+  if (age < 0 || age > dur) return;
+  if (kind !== 'sweat' && kind !== 'shock') r *= 1.35;
+  const pop = age < .22 ? EASES_BACK(age / .22) : 1, fade = clamp((dur - age) / .25), T = age;
+  ctx.save(); ctx.globalAlpha *= fade; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ink = (w) => { ctx.lineWidth = w; ctx.strokeStyle = INK; };
+  const at = (dx, dy, sc) => { ctx.translate(x + dx, y + dy); ctx.scale(sc, sc); };
+  if (kind === '!' || kind === '?') {
+    at(side * r * 1.15, -r * 1.35, pop * (1 + .06 * Math.sin(T * 14)));
+    ctx.font = `900 ${r * 1.3}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = r * .16; ctx.strokeStyle = INK; ctx.strokeText(kind, 0, 0);
+    ctx.fillStyle = kind === '!' ? '#ff4a3d' : '#3d8bff'; ctx.fillText(kind, 0, 0);
+  } else if (kind === 'anger') {
+    at(side * r * .95, -r * .85, pop * (1 + .12 * Math.max(0, Math.sin(T * 9))));
+    ctx.strokeStyle = '#e0302a'; ctx.lineWidth = r * .14;
+    for (let i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.beginPath(); ctx.moveTo(r * .1, -r * .32); ctx.quadraticCurveTo(r * .1, -r * .1, r * .32, -r * .1); ctx.stroke(); ctx.restore(); }
+  } else if (kind === 'sweat') {
+    at(side * r * 1.02, -r * .45 + Math.min(T, 1) * r * .35, pop);
+    ctx.beginPath(); ctx.moveTo(0, -r * .32); ctx.quadraticCurveTo(r * .22, 0, 0, r * .14); ctx.quadraticCurveTo(-r * .22, 0, 0, -r * .32); ctx.fillStyle = '#7cc8ff'; ctx.fill(); ink(r * .07); ctx.stroke();
+  } else if (kind === 'love') {
+    for (let i = 0; i < 3; i++) { const u = ((T * .7 + i / 3) % 1); ctx.save(); at(side * r * (.9 + .25 * Math.sin(u * 6 + i)), -r * (.6 + u * 1.3), pop * (1 - u * .5));
+      ctx.beginPath(); const h = r * .28; ctx.moveTo(0, h * .9); ctx.bezierCurveTo(-h * 1.6, -h * .2, -h * .5, -h * 1.3, 0, -h * .35); ctx.bezierCurveTo(h * .5, -h * 1.3, h * 1.6, -h * .2, 0, h * .9);
+      ctx.fillStyle = '#ff5c8a'; ctx.fill(); ink(r * .06); ctx.stroke(); ctx.restore(); }
+  } else if (kind === 'idea') {
+    at(0, -r * 1.75, pop);
+    for (let i = 0; i < 7; i++) { const a = -Math.PI + i * Math.PI / 6; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .55, Math.sin(a) * r * .55); ctx.lineTo(Math.cos(a) * r * (.75 + .06 * Math.sin(T * 10 + i)), Math.sin(a) * r * (.75 + .06 * Math.sin(T * 10 + i))); ctx.strokeStyle = '#ffc928'; ctx.lineWidth = r * .09; ctx.stroke(); }
+    circle(ctx, 0, -r * .05, r * .36); ctx.fillStyle = '#ffe25c'; ctx.fill(); ink(r * .07); ctx.stroke();
+    ctx.fillStyle = '#9aa3ad'; ctx.fillRect(-r * .17, r * .3, r * .34, r * .2); ctx.strokeRect(-r * .17, r * .3, r * .34, r * .2);
+  } else if (kind === 'zzz') {
+    ctx.font = `900 ${r * .7}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 3; i++) { const u = ((T * .5 + i / 3) % 1); ctx.save(); at(side * r * (.9 + u * .7), -r * (.7 + u * 1.2), pop * (.6 + u * .6)); ctx.globalAlpha *= Math.min(1, (1 - u) * 3); ctx.lineWidth = r * .1; ctx.strokeStyle = INK; ctx.strokeText('Z', 0, 0); ctx.fillStyle = '#ffffff'; ctx.fillText('Z', 0, 0); ctx.restore(); }
+  } else if (kind === 'stars') {
+    for (let i = 0; i < 3; i++) { const a = T * 4 + i * TAU / 3; ctx.save(); at(Math.cos(a) * r * .95, -r * 1.05 + Math.sin(a) * r * .25, pop); ctx.rotate(T * 3);
+      ctx.beginPath(); for (let k = 0; k < 10; k++) { const rr = (k % 2 ? .12 : .28) * r, b = k * Math.PI / 5 - Math.PI / 2; ctx.lineTo(Math.cos(b) * rr, Math.sin(b) * rr); } ctx.closePath(); ctx.fillStyle = '#ffd23a'; ctx.fill(); ink(r * .05); ctx.stroke(); ctx.restore(); }
+  } else if (kind === 'sparkle') {
+    for (let i = 0; i < 4; i++) { const ph = (T * 1.6 + i * .27) % 1, sc = Math.sin(ph * Math.PI) * pop; ctx.save(); at(Math.cos(i * 1.9 + 1) * r * 1.3, -r * .3 + Math.sin(i * 2.3) * r * .9, sc);
+      ctx.beginPath(); ctx.moveTo(0, -r * .3); ctx.quadraticCurveTo(0, 0, r * .3, 0); ctx.quadraticCurveTo(0, 0, 0, r * .3); ctx.quadraticCurveTo(0, 0, -r * .3, 0); ctx.quadraticCurveTo(0, 0, 0, -r * .3); ctx.fillStyle = '#fff6b0'; ctx.fill(); ink(r * .04); ctx.stroke(); ctx.restore(); }
+  } else if (kind === 'music') {
+    for (let i = 0; i < 2; i++) { const u = ((T * .6 + i / 2) % 1); ctx.save(); at(side * r * (1.0 + u * .5), -r * (.5 + u * 1.2), pop); ctx.globalAlpha *= Math.min(1, (1 - u) * 3); ctx.rotate(.2 * Math.sin(T * 6 + i));
+      ellipse(ctx, 0, 0, r * .16, r * .12); ctx.fillStyle = INK; ctx.fill(); ctx.beginPath(); ctx.moveTo(r * .14, 0); ctx.lineTo(r * .14, -r * .5); ctx.lineTo(r * .34, -r * .38); ink(r * .07); ctx.stroke(); ctx.restore(); }
+  } else if (kind === 'shock') {
+    at(0, 0, 1); ink(r * .09);
+    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + sd * (.55 + i * .32), r0 = r * (1.18 + .05 * Math.sin(T * 20)), r1 = r0 + r * .32 * pop; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke(); }
+  }
+  ctx.restore();
+}
+const EASES_BACK = u => { const c = 1.9; u = clamp(u); return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
 function drawBean(ctx, hx, hy, nx, ny, s, f, fl) {
   const ang = Math.atan2(nx - hx, -(ny - hy)), len = Math.hypot(nx - hx, ny - hy);
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
