@@ -1,6 +1,8 @@
 # Bix — the channel's recurring lead
 
 Bix is the face of every video: the same look, the same moves, the same reactions, every time.
+Status: approved by the channel owner on 2026-12-19 (look, moves and walk).
+
 A viewer should know it is our channel from one frame, even as a black silhouette.
 
 ## Look (locked; use `CAST_PRESETS.bix` in `core/rig.js`, never retype the colours)
