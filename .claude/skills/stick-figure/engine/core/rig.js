@@ -64,9 +64,19 @@ const HANDS = { point: { R: 'point' }, pointUp: { R: 'point' }, cheer: { L: 'ope
 for (const n in HANDS) POSES[n].hs = HANDS[n];
 // ---- cycles: functions of phase p (cycles) and time t -> pose. Walk and run are phased by distance (no foot slide).
 const S = p => Math.sin(p * TAU), Cs = p => Math.cos(p * TAU);
+// one foot over a cycle: planted for the first `stance` of it and sliding back from +a to -a at ground speed (so it stays put
+// on the ground while the body passes), then lifted and swung forward again. Returns [x, lift] in leg lengths.
+const gait = (p, stance, a, h) => {
+  const q = ((p % 1) + 1) % 1;
+  if (q < stance) return [a - 2 * a * q / stance, 0];
+  const u = (q - stance) / (1 - stance), e = u * u * (3 - 2 * u);
+  return [-a + 2 * a * e, h * Math.sin(Math.PI * u)];
+};
 const CYCLES = {
-  walk: (p) => P({ hands: { L: [.32 * S(p), .9], R: [-.32 * S(p), .9] }, feet: { L: [-.36 * S(p), .98 - .14 * Math.max(0, Cs(p))], R: [.36 * S(p), .98 - .14 * Math.max(0, -Cs(p))] }, root: [0, .045 - .045 * Math.abs(Cs(p))], lean: .05, head: .035 * Cs(p * 2) }),
-  run: (p) => P({ hands: { L: [.55 * S(p) + .15, .42], R: [-.55 * S(p) + .15, .42] }, feet: { L: [-.6 * S(p), .9 - .38 * Math.max(0, Cs(p))], R: [.6 * S(p), .9 - .38 * Math.max(0, -Cs(p))] }, root: [0, .1 - .08 * Math.abs(S(p))], lean: .22 }),
+  walk: (p) => { const L = gait(p, .5, .4, .14), R = gait(p + .5, .5, .4, .14);
+    return P({ hands: { L: [.8 * R[0], .9], R: [.8 * L[0], .9] }, feet: { L: [L[0], .98 - L[1]], R: [R[0], .98 - R[1]] }, root: [0, .045 - .045 * Math.abs(Cs(p))], lean: .05, head: .035 * Cs(p * 2) }); },
+  run: (p) => { const L = gait(p, .4, .6, .38), R = gait(p + .5, .4, .6, .38);
+    return P({ hands: { L: [.92 * R[0] + .15, .42], R: [.92 * L[0] + .15, .42] }, feet: { L: [L[0], .9 - L[1]], R: [R[0], .9 - R[1]] }, root: [0, .1 - .08 * Math.abs(S(p))], lean: .22 }); },
   climb: (p) => P({ hands: { L: [.42, -.55 - .3 * S(p)], R: [.48, -.55 + .3 * S(p)] }, feet: { L: [.3, .62 + .22 * S(p)], R: [.36, .62 - .22 * S(p)] }, root: [0, .04], lean: -.04, head: -.12 }),
   tread: (p) => P({ hands: { L: [-.6 - .25 * S(p), .2 + .12 * Cs(p)], R: [.6 + .25 * S(p), .2 + .12 * Cs(p)] }, feet: { L: [-.2 + .15 * S(p * 2), .9], R: [.2 - .15 * S(p * 2), .9] }, head: -.08 }),
   swim: (p) => P({ hands: { L: [.9 * Cs(p), -.8 * S(p) + .1], R: [-.9 * Cs(p), .8 * S(p) + .1] }, feet: { L: [-.1, .98 + .0 * S(p)], R: [.1 + .12 * S(p * 2), .96] }, rot: 1.35, head: -.6 }),
@@ -77,7 +87,10 @@ const CYCLES = {
   shiver: (p) => P({ hands: { L: [.42 + .04 * S(p * 6), .72], R: [.58 + .04 * S(p * 6 + .5), .62] }, feet: { L: [-.24, .9], R: [.26, .9] }, lean: .42, head: .2, root: [0, .1] }),
 };
 const CYCLE_RATE = { walk: 'dist', run: 'dist', climb: 'climb', tread: 1.1, swim: .8, cheerJump: 1.9, wave: 1.6, explain: .55, pound: 2.4, shiver: 1 };
-const STRIDE = { walk: .9, run: 1.7, climb: .55 };   // body heights per cycle
+const STRIDE = { climb: .55 };   // body heights per cycle
+// walk and run: the body covers 2a leg lengths while a foot is planted, so a cycle is 2a / stance leg lengths (no foot slide)
+const STRIDE_LEGS = { walk: 2 * .4 / .5, run: 2 * .6 / .4 };
+const strideOf = (name, style) => { const st = STYLES[style || 'classic']; return STRIDE_LEGS[name] ? STRIDE_LEGS[name] * (st.leg[0] + st.leg[1]) : STRIDE[name]; };
 
 // ---- faces: numeric so moods blend
 const MOODS = {

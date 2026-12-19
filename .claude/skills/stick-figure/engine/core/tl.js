@@ -67,7 +67,7 @@ function actor(o) {
     else if (CYCLES[k.name]) {
       const r = k.rate ?? CYCLE_RATE[k.name], S = A.o.s, fl = A.flipAt(t);
       let ph;
-      if (r === 'dist') ph = X.at(t) * fl / (STRIDE[k.name] * S);
+      if (r === 'dist') ph = X.at(t) * fl / (strideOf(k.name, A.o.style) * S);
       else if (r === 'climb') ph = -Y.at(t) / (STRIDE.climb * S);
       else ph = (t - k.t) * r;
       base = CYCLES[k.name](ph + (k.ph || 0), t);
