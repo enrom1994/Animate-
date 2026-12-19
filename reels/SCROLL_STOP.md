@@ -76,6 +76,7 @@ The fresh-eyes reviewer (`reels/maps/REVIEWER.md`) judges the rules no script ca
 
 - **The research gate:** three reference Shorts over 1,000,000 views, uploaded this year, studied for structure (hook, pacing, turns,
   ending), never copied word for word. `reels/maps/tools_research.py`; REFERENCES.md must say "Enough to write the script".
+  The rules channel: 300,000+ views and 20x+ its channel's median instead of 1M (source: `reels/research/2026-12-19_RULES_COMPETITORS.md`).
 - **A topic the viewer already wonders about**, told as a surprise about something ordinary (a baby tooth, a border through a library).
 - **Packaging:** the cover is a frame with a face and the stake, three words or fewer on it; the title raises the question the first
   line answers.

@@ -29,6 +29,8 @@ A line that has to break Simple or Super clear (a foreign name, say) is kept onl
 
 **The research gate, for every new Short (before the hooks and the script).** Run
 `python3 reels/maps/tools_research.py find <film> "<query>" ...` and pick at least three reference Shorts with over 1,000,000 views, uploaded this year (the default; a decade-old video's lifetime views say little about today's Shorts feed).
+**The rules channel (`reels/maps/rules/`) has its own bar** (set 2026-12-19, because no topic in that format has three 1M+ Shorts this
+year): three references over 300,000 views, uploaded this year, each at 20x or more its own channel's median. `tools_research.py` applies it by folder.
 Fetch them as files (YouTube refuses downloads from cloud machines, so this is done on the user's computer or by upload, never by
 working round the block), then run `tools_research.py analyze <film> <files>`. `<film>/REFERENCES.md` must say "Enough to write the
 script" before any script is written. The script takes their structure (hook, pacing, turns, ending), never their words.
