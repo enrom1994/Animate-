@@ -1,0 +1,10 @@
+[
+ {"who": "max", "text": "Dez. What are you doing?"},
+ {"who": "dez", "text": "Checking if anyone's home."},
+ {"who": "max", "text": "You're home."},
+ {"who": "dez", "text": "Then why is nobody answering?", "punch": true},
+ {"who": "max", "text": "Yes?"},
+ {"who": "dez", "text": "Oh, hi! Is Dez home?"},
+ {"who": "max", "text": "No."},
+ {"who": "dez", "text": "Cool. Tell him I stopped by.", "punch": true}
+]

@@ -1,0 +1,70 @@
+{
+"tempo": 1.0,
+"duration": 19.539,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "Dez. What are you doing?",
+"start": 0.8,
+"end": 2.571,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "Checking if anyone's home.",
+"start": 2.821,
+"end": 4.149,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "You're home.",
+"start": 4.449,
+"end": 5.181,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "Then why is nobody answering?",
+"start": 6.081,
+"end": 7.768,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "Yes?",
+"start": 10.168,
+"end": 10.829,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "Oh, hi! Is Dez home?",
+"start": 11.079,
+"end": 13.389,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "No.",
+"start": 14.089,
+"end": 14.62,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "Cool. Tell him I stopped by.",
+"start": 15.02,
+"end": 17.539,
+"voiced": true
+}
+]
+}

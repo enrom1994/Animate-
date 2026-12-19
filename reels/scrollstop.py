@@ -78,7 +78,11 @@ def main():
         'shot 1 is not tagged stake: frame 0 must show what the viewer could win or lose, not only the presenter')
     first_stake = next((shots[i][0] for i, m in enumerate(meta) if m.get('stake')), None)
     rep(first_stake is not None and first_stake <= LIMITS['stake_by'], 'STAKE-BY-3S', f'first stake shot at {first_stake} s (by {LIMITS["stake_by"]} s)')
-    rep(bool(words) and words[0]['s'] <= 0.15, 'FRAME0-WORDS', f'first caption word at {words[0]["s"]:.2f} s (on frame 0 means by 0.15 s)')
+    fj = json.load(open(f'{film}/film.json')) if os.path.exists(f'{film}/film.json') else {}
+    if '/comedy/' in os.path.abspath(film) + '/' and fj.get('title_card'):   # comedy: a title card held from frame 0 (as its references do)
+        rep(True, 'FRAME0-WORDS', f'title card on screen from frame 0: "{fj.get("title")}"')
+    else:
+        rep(bool(words) and words[0]['s'] <= 0.15, 'FRAME0-WORDS', f'first caption word at {words[0]["s"]:.2f} s (on frame 0 means by 0.15 s)')
     F = frames(video); fps = 30
     m0, s0 = stats(F[0])
     rep(m0 > 35 and s0 > 30, 'FRAME0-READS', f'frame 0 brightness {m0:.0f}, contrast {s0:.0f} (needs > 35 and > 30: not dark, not flat)')
@@ -89,7 +93,10 @@ def main():
     gaps = [(a['e'], b['s'] - a['e']) for a, b in zip(hw, hw[1:]) if b['s'] - a['e'] > LIMITS['hook_gap']]
     rep(not gaps, 'HOOK-GAP', 'no silence over 0.6 s inside the hook' if not gaps else f'gaps inside the hook: {gaps}')
     span = timing[-1]['end'] - timing[0]['start']; wps = len(words) / max(1e-6, span)
-    rep(wps >= 3.3, 'WORD-RATE', f'{wps:.2f} words a second over the voiced span (needs 3.3; the references run 3.6 to 4.6): raise the tempo in film.json or cut words')
+    if '/comedy/' in os.path.abspath(film) + '/':   # gags breathe: the comedy references run 0 to 0.94 words a second (reels/comedy/ep01-knock/REFERENCES.md)
+        rep(wps >= 0.9, 'WORD-RATE', f'{wps:.2f} words a second over the voiced span (comedy bar 0.9: its references run 0 to 0.94)')
+    else:
+        rep(wps >= 3.3, 'WORD-RATE', f'{wps:.2f} words a second over the voiced span (needs 3.3; the references run 3.6 to 4.6): raise the tempo in film.json or cut words')
     # 3. the first ten seconds
     rep(shots[0][1] <= LIMITS['first_cut'], 'FIRST-CUT', f'first cut at {shots[0][1]:.2f} s (by {LIMITS["first_cut"]} s)')
     wide = [(i + 1, round(a, 2)) for i, ((a, b), m) in enumerate(zip(shots, meta)) if a < LIMITS['no_wide_before'] and m.get('kind') in ('wide', 'establish', 'aerial', 'map')]

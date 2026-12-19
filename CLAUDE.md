@@ -14,6 +14,11 @@ line 1 of `<film>/script.json`, and run `python3 reels/hookgate.py <film>`. It m
 within 5 points of it) and its `hooks_report.txt` stays with the film. Write the hook and the title as a pair: line 1 confirms
 what the title promises. Finished films are not reopened for their hooks; the gate exists so they never need to be.
 
+**The comedy channel (`reels/comedy/`) uses the gag gate instead of the hook gate** (set 2026-12-19): a gag's hook is the absurd act at
+frame 0 and the title, not a narrated line. `python3 reels/comedy/gaggate.py <film>` must pass before the render: `film.json` names the title
+and the frame-0 act, the first shot is tagged `stake`, the first spoken line starts within 2 s, a line marked `punch` lands by 15 s, the gag runs
+35 s or less, and every line keeps the 4 S's line rules. The research gate, the scroll-stop gate and the 2D check still apply.
+
 **The scroll-stop gate, for every Short, on every channel.** `reels/SCROLL_STOP.md` holds every lesson we have on stopping the
 scroll (frame 0, the first 3 and 10 seconds, pace, sound, the loop), each with its evidence. The director tags each shot in the page
 (`stake: true` when the thing at stake is on screen; `kind: 'wide'|'establish'|'aerial'|'map'`; `change: true`), and after the render

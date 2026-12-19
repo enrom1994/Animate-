@@ -1,0 +1,78 @@
+[
+ {
+  "id": "3wJkLmwYtJA",
+  "title": "Three hours of sleep doesn't affect me at all! (4k memes)",
+  "views": 2900000,
+  "multiple": 3.6,
+  "url": "https://www.youtube.com/shorts/3wJkLmwYtJA",
+  "file": "reels/comedy/ep01-knock/refs/3wJkLmwYtJA.mp4",
+  "duration": 24.1,
+  "words": 0,
+  "wps": 0.0,
+  "words_first_5s": 0,
+  "hook": "",
+  "hook_ends_at": 24.1,
+  "hook_is_question": false,
+  "cuts": 6,
+  "avg_shot": 3.44,
+  "cuts_first_5s": 1,
+  "twists": [],
+  "ending": "",
+  "loops_to_hook": 0.0,
+  "sentences": []
+ },
+ {
+  "id": "IYM1sxLhVwc",
+  "title": "Sleeping glitch! (4k memes)",
+  "views": 3500000,
+  "multiple": 4.4,
+  "url": "https://www.youtube.com/shorts/IYM1sxLhVwc",
+  "file": "reels/comedy/ep01-knock/refs/IYM1sxLhVwc.mp4",
+  "duration": 25.6,
+  "words": 24,
+  "wps": 0.94,
+  "words_first_5s": 9,
+  "hook": "Get up son, you gotta get ready for school Come on wake up son, we're running late Come on son, get up Wake up.",
+  "hook_ends_at": 25.6,
+  "hook_is_question": false,
+  "cuts": 8,
+  "avg_shot": 2.84,
+  "cuts_first_5s": 0,
+  "twists": [],
+  "ending": "Get up son, you gotta get ready for school Come on wake up son, we're running late Come on son, get up Wake up.",
+  "loops_to_hook": 1.0,
+  "sentences": [
+   {
+    "t": 0.4,
+    "text": "Get up son, you gotta get ready for school Come on wake up son, we're running late Come on son, get up Wake up."
+   }
+  ]
+ },
+ {
+  "id": "pwihjJTuBw0",
+  "title": "BFF vs THIEF",
+  "views": 4000000,
+  "multiple": 5.7,
+  "url": "https://www.youtube.com/shorts/pwihjJTuBw0",
+  "file": "reels/comedy/ep01-knock/refs/pwihjJTuBw0.mp4",
+  "duration": 22.5,
+  "words": 4,
+  "wps": 0.18,
+  "words_first_5s": 0,
+  "hook": "How can I help?",
+  "hook_ends_at": 22.5,
+  "hook_is_question": true,
+  "cuts": 9,
+  "avg_shot": 2.25,
+  "cuts_first_5s": 1,
+  "twists": [],
+  "ending": "How can I help?",
+  "loops_to_hook": 1.0,
+  "sentences": [
+   {
+    "t": 15.5,
+    "text": "How can I help?"
+   }
+  ]
+ }
+]

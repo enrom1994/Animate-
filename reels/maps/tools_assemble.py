@@ -4,7 +4,8 @@
 import json, os, sys, wave, array, subprocess
 D = os.path.abspath(sys.argv[1]); items = json.load(open(D + '/lines.json'))
 TEMPO = float(os.environ.get('TEMPO', json.load(open(D + '/film.json')).get('tempo', 1.0) if os.path.exists(D + '/film.json') else 1.0))
-SR = 24000; t = 0; out = []; pcm = array.array('h'); have = 0
+LEAD = float(json.load(open(D + '/film.json')).get('lead', 0)) if os.path.exists(D + '/film.json') else 0.0   # silence before the first line (film seconds)
+SR = 24000; t = LEAD * TEMPO; out = []; pcm = array.array('h', [0] * int(SR * LEAD * TEMPO)); have = 0
 def trim(a, thr=250):   # cut leading and trailing silence, keep 40 ms
     i, j = 0, len(a)
     while i < j and abs(a[i]) < thr: i += 1

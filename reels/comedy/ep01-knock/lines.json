@@ -1,0 +1,66 @@
+[
+ {
+  "line": 1,
+  "who": "max",
+  "text": "Dez. What are you doing?",
+  "voice": "Dez. What are you doing?",
+  "punch": false,
+  "pause": 0.25
+ },
+ {
+  "line": 2,
+  "who": "dez",
+  "text": "Checking if anyone's home.",
+  "voice": "Checking if anyone's home.",
+  "punch": false,
+  "pause": 0.3
+ },
+ {
+  "line": 3,
+  "who": "max",
+  "text": "You're home.",
+  "voice": "You're home.",
+  "punch": false,
+  "pause": 0.9
+ },
+ {
+  "line": 4,
+  "who": "dez",
+  "text": "Then why is nobody answering?",
+  "voice": "Then why is nobody answering?",
+  "punch": true,
+  "pause": 2.4
+ },
+ {
+  "line": 5,
+  "who": "max",
+  "text": "Yes?",
+  "voice": "Yes?",
+  "punch": false,
+  "pause": 0.25
+ },
+ {
+  "line": 6,
+  "who": "dez",
+  "text": "Oh, hi! Is Dez home?",
+  "voice": "Oh, hi! Is Dez home?",
+  "punch": false,
+  "pause": 0.7
+ },
+ {
+  "line": 7,
+  "who": "max",
+  "text": "No.",
+  "voice": "No.",
+  "punch": false,
+  "pause": 0.4
+ },
+ {
+  "line": 8,
+  "who": "dez",
+  "text": "Cool. Tell him I stopped by.",
+  "voice": "Cool. Tell him I stopped by.",
+  "punch": true,
+  "pause": 1.0
+ }
+]

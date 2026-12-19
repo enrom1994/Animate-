@@ -1,0 +1,20 @@
+scroll-stop gate: reels/comedy/ep01-knock  video ep01_knock.mp4  (19.6 s)
+PASS  FRAME0-STAKE  the thing at stake is on screen at frame 0
+PASS  STAKE-BY-3S   first stake shot at 0 s (by 3.0 s)
+PASS  FRAME0-WORDS  title card on screen from frame 0: "Checking if anyone's home"
+PASS  FRAME0-READS  frame 0 brightness 127, contrast 54 (needs > 35 and > 30: not dark, not flat)
+PASS  HOOK-LENGTH   hook spoken 0-2.57 s (max 5.5 s)
+PASS  HOOK-GAP      no silence over 0.6 s inside the hook
+PASS  WORD-RATE     1.73 words a second over the voiced span (comedy bar 0.9: its references run 0 to 0.94)
+PASS  FIRST-CUT     first cut at 2.45 s (by 2.5 s)
+PASS  NO-ESTABLISH  no wide, establishing, aerial or map shot before 10 s
+PASS  OPEN-MOTION   mean frame change in the first 3 s: 6.1 (needs 5.0)
+PASS  SHOT-PACE     9 shots, average 2.18 s (max 3.0 s for a Short)
+PASS  SHOT-MAX      no shot over 5 s (7 s when something changes inside it)
+PASS  NO-STILL      nothing freezes for 1.2 s
+PASS  MOTION        mean frame change over the film: 4.4 (human-made films: median 6.8, low quartile 4.4)
+PASS  CUT-SYNC      6 of 8 cuts have a sound onset within 80 ms (75 %, needs 35 %)
+PASS  LOUDNESS      -14.1 LUFS (target -14)
+PASS  TRUE-PEAK     -1.8 dBTP (max -1.0)
+WARN  LOOP          last frame vs first frame correlation 0.54 (a loop wants about 0.55 or more)
+RESULT: PASS

@@ -47,7 +47,7 @@ The fresh-eyes reviewer (`reels/maps/REVIEWER.md`) judges the rules no script ca
 | **Shots average 3 s or less, none over 5 s** (7 s when something changes inside it: a count, a fill, a reveal) | reference ad 2: about 30 framings in 37 s | `SHOT-PACE`, `SHOT-MAX` |
 | **A new framing on every key word** inside a shot (wide, medium, close; punch-ins), whip pans between set-ups | reference ad 1, frame by frame | reviewer, `stick/STYLE.md` |
 | **One through-line, not a list:** every beat answers the same question (a price list, a countdown, a ranking), declared as `# through-line:` in hooks.txt. No detour that only sets up a later beat | the 6.6M-view tooth reference ("an old tooth for a stronger one"); our tooth film's 1894 detour, where the reviewer would have swiped (Dec 2026) | `hookgate.py`, reviewer |
-| **Pace 3.3 words a second or more** over the voiced span | the references run 3.6 to 4.6; our tooth film ran 2.8 | `WORD-RATE` |
+| **Pace 3.3 words a second or more** over the voiced span | the references run 3.6 to 4.6; our tooth film ran 2.8 | `WORD-RATE` (comedy: 0.9, set 2026-12-19 from its three references at 0 to 0.94 words a second; gags need silent beats) |
 | **The mute test:** every line names something the camera shows on its word | REVIEW.md 8 on the tooth film | reviewer |
 | **A turn every 10 to 15 s** ("But here's the twist", a new country, a number that lands): a reset that re-earns attention | all three tooth references; reference ad 2's freeze/rewind beats | reviewer |
 | **Slow motion and freezes only on action beats**, as a ramp (full speed, near stop, snap back) | the user's rule; reference ad 2 | reviewer |
