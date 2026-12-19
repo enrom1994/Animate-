@@ -17,6 +17,11 @@ description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s
 
 A worked example comes with it: `engine/template` is a finished 37 s reel, "What if pirate eye patches had nothing to do with missing eyes?"
 
+## The shared core (2026-12-19): build new films on it
+New films start with `bash "$ENGINE/new2d.sh" <film_dir>` and load the engine from `engine/core/` (rig with poses, moods and IK,
+a timeline with actors and a camera, the compositor). Never copy core files into a film; fix them in core. API: `engine/core/README.md`.
+`engine/template` stays as the worked pirate example on the old engine.
+
 ## First use
 This skill's folder is the "Base directory" Claude Code shows when it loads it.
 ```bash

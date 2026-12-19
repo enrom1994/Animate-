@@ -94,7 +94,7 @@ No AI image or video generators anywhere in the pipeline.
 
 ## Flat 2D stick-figure Shorts (the "rules in other countries" channel, e.g. `reels/maps/rules/ep01-teeth-2d/`)
 
-- Built on the 2D engine in `.claude/skills/stick-figure/engine` (copy its `template/web`, write `shots.js`). Each shot's `tr` is the
+- Built on the shared 2D core in `.claude/skills/stick-figure/engine/core` (set 2026-12-19): start with `engine/new2d.sh <film>`, write `shots.js` with actors, poses and the camera (`core/README.md`). Never copy core files into a film; a fix goes in core so every film gets it. Check the pose and mood sheets (`engine/core_demo`) after any rig change. Films made before 2026-12-19 keep their old copies. Each shot's `tr` is the
   transition OUT of that shot. Tag shots with `meta: { stake, kind, change }` for the scroll-stop gate.
 - **The gate:** load `web/probe2d.js` after `main.js`, then `CHROME=/opt/pw-browsers/chromium node reels/maps/stick2d/check2d.mjs <film>`
   must report **0 errors** (labels off the frame, on a face, on the caption or on each other; a face under the caption). It also writes
