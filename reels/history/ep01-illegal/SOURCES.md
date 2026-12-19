@@ -23,6 +23,23 @@ Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json
 | 17 | Pinball was banned in New York City from the early 1940s to 1976 | Pinball | "Pinball was banned beginning in the early 1940s until 1976 in New York City." |
 | 18 | Mayor La Guardia smashed machines with sledgehammers and dumped them in the rivers | Pinball | "The mayor participated with police in destroying machines with sledgehammers before dumping the remnants into the city's rivers." |
 | 19 | Roger Sharpe called his shot in a Manhattan courtroom in April 1976 and ended the ban | Pinball | "called out precisely what he was going to shoot for, and then proceeded to do so." |
+| 20 | Margarine makers began dyeing it yellow in the late 1880s to sell more | Margarine | "Around the late 1880s, manufacturers began coloring margarine yellow to improve sales." |
+| 21 | Badly mixed margarine came out striped | Margarine | "not unusual for the final product to be served as a light and dark yellow, or even white, striped product." |
+| 22 | Some states made makers dye margarine pink | Margarine | "In several states, legislatures enacted laws to require margarine manufacturers to add pink colorings to make the product look unpalatable" |
+| 23 | Canada banned margarine 1886-1948 | Margarine | "In Canada, margarine was prohibited from 1886 to 1948" |
+| 24 | Sliced bread ban ended March 8, 1943; NYT letter about a husband and four children rushing at breakfast | Sliced bread | "My husband and four children are all in a rush during and after breakfast." / "On March 8th, 1943, the ban was rescinded." |
+| 25 | La Guardia believed pinball robbed schoolchildren of nickels and dimes | Pinball | "believing that it robbed school children of their hard-earned nickels and dimes." |
+| 26 | Los Angeles, Chicago and Philadelphia banned pinball too | Pinball | "Los Angeles banned pinball machines in 1939." / "Chicago's ban on pinball lasted three decades" / "Philadelphia and Salt Lake City also had similar bans." |
+| 27 | The committee "reportedly" voted to end the ban; Sharpe says the shot was partly luck | Pinball | "Astonished committee members reportedly voted to remove the ban" / "his courtroom shot was by sheer luck although there was admittedly skill involved" |
+| 28 | Greece's law 3037/2002 banned all electronic games in public places to fight illegal gambling; repealed 2011 | Law 3037/2002 | "effectively banned all electronic games in public places in the hopes that it would fight illegal gambling" / "later repealed in 2011" |
+| 29 | Court case over internet cafés letting customers play chess online; Thessaloniki court ruled it unconstitutional; 300+ gathered | Law 3037/2002 | "a local court in Thessaloniki declared the law unconstitutional." / "More than 300 people gathered outside the court" |
+| 30 | Police raided internet cafés (Larissa, 14 Jan 2004) | Law 3037/2002 | "The Greek police raided Internet cafes in Larissa on January 14, 2004" |
+| 31 | Indian cotton imports took sales from English wool and linen makers | Calico Acts | "creating competition for domestic woollen and linen textile producers." |
+| 32 | The acts were repealed in 1774 and cotton mills took off | Calico Acts | "The acts were repealed in 1774, triggering a wave of investment in mill based cotton spinning" |
+| 33 | Mecca banned coffee houses between 1512 and 1524 | Coffeehouse | "leading to bans between 1512 and 1524." |
+| 34 | Charles II tried to suppress coffee houses as meeting places of "idle and disaffected persons" spreading false reports; they stayed busy | Coffeehouse | "Charles II tried to suppress coffeehouses as places where the \"Idle and disaffected persons\" met" ... "the public still" |
+| 35 | Murad IV ordered execution for breaking his ban | Murad IV | "He ordered execution for breaking this ban" |
 
 Left out (no source read): coffee banned in Mecca in 1511; Murad IV patrolling in disguise; any "you could be executed for eating a mince pie" claim.
-Real people (Murad IV, Edward II, La Guardia, Roger Sharpe, Frederick the Great) are named and shown only as generic stick figures, no likeness.
+Real people (Murad IV, Edward II and III, James II, La Guardia, Roger Sharpe, Charles II, Clement VIII, Frederick the Great) are named in the voice and never drawn: the screen shows their decree, crown, hammer or hand, never a figure standing in for them.
+Also left out: Singapore's chewing-gum ban (still in force, so not "used to be"); Paris's trouser ordinance (no source read).

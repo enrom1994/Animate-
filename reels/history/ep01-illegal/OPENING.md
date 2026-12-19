@@ -1,8 +1,8 @@
 # Opening (long film: no hook formula, opens inside the moment)
 
-**First 30 seconds (as a scene):** Night, a coffee-house in 1630s Istanbul. A man lifts a small cup. Steam. Outside, guards' torches.
+**First 30 seconds (as a scene):** Night, a coffee-house in 1630s Istanbul. Bix, the channel's lead, lifts a small cup (he plays an ordinary man of the time; the sultan is never drawn). Steam. Outside, guards' torches.
 Narration: "In 1632, this cup could get you killed." The door slams open; cut to black on the sip. Then fast, three more scenes
-under one line each: a London street, 1314, a football bounces and a crier reads a ban; a New York mayor swings a sledgehammer into a
+under one line each: a London street, 1314, a football bounces and a crier reads a ban; a heavy hammer (hands only) swings into a
 pinball machine; a housewife mixes yellow dye into white margarine. "Coffee. Football. Pinball. Yellow butter. Christmas.
 All illegal. Every one of them, a thing you do without thinking."
 
