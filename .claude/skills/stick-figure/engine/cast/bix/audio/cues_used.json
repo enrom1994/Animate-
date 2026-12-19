@@ -1,0 +1,14 @@
+[
+{
+"t": 1,
+"name": "hit",
+"gain": 0.45,
+"auto": true
+},
+{
+"t": 2,
+"name": "hit",
+"gain": 0.45,
+"auto": true
+}
+]

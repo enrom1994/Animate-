@@ -1,0 +1,6 @@
+seg/
+stills/
+*.mp4
+strip/
+seg.log
+audio/*.wav

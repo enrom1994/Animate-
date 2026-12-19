@@ -50,6 +50,14 @@ push, pull, carry, punch, thumbsUp, crouch, jumpCrouch, jumpAir, kneel, sit, sit
 (numeric, so they blend; `.face(t, 'sad', { set: { tear: 1 } })` adjusts one).
 **Hats:** beanie, cap, hair, hood, headband (`hat`, `hatCol`).
 
+### Signature shapes and cast presets
+
+- `scarf: '#ffc21a'`, optional `scarfStripe`: a neck wrap and a tail that streams behind with speed (`vx` from the actor) and hangs with a fringe when still.
+- `curl: '#3a2618'`: a springy hair curl that sways with speed and bounces on landings (`vy`).
+- `CAST_PRESETS` in `rig.js` holds locked looks for recurring characters: `actor({ name: 'bix', ...CAST_PRESETS.bix, ... })`.
+  Recurring characters live in `engine/cast/<name>/` with a `CHARACTER.md` bible.
+- Emotes above the head lift clear of a curl, top hat or bun.
+
 ## Camera
 ```js
 const cam = camera([[0, { x: 540, y: 1000, z: 1 }], [2, { x: 420, y: 900, z: 1.4 }, 'inout']], { drift: 1 }).hit(1.65, 22);

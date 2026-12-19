@@ -18,6 +18,10 @@ function shoulderAt(st, s, fl, hipX, hipY, neckX, neckY, k) {
   return [neckX - dy * off - dx * down, neckY + dx * off - dy * down];
 }
 
+// ---- the recurring cast: presets to spread into actor({ ...CAST_PRESETS.bix, name: 'bix', s, x, y })
+const CAST_PRESETS = {
+  bix: { style: 'classic', cols: ['#1fa3a0', '#1fa3a0'], scarf: '#ffc21a', scarfStripe: '#ff5a3c', curl: '#3a2618', pants: '#2e3a4f', shoes: '#ff5a3c' },
+};
 // ---- poses: hands {L,R} from the shoulder (arm units), feet {L,R} from the hip (leg units),
 // root [dx, dy] hip offset (leg units, +dy = hip drops), lean (rad, + forward), head (rad), rot (whole body, rad)
 const P = (o) => Object.assign({ root: [0, 0], lean: 0, head: 0, rot: 0 }, o);
@@ -202,6 +206,26 @@ function drawFigure(ctx, f) {
   const dressed = f.outfit === 'dress' || f.outfit === 'skirt';
   const nearLeg = () => foot(limb(hipX + fl * .03 * s, hipY, feet.R, st.leg, -fl, ink, lw), ink);
   if (dressed) nearLeg();
+  // a scarf: the tail streams behind when the figure moves, hangs when it stands (f.scarf = colour)
+  const T = window.__T || 0, vx = f.vx || 0, vy = f.vy || 0, spd = Math.hypot(vx, vy) / s;
+  if (f.scarf && !limbsOnly) {
+    const back = vx > 3 ? -1 : vx < -3 ? 1 : -fl, flow = clamp(spd / 1.6), n = 8, L = .4 * s, SW = .072 * s;
+    const pts = [[neckX + back * .07 * s, neckY + .03 * s]];
+    for (let i = 1; i <= n; i++) {
+      const u = i / n, a = lerp(Math.PI / 2 - back * (.42 - .22 * u), back > 0 ? -.12 : Math.PI + .12, flow * (.55 + .45 * u));
+      const wv = Math.sin(T * (4 + 12 * flow) - i * .9) * (.03 + .06 * flow) * s * u;
+      const p0 = pts[i - 1]; pts.push([p0[0] + Math.cos(a) * L / n - Math.sin(a) * wv * .35, p0[1] + Math.sin(a) * L / n + Math.cos(a) * wv * .35]);
+    }
+    const sc = () => { ctx.beginPath(); ctx.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); ctx.lineTo(...pts[n]); };
+    ctx.lineCap = 'round'; sc(); ctx.strokeStyle = INK; ctx.lineWidth = SW + st.outline * s * 1.6; ctx.stroke(); sc(); ctx.strokeStyle = f.scarf; ctx.lineWidth = SW; ctx.stroke();
+    // a stripe near the end
+    const e = pts[n], d = pts[n - 1];
+    // the fringe at the end: four short strands carrying on in the tail's direction
+    { const ang = Math.atan2(e[1] - d[1], e[0] - d[0]), px = -Math.sin(ang), py = Math.cos(ang);
+      ctx.lineWidth = .014 * s; ctx.strokeStyle = INK;
+      for (let k = 0; k < 4; k++) { const o = (k - 1.5) / 1.5 * SW * .4, ln = .05 * s * (1 + .15 * Math.sin(T * 9 + k)); ctx.beginPath(); ctx.moveTo(e[0] + px * o, e[1] + py * o); ctx.lineTo(e[0] + px * o + Math.cos(ang) * ln, e[1] + py * o + Math.sin(ang) * ln); ctx.stroke(); } }
+    ctx.beginPath(); ctx.moveTo(lerp(d[0], e[0], .3), lerp(d[1], e[1], .3)); ctx.lineTo(lerp(d[0], e[0], .55), lerp(d[1], e[1], .55)); ctx.strokeStyle = f.scarfStripe || '#ffffff'; ctx.lineWidth = SW; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineCap = 'round';
+  }
   // body
   if (limbsOnly) { /* no body */ }
   else if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
@@ -221,6 +245,8 @@ function drawFigure(ctx, f) {
     }
   }
   if (!dressed) nearLeg();
+  // the scarf's wrap round the neck sits over the body, under the head
+  if (f.scarf && !limbsOnly) { ctx.save(); ctx.translate(neckX, neckY + .025 * s); ctx.rotate(p.lean * fl); rrect(ctx, -.115 * s, -.035 * s, .23 * s, .07 * s, .035 * s); ctx.fillStyle = f.scarf; ctx.fill(); ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
   // head
   if (!limbsOnly) {
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY);
@@ -229,6 +255,14 @@ function drawFigure(ctx, f) {
   if (f.style === 'classic') { ctx.save(); circle(ctx, headX, headY, hr); ctx.clip(); ctx.beginPath(); ctx.arc(headX, headY, hr + 1, 0, TAU); ctx.arc(headX - fl * hr * .24, headY - hr * .22, hr, 0, TAU, true); ctx.fillStyle = RIG_HEAD_SH; ctx.fill(); ctx.restore(); }
   circle(ctx, headX, headY, hr); ctx.lineWidth = st.outline * s; ctx.strokeStyle = f.style === 'trait' ? ink : INK; ctx.stroke();
   if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
+  // a single curl of hair on top that lags behind the head's movement and springs back (f.curl = colour)
+  if (f.curl) {
+    const sway = clamp(-vx / s * .35, -.7, .7) + Math.sin(T * 11) * .12 * clamp(spd) + clamp(vy / s * .2, -.3, .3) * fl, bx = headX - fl * hr * .1, by = headY - hr * .96;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(sway);
+    const cv = () => { ctx.beginPath(); ctx.moveTo(0, hr * .12); ctx.bezierCurveTo(-fl * hr * .1, -hr * .8, fl * hr * .8, -hr * 1.0, fl * hr * .62, -hr * .48); ctx.quadraticCurveTo(fl * hr * .45, -hr * .22, fl * hr * .22, -hr * .42); };
+    ctx.lineCap = 'round'; cv(); ctx.strokeStyle = INK; ctx.lineWidth = hr * .17 + st.outline * s * 1.6; ctx.stroke(); cv(); ctx.strokeStyle = f.curl; ctx.lineWidth = hr * .17; ctx.stroke();
+    ctx.restore();
+  }
   drawFace(ctx, headX, headY, hr, f.face, fl, f, st.outline * s, f.style === 'trait' ? ink : INK);
   ctx.restore();
   }
@@ -266,8 +300,9 @@ function drawHand(ctx, shape, q, col, u, edge, fl, classic) {
 }
 // reaction symbols beside the head: '!', '?', 'anger', 'sweat', 'love', 'idea', 'zzz', 'stars', 'sparkle', 'music', 'shock'
 // age = seconds since it started, dur = how long it stays; (x, y, r) = the head; side = which side of the head (+1 right)
-function drawEmote(ctx, kind, x, y, r, age, dur, side) {
+function drawEmote(ctx, kind, x, y, r, age, dur, side, lift = 0) {
   if (age < 0 || age > dur) return;
+  if (lift && ['!', '?', 'idea', 'zzz', 'stars', 'love', 'music'].includes(kind)) y -= lift * r;   // clear a hair curl or a tall hat
   if (kind !== 'sweat' && kind !== 'shock') r *= 1.35;
   const pop = age < .22 ? EASES_BACK(age / .22) : 1, fade = clamp((dur - age) / .25), T = age;
   ctx.save(); ctx.globalAlpha *= fade; ctx.lineCap = 'round'; ctx.lineJoin = 'round';

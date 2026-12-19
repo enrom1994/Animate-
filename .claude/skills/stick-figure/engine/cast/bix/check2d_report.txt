@@ -1,0 +1,2 @@
+check2d bix: 0 errors, 1 warnings
+WARN  FACE-CUT           2.17-2.17 s  bix's face is 91% off the frame

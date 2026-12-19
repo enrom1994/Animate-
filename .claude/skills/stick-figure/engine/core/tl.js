@@ -119,7 +119,7 @@ function actor(o) {
     // moving across the frame turns the face to a side view, and back to three-quarter on stopping (autoTurn: false keeps the typed turn)
     let turn = turns.at(t);
     if (A.o.autoTurn !== false) { const sp = Math.abs(X.at(t + .12) - X.at(t - .12)) / .24 / A.o.s, w = EASES.inout(clamp((sp - .25) / .55)); turn = lerp(turn, turn < 0 ? -1 : 1, w); }
-    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn, alpha: alphas.at(t),
+    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn, alpha: alphas.at(t), vx: vel(t), vy: (A.y(t + .02) - A.y(t - .02)) / .04,
       blink: face.eye > .15 ? A.blinkAt(t) : 0, talk, squash: sq, seed }, offGround ? { shadow: false } : {}, extra);
     // a grip pulls the hand target toward a world point, blended in and out
     if (Object.keys(grip).length) {
@@ -140,7 +140,7 @@ function actor(o) {
       if (v > .07) { const k = Math.min(1, (v - .07) / .1); for (const [dt, al] of [[2 / 60, .16], [1 / 60, .3]]) drawFigure(ctx, Object.assign({}, A.state(t - dt, extra), { name: '_ghost', limbsOnly: true, shadow: false, alpha: (f.alpha ?? 1) * al * k })); }
     }
     const out = drawFigure(ctx, f);
-    if (out && f.name !== '_ghost') for (const [t0, kind, dur] of emotes) drawEmote(ctx, kind, out.head[0], out.head[1], out.head[2], t - t0, dur, f.flip || 1);
+    if (out && f.name !== '_ghost') for (const [t0, kind, dur] of emotes) drawEmote(ctx, kind, out.head[0], out.head[1], out.head[2], t - t0, dur, f.flip || 1, f.curl || f.hat === 'tophat' || f.hat === 'bun' ? .75 : 0);
     return out;
   };
   return A;
