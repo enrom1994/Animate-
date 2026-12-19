@@ -1,6 +1,6 @@
 {
 "tempo": 1.05,
-"duration": 439.62,
+"duration": 433.428,
 "items": [
 {
 "i": 0,
@@ -207,536 +207,536 @@
 "line": 26,
 "text": "Seven weeks later, on March 8, the government gave up.",
 "start": 118.382,
-"end": 122.35,
-"voiced": false
+"end": 122.431,
+"voiced": true
 },
 {
 "i": 26,
 "line": 27,
 "text": "Reason number two: war.",
-"start": 122.731,
-"end": 124.318,
-"voiced": false
+"start": 122.812,
+"end": 124.804,
+"voiced": true
 },
 {
 "i": 27,
 "line": 28,
 "text": "Now, pinball.",
-"start": 125.366,
-"end": 126.159,
-"voiced": false
+"start": 125.851,
+"end": 126.934,
+"voiced": true
 },
 {
 "i": 28,
 "line": 29,
 "text": "In the early 1940s, New York City banned it.",
-"start": 126.54,
-"end": 130.112,
-"voiced": false
+"start": 127.315,
+"end": 130.815,
+"voiced": true
 },
 {
 "i": 29,
 "line": 30,
 "text": "The mayor, Fiorello La Guardia, said it robbed school kids of their nickels and dimes.",
-"start": 130.493,
-"end": 136.445,
-"voiced": false
+"start": 131.196,
+"end": 136.817,
+"voiced": true
 },
 {
 "i": 30,
 "line": 31,
 "text": "He joined police raids, swinging a heavy hammer.",
-"start": 136.826,
-"end": 140.001,
-"voiced": false
+"start": 137.198,
+"end": 140.551,
+"voiced": true
 },
 {
 "i": 31,
 "line": 32,
 "text": "They smashed the machines and dumped the pieces in the city's rivers.",
-"start": 140.382,
-"end": 145.143,
-"voiced": false
+"start": 140.932,
+"end": 144.946,
+"voiced": true
 },
 {
 "i": 32,
 "line": 33,
 "text": "Chicago, Los Angeles and Philadelphia banned it too.",
-"start": 145.524,
-"end": 148.699,
-"voiced": false
+"start": 145.327,
+"end": 148.786,
+"voiced": true
 },
 {
 "i": 33,
 "line": 34,
 "text": "New York's ban lasted more than thirty years.",
-"start": 149.08,
-"end": 152.255,
-"voiced": false
+"start": 149.167,
+"end": 152.171,
+"voiced": true
 },
 {
 "i": 34,
 "line": 35,
 "text": "Then came April 1976. A man named Roger Sharpe stood in a Manhattan courtroom, next to a pinball machine.",
-"start": 152.635,
-"end": 160.175,
-"voiced": false
+"start": 152.552,
+"end": 160.502,
+"voiced": true
 },
 {
 "i": 35,
 "line": 36,
 "text": "He had to prove that pinball took skill, not luck.",
-"start": 160.556,
-"end": 164.524,
-"voiced": false
+"start": 160.883,
+"end": 164.43,
+"voiced": true
 },
 {
 "i": 36,
 "line": 37,
 "text": "So he called his shot. He said exactly where the ball would go.",
-"start": 164.905,
-"end": 170.064,
-"voiced": false
+"start": 164.811,
+"end": 168.857,
+"voiced": true
 },
 {
 "i": 37,
 "line": 38,
 "text": "And then the ball went there.",
-"start": 170.445,
-"end": 172.826,
-"voiced": false
+"start": 169.238,
+"end": 170.745,
+"voiced": true
 },
 {
 "i": 38,
 "line": 39,
 "text": "The stunned committee voted to end the ban. At least, that's how the story goes.",
-"start": 173.207,
-"end": 179.159,
-"voiced": false
+"start": 171.126,
+"end": 176.711,
+"voiced": true
 },
 {
 "i": 39,
 "line": 40,
 "text": "Sharpe has since said the shot was partly luck.",
-"start": 179.54,
-"end": 183.112,
-"voiced": false
+"start": 177.092,
+"end": 179.842,
+"voiced": true
 },
 {
 "i": 40,
 "line": 41,
 "text": "And pinball wasn't the last game a government tried to ban.",
-"start": 184.159,
-"end": 188.524,
-"voiced": false
+"start": 180.89,
+"end": 184.551,
+"voiced": true
 },
 {
 "i": 41,
 "line": 42,
 "text": "In 2002, Greece passed a law to fight illegal gambling.",
-"start": 188.905,
-"end": 192.874,
-"voiced": false
+"start": 184.932,
+"end": 189.241,
+"voiced": true
 },
 {
 "i": 42,
 "line": 43,
 "text": "It banned every computer and video game in public places.",
-"start": 193.255,
-"end": 197.223,
-"voiced": false
+"start": 189.622,
+"end": 193.431,
+"voiced": true
 },
 {
 "i": 43,
 "line": 44,
 "text": "Police raided internet caf\u00e9s. Owners went to court for letting customers play chess online.",
-"start": 197.604,
-"end": 203.159,
-"voiced": false
+"start": 193.812,
+"end": 199.706,
+"voiced": true
 },
 {
 "i": 44,
 "line": 45,
 "text": "A court in Thessaloniki ruled the law broke the country's highest law.",
-"start": 203.54,
-"end": 208.302,
-"voiced": false
+"start": 200.087,
+"end": 204.919,
+"voiced": true
 },
 {
 "i": 45,
 "line": 46,
 "text": "More than 300 people gathered outside to back the caf\u00e9 owners.",
-"start": 208.683,
-"end": 213.048,
-"voiced": false
+"start": 205.3,
+"end": 209.632,
+"voiced": true
 },
 {
 "i": 46,
 "line": 47,
 "text": "Greece finally dropped the law in 2011.",
-"start": 213.429,
-"end": 216.207,
-"voiced": false
+"start": 210.013,
+"end": 212.735,
+"voiced": true
 },
 {
 "i": 47,
 "line": 48,
 "text": "Here's one you might be wearing right now. Cotton.",
-"start": 217.255,
-"end": 220.826,
-"voiced": false
+"start": 213.783,
+"end": 217.102,
+"voiced": true
 },
 {
 "i": 48,
 "line": 49,
 "text": "Three hundred years ago, ships brought cotton cloth from India into England by the bale.",
-"start": 221.207,
-"end": 227.159,
-"voiced": false
+"start": 217.483,
+"end": 223.18,
+"voiced": true
 },
 {
 "i": 49,
 "line": 50,
 "text": "It took sales from English wool and linen makers. So in 1700, England banned most cotton cloth from coming in.",
-"start": 227.54,
-"end": 235.477,
-"voiced": false
+"start": 223.561,
+"end": 232.124,
+"voiced": true
 },
 {
 "i": 50,
 "line": 51,
 "text": "In 1721, it banned selling most cotton at all.",
-"start": 235.858,
-"end": 239.429,
-"voiced": false
+"start": 232.505,
+"end": 236.294,
+"voiced": true
 },
 {
 "i": 51,
 "line": 52,
 "text": "But the law left one gap. Raw cotton could still come in.",
-"start": 239.81,
-"end": 244.572,
-"voiced": false
+"start": 236.675,
+"end": 241.085,
+"voiced": true
 },
 {
 "i": 52,
 "line": 53,
 "text": "So people in England began to spin and weave their own.",
-"start": 244.953,
-"end": 249.318,
-"voiced": false
+"start": 241.466,
+"end": 245.632,
+"voiced": true
 },
 {
 "i": 53,
 "line": 54,
 "text": "That gap became the start of a whole new trade.",
-"start": 249.699,
-"end": 253.667,
-"voiced": false
+"start": 246.013,
+"end": 249.215,
+"voiced": true
 },
 {
 "i": 54,
 "line": 55,
 "text": "When the ban ended in 1774, cotton mills took off.",
-"start": 254.048,
-"end": 258.016,
-"voiced": false
+"start": 249.596,
+"end": 254.11,
+"voiced": true
 },
 {
 "i": 55,
 "line": 56,
 "text": "The ban built the very thing it tried to stop.",
-"start": 258.397,
-"end": 262.366,
-"voiced": false
+"start": 254.491,
+"end": 257.786,
+"voiced": true
 },
 {
 "i": 56,
 "line": 57,
 "text": "Some bans weren't about money at all. They were about who's in charge.",
-"start": 263.413,
-"end": 268.572,
-"voiced": false
+"start": 258.834,
+"end": 263.411,
+"voiced": true
 },
 {
 "i": 57,
 "line": 58,
 "text": "In ancient Rome, a purple stripe on your clothes meant power.",
-"start": 268.953,
-"end": 273.318,
-"voiced": false
+"start": 263.792,
+"end": 268.28,
+"voiced": true
 },
 {
 "i": 58,
 "line": 59,
 "text": "Senators and top judges had the right to wear it.",
-"start": 273.699,
-"end": 277.667,
-"voiced": false
+"start": 268.661,
+"end": 271.891,
+"voiced": true
 },
 {
 "i": 59,
 "line": 60,
 "text": "Your clothes told the world your rank.",
-"start": 278.048,
-"end": 280.826,
-"voiced": false
+"start": 272.272,
+"end": 274.509,
+"voiced": true
 },
 {
 "i": 60,
 "line": 61,
 "text": "Football had it even worse.",
-"start": 281.874,
-"end": 283.858,
-"voiced": false
+"start": 275.557,
+"end": 277.337,
+"voiced": true
 },
 {
 "i": 61,
 "line": 62,
 "text": "In 1314, the mayor of London banned it, in the name of King Edward the Second.",
-"start": 284.239,
-"end": 290.588,
-"voiced": false
+"start": 277.718,
+"end": 283.22,
+"voiced": true
 },
 {
 "i": 62,
 "line": 63,
 "text": "In 1363, King Edward the Third made it a crime. Play, and you could go to prison.",
-"start": 290.969,
-"end": 297.715,
-"voiced": false
+"start": 283.601,
+"end": 289.752,
+"voiced": true
 },
 {
 "i": 63,
 "line": 64,
 "text": "In 1457, the king of Scotland banned football, and golf too.",
-"start": 298.096,
-"end": 302.461,
-"voiced": false
+"start": 290.133,
+"end": 295.005,
+"voiced": true
 },
 {
 "i": 64,
 "line": 65,
 "text": "He wanted every man over twelve to practice archery instead.",
-"start": 302.842,
-"end": 306.81,
-"voiced": false
+"start": 295.386,
+"end": 299.593,
+"voiced": true
 },
 {
 "i": 65,
 "line": 66,
 "text": "Between 1314 and 1667, England banned football more than thirty times.",
-"start": 307.191,
-"end": 311.556,
-"voiced": false
+"start": 299.974,
+"end": 306.305,
+"voiced": true
 },
 {
 "i": 66,
 "line": 67,
 "text": "Thirty bans. Which tells you people kept on playing.",
-"start": 311.937,
-"end": 315.508,
-"voiced": false
+"start": 306.686,
+"end": 310.165,
+"voiced": true
 },
 {
 "i": 67,
 "line": 68,
 "text": "Now, the biggest one of all. Christmas.",
-"start": 316.556,
-"end": 319.334,
-"voiced": false
+"start": 311.213,
+"end": 313.903,
+"voiced": true
 },
 {
 "i": 68,
 "line": 69,
 "text": "In 1647, England's Puritan rulers banned it.",
-"start": 319.715,
-"end": 322.493,
-"voiced": false
+"start": 314.284,
+"end": 318.677,
+"voiced": true
 },
 {
 "i": 69,
 "line": 70,
 "text": "So what did the crowds do? They brought out footballs, just to break the rules.",
-"start": 322.874,
-"end": 328.826,
-"voiced": false
+"start": 319.058,
+"end": 323.953,
+"voiced": true
 },
 {
 "i": 70,
 "line": 71,
 "text": "Across the ocean, Boston banned Christmas in 1659.",
-"start": 329.207,
-"end": 332.382,
-"voiced": false
+"start": 324.334,
+"end": 328.538,
+"voiced": true
 },
 {
 "i": 71,
 "line": 72,
 "text": "Celebrate, and you paid a fine of five shillings.",
-"start": 332.762,
-"end": 336.334,
-"voiced": false
+"start": 328.919,
+"end": 332.197,
+"voiced": true
 },
 {
 "i": 72,
 "line": 73,
 "text": "In England, Christmas came back in 1660, with a new king.",
-"start": 336.715,
-"end": 341.08,
-"voiced": false
+"start": 332.577,
+"end": 337.206,
+"voiced": true
 },
 {
 "i": 73,
 "line": 74,
 "text": "Which brings us back to that cup of coffee.",
-"start": 342.128,
-"end": 345.699,
-"voiced": false
+"start": 338.254,
+"end": 340.462,
+"voiced": true
 },
 {
 "i": 74,
 "line": 75,
 "text": "Murad the Fourth saw coffee houses as places where plots against him began.",
-"start": 346.08,
-"end": 351.239,
-"voiced": false
+"start": 340.843,
+"end": 345.985,
+"voiced": true
 },
 {
 "i": 75,
 "line": 76,
 "text": "He wasn't the only one who feared coffee.",
-"start": 351.62,
-"end": 354.794,
-"voiced": false
+"start": 346.366,
+"end": 348.335,
+"voiced": true
 },
 {
 "i": 76,
 "line": 77,
 "text": "A century before him, leaders in Mecca banned coffee houses again and again. That was 1512 to 1524.",
-"start": 355.175,
-"end": 362.318,
-"voiced": false
+"start": 348.716,
+"end": 358.031,
+"voiced": true
 },
 {
 "i": 77,
 "line": 78,
 "text": "In England, King Charles the Second tried to shut them down too.",
-"start": 362.699,
-"end": 367.461,
-"voiced": false
+"start": 358.412,
+"end": 362.516,
+"voiced": true
 },
 {
 "i": 78,
 "line": 79,
 "text": "He said idle, unhappy people met there and spread lies about his government.",
-"start": 367.842,
-"end": 373.001,
-"voiced": false
+"start": 362.897,
+"end": 367.783,
+"voiced": true
 },
 {
 "i": 79,
 "line": 80,
 "text": "The coffee houses stayed open anyway.",
-"start": 373.382,
-"end": 375.762,
-"voiced": false
+"start": 368.164,
+"end": 370.259,
+"voiced": true
 },
 {
 "i": 80,
 "line": 81,
 "text": "In Europe, some people called it a Muslim drink and wanted it gone.",
-"start": 376.143,
-"end": 381.302,
-"voiced": false
+"start": 370.64,
+"end": 374.648,
+"voiced": true
 },
 {
 "i": 81,
 "line": 82,
 "text": "Then, in 1600, Pope Clement the Eighth called it a Christian drink instead.",
-"start": 381.683,
-"end": 386.842,
-"voiced": false
+"start": 375.029,
+"end": 380.457,
+"voiced": true
 },
 {
 "i": 82,
 "line": 83,
 "text": "Later, King Frederick the Great banned it in Prussia. He hated paying other lands for coffee beans.",
-"start": 387.223,
-"end": 393.969,
-"voiced": false
+"start": 380.838,
+"end": 387.076,
+"voiced": true
 },
 {
 "i": 83,
 "line": 84,
 "text": "So look at every ban again.",
-"start": 395.016,
-"end": 397.397,
-"voiced": false
+"start": 388.124,
+"end": 390.506,
+"voiced": true
 },
 {
 "i": 84,
 "line": 85,
 "text": "Money. Power. Fear of people meeting in a crowd.",
-"start": 397.778,
-"end": 401.35,
-"voiced": false
+"start": 390.887,
+"end": 394.452,
+"voiced": true
 },
 {
 "i": 85,
 "line": 86,
 "text": "Butter makers guarding their sales. Kings guarding their archers. Rulers afraid of a room full of talk.",
-"start": 401.731,
-"end": 408.477,
-"voiced": false
+"start": 394.833,
+"end": 401.669,
+"voiced": true
 },
 {
 "i": 86,
 "line": 87,
 "text": "And here's the twist. Almost every one of these bans lost.",
-"start": 408.858,
-"end": 413.223,
-"voiced": false
+"start": 402.05,
+"end": 406.422,
+"voiced": true
 },
 {
 "i": 87,
 "line": 88,
 "text": "Yellow margarine came back. Sliced bread came back in seven weeks. Pinball and video games came back.",
-"start": 413.604,
-"end": 420.35,
-"voiced": false
+"start": 406.803,
+"end": 414.605,
+"voiced": true
 },
 {
 "i": 88,
 "line": 89,
 "text": "Football outlived more than thirty bans. Christmas came back in thirteen years.",
-"start": 420.731,
-"end": 425.493,
-"voiced": false
+"start": 414.986,
+"end": 420.837,
+"voiced": true
 },
 {
 "i": 89,
 "line": 90,
 "text": "It turns out the things people love are very hard to ban.",
-"start": 425.874,
-"end": 430.635,
-"voiced": false
+"start": 421.218,
+"end": 425.063,
+"voiced": true
 },
 {
 "i": 90,
 "line": 91,
 "text": "So next time you sip your coffee, think of that man in Istanbul.",
-"start": 431.016,
-"end": 436.175,
-"voiced": false
+"start": 425.444,
+"end": 430.343,
+"voiced": true
 },
 {
 "i": 91,
 "line": 92,
 "text": "He drank his anyway.",
-"start": 436.556,
-"end": 438.143,
-"voiced": false
+"start": 430.724,
+"end": 431.952,
+"voiced": true
 }
 ]
 }
