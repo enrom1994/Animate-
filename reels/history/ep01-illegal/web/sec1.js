@@ -5,7 +5,7 @@ const bixK = bix({ x: 740, flip: 1, autoTurn: false, turn: .45 });
 const tPoke = L0(10) + 1.0, tPack = L0(14) + 2.4, tKnead = cut(15) + .2, tStare = L0(16) + 1.6, tPink = L0(17) + 1.5;
 bixK.pose(0, 'stand').face(0, 'calm')
   .pose(tPoke - .3, 'point', { hands: { R: [.95, .45] }, blend: .3 }).pose(tPoke + .6, 'stand', { blend: .4 }).face(tPoke, 'smirk')
-  .pose(cut(14), 'stand', { hands: { L: [.75, .35], R: [.8, .3] }, blend: .3 }).face(tPack, 'grin').emote(tPack, 'sparkle', 1)
+  .pose(cut(14), 'stand', { hands: { L: [.75, .35], R: [.8, .3] }, blend: .3 }).face(tPack, 'grin').emote(tPack, 'stars', 1)
   .pose(tKnead, 'pound', { rate: 2.2 }).face(tKnead, 'determined')
   .pose(cut(16), 'stand', { blend: .25 }).face(cut(16), 'calm').pose(tStare, 'stand', { blend: .2 }).face(tStare, 'bored').look(tStare, [.6, .6])
   .pose(tPink - .05, 'scared', { blend: .12 }).face(tPink, 'disgust').emote(tPink + .05, 'sweat', 1.4).look(tPink, [.9, .2]);
