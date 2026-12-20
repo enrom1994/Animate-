@@ -1,0 +1,137 @@
+// Props, cards and the map board for history ep. 1 (shared by every section).
+
+// ---- paper: a law page that slams down (k 0..1 the slam), title and year
+function lawPage(ctx, t, t0, x, y, title, year, w = 380, rot = -.06) {
+  const k = clamp((t - t0) / .18); if (k <= 0) return;
+  const s = lerp(1.6, 1, easeOut(k)), a = k;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = a;
+  const h = w * 1.25;
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-w / 2 + 12, -h / 2 + 14, w, h);
+  rrect(ctx, -w / 2, -h / 2, w, h, 10); fillStroke(ctx, '#f3ead2', 6);
+  text(ctx, title, 0, -h / 2 + 62, w * .13, '#7a1f1f', INK, 0);
+  for (let i = 0; i < 7; i++) line(ctx, -w * .38, -h / 2 + 120 + i * w * .1, w * (.38 - (i % 3) * .1), -h / 2 + 120 + i * w * .1, 7, '#8a7a5a');
+  if (year) text(ctx, year, 0, h / 2 - 60, w * .17, '#221c22', INK, 0);
+  ctx.restore();
+  if (window.__BOX) __BOX.push({ type: 'label', name: title, x0: x - w / 2, x1: x + w / 2, y0: y - w * .62, y1: y + w * .62 });
+}
+// a reason card (MONEY, WAR, POWER, FEAR) that drops onto a board
+function reasonCard(ctx, t, t0, x, y, word, col) {
+  const k = clamp((t - t0) / .35); if (k <= 0) return;
+  const yy = lerp(y - 500, y, backOut(k));
+  ctx.save(); ctx.translate(x, yy); ctx.rotate(.04 * Math.sin(x));
+  rrect(ctx, -190, -70, 380, 140, 18); fillStroke(ctx, col, 8);
+  text(ctx, word, 0, 26, 74, '#fff', INK, 10);
+  ctx.restore();
+}
+function corkBoard(ctx) {
+  ctx.fillStyle = '#b5824f'; ctx.fillRect(-600, -400, 3200, 1900);
+  const R = rng(21); ctx.fillStyle = 'rgba(90,50,20,.18)'; for (let i = 0; i < 400; i++) { circle(ctx, -600 + R() * 3200, -400 + R() * 1900, 2 + R() * 4); ctx.fill(); }
+  ctx.lineWidth = 30; ctx.strokeStyle = '#6b4024'; ctx.strokeRect(-20, -20, 1960, 1120);
+}
+function pin(ctx, x, y, col = '#e8413a') { line(ctx, x, y, x + 6, y + 26, 5, '#555'); circle(ctx, x, y, 16); fillStroke(ctx, col, 5); }
+function tag(ctx, x, y, str, size = 44, col = '#fffdf2') {
+  ctx.save(); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width + size;
+  rrect(ctx, x - w / 2, y - size * .8, w, size * 1.4, 10); fillStroke(ctx, col, 5); text(ctx, str, x, y + size * .32, size, INK, INK, 0); ctx.restore();
+  if (window.__BOX) __BOX.push({ type: 'label', name: str, x0: x - w / 2, x1: x + w / 2, y0: y - size * .8, y1: y + size * .6 });
+}
+// a stylised North America on the board (paper cut-out): Canada above, the US below, Wisconsin and Boston marked
+const NA_CAN = [[180, 160], [520, 90], [900, 120], [1260, 80], [1560, 170], [1700, 330], [1560, 420], [1300, 440], [1000, 470], [600, 470], [300, 460], [200, 360]];
+const NA_US = [[300, 470], [600, 470], [1000, 470], [1300, 440], [1560, 430], [1640, 520], [1560, 640], [1400, 700], [1360, 860], [1240, 760], [1000, 800], [760, 900], [560, 820], [360, 760], [260, 620]];
+const WISC = [[1010, 470], [1120, 470], [1150, 560], [1060, 600], [990, 560]];
+function mapNA(ctx, t, o = {}) {
+  corkBoard(ctx);
+  ctx.fillStyle = '#e9f2f6'; rrect(ctx, 100, 50, 1720, 960, 14); fillStroke(ctx, '#cfe6ef', 6);
+  path(ctx, NA_CAN); fillStroke(ctx, o.can || '#f3ead2', 6);
+  path(ctx, NA_US); fillStroke(ctx, '#f3ead2', 6);
+  path(ctx, WISC); fillStroke(ctx, o.wisc || '#f3ead2', 5);
+  if (o.labels !== false) { text(ctx, 'CANADA', 850, 330, 56, '#8a7a5a', INK, 0); text(ctx, 'UNITED STATES', 900, 680, 56, '#8a7a5a', INK, 0); }
+}
+function barn(ctx, x, y, k = 1, frown = false) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  path(ctx, [[-50, 0], [50, 0], [50, -60], [0, -100], [-50, -60]]); fillStroke(ctx, '#c23b3b', 5);
+  ctx.fillStyle = '#fff'; ctx.fillRect(-16, -40, 32, 40); line(ctx, -16, -40, 16, 0, 3); line(ctx, 16, -40, -16, 0, 3);
+  if (frown) { ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(0, -52, 12, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
+  ctx.restore();
+}
+// ---- kitchen props
+function butterDish(ctx, x, y) {
+  ellipse(ctx, x, y, 110, 22); fillStroke(ctx, '#dfe8ee', 5);
+  rrect(ctx, x - 70, y - 50, 140, 46, 8); fillStroke(ctx, '#f7d23a', 6);
+}
+function dyePacket(ctx, x, y, open = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-.2);
+  rrect(ctx, -34, -46, 68, 92, 8); fillStroke(ctx, '#f2c230', 5);
+  text(ctx, 'DYE', 0, 12, 26, INK, INK, 0);
+  if (open > 0) { ctx.globalAlpha = clamp(open); for (let i = 0; i < 6; i++) { circle(ctx, -10 + i * 6, -50 - i * 14 * open, 7); ctx.fillStyle = '#f2c230'; ctx.fill(); } }
+  ctx.restore();
+}
+function bowl(ctx, x, y, mixK = 0, t = 0) {
+  ellipse(ctx, x, y - 70, 170, 40); fillStroke(ctx, '#f7f3ea', 6);
+  ctx.save(); ellipse(ctx, x, y - 70, 150, 32); ctx.clip(); ctx.fillStyle = '#fffdf2'; ctx.fillRect(x - 160, y - 110, 320, 80);
+  ctx.lineWidth = 16; ctx.strokeStyle = '#f2c230'; ctx.globalAlpha = .4 + .6 * mixK;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); for (let j = 0; j <= 20; j++) { const a = j / 20 * TAU + t * 4 + i * 1.6, r = 30 + i * 28; const xx = x + Math.cos(a) * r, yy = y - 70 + Math.sin(a) * r * .22; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+  ctx.restore();
+  path(ctx, [[x - 170, y - 70], [x + 170, y - 70], [x + 120, y], [x - 120, y]]); fillStroke(ctx, '#7aa7c7', 6);
+}
+function plate(ctx, x, y) { ellipse(ctx, x, y, 120, 26); fillStroke(ctx, '#f7f3ea', 6); ellipse(ctx, x, y, 80, 15); ctx.lineWidth = 3; ctx.strokeStyle = '#cfc6b4'; ctx.stroke(); }
+function loaf(ctx, x, y, sliced = 0, crooked = 0, nSl = 0, mirror = 0) {
+  ctx.save(); ctx.translate(x, y); if (mirror) ctx.scale(-1, 1);
+  rrect(ctx, -120, -90, 240, 90, 40); fillStroke(ctx, '#d79a52', 6);
+  rrect(ctx, -105, -80, 210, 30, 15); ctx.fillStyle = '#e8b878'; ctx.fill();
+  if (sliced) for (let i = 1; i < 8; i++) line(ctx, -120 + i * 30, -86, -120 + i * 30, -4, 4, '#8a5a2a');
+  for (let i = 0; i < nSl; i++) { const ang = crooked * (i % 2 ? .25 : -.2); ctx.save(); ctx.translate(150 + i * 34, -8); ctx.rotate(ang); rrect(ctx, -12, -84 + i * 4 * crooked, 24, 84 - i * 6 * crooked, 8); fillStroke(ctx, '#f3e0b5', 5); ctx.restore(); }
+  ctx.restore();
+}
+function radio(ctx, x, y, t) {
+  rrect(ctx, x - 90, y - 120, 180, 120, 40); fillStroke(ctx, '#8a5a32', 6);
+  rrect(ctx, x - 60, y - 96, 80, 70, 10); fillStroke(ctx, '#e8d8b0', 4);
+  for (let i = 0; i < 4; i++) line(ctx, x - 52, y - 84 + i * 16, x + 12, y - 84 + i * 16, 3, '#8a7a5a');
+  circle(ctx, x + 50, y - 60, 14); fillStroke(ctx, '#e8d8b0', 4);
+  for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i / 3) % 1; ctx.globalAlpha = 1 - ph; ctx.lineWidth = 5; ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.arc(x + 90, y - 80, 20 + ph * 60, -.6, .6); ctx.stroke(); } ctx.globalAlpha = 1;
+}
+function calendar(ctx, x, y, month, day, year, flipK = 0) {
+  rrect(ctx, x - 110, y - 130, 220, 260, 10); fillStroke(ctx, '#ffffff', 6);
+  ctx.fillStyle = '#c23b3b'; ctx.fillRect(x - 107, y - 127, 214, 64);
+  text(ctx, month, x, y - 82, 34, '#fff', INK, 0); text(ctx, String(day), x, y + 40, 100, INK, INK, 0); text(ctx, String(year), x, y + 100, 30, '#555', INK, 0);
+  if (flipK > 0 && flipK < 1) { ctx.save(); ctx.globalAlpha = 1 - flipK; ctx.translate(x, y - 130); ctx.scale(1, 1 - flipK); rrect(ctx, -110, 0, 220, 260, 10); fillStroke(ctx, '#f4f4f4', 6); ctx.restore(); }
+  if (window.__BOX) __BOX.push({ type: 'label', name: month, x0: x - 110, x1: x + 110, y0: y - 130, y1: y + 130 });
+}
+function warPoster(ctx, x, y) {
+  rrect(ctx, x - 130, y - 180, 260, 360, 8); fillStroke(ctx, '#f0e2bc', 6);
+  ctx.fillStyle = '#2b3d8f'; ctx.fillRect(x - 120, y - 170, 240, 120); text(ctx, 'SAVE', x, y - 92, 70, '#fff', INK, 0);
+  text(ctx, 'FOR', x, y + 10, 48, '#c23b3b', INK, 0); text(ctx, 'VICTORY', x, y + 80, 44, '#c23b3b', INK, 0);
+}
+function newspaper(ctx, t, t0, x, y, head, quote) {
+  const k = clamp((t - t0) / .4); if (k <= 0) return;
+  ctx.save(); ctx.translate(lerp(x + 1400, x, easeOut(k)), y); ctx.rotate(.05);
+  rrect(ctx, -330, -230, 660, 460, 6); fillStroke(ctx, '#f2eee2', 6);
+  text(ctx, head, 0, -170, 52, INK, INK, 0); line(ctx, -300, -140, 300, -140, 5);
+  for (let i = 0; i < 8; i++) line(ctx, -300, -100 + i * 26, i % 2 ? 260 : 300, -100 + i * 26, 6, '#9a9488');
+  ctx.fillStyle = 'rgba(255,214,58,.75)'; ctx.fillRect(-310, 110, 620, 90);
+  text(ctx, quote, 0, 168, 34, INK, INK, 0);
+  ctx.restore();
+}
+// a simple factory belt: blocks ride from left to right, white before the dye nozzle and yellow after it
+function factoryBelt(ctx, t) {
+  ctx.fillStyle = '#d9d4c8'; ctx.fillRect(-600, -400, 3200, 1900);
+  ctx.fillStyle = '#9a9488'; ctx.fillRect(-600, FLOOR, 3200, 600);
+  rrect(ctx, -100, FLOOR - 260, 2120, 50, 25); fillStroke(ctx, '#555', 6);
+  for (let x = -60; x < 2000; x += 80) { circle(ctx, x + ((t * 120) % 80), FLOOR - 235, 14); fillStroke(ctx, '#888', 3); }
+  path(ctx, [[880, FLOOR - 560], [1040, FLOOR - 560], [1000, FLOOR - 420], [920, FLOOR - 420]]); fillStroke(ctx, '#c9a03a', 6);
+  for (let i = 0; i < 9; i++) { const x = -200 + ((t * 180 + i * 260) % 2340); margarineBlock(ctx, x, FLOOR - 262, x > 960 ? '#f7d23a' : '#fffdf2'); }
+  const d = (t * 180) % 260; if (d < 120) { ctx.fillStyle = 'rgba(242,194,48,.8)'; ctx.fillRect(950, FLOOR - 420, 20, 110); }
+}
+function salesArrow(ctx, t, t0, x, y) {
+  const k = clamp((t - t0) / 1.4); if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y);
+  rrect(ctx, -20, -360, 380, 380, 14); fillStroke(ctx, '#ffffff', 6);
+  ctx.lineWidth = 14; ctx.strokeStyle = '#2f9a4a'; ctx.beginPath(); const P = [[20, -40], [110, -110], [190, -90], [300, -300]];
+  const n = k * (P.length - 1); ctx.moveTo(...P[0]); for (let i = 1; i <= Math.floor(n); i++) ctx.lineTo(...P[i]);
+  const i0 = Math.floor(n), f = n - i0; if (i0 < P.length - 1) ctx.lineTo(lerp(P[i0][0], P[i0 + 1][0], f), lerp(P[i0][1], P[i0 + 1][1], f)); ctx.stroke();
+  text(ctx, 'SALES', 160, -320, 36, INK, INK, 0);
+  ctx.restore();
+}
+// a grey hand (no person) that slides a block in from the side
+function hand(ctx, x, y, rot = 0, col = '#e2b48a') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); line(ctx, 0, 0, 300, 0, 60, '#4a5a7a'); circle(ctx, 0, 0, 40); fillStroke(ctx, col, 6); ctx.restore(); }
+// a small generic kid for crowds (never a real person)
+const kid = (o) => actor(Object.assign({ name: 'kid', style: 'classic', s: 250, y: FLOOR, cols: ['#e86fa3', '#e86fa3'] }, o));

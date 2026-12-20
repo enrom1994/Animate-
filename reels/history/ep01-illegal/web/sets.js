@@ -141,10 +141,12 @@ function setKitchen(ctx, t, era = 1900) {
   ctx.fillStyle = '#c99a6b'; ctx.fillRect(-1200, FLOOR, 4400, 400);
   for (let x = -1200; x < 3200; x += 140) line(ctx, x, FLOOR, x - 60, FLOOR + 400, 4, '#b5865a');
 }
-function kitchenTable(ctx, x) {
-  ctx.fillStyle = '#f4f0e6'; rrect(ctx, x - 260, FLOOR - 250, 520, 30, 6); fillStroke(ctx, '#f4f0e6', 6);
-  for (let i = 0; i < 9; i++) ctx.fillRect(x - 260 + i * 60, FLOOR - 250, 30, 30);
-  line(ctx, x - 220, FLOOR - 220, x - 220, FLOOR, 12); line(ctx, x + 220, FLOOR - 220, x + 220, FLOOR, 12);
+const TABLE_Y = FLOOR - 160;   // kitchen table top: at Bix's waist
+function kitchenTable(ctx, x, w = 520) {
+  line(ctx, x - w / 2 + 40, TABLE_Y + 20, x - w / 2 + 40, FLOOR, 12); line(ctx, x + w / 2 - 40, TABLE_Y + 20, x + w / 2 - 40, FLOOR, 12);
+  rrect(ctx, x - w / 2, TABLE_Y, w, 30, 6); fillStroke(ctx, '#f4f0e6', 6);
+  ctx.save(); rrect(ctx, x - w / 2, TABLE_Y, w, 30, 6); ctx.clip(); ctx.fillStyle = '#d6453a'; for (let i = 0; i < w / 30; i += 2) ctx.fillRect(x - w / 2 + i * 30, TABLE_Y, 30, 30); ctx.restore();
+  rrect(ctx, x - w / 2, TABLE_Y, w, 30, 6); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
 }
 function margarineBlock(ctx, x, y, col = '#fffdf2', stripes = 0) {
   rrect(ctx, x - 70, y - 50, 140, 50, 8); fillStroke(ctx, col, 6);

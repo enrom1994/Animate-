@@ -137,5 +137,3 @@ shot(cut(8), cut(9), (ctx, lt, t) => {
 }, { meta: {} });
 cue(L0(8) + .5, 'whoosh', .5);
 
-// placeholder until the next sections are built: hold on the kitchen
-shot(cut(9), L1(9) + .6, (ctx, lt, t) => { cam7.apply(ctx, t); todayShot(ctx, t); });
