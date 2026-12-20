@@ -65,11 +65,10 @@ function decreeWall(ctx, t) {
 }
 shot(cut(3), cut(4), (ctx, lt, t) => { cam3.apply(ctx, t); decreeWall(ctx, t); }, { meta: { change: true } });
 tNail.forEach(tn => cue(tn, 'thud', .7));
-// 4. back inside: the door bangs open, light floods, Bix freezes; cut to black on the sip
+// 4. back inside: the door bangs open, light floods, Bix freezes; a hard cut with a hit on the sip (a black frame here read as a glitch)
 const cam4 = camera([[cut(4), { x: 760, y: 560, z: 1.25 }], [tBang, { x: 740, y: 560, z: 1.3 }], [tBang + .3, { x: 600, y: 540, z: 1.12 }, 'out']]).hit(tBang, 26);
 const blackAt = L1(4) + .15;
 shot(cut(4), cut(5), (ctx, lt, t) => {
-  if (t >= blackAt) { ctx.fillStyle = '#000'; ctx.fillRect(-4000, -4000, 9000, 9000); return; }
   cam4.apply(ctx, t); cafe(ctx, t, { door: easeOut(clamp((t - tBang) / .18)) });
   if (t > tBang) { ctx.save(); ctx.globalAlpha = clamp(.35 - (t - tBang) * .3); ctx.fillStyle = '#fff3d8'; ctx.fillRect(-4000, -4000, 9000, 9000); ctx.restore(); }
 }, { meta: { change: true } });

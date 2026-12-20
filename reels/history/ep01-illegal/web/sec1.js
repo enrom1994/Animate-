@@ -93,8 +93,8 @@ shot(cut(19), cut(20), (ctx, lt, t) => {
 }, { meta: { kind: 'map', change: true } });
 // 20. reason card MONEY drops onto the board
 const c20 = camera([[cut(20), { x: 960, y: 540, z: 1.15 }], [cut(21), { x: 960, y: 520, z: 1.25 }]]);
-shot(cut(20), cut(21), (ctx, lt, t) => { c20.apply(ctx, t); corkBoard(ctx); reasonCard(ctx, t, L0(20) + 1.4, 960, 540, 'MONEY', '#2f9a4a');
-  for (let i = 0; i < 12; i++) { const k = clamp((t - L0(20) - 1.5 - i * .05) / .6); if (k > 0) { circle(ctx, 760 + i * 36, lerp(200, 680 + (i % 3) * 20, easeIn(k)), 22); fillStroke(ctx, '#f2c230', 4); } }
+shot(cut(20), cut(21), (ctx, lt, t) => { c20.apply(ctx, t); corkBoard(ctx); tag(ctx, 960, 150, 'REASON #1', 44); reasonCard(ctx, t, L0(20) + 2.0, 960, 540, 'MONEY', '#2f9a4a');
+  for (let i = 0; i < 12; i++) { const k = clamp((t - L0(20) - 2.1 - i * .05) / .6); if (k > 0) { circle(ctx, 760 + i * 36, lerp(260, 680 + (i % 3) * 20, easeIn(k)), 22); fillStroke(ctx, '#f2c230', 4); } }
 }, { meta: { change: true } });
 cue(L0(20) + 1.4, 'thud', .7); cue(L0(20) + 1.7, 'ding', .5);
 

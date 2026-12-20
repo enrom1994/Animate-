@@ -182,13 +182,13 @@ const c59 = camera([[cut(54), { x: 1100, y: 560, z: 1.1 }], [cut(55), { x: 1300,
 shot(cut(54), cut(55), (ctx, lt, t) => { c59.apply(ctx, t); spinScene(ctx, t, Math.min(4, Math.floor((t - cut(54)) / .7) + 1)); }, { meta: { change: true } });
 for (let i = 0; i < 4; i++) cue(cut(54) + i * .7, 'pop', .3);
 // 60. 1774: mills rise, chimneys smoke, the camera cranes up
-const tMill = L0(55) + 1.6;
+const tMill = L0(55) + 3.3;
 const c60 = camera([[cut(55), { x: 960, y: 720, z: 1.2 }], [cut(56), { x: 960, y: 440, z: 1.0 }, 'inout']]);
 function millTown(ctx, t) {
   vigSky(ctx, '#b8c4cc', '#e8e2d4'); ctx.fillStyle = '#9a8e7a'; ctx.fillRect(-400, FLOOR, 2800, 400);
   [260, 700, 1180, 1640].forEach((x, i) => mill(ctx, t, x, clamp((t - tMill - i * .35) / .6), i));
 }
-shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); calendar(ctx, 1600, 200, 'BAN ENDS', 1774, '', 0); }, { meta: { kind: 'wide', change: true } });
+shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); const k = easeOut(clamp((t - tMill + .2) / .6)); calendar(ctx, lerp(960, 1720, k), lerp(430, 240, k), 'BAN ENDS', 1774, '', 0); }, { meta: { kind: 'wide', change: true } });
 [0, 1, 2, 3].forEach(i => cue(tMill + i * .35, 'thud', .45));
 // 61. Bix's idea hop in front of the mills: the ban built the very thing it tried to stop
 const bixI = bix({ x: 900, flip: 1, autoTurn: false, turn: .15 });
@@ -294,7 +294,7 @@ for (let i = 0; i < 10; i++) cue(L0(66) + .3 + i * .5, 'tick', .3);
 // 72. Bix keeps kicking the ball past every scroll
 const bixF2 = bix({ x: -200, flip: 1 });
 bixF2.pose(0, 'run', { rate: 1.1 }).move(cut(67), cut(68), 2000, null, 'linear').face(0, 'laugh');
-const c72 = camera([[cut(67), { x: 500, y: 600, z: 1.1 }], [cut(68), { x: 1500, y: 600, z: 1.1 }]]);
+const c72 = camera([[cut(67), { x: 850, y: 600, z: 1.1 }], [cut(68), { x: 1400, y: 600, z: 1.1 }]]);
 shot(cut(67), cut(68), (ctx, lt, t) => {
   c72.apply(ctx, t); setMedievalStreet(ctx, t);
   [[120, FLOOR - 160, '1314'], [520, FLOOR - 170, '1363'], [1300, FLOOR - 160, '1477'], [1700, FLOOR - 180, '1667']].forEach(([x, y, l], i) => scroll(ctx, x, y, 120, l, (i % 2 ? .06 : -.05)));

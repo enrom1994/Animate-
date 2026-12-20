@@ -238,13 +238,13 @@ const c96 = camera([[cut(91), { x: 1000, y: 560, z: 1.0 }], [cut(92), { x: 930, 
 shot(cut(91), cut(92), (ctx, lt, t) => { c96.apply(ctx, t); cafeEnd(ctx, t, { torch: 1300 + (t - cut(91)) * 80 }); coffeeFront(ctx); }, { tr: 'whip', dir: 'right', meta: { change: true } });
 // 97. he drains the cup, sets it down, smiles; then the moving end card
 const END = L1(92) + 13;
-const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 2.5, { x: 960, y: 520, z: 1.0 }, 'inout'], [END, { x: 990, y: 520, z: 1.04 }]], { drift: .4 });
+const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 2.5, { x: 960, y: 520, z: 1.0 }, 'inout'], [END, { x: 1060, y: 470, z: 1.2 }, 'inout']], { drift: .6 });
 shot(cut(92), END, (ctx, lt, t) => {
   c97.apply(ctx, t); cafeEnd(ctx, t, {}); coffeeFront(ctx);
   if (t > tEnd + 1.5) {
     const a = clamp((t - tEnd - 1.5) / .8);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .55 * a; ctx.fillStyle = '#1a0e08'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a;
-    text(ctx, 'What will they ban next?', W / 2, H * .2, 64, '#fffdf2', INK, 8);
+    const e = t - tEnd - 1.5; text(ctx, 'What will they ban next?', W / 2, H * .2 + Math.sin(e * 1.3) * 8, 64 * (1 + .04 * Math.min(1, e / 8)), '#fffdf2', INK, 8);
     ctx.restore();
   }
 }, { meta: { change: true } });

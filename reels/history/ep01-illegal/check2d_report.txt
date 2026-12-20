@@ -1,4 +1,4 @@
-check2d ep01-illegal: 0 errors, 17 warnings
+check2d ep01-illegal: 0 errors, 18 warnings
 WARN  FACE-CUT           103.33-103.33 s  bix's face is 57% off the frame
 WARN  FACE-CUT           113.50-113.50 s  kid's face is 45% off the frame
 WARN  FACE-CUT           114.17-114.17 s  kid's face is 52% off the frame
@@ -14,5 +14,6 @@ WARN  FACE-CUT           267.17-267.33 s  p's face is 63% off the frame
 WARN  FACE-CUT           268.00-268.67 s  p's face is 87% off the frame
 WARN  FACE-CUT           269.50-270.83 s  p's face is 87% off the frame
 WARN  FACE-CUT           272.00-272.00 s  p's face is 35% off the frame
+WARN  FACE-CUT           306.67-306.83 s  bix's face is 88% off the frame
 WARN  FACE-CUT           368.17-368.17 s  p's face is 62% off the frame
 WARN  FACE-CUT           369.00-369.00 s  p's face is 33% off the frame

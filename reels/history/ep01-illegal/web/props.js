@@ -31,7 +31,7 @@ function corkBoard(ctx) {
 function pin(ctx, x, y, col = '#e8413a') { line(ctx, x, y, x + 6, y + 26, 5, '#555'); circle(ctx, x, y, 16); fillStroke(ctx, col, 5); }
 function tag(ctx, x, y, str, size = 44, col = '#fffdf2') {
   ctx.save(); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width + size;
-  rrect(ctx, x - w / 2, y - size * .8, w, size * 1.4, 10); fillStroke(ctx, col, 5); text(ctx, str, x, y + size * .32, size, INK, INK, 0); ctx.restore();
+  rrect(ctx, x - w / 2, y - size * .8, w, size * 1.4, 10); fillStroke(ctx, col, 5); text(ctx, str, x, y - size * .07, size, INK, INK, 0); ctx.restore();
   if (window.__BOX) __BOX.push({ type: 'label', name: str, x0: x - w / 2, x1: x + w / 2, y0: y - size * .8, y1: y + size * .6 });
 }
 // a stylised North America on the board (paper cut-out): Canada above, the US below, Wisconsin and Boston marked

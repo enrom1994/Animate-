@@ -236,7 +236,9 @@ def main():
     print(f'mix: {outp} ({dur:.1f} s, {len(cues)} cues, {sum(1 for c in cues if c.get("auto"))} added on cuts)')
     if '--mux' in sys.argv:
         i = sys.argv.index('--mux'); v, o = sys.argv[i + 1], sys.argv[i + 2]
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', outp, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', o], check=True)
+        # cut the sound to the video's own length; -shortest with a copied video stream drops its last frames
+        vd = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', v], capture_output=True, text=True).stdout.strip()
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', outp, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-af', f'apad,atrim=0:{vd}', '-movflags', '+faststart', o], check=True)
         print('muxed', o)
 
 
