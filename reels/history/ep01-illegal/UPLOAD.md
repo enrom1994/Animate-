@@ -86,6 +86,17 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
 - **Review of the first cut, fixed before this render:** an empty board for 2 s at 1:34, an empty sky for 1.5 s at 4:09
   with the date card cut off, the camera showing past the edge of the medieval street at 5:06, and every on-screen label
   sitting low in its box (the bottom of "1363" and "REASON #1" cut off).
+- **Owner's notes on the first upload copy, fixed in this render (20 December 2026):**
+  - No more lone arms: a guard nails the decree (0:11), a school kid feeds the coin slot and turns out empty pockets
+    (2:11), a police officer swings the sledgehammer (2:17) and a Puritan officer takes the wreath (5:14). The pink
+    margarine slides in on its own, the plug is yanked from off frame and Prussia's ban is a falling rubber stamp.
+    Real people are still named, never drawn.
+  - Pinball machines are at real size (playfield at a grown-up's hips, backbox about head height); Bix's hands rest on
+    the front edge of the glass.
+  - Houses are two storeys with doors taller than Bix; Rome's columns are full height.
+  - The 1942-1976 machine is half covered by a dust sheet, so it reads as a pinball machine.
+  - Bix's scarf wraps under his chin instead of below the neck line.
+  - Line 12 says "Butter makers, mostly in Wisconsin" instead of "dairy firms", which sounded like "dairy farms".
 
 ## Render
 From `reels/history/ep01-illegal`:
