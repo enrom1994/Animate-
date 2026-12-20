@@ -1,0 +1,100 @@
+# cuts from detected scene>=0.3 | scene>=0.12+structure | pixel spike (time s, frame, timecode, source)
+6.333	frame 190	0:06.33	scene 0.21 + corr 0.38 spike x42.4
+10.933	frame 328	0:10.93	scene 0.29 + corr -0.10 spike x49.6
+15.700	frame 471	0:15.70	scene 0.44
+17.000	frame 510	0:17.00	scene 0.51
+19.200	frame 576	0:19.20	scene 0.67
+19.633	frame 589	0:19.63	scene 0.52
+20.533	frame 616	0:20.53	scene 0.98
+21.300	frame 639	0:21.30	scene 0.94
+22.100	frame 663	0:22.10	scene 1.00
+22.900	frame 687	0:22.90	scene 0.55
+29.133	frame 874	0:29.13	scene 1.00
+37.100	frame 1113	0:37.10	scene 0.45
+44.433	frame 1333	0:44.43	scene 0.32
+51.333	frame 1540	0:51.33	scene 0.23 + corr 0.33 spike x3.2
+55.867	frame 1676	0:55.87	scene 0.31
+61.067	frame 1832	1:01.07	scene 0.22 + corr 0.45 spike x29.8
+67.200	frame 2016	1:07.20	scene 0.53
+72.000	frame 2160	1:12.00	scene 0.52
+75.867	frame 2276	1:15.87	scene 0.15 + corr 0.60 spike x7.6
+81.633	frame 2449	1:21.63	scene 0.34
+87.200	frame 2616	1:27.20	scene 0.19 + corr 0.05 spike x3.4
+93.900	frame 2817	1:33.90	scene 0.59
+97.500	frame 2925	1:37.50	scene 0.46
+99.400	frame 2982	1:39.40	scene 0.16 + corr 0.30 spike x2.9
+104.567	frame 3137	1:44.57	scene 0.42
+108.533	frame 3256	1:48.53	scene 0.30 + corr 0.38 spike x44.2
+111.967	frame 3359	1:51.97	scene 0.27 + corr 0.48 spike x38.9
+118.200	frame 3546	1:58.20	scene 0.28 + corr 0.36 spike x39.7
+122.633	frame 3679	2:02.63	scene 0.47
+125.667	frame 3770	2:05.67	scene 0.75
+127.133	frame 3814	2:07.13	scene 0.23 + corr 0.03 spike x3.9
+131.000	frame 3930	2:11.00	scene 0.41
+137.000	frame 4110	2:17.00	scene 0.53
+139.000	frame 4170	2:19.00	scene 0.30
+140.733	frame 4222	2:20.73	scene 0.28 + corr 0.21 spike x14.6
+145.133	frame 4354	2:25.13	scene 1.00
+149.000	frame 4470	2:29.00	scene 1.00
+152.367	frame 4571	2:32.37	scene 0.34
+164.633	frame 4939	2:44.63	scene 0.40
+170.933	frame 5128	2:50.93	scene 0.27 + corr 0.07 spike x6.1
+176.900	frame 5307	2:56.90	scene 0.27 + corr 0.22 spike x50.3
+180.700	frame 5421	3:00.70	scene 0.29 + corr 0.09 spike x54.5
+189.433	frame 5683	3:09.43	scene 0.38
+193.633	frame 5809	3:13.63	scene 0.17 + corr 0.31 spike x28.6
+196.433	frame 5893	3:16.43	scene 0.41
+199.900	frame 5997	3:19.90	scene 1.00
+209.833	frame 6295	3:29.83	scene 1.00
+213.600	frame 6408	3:33.60	scene 1.00
+217.300	frame 6519	3:37.30	scene 0.21 + corr 0.64 spike x3.6
+220.300	frame 6609	3:40.30	scene 0.35
+223.367	frame 6701	3:43.37	scene 0.35
+227.967	frame 6839	3:47.97	scene 0.37
+232.333	frame 6970	3:52.33	scene 0.63
+236.500	frame 7095	3:56.50	scene 0.78
+241.267	frame 7238	4:01.27	scene 0.51
+249.400	frame 7482	4:09.40	scene 0.31
+254.300	frame 7629	4:14.30	scene 0.48
+258.667	frame 7760	4:18.67	scene 0.52
+263.600	frame 7908	4:23.60	scene 0.48
+268.467	frame 8054	4:28.47	scene 0.24 + corr 0.13 spike x4.6
+272.100	frame 8163	4:32.10	scene 0.22 + corr 0.06 spike x4.0
+275.367	frame 8261	4:35.37	scene 0.37
+283.433	frame 8503	4:43.43	scene 0.34
+286.467	frame 8594	4:46.47	scene 0.13 + corr 0.25 spike x1.9
+289.933	frame 8698	4:49.93	scene 0.53
+295.200	frame 8856	4:55.20	scene 0.49
+299.800	frame 8994	4:59.80	scene 0.58
+306.500	frame 9195	5:06.50	scene 0.54
+311.033	frame 9331	5:11.03	scene 0.67
+314.100	frame 9423	5:14.10	scene 0.28 + corr 0.35 spike x3.5
+318.867	frame 9566	5:18.87	scene 0.33
+324.167	frame 9725	5:24.17	scene 0.53
+328.733	frame 9862	5:28.73	scene 0.84
+332.400	frame 9972	5:32.40	scene 0.65
+338.067	frame 10142	5:38.07	scene 0.59
+340.667	frame 10220	5:40.67	scene 0.14 + corr -0.02 spike x2.9
+346.167	frame 10385	5:46.17	scene 0.22 + corr 0.09 spike x44.8
+348.533	frame 10456	5:48.53	scene 0.96
+353.033	frame 10591	5:53.03	scene 0.28 + corr -0.54 spike x3.8
+358.233	frame 10747	5:58.23	scene 0.75
+362.700	frame 10881	6:02.70	scene 0.12 + corr 0.29 spike x1.9
+365.500	frame 10965	6:05.50	scene 0.39
+367.967	frame 11039	6:07.97	scene 0.38
+370.467	frame 11114	6:10.47	scene 0.55
+380.667	frame 11420	6:20.67	scene 0.53
+384.267	frame 11528	6:24.27	scene 0.90
+387.933	frame 11638	6:27.93	scene 0.71
+390.700	frame 11721	6:30.70	scene 0.24 + corr 0.39 spike x4.1
+394.633	frame 11839	6:34.63	scene 0.71
+397.000	frame 11910	6:37.00	scene 0.26 + corr 0.24 spike x30.8
+399.133	frame 11974	6:39.13	scene 0.86
+401.867	frame 12056	6:41.87	scene 0.68
+406.633	frame 12199	6:46.63	scene 0.47
+410.033	frame 12301	6:50.03	scene 0.17 + corr 0.52 spike x2.1
+412.133	frame 12364	6:52.13	scene 0.90
+414.800	frame 12444	6:54.80	scene 1.00
+417.900	frame 12537	6:57.90	scene 0.42
+421.033	frame 12631	7:01.03	scene 0.59
+425.267	frame 12758	7:05.27	scene 0.55
