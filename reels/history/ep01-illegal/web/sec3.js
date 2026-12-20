@@ -319,7 +319,7 @@ shot(cut(69), cut(70), (ctx, lt, t) => {
 }, { meta: { change: true } });
 cue(tPull, 'whoosh', .5); cue(L0(69) + 2.6, 'thud', .8);
 // 75. the crowd brings out footballs; Bix heads one
-const fans = [0, 1, 2, 3].map(i => person({ x: 260 + i * 420, s: 300, flip: i % 2 ? -1 : 1, cols: [['#6a3a5a', '#3a5a6a', '#5a6a3a', '#6a5a3a'][i], ['#6a3a5a', '#3a5a6a', '#5a6a3a', '#6a5a3a'][i]], hat: ['cap', 'hair', 'bun', 'cap'][i], hatCol: '#2a2a2a' }));
+const fans = [0, 1, 2, 3].map(i => person({ x: [220, 560, 1380, 1720][i], s: 300, flip: i % 2 ? -1 : 1, cols: [['#6a3a5a', '#3a5a6a', '#5a6a3a', '#6a5a3a'][i], ['#6a3a5a', '#3a5a6a', '#5a6a3a', '#6a5a3a'][i]], hat: ['cap', 'hair', 'bun', 'cap'][i], hatCol: '#2a2a2a' }));
 fans.forEach((p, i) => p.pose(0, 'cheerJump', { rate: .8 + i * .1 }).face(0, 'laugh'));
 const bixX = bix({ x: 960, flip: 1, autoTurn: false, turn: .3 });
 const tHead = L0(70) + 2.8;

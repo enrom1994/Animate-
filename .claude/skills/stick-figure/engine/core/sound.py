@@ -10,7 +10,10 @@ Builds <film>/audio/mix.wav at -14 LUFS:
     so the scroll-stop CUT-SYNC check passes by construction;
   - a music bed from film.json "music": {"style": "tense"|"playful"|"none", "bpm": 120, "gain": .5,
     "silence": [[t0, t1], ...], "build": true}  (silence windows, e.g. just before a reveal);
-  - beds from film.json "beds": [{"name": "water", "t0": 0, "t1": 40, "gain": .4}].
+  - beds from film.json "beds": [{"name": "water", "t0": 0, "t1": 40, "gain": .4}];
+  - a narration from film.json "voice": {"file": "audio/voice.wav", "at": 0, "gain": 1, "duck": .6}: placed at "at" seconds,
+    and the music and beds duck by "duck" (0..1) wherever the voice speaks. Music style "doc" is a quiet pad and pluck for
+    long narrated films (documentary scoring: the voice leads, hits only on turns).
 Library: whoosh swish hit thud pop click tick clank snap boom splash drip bubble water_loop riser sting ding fail boing step crack cheer
 """
 import json, re, os, subprocess, sys
@@ -113,11 +116,27 @@ def music(dur, style='tense', bpm=120, gain=.5, silence=(), build=True):
     out = np.zeros(int(dur * SR) + SR)
     if style == 'none': return out[:int(dur * SR)]
     beat = 60 / bpm; t = T(dur)
-    root = 55.0 if style == 'tense' else 110.0
-    prog = [0, 0, 3, -2] if style == 'tense' else [0, 5, 7, 5]
     def put(x, at, g=1.):
         i = int(at * SR); n = min(len(x), len(out) - i)
         if n > 0 and i >= 0: out[i:i + n] += x[:n] * g
+    if style == 'doc':
+        beat = 60 / bpm
+        for b in range(int(dur / beat) + 1):
+            at = b * beat; bar = (b // 4) % 4; semis = [0, -4, 5, 3][bar]; f0 = 110.0 * 2 ** (semis / 12)
+            if b % 8 == 0:
+                tt = T(beat * 8); pad = sum(np.sin(2 * np.pi * f0 * m * tt) * (.6 if m > 1 else 1) for m in (1, 1.5, 2, 2.5)) * env(len(tt), 1.2, 4, 1.2) * .2
+                put(lp_fast(pad, 1800), at, 1)
+            if b % 2 == 0:
+                tt = T(beat * 1.5); f = f0 * (2, 3, 2.5, 4)[(b // 2) % 4]; pl = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3.5)
+                put(pl, at, .16)
+        out = out[:int(dur * SR)]
+        m = np.ones_like(out)
+        for a, b in silence:
+            i0, i1 = int(a * SR), int(b * SR); fade = int(.3 * SR)
+            m[i0:i1] = 0; m[max(0, i0 - fade):i0] *= np.linspace(1, 0, min(fade, i0)); m[i1:i1 + fade] *= np.linspace(0, 1, len(m[i1:i1 + fade]))
+        return norm(out, .9) * gain * m
+    root = 55.0 if style == 'tense' else 110.0
+    prog = [0, 0, 3, -2] if style == 'tense' else [0, 5, 7, 5]
     nb = int(dur / beat) + 1
     for b in range(nb):
         at = b * beat; bar = (b // 4) % 4; k = (at / dur) if build else 1
@@ -171,13 +190,31 @@ def main():
         name, at, g = {'whip': ('whoosh', cut - .21, .8), 'zoom': ('swish', cut - .12, .8), 'flash': ('boom', cut, .7)}.get(tr, ('hit', cut, .45))
         cues.append({'t': at, 'name': name, 'gain': g, 'auto': True})
     for c in cues: put(get(c['name']), c['t'], c.get('gain', 1) * .9)
+    under = np.zeros_like(mix)
+    def putu(x, at, g):
+        i = int(at * SR); n = min(len(x), len(under) - i)
+        if n > 0 and i >= 0: under[i:i + n] += x[:n] * g
     for bed in fj.get('beds', []):
         loop = get(bed.get('name', 'water_loop') if bed.get('name', 'water_loop') in LIB else 'water_loop'); t0, t1 = bed['t0'], min(bed['t1'], dur)
         n = int((t1 - t0) * SR); x = np.tile(loop, n // len(loop) + 1)[:n]; f = min(n, int(.3 * SR)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
-        put(x, t0, bed.get('gain', .4))
+        putu(x, t0, bed.get('gain', .4))
     mu = fj.get('music', {'style': 'tense'})
     bedm = music(dur, mu.get('style', 'tense'), mu.get('bpm', 120), mu.get('gain', .5), mu.get('silence', []), mu.get('build', True))
-    mix[:len(bedm)] += bedm
+    under[:len(bedm)] += bedm
+    vo = fj.get('voice')
+    if vo:
+        import wave as _w
+        with _w.open(os.path.join(film, vo['file'])) as w:
+            vr, vc, vn = w.getframerate(), w.getnchannels(), w.getnframes(); raw_v = np.frombuffer(w.readframes(vn), np.int16).astype(float) / 32768
+        if vc > 1: raw_v = raw_v.reshape(-1, vc).mean(1)
+        if vr != SR: raw_v = np.interp(np.arange(int(len(raw_v) * SR / vr)) * vr / SR, np.arange(len(raw_v)), raw_v)
+        vbuf = np.zeros_like(mix); i0 = int(vo.get('at', 0) * SR); n = min(len(raw_v), len(vbuf) - i0); vbuf[i0:i0 + n] = raw_v[:n] * vo.get('gain', 1)
+        # duck the music and beds under the voice: a smoothed envelope of where it speaks
+        w_ = int(.05 * SR); e = np.sqrt(np.convolve(vbuf ** 2, np.ones(w_) / w_, 'same')); on = (e > .02).astype(float)
+        k = int(.25 * SR); on = np.convolve(on, np.ones(k) / k, 'same'); on = np.clip(on * 3, 0, 1)
+        under *= 1 - vo.get('duck', .6) * on
+        mix += vbuf
+    mix += under
     mix = mix[:int(dur * SR)]
     os.makedirs(f'{film}/audio', exist_ok=True)
     raw = f'{film}/audio/mix_raw.wav'; outp = f'{film}/audio/mix.wav'

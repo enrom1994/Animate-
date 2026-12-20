@@ -2,5 +2,47 @@
  "title": "Things You Do Every Day That Used to Be Illegal",
  "tempo": 1.05,
  "lead": 1.2,
- "format": "16:9"
+ "format": "16:9",
+ "music": {
+  "style": "doc",
+  "bpm": 80,
+  "gain": 0.32,
+  "silence": [
+   [
+    6.3,
+    10.6
+   ],
+   [
+    401.8,
+    403.4
+   ]
+  ],
+  "build": false
+ },
+ "voice": {
+  "file": "audio/voice.wav",
+  "at": 0,
+  "gain": 1,
+  "duck": 0.65
+ },
+ "beds": [
+  {
+   "name": "water_loop",
+   "t0": 140.7,
+   "t1": 145.3,
+   "gain": 0.35
+  },
+  {
+   "name": "water_loop",
+   "t0": 217.3,
+   "t1": 223.4,
+   "gain": 0.25
+  },
+  {
+   "name": "water_loop",
+   "t0": 228.0,
+   "t1": 232.3,
+   "gain": 0.25
+  }
+ ]
 }

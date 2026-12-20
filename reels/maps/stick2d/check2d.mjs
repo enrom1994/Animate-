@@ -1,9 +1,11 @@
 // 2D gate for flat stick-figure films (engine in .claude/skills/stick-figure). Usage, from the repo root:
 //   CHROME=/opt/pw-browsers/chromium NODE_PATH=.claude/kit/node_modules node reels/maps/stick2d/check2d.mjs <film dir> [fps=6]
-// Needs web/probe2d.js loaded after main.js. Writes <film>/shots.json (for scrollstop.py) and <film>/check2d_report.txt.
+// Spot check one stretch: T0=110 T1=116 (env) checks only those seconds and writes nothing. Needs web/probe2d.js loaded after main.js. Writes <film>/shots.json (for scrollstop.py) and <film>/check2d_report.txt.
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(path.resolve('.claude/kit/node_modules') + '/')('playwright');
 const film = path.resolve(process.argv[2]); const FPS = +(process.argv[3] || 6);
+// spot check: T0 and T1 (seconds) check only that range, print the result and write no files
+const T0 = process.env.T0 != null ? +process.env.T0 : null, T1 = process.env.T1 != null ? +process.env.T1 : null, SPOT = T0 != null;
 let W = 1080, H = 1920; const CAP_Y = 1345;
 const wide = fs.existsSync(path.join(film, 'web/format.js')) && /16:9/.test(fs.readFileSync(path.join(film, 'web/format.js'), 'utf8')); if (wide) { W = 1920; H = 1080; }
 const br = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
@@ -11,11 +13,11 @@ const pg = await br.newPage({ viewport: { width: W, height: H } });
 const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
 await pg.goto('file://' + path.join(film, 'web/index.html')); await pg.waitForFunction(() => window.TOTAL_FRAMES > 0 && window.SHOTMETA, null, { timeout: 30000 });
 const info = await pg.evaluate(() => ({ spans: window.SHOT_SPANS, meta: window.SHOTMETA, tr: window.SHOTTR, dur: window.DUR, fps: window.FPS || 30 }));
-fs.writeFileSync(path.join(film, 'shots.json'), JSON.stringify({ shots: info.spans, meta: info.meta }, null, 1));
+if (!SPOT) fs.writeFileSync(path.join(film, 'shots.json'), JSON.stringify({ shots: info.spans, meta: info.meta }, null, 1));
 const out = []; const add = (lvl, code, t, msg) => out.push({ lvl, code, t: +t.toFixed(2), msg });
 const inWhip = t => info.spans.some(([a], i) => i > 0 && info.tr[i - 1] === 'whip' && Math.abs(t - a) < .2);   // tr is the transition out of a shot
 const ov = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
-for (let t = 0; t < info.dur; t += 1 / FPS) {
+for (let t = SPOT ? T0 : 0; t < (SPOT ? Math.min(T1, info.dur) : info.dur); t += 1 / FPS) {
   const f = Math.round(t * info.fps);
   const B = await pg.evaluate(f => { window.renderFrame(f); return window.__BOX; }, f);
   if (inWhip(t)) continue;
@@ -52,5 +54,5 @@ for (const e of errs) add('error', 'PAGE-ERROR', 0, e);
 const runs = []; for (const o of out) { const r = runs.find(r => r.code === o.code && r.msg.replace(/\d+%/, '') === o.msg.replace(/\d+%/, '') && o.t - r.t1 <= 2 / FPS); if (r) r.t1 = o.t; else runs.push({ ...o, t0: o.t, t1: o.t }); }
 const E = runs.filter(r => r.lvl === 'error'), Wn = runs.filter(r => r.lvl === 'warn');
 const rep = [`check2d ${path.basename(film)}: ${E.length} errors, ${Wn.length} warnings`, ...runs.map(r => `${r.lvl.toUpperCase().padEnd(5)} ${r.code.padEnd(18)} ${r.t0.toFixed(2)}-${r.t1.toFixed(2)} s  ${r.msg}`)].join('\n');
-fs.writeFileSync(path.join(film, 'check2d_report.txt'), rep + '\n'); console.log(rep);
+if (!SPOT) fs.writeFileSync(path.join(film, 'check2d_report.txt'), rep + '\n'); console.log(SPOT ? '(spot check ' + T0 + '-' + T1 + ' s, no files written)\n' + rep : rep);
 await br.close(); process.exit(E.length ? 1 : 0);

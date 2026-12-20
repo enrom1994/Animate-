@@ -38,9 +38,9 @@ shot(cut(12), cut(13), (ctx, lt, t) => {
 // 13. a law page slams onto a yellow block: 1902; the block turns white
 const c13 = camera([[cut(13), { x: MX, y: TABLE_Y - 120, z: 1.6 }], [cut(14), { x: MX, y: TABLE_Y - 140, z: 1.75 }]]).hit(L0(13) + 1.1, 18);
 shot(cut(13), cut(14), (ctx, lt, t) => { c13.apply(ctx, t); kitchen1900(ctx, t, (ctx, t) => {
-  const yel = t < L0(13) + 2.4; margarineBlock(ctx, MX - 150, TABLE_Y, yel ? '#f7d23a' : '#fffdf2');
-  lawPage(ctx, t, L0(13) + 1.1, MX + 150, TABLE_Y - 240, 'LAW', '1902', 260);
-  stamp(ctx, t, L0(13) + 2.8, 'BANNED', MX - 150, TABLE_Y - 90, '#e8413a', 70);
+  const yel = t < L0(13) + 2.4; margarineBlock(ctx, MX - 20, TABLE_Y, yel ? '#f7d23a' : '#fffdf2');
+  lawPage(ctx, t, L0(13) + 1.1, MX + 250, TABLE_Y - 240, 'LAW', '1902', 260);
+  stamp(ctx, t, L0(13) + 2.8, 'BANNED', MX - 20, TABLE_Y - 25, '#e8413a', 44);
 }); });
 cue(L0(13) + 1.1, 'thud', .7); cue(L0(13) + 2.8, 'thud', .6);
 // 14. Bix opens the dye packet: it pops
@@ -104,10 +104,10 @@ const bixB = bix({ x: 740, flip: 1, autoTurn: false, turn: .45, prop(ctx, h) { i
 function breadKnife(ctx, x, y) { rrect(ctx, x - 10, y - 30, 20, 40, 6); fillStroke(ctx, '#5a3a22', 5); path(ctx, [[x - 9, y + 8], [x + 9, y + 8], [x + 9, y + 100], [x - 9, y + 88]], true); fillStroke(ctx, '#d8dde2', 5); }
 function handWorld(ctx) { const p = window.__sawH; if (!p) return null; const q = ctx.getTransform().inverse().transformPoint(p); return [q.x, q.y]; }
 const tSaw = cut(24) + .3, tRush = cut(25) + .2, tBread = L0(26) + 2.4;
-for (let i = 1; i < 24; i++) bixB.pose(tSaw + i * .19, 'stand', { hands: { R: [.9, i % 2 ? -.15 : -.4], L: [.6, .78] }, blend: .16 });
+for (let i = 1; i < 24 && tSaw + i * .19 < cut(25) - .1; i++) bixB.pose(tSaw + i * .19, 'stand', { hands: { R: [.9, i % 2 ? -.15 : -.4], L: [.6, .78] }, blend: .16 });
 bixB.pose(0, 'stand').face(0, 'calm').look(L0(22) + .6, [-.5, -.4]).face(L0(22) + 1.4, 'shock')
   .pose(tSaw, 'stand', { hands: { R: [.9, -.4], L: [.6, .78] } }).face(tSaw, 'determined').emote(tSaw + 1, 'sweat', 1.4)
-  .pose(tRush, 'stand', { hands: { R: [.9, .1] }, blend: .2 }).face(tRush, 'scared').look(tRush, [-.8, 0])
+  .pose(tRush, 'stand', { hands: { R: [.55, -.85], L: [-.55, -.85] }, blend: .15 }).face(tRush, 'scared').look(tRush, [-.8, 0])
   .pose(cut(26), 'stand', { blend: .3 }).face(cut(26), 'tired')
   .pose(tBread - .1, 'jumpCrouch', { blend: .1 }).face(tBread, 'grin').emote(tBread, 'idea', 1.4).jump(tBread + .05, tBread + .5, 740, 70)
   .pose(tBread + .1, 'pointUp', { blend: .1 }).pose(tBread + .7, 'cheer', { blend: .25 });
@@ -121,9 +121,9 @@ const c21 = camera([[cut(21), { x: 1000, y: 600, z: 1.1 }], [cut(22), { x: 980, 
 shot(cut(21), cut(22), (ctx, lt, t) => { c21.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => loaf(ctx, MX + 60, TABLE_Y, 1)); }, { tr: 'whip', dir: 'right', meta: { change: true, kind: 'establish' } });
 // 22. the calendar: January 18, 1943; BANNED on the bread wrapper
 const c22 = camera([[cut(22), { x: 1700, y: 380, z: 1.6 }], [L0(22) + 2.2, { x: 1700, y: 380, z: 1.7 }], [cut(23), { x: 1080, y: TABLE_Y - 90, z: 1.8 }, 'inout']]);
-shot(cut(22), cut(23), (ctx, lt, t) => { c22.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => { loaf(ctx, MX + 60, TABLE_Y, 1); stamp(ctx, t, L0(22) + 3.2, 'BANNED', MX + 60, TABLE_Y - 50, '#e8413a', 70); });
+shot(cut(22), cut(23), (ctx, lt, t) => { c22.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => { loaf(ctx, MX + 60, TABLE_Y, 1); stamp(ctx, t, L0(22) + 4.3, 'BANNED', MX + 60, TABLE_Y - 50, '#e8413a', 70); });
   calendar(ctx, 1720, 380, 'JANUARY', 18, 1943); }, { meta: { change: true } });
-cue(L0(22) + 3.2, 'thud', .7);
+cue(L0(22) + 4.3, 'thud', .7);
 // 23. the war: a SAVE poster, the radio crackles
 const c23 = camera([[cut(23), { x: 520, y: 420, z: 1.7 }], [cut(24), { x: 760, y: 520, z: 1.35 }, 'inout']]);
 shot(cut(23), cut(24), (ctx, lt, t) => { c23.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => loaf(ctx, MX + 60, TABLE_Y, 0)); });
@@ -136,7 +136,7 @@ shot(cut(24), cut(25), (ctx, lt, t) => { window.__saw = 1; c24.apply(ctx, t); ki
   if (t > tSaw) particles(ctx, t, Object.assign({}, FX.dust, { t0: tSaw, x: kx, y: TABLE_Y - 10, n: 12, s: .5, col: '#e8c890' }));
 }); window.__saw = 0; }, { meta: { change: true } });
 // 25. the breakfast rush; the letter to the paper slides in
-const kids = [0, 1, 2, 3].map(i => kid({ x: -300 - i * 260, cols: [['#e86fa3', '#3d7be8', '#f07a1e', '#7a4fc9'][i], ['#e86fa3', '#3d7be8', '#f07a1e', '#7a4fc9'][i]], hat: ['ponytail', 'cap', 'hair', 'bun'][i], hatCol: '#4a2c1a', s: 230 + i * 12 }));
+const kids = [0, 1, 2, 3].map(i => kid({ x: -300 - i * 260, cols: [['#e86fa3', '#3d7be8', '#f07a1e', '#7a4fc9'][i], ['#e86fa3', '#3d7be8', '#f07a1e', '#7a4fc9'][i]], hat: ['ponytail', 'cap', 'hair', 'bun'][i], hatCol: '#4a2c1a', s: 270 + i * 12, y: FLOOR + 150 }));
 kids.forEach((k, i) => k.pose(0, 'run').move(tRush + i * .25, tRush + 1.8 + i * .25, 2300, null, 'linear').face(0, 'shout'));
 const c25 = camera([[cut(25), { x: 960, y: 600, z: 1.1 }], [cut(26), { x: 960, y: 560, z: 1.0 }]]);
 shot(cut(25), cut(26), (ctx, lt, t) => { c25.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => { loaf(ctx, MX - 40, TABLE_Y, 0, 1, 4); kids.forEach(k => k.draw(ctx, t)); });

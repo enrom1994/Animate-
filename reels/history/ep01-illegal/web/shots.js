@@ -115,7 +115,7 @@ shot(cut(6), cut(7), (ctx, lt, t) => {
     ctx.restore();
     ctx.lineWidth = 8; ctx.strokeStyle = '#f5efe4'; ctx.strokeRect(lerp(0, gx, k0), lerp(0, gy, k0), lerp(1920, GW, k0), lerp(1080, GH, k0));
   });
-  GRID.forEach(([gx, gy], k) => stamp(ctx, t, tStamp(k), 'BANNED', gx + GW / 2, gy + GH / 2, '#e8413a', 86));
+  GRID.forEach(([gx, gy], k) => stamp(ctx, t, tStamp(k), 'BANNED', gx + GW / 2, gy + GH * .84, '#e8413a', 60));
 }, { meta: { change: true } });
 for (let k = 0; k < 5; k++) cue(tStamp(k), 'thud', .6);
 // 7. pull back to Bix in today's kitchen, holding a mug: why?
