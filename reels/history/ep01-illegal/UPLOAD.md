@@ -1,6 +1,6 @@
 # Everyday Life in History, ep. 1: Things You Do Every Day That Used to Be Illegal: upload sheet
 
-**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:25, 13,349 frames, -14.0 LUFS, true peak -1.6 dBFS; an 8 Mbps
+**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:25, 13,349 frames, -14.0 LUFS, true peak -1.6 dBFS; a 6.3 Mbps
 copy of the 804 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
 **Cover:** `cover_ep01.png` (1280×720): Bix sipping from the cup in the 1632 coffee house, "THIS WAS ILLEGAL".
 **Subtitles:** upload `subtitles.srt` as English captions (129 cues, timed to the final voice).
