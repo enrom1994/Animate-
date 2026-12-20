@@ -294,7 +294,7 @@ for (let i = 0; i < 10; i++) cue(L0(66) + .3 + i * .5, 'tick', .3);
 // 72. Bix keeps kicking the ball past every scroll
 const bixF2 = bix({ x: -200, flip: 1 });
 bixF2.pose(0, 'run', { rate: 1.1 }).move(cut(67), cut(68), 2000, null, 'linear').face(0, 'laugh');
-const c72 = camera([[cut(67), { x: 850, y: 600, z: 1.1 }], [cut(68), { x: 1400, y: 600, z: 1.1 }]]);
+const c72 = camera([[cut(67), { x: 850, y: 600, z: 1.1 }], [cut(68), { x: 1230, y: 600, z: 1.1 }]]);
 shot(cut(67), cut(68), (ctx, lt, t) => {
   c72.apply(ctx, t); setMedievalStreet(ctx, t);
   [[120, FLOOR - 160, '1314'], [520, FLOOR - 170, '1363'], [1300, FLOOR - 160, '1477'], [1700, FLOOR - 180, '1667']].forEach(([x, y, l], i) => scroll(ctx, x, y, 120, l, (i % 2 ? .06 : -.05)));

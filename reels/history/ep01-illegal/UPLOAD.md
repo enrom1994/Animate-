@@ -1,8 +1,8 @@
 # Everyday Life in History, ep. 1: Things You Do Every Day That Used to Be Illegal: upload sheet
 
-**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, see the audit for length and loudness). Not in git; render with the
-commands at the bottom.
-**Cover:** `cover_ep01.png` (1280×720).
+**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:25, 13,349 frames, -14.0 LUFS, true peak -1.6 dBFS; an 8 Mbps
+copy of the 804 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
+**Cover:** `cover_ep01.png` (1280×720): Bix sipping from the cup in the 1632 coffee house, "THIS WAS ILLEGAL".
 **Subtitles:** upload `subtitles.srt` as English captions (129 cues, timed to the final voice).
 
 ## Before you press publish
@@ -76,7 +76,16 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
 - **Sound:** documentary score (pad and pluck under the voice, ducked 65%), sound from the place (radio, river, arcade,
   dock), hits only on turns, silence under line 3 and under the final turn. Mix -14.0 LUFS integrated, true peak -2.1 dBFS
   (rule: -14 LUFS, at or below -1 dBTP).
-- **2D check:** see `check2d_report.txt`.
+- **2D check:** 0 errors (`check2d_report.txt`). The warnings are faces leaving the frame as people walk or run out, and
+  kids' hands on each other in the breakfast rush; each was looked at in a still.
+- **Second audit (look.py) on the first cut, and what changed:** a 0.43 s black frame at 0:19 (a planned "cut to black",
+  between two shots of the same room, so it read as a glitch: removed) and a 9.5 s frozen end card (now a slow push-in with
+  a floating title). Its motion score is 1.7/255 against a human-made median of 6.8: flat colour changes little from frame
+  to frame. The camera moves in every shot, but this film is calmer than most and the first retention curve will show
+  whether that costs viewers.
+- **Review of the first cut, fixed before this render:** an empty board for 2 s at 1:34, an empty sky for 1.5 s at 4:09
+  with the date card cut off, the camera showing past the edge of the medieval street at 5:06, and every on-screen label
+  sitting low in its box (the bottom of "1363" and "REASON #1" cut off).
 
 ## Render
 From `reels/history/ep01-illegal`:
