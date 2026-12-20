@@ -1,9 +1,8 @@
-check2d ep01-illegal: 2 errors, 17 warnings
+check2d ep01-illegal: 0 errors, 17 warnings
 WARN  FACE-CUT           103.17-103.17 s  bix's face is 65% off the frame
 WARN  FACE-CUT           113.00-113.33 s  kid's face is 61% off the frame
 WARN  LIMB-ON-BODY       114.17-118.00 s  kid's hand is on kid's body (fine if meant: a push, a hug)
 WARN  FACE-CUT           118.67-119.33 s  bix's face is 91% off the frame
-ERROR LIMB-IN-HEAD       137.00-138.00 s  cop's arm crosses its own face
 WARN  FACE-CUT           156.17-156.17 s  bix's face is 93% off the frame
 WARN  LIMB-ON-BODY       224.83-225.67 s  p's hand is on p's body (fine if meant: a push, a hug)
 WARN  FACE-CUT           264.17-264.17 s  p's face is 61% off the frame
@@ -14,7 +13,6 @@ WARN  FACE-CUT           268.50-268.50 s  p's face is 59% off the frame
 WARN  FACE-CUT           269.33-270.67 s  p's face is 88% off the frame
 WARN  FACE-CUT           271.83-271.83 s  p's face is 30% off the frame
 WARN  FACE-CUT           306.67-306.67 s  bix's face is 40% off the frame
-ERROR LABEL-ON-FACE      316.83-316.83 s  "stamp:BANNED" covers 27% of p's face
 WARN  FACE-CUT           317.33-317.33 s  p's face is 91% off the frame
 WARN  FACE-CUT           368.00-368.00 s  p's face is 74% off the frame
 WARN  FACE-CUT           368.50-368.83 s  p's face is 30% off the frame
