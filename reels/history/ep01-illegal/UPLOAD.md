@@ -1,0 +1,89 @@
+# Everyday Life in History, ep. 1: Things You Do Every Day That Used to Be Illegal: upload sheet
+
+**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, see the audit for length and loudness). Not in git; render with the
+commands at the bottom.
+**Cover:** `cover_ep01.png` (1280×720).
+**Subtitles:** upload `subtitles.srt` as English captions (129 cues, timed to the final voice).
+
+## Before you press publish
+1. **Listen to line 86 at about 6:40:** "Butter makers guarding their sales. Kings guarding their archers." The speech recogniser
+   hears "archers" as "arches" on all three takes. It may be the recogniser, or the voice dropping the "r". If it sounds wrong,
+   delete `audio/lines/085.wav`, run the voice tool on that line with a new seed, reassemble and re-render.
+2. Every claim rests on the English Wikipedia articles quoted line by line in `SOURCES.md`. They are summaries; the original
+   studies and newspapers behind them have not been checked one by one.
+3. **It's 7:25 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
+
+## Title
+Things You Do Every Day That Used to Be Illegal
+
+## Description
+```
+Drinking coffee could get you killed. Yellow margarine was against the law. New York smashed pinball machines with sledgehammers. Here are the everyday things governments once banned, why they did it, and what happened next.
+
+0:00 A cup that could get you killed
+0:37 Margarine
+1:37 Sliced bread
+2:05 Pinball
+3:00 Greece bans every video game
+3:33 Cotton
+4:18 Ancient Rome's purple stripe
+4:35 Football
+5:11 Christmas
+5:38 Coffee
+6:27 Why almost every ban lost
+
+Sources (English Wikipedia and the sources each article cites)
+- Murad IV; Coffee; Coffeehouse
+- Margarine; Sliced bread; Pinball
+- Law 3037/2002 (Greece)
+- Calico Acts; Sumptuary law
+- Medieval football; Christmas; Christmas in Puritan New England
+
+This is an animated retelling. Real people are named, never drawn: you see their hands, hammers, crowns and decrees, not their faces.
+```
+
+## Tags
+history, banned, illegal, things that used to be illegal, everyday life in history, margarine, sliced bread, pinball, coffee ban, Christmas ban, Calico Acts, medieval football, history explained, animated history
+
+## Settings
+- Altered or synthetic content: **No** [Likely]. The label is for realistic footage of things that didn't happen. This film is
+  plainly drawn and the events are real. The narration is a synthetic voice that doesn't imitate a real person.
+- Made for kids: No. Category: Education. End screen: the last 13 s ("What will they ban next?") are held for it.
+
+## Audit (EDITING.md §5, with the long-film rules in §4 and CLAUDE.md), 20 December 2026
+| Chapter | Starts | Shots | Average shot | Longest shot |
+|---|---|---|---|---|
+| Cold open | 0:00 | 12 | 3.1 s | 6.3 s |
+| Margarine | 0:37 | 12 | 5.0 s | 6.9 s |
+| Sliced bread | 1:37 | 7 | 4.0 s | 6.2 s |
+| Pinball | 2:05 | 14 | 3.9 s | 8.3 s |
+| Greece | 3:00 | 8 | 4.1 s | 5.2 s |
+| Cotton | 3:33 | 11 | 4.1 s | 4.9 s |
+| Rome | 4:18 | 4 | 4.2 s | 5.0 s |
+| Football | 4:35 | 7 | 5.1 s | 6.7 s |
+| Christmas | 5:11 | 6 | 4.5 s | 5.7 s |
+| Coffee | 5:38 | 13 | 3.8 s | 5.8 s |
+| Answer and end card | 6:27 | 14 | 4.1 s | 14.4 s |
+
+- **Shots:** 108, average 4.12 s, median 4.05 s (rule: 3–5 s). Two run over 7 s, both allowed: the courtroom (8.3 s; the
+  machine is wheeled in and Bix walks up inside the shot) and the end card (14.4 s).
+- **Opening (long-film rule in CLAUDE.md):** opens inside the scene, a coffee house at night, with no hook formula and no
+  outcome given away. The stake ("this cup could get you killed") is spoken at 6.5 s over silence; the question it raises (why
+  people kept drinking it) is answered at 6:27. Five shots and seven sound cues in the first 20 s. See `OPENING.md`.
+- **Camera:** every shot has a keyframed move; three depth layers in every set.
+- **Real people:** named, never drawn (the sultan, La Guardia, the kings, the pope as a decree page). Bix plays the everyman,
+  including the courtroom player, who is never named on screen as Roger Sharpe.
+- **Sound:** documentary score (pad and pluck under the voice, ducked 65%), sound from the place (radio, river, arcade,
+  dock), hits only on turns, silence under line 3 and under the final turn. Mix -14.0 LUFS integrated, true peak -2.1 dBFS
+  (rule: -14 LUFS, at or below -1 dBTP).
+- **2D check:** see `check2d_report.txt`.
+
+## Render
+From `reels/history/ep01-illegal`:
+```
+export CHROME=/opt/pw-browsers/chromium NODE_PATH=/home/user/Animate-/.claude/kit/node_modules R=/home/user/Animate-/.claude/skills/stick-figure/engine/tools/render.js
+node $R cues && python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py .
+node $R segments $(seq -s, 0 107)      # or in parallel parts
+ls seg/shot_*.mp4 | sort | sed "s/.*/file '&'/" > seg/list.txt && ffmpeg -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
+python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . --mux silent.mp4 ep01_illegal.mp4
+```

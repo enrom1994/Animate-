@@ -1,9 +1,8 @@
-check2d ep01-illegal: 2 errors, 16 warnings
+check2d ep01-illegal: 0 errors, 17 warnings
 WARN  FACE-CUT           103.33-103.33 s  bix's face is 57% off the frame
-ERROR LIMB-IN-HEAD       112.83-112.83 s  bix's arm goes through kid's head
-ERROR LIMB-IN-HEAD       113.17-113.83 s  bix's arm goes through kid's head
-WARN  HEADS-OVERLAP      113.83-113.83 s  bix's and kid's heads overlap
-WARN  LIMB-ON-BODY       114.17-118.17 s  kid's hand is on kid's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           113.50-113.50 s  kid's face is 45% off the frame
+WARN  FACE-CUT           114.17-114.17 s  kid's face is 52% off the frame
+WARN  LIMB-ON-BODY       114.33-118.17 s  kid's hand is on kid's body (fine if meant: a push, a hug)
 WARN  FACE-CUT           118.83-119.50 s  bix's face is 89% off the frame
 WARN  FACE-CUT           156.33-156.33 s  bix's face is 64% off the frame
 WARN  LIMB-ON-BODY       224.50-224.67 s  p's hand is on p's body (fine if meant: a push, a hug)
