@@ -1,0 +1,251 @@
+// Section 8: back to the coffee (lines 74-83). Section 9: the answer (lines 84-92) and the end card.
+
+// ---------- props ----------
+// dark figures leaning together at a back table, whispering
+function plotters(ctx, t) {
+  [[1080, -1], [1260, 1]].forEach(([x, d], i) => {
+    const lean = Math.sin(t * 2 + i) * 6;
+    ctx.save(); ctx.translate(x + lean * d, FLOOR); ctx.rotate(.12 * d);
+    ellipse(ctx, 0, -120, 80, 130); ctx.fillStyle = '#1a100a'; ctx.fill();
+    circle(ctx, 0, -290, 64); ctx.fillStyle = '#1a100a'; ctx.fill();
+    ctx.restore();
+  });
+  for (let i = 0; i < 3; i++) { const u = ((t * .6 + i / 3) % 1); circle(ctx, 1170 + Math.sin(u * 6) * 20, FLOOR - 380 - u * 120, 10 - u * 6); ctx.fillStyle = `rgba(255,230,180,${.7 * (1 - u)})`; ctx.fill(); }
+}
+// a door that swings shut and open (k 0 = open, 1 = shut), in a pointed arch
+function archDoor(ctx, t, x, k) {
+  ctx.fillStyle = '#d8c8a0'; ctx.fillRect(x - 360, 80, 720, FLOOR - 80); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(x - 360, 80, 720, FLOOR - 80);
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = i % 2 ? '#2f6f8f' : '#e8b04a'; ctx.fillRect(x - 360 + i * 60, 120, 60, 26); }
+  archPath(ctx, x, FLOOR, 360, 560); ctx.fillStyle = '#ffd59a'; ctx.fill(); glow(ctx, x, FLOOR - 250, 300, '255,200,120', .4 * (1 - k));
+  ctx.save(); archPath(ctx, x, FLOOR, 360, 560); ctx.clip();
+  const w = 180 * k; ctx.fillStyle = '#5a3420';
+  ctx.fillRect(x - 180, FLOOR - 560, w, 560); ctx.fillRect(x + 180 - w, FLOOR - 560, w, 560);
+  ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(x - 180, FLOOR - 560, w, 560); ctx.strokeRect(x + 180 - w, FLOOR - 560, w, 560);
+  ctx.restore();
+  archPath(ctx, x, FLOOR, 360, 560); ctx.lineWidth = 12; ctx.strokeStyle = '#5a3a22'; ctx.stroke();
+  ctx.fillStyle = '#c8b48a'; ctx.fillRect(-400, FLOOR, 2800, 400);
+}
+// a busy London coffee house: long tables, people (generic) and speech bubbles
+const londoners = [0, 1, 2, 3, 4].map(i => person({ x: 300 + i * 320, s: 300, flip: i % 2 ? -1 : 1, cols: [['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i], ['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i]], hat: ['cap', 'hair', 'bun', 'hair', 'cap'][i], hatCol: '#2a2a2a' }));
+londoners.forEach((p, i) => p.pose(0, 'sitChair', { hands: { R: [.7, .2] } }).face(0, ['laugh', 'happy', 'grin', 'shout', 'smirk'][i]).say(cut(78) + i * .3, cut(81)));
+function bubble(ctx, x, y, str, k = 1) {
+  if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  rrect(ctx, -70, -50, 140, 80, 30); fillStroke(ctx, '#fffdf2', 5); path(ctx, [[-20, 28], [0, 28], [-30, 60]], true); fillStroke(ctx, '#fffdf2', 5);
+  text(ctx, str, 0, 6, 40, INK, INK, 0); ctx.restore();
+}
+function londonRoom(ctx, t, bubbles = 0) {
+  ctx.fillStyle = grad(ctx, 0, 0, 0, FLOOR, [[0, '#5a4030'], [1, '#7a5a40']]); ctx.fillRect(-400, -400, 2800, FLOOR + 400);
+  for (let x = -400; x < 2400; x += 260) { rrect(ctx, x + 40, 160, 180, 260, 8); fillStroke(ctx, '#c8d8e0', 8); line(ctx, x + 130, 160, x + 130, 420, 6); }
+  for (const x of [380, 1260]) lantern(ctx, x, 120, t, x);
+  londoners.forEach(p => p.draw(ctx, t));
+  ctx.fillStyle = '#6b4024'; ctx.fillRect(-200, FLOOR - 150, 2400, 30); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(-200, FLOOR - 150, 2400, 30);
+  for (let i = 0; i < 6; i++) cup(ctx, 220 + i * 300, FLOOR - 166, 18);
+  ctx.fillStyle = '#3a2618'; ctx.fillRect(-400, FLOOR, 2800, 400);
+  if (bubbles) ['!', '?!', '...', '!!', '?'].forEach((s, i) => { const u = ((t * .35 + i * .21) % 1); bubble(ctx, 300 + i * 320 + Math.sin(t + i) * 20, FLOOR - 470 - u * 260, s, clamp(u * 4) * clamp((1 - u) * 4)); });
+}
+// beans and a border line
+function bean(ctx, x, y, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ellipse(ctx, 0, 0, 22, 15); fillStroke(ctx, '#5a3420', 4); line(ctx, -14, 0, 14, 0, 3, '#2a1a10'); ctx.restore(); }
+function chest(ctx, x, y, open = 0) {
+  rrect(ctx, x - 160, y - 130, 320, 130, 10); fillStroke(ctx, '#7a4a24', 7);
+  ctx.save(); ctx.translate(x - 160, y - 130); ctx.rotate(-1.1 * open); rrect(ctx, 0, -60, 320, 60, 18); fillStroke(ctx, '#8a5a2a', 7); ctx.restore();
+  line(ctx, x - 160, y - 70, x + 160, y - 70, 8, '#c8a040');
+}
+// a ban card on the board: label, and its BANNED stamp (on, or falling off with progress f)
+const BANS = [['MARGARINE', 330, 230], ['SLICED BREAD', 960, 180], ['PINBALL', 1590, 230], ['VIDEO GAMES', 1640, 560], ['COTTON', 1590, 880], ['PURPLE', 960, 940], ['FOOTBALL', 330, 880], ['CHRISTMAS', 280, 560], ['COFFEE', 960, 560]];
+function banCard(ctx, t, x, y, label, f = 0, shake = 0, tick = 0) {
+  const sx = shake ? Math.sin(t * 60 + x) * 4 * shake : 0;
+  ctx.save(); ctx.translate(x + sx, y); rrect(ctx, -170, -95, 340, 190, 14); fillStroke(ctx, '#fffdf2', 6); text(ctx, label, 0, -30, 40, INK, INK, 0); ctx.restore();
+  if (tick > 0) { ctx.save(); ctx.translate(x, y + 45); ctx.scale(tick, tick); circle(ctx, 0, 0, 34); fillStroke(ctx, '#2f9a4a', 5); line(ctx, -14, 0, -2, 14, 8, '#fff'); line(ctx, -2, 14, 18, -14, 8, '#fff'); ctx.restore(); }
+  if (f >= 1.2) return;
+  ctx.save(); ctx.translate(x + sx, y + 45 + 900 * f * f); ctx.rotate(-.08 + f * 2.2); ctx.globalAlpha = clamp(1.2 - f);
+  ctx.font = '800 44px Poppins'; const w = ctx.measureText('BANNED').width + 30;
+  rrect(ctx, -w / 2, -34, w, 56, 8); ctx.lineWidth = 6; ctx.strokeStyle = '#e8413a'; ctx.stroke();
+  text(ctx, 'BANNED', 0, 12, 44, '#e8413a', INK, 0);
+  if (shake > .5) { line(ctx, -60, -40, -20, 0, 4, '#7a1f1f'); line(ctx, -20, 0, -40, 30, 4, '#7a1f1f'); }
+  ctx.restore();
+}
+function banBoard(ctx, t, o = {}) {
+  corkBoard(ctx);
+  BANS.forEach(([l, x, y], i) => banCard(ctx, t, x, y, l, o.fall ? o.fall(i, t) : 0, o.shake || 0, o.tick ? o.tick(i, t) : 0));
+}
+
+// ================= 8. Back to the coffee (lines 74-83) =================
+// 79. the cup on the table, steam rising
+const c79 = camera([[cut(74), { x: CUPX, y: FLOOR - 160, z: 2.6 }], [cut(75), { x: CUPX + 20, y: FLOOR - 170, z: 2.9 }, 'inout']]);
+shot(cut(74), cut(75), (ctx, lt, t) => { c79.apply(ctx, t); setCoffeeHouse(ctx, t, {}); coffeeTable(ctx, t, CUPX + 40, true); steam(ctx, t, CUPX, FLOOR - 220, .8, 2); },
+  { tr: 'whip', dir: 'left', meta: { change: true } });
+cue(cut(74) + .2, 'swish', .3);
+// 80. whispering figures at a back table; a torch passes outside
+const c80 = camera([[cut(75), { x: 1180, y: FLOOR - 300, z: 1.6 }], [cut(76), { x: 1220, y: FLOOR - 320, z: 1.8 }]]);
+shot(cut(75), cut(76), (ctx, lt, t) => { c80.apply(ctx, t); setCoffeeHouse(ctx, t, { torch: 1300 + (t - cut(75)) * 90 }); plotters(ctx, t); }, { meta: { change: true } });
+// 81. Bix sips and looks around nervously
+const bixE = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55, prop(ctx, h) { if (window.__cupE) cup(ctx, h.R[0] + 10, h.R[1] - 6, 20); } });
+const tDrain = L0(92) + .1, tDown = L1(92) + .35, tEnd = L1(92) + 1.2;
+bixE.pose(0, 'sit', { hands: { R: [.44, -.52] } }).face(0, 'calm', { set: { eye: .35 } })
+  .look(L0(76) + .4, [-.9, 0]).face(L0(76) + .4, 'scared').emote(L0(76) + .5, 'sweat', 1.5).look(L0(76) + 1.2, [.9, 0])
+  .pose(cut(91), 'sit', { hands: { R: [.6, .05] } }).face(cut(91), 'calm').look(cut(91), [0, 0])
+  .pose(tDrain, 'sit', { hands: { R: [.44, -.52] }, blend: .35 }).face(tDrain, 'calm', { set: { eye: .3 } })
+  .pose(tDown, 'sit', { hands: { R: [.75, .55] }, blend: .35 }).face(tDown, 'happy').emote(tDown + .2, 'love', 1.4);
+const cupInHandE = t => t < tDown + .2;
+function cafeEnd(ctx, t, o = {}) {
+  setCoffeeHouse(ctx, t, o); cushion(ctx, BIXX); coffeeTable(ctx, t, CUPX + 40, !cupInHandE(t));
+  window.__cupE = cupInHandE(t); bixE.draw(ctx, t); window.__cupE = false;
+}
+const c81 = camera([[cut(76), { x: BIXX + 60, y: FLOOR - 280, z: 2.1 }], [cut(77), { x: BIXX + 70, y: FLOOR - 280, z: 2.3 }]]);
+shot(cut(76), cut(77), (ctx, lt, t) => { c81.apply(ctx, t); cafeEnd(ctx, t); }, { meta: { change: true } });
+cue(L0(76) + .4, 'tick', .4);
+// 82. Mecca: the doors shut and open again and again, 1512 to 1524
+const tMecca2 = L0(77) + 4.3;
+const doorK = t => { const u = (t - L0(77) - .6) / .8; return u < 0 ? 0 : (Math.floor(u) % 2 ? 1 - clamp((u % 1) * 3) : clamp((u % 1) * 3)); };
+const c82 = camera([[cut(77), { x: 960, y: 520, z: 1.0 }], [tMecca2, { x: 960, y: 540, z: 1.12 }]]);
+shot(cut(77), tMecca2, (ctx, lt, t) => { c82.apply(ctx, t); vigSky(ctx, '#e8a860', '#f6dcb0'); archDoor(ctx, t, 960, doorK(t)); tag(ctx, 960, 60, 'MECCA', 46); },
+  { tr: 'whip', dir: 'right', meta: { kind: 'establish', change: true } });
+const c82b = camera([[tMecca2, { x: 960, y: 600, z: 1.35 }], [cut(78), { x: 960, y: 620, z: 1.5 }]]);
+shot(tMecca2, cut(78), (ctx, lt, t) => {
+  c82b.apply(ctx, t); vigSky(ctx, '#e8a860', '#f6dcb0'); archDoor(ctx, t, 960, doorK(t));
+  calendar(ctx, 1380, 520, 'YEAR', Math.round(lerp(1512, 1524, clamp((t - tMecca2) / 4))), '', 0);
+}, { meta: { change: true } });
+for (let i = 0; i < 11; i++) cue(L0(77) + .6 + i * .8, 'thud', .35);
+// 83. a London coffee house, loud and busy
+const c83 = camera([[cut(78), { x: 800, y: 560, z: 1.05 }], [cut(79), { x: 1100, y: 560, z: 1.12 }]]);
+shot(cut(78), cut(79), (ctx, lt, t) => { c83.apply(ctx, t); londonRoom(ctx, t); tag(ctx, 1500, 80, 'LONDON', 44); }, { tr: 'whip', dir: 'left', meta: { kind: 'establish', change: true } });
+cue(cut(78) + .3, 'cheer', .3);
+// 84. a royal decree nailed to the door (a crown on the paper, no face)
+const tDecree = L0(79) + .6, tGossip = L0(79) + 2.6;
+const c84 = camera([[cut(79), { x: 960, y: 500, z: 1.1 }], [tGossip, { x: 960, y: 480, z: 1.25 }]]).hit(tDecree, 14);
+function londonDoor(ctx, t, open = 0) {
+  ctx.fillStyle = '#4a3a30'; ctx.fillRect(-400, -400, 2800, 1900);
+  for (let y = -400; y < 1100; y += 80) for (let x = -400 + (y / 80 % 2) * 70; x < 2400; x += 140) { rrect(ctx, x + 3, y + 3, 134, 74, 6); fillStroke(ctx, '#7a4a3a', 4); }
+  ctx.fillStyle = '#ffd59a'; ctx.fillRect(760, 160, 400, 740); glow(ctx, 960, 500, 400, '255,200,120', .35);
+  ctx.save(); ctx.translate(760, 0); ctx.scale(1 - .8 * open, 1); rrect(ctx, 0, 160, 400, 740, 6); fillStroke(ctx, '#2a3a2a', 8); ctx.restore();
+  ctx.fillStyle = '#3a3030'; ctx.fillRect(-400, 900, 2800, 400);
+}
+shot(cut(79), tGossip, (ctx, lt, t) => {
+  c84.apply(ctx, t); londonDoor(ctx, t, 0);
+  lawPage(ctx, t, tDecree, 960, 470, 'BY THE KING', '', 300, .03);
+  if (t > tDecree) crownNoFace(ctx, 960, 620, .5);
+}, { meta: { change: true } });
+cue(tDecree, 'thud', .7);
+// 85. inside: gossip bubbles drift up
+const c85 = camera([[tGossip, { x: 960, y: 520, z: 1.1 }], [cut(80), { x: 900, y: 500, z: 1.18 }]]);
+shot(tGossip, cut(80), (ctx, lt, t) => { c85.apply(ctx, t); londonRoom(ctx, t, 1); }, { meta: { change: true } });
+// 86. the crowd ignores the decree; the door stays open
+const walkers = [0, 1, 2].map(i => person({ x: 2200 + i * 260, s: 320, flip: -1, cols: [['#6a3a2a', '#3a5a4a', '#5a4a6a'][i], ['#6a3a2a', '#3a5a4a', '#5a4a6a'][i]], hat: ['cap', 'hair', 'bun'][i], hatCol: '#2a2a2a' }));
+walkers.forEach((p, i) => p.pose(0, 'walk').move(cut(80), cut(81) - .2, 900 + i * 120, null, 'linear').face(0, 'happy'));
+const c86 = camera([[cut(80), { x: 1100, y: 520, z: 1.0 }], [cut(81), { x: 980, y: 520, z: 1.06 }]]);
+shot(cut(80), cut(81), (ctx, lt, t) => {
+  c86.apply(ctx, t); londonDoor(ctx, t, 1); lawPage(ctx, t, -1, 1300, 360, 'BY THE KING', '', 220, .05);
+  walkers.forEach(p => p.draw(ctx, t));
+  if (t > L0(80) + .8) tag(ctx, 960, 110, 'STILL OPEN', 40, '#c8f0c8');
+}, { meta: { change: true } });
+// 87. Europe: a cup under a question; then the 1600 decree turns the cross to a tick
+const c87 = camera([[cut(81), { x: 960, y: 540, z: 1.1 }], [cut(82), { x: 960, y: 520, z: 1.2 }]]);
+function bigCup(ctx, t) { ctx.save(); ctx.translate(960, 640); ctx.scale(5, 5); cup(ctx, 0, 0, 22); ctx.restore(); steam(ctx, t, 960, 470, 1.4, 3); }
+shot(cut(81), cut(82), (ctx, lt, t) => {
+  c87.apply(ctx, t); corkBoard(ctx); bigCup(ctx, t); tag(ctx, 960, 160, 'EUROPE', 44);
+  if (t > L0(81) + 2.6) { const k = backOut(clamp((t - L0(81) - 2.6) / .3)); ctx.save(); ctx.translate(1300, 420); ctx.scale(k, k); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
+}, { tr: 'whip', dir: 'right', meta: { change: true } });
+cue(L0(81) + 2.6, 'fail', .4);
+const c87b = camera([[cut(82), { x: 960, y: 540, z: 1.2 }], [cut(83), { x: 960, y: 540, z: 1.05 }]]);
+shot(cut(82), cut(83), (ctx, lt, t) => {
+  c87b.apply(ctx, t); corkBoard(ctx); bigCup(ctx, t);
+  lawPage(ctx, t, L0(82) + 1.2, 470, 520, 'DECREE', '1600', 280, -.06);
+  const tk = clamp((t - L0(82) - 3.2) / .3);
+  if (tk < 1) { ctx.save(); ctx.translate(1300, 420); ctx.scale(1 - tk, 1 - tk); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
+  if (tk > 0) { ctx.save(); ctx.translate(1300, 420); ctx.scale(backOut(tk), backOut(tk)); circle(ctx, 0, 0, 90); fillStroke(ctx, '#2f9a4a', 8); line(ctx, -38, 0, -6, 34, 20, '#fff'); line(ctx, -6, 34, 46, -34, 20, '#fff'); ctx.restore(); }
+}, { meta: { change: true } });
+cue(L0(82) + 1.2, 'thud', .6); cue(L0(82) + 3.2, 'ding', .6);
+// 88. Prussia: beans cross a border; a hand slaps them down; coins leave a chest
+const tSlap = L0(83) + 2.2, tChest = L0(83) + 3.4;
+const c88 = camera([[cut(83), { x: 960, y: 560, z: 1.1 }], [tChest, { x: 960, y: 540, z: 1.2 }]]).hit(tSlap, 18);
+shot(cut(83), tChest, (ctx, lt, t) => {
+  c88.apply(ctx, t); ctx.fillStyle = '#c8d8a8'; ctx.fillRect(-400, -400, 2800, 1900);
+  ctx.save(); ctx.setLineDash([40, 26]); ctx.lineWidth = 14; ctx.strokeStyle = '#7a1f1f'; ctx.beginPath(); ctx.moveTo(1000, -100); ctx.lineTo(1000, 1200); ctx.stroke(); ctx.restore();
+  tag(ctx, 1420, 140, 'PRUSSIA', 44);
+  for (let i = 0; i < 7; i++) { const st = Math.min(t, tSlap), x = 300 + i * 90 + (st - cut(83)) * 240; bean(ctx, Math.min(x, 1180 + i * 20), 560 + (i % 3) * 60 - (i % 2) * 40, i); }
+  const u = clamp((t - tSlap + .25) / .25); hand(ctx, 1120, lerp(-200, 520, easeIn(u)), -Math.PI / 2, '#e2b48a');
+  if (t > tSlap) stamp(ctx, t, tSlap, 'BANNED', 1400, 820, '#e8413a', 80);
+}, { tr: 'whip', dir: 'left', meta: { change: true } });
+cue(tSlap, 'hit', .8);
+const c88b = camera([[tChest, { x: 960, y: 600, z: 1.2 }], [cut(84), { x: 960, y: 560, z: 1.05 }]]);
+shot(tChest, cut(84), (ctx, lt, t) => {
+  c88b.apply(ctx, t); ctx.fillStyle = '#6b4a30'; ctx.fillRect(-400, -400, 2800, 1900);
+  chest(ctx, 760, 820, 1);
+  for (let i = 0; i < 9; i++) { const u = clamp((t - tChest - i * .25) / 1.0); if (u > 0 && u < 1) coin(ctx, lerp(760, 1700, u), 700 - 380 * Math.sin(u * Math.PI), 40, ''); }
+  if (t > tChest + .6) tag(ctx, 1400, 200, 'PAID TO OTHER LANDS', 36);
+}, { meta: { change: true } });
+for (let i = 0; i < 6; i++) cue(tChest + i * .25, 'tick', .3);
+
+// ================= 9. The answer (lines 84-92) =================
+// 89. the board with every ban from the film
+const c89 = camera([[cut(84), { x: 960, y: 540, z: 1.25 }], [cut(85), { x: 960, y: 540, z: 1.0 }]]);
+shot(cut(84), cut(85), (ctx, lt, t) => { c89.apply(ctx, t); banBoard(ctx, t); }, { tr: 'zoom', meta: { change: true } });
+// 90. MONEY, POWER, FEAR hit one by one
+const tR = [L0(85) + .05, L0(85) + .9, L0(85) + 1.8];
+const c90 = camera([[cut(85), { x: 960, y: 540, z: 1.0 }], [cut(86), { x: 960, y: 540, z: 1.08 }]]);
+tR.forEach(x => c90.hit(x + .3, 10));
+shot(cut(85), cut(86), (ctx, lt, t) => {
+  c90.apply(ctx, t); banBoard(ctx, t); ctx.fillStyle = 'rgba(30,20,10,.35)'; ctx.fillRect(-400, -400, 2800, 1900);
+  reasonCard(ctx, t, tR[0], 520, 560, 'MONEY', '#2f9a4a'); reasonCard(ctx, t, tR[1], 960, 560, 'POWER', '#7a2a8a'); reasonCard(ctx, t, tR[2], 1400, 560, 'FEAR', '#c23b3b');
+}, { meta: { change: true } });
+tR.forEach(x => cue(x + .3, 'thud', .7));
+// 91. three callbacks: butter makers' sales, the king's archers, a room full of talk
+const tCb = [L0(86), L0(86) + 2.35, L0(86) + 4.5];
+const c91a = camera([[cut(86), { x: 960, y: 540, z: 1.1 }], [tCb[1] - .2, { x: 1000, y: 540, z: 1.2 }]]);
+shot(cut(86), tCb[1] - .2, (ctx, lt, t) => { c91a.apply(ctx, t); factoryBelt(ctx, t); salesArrow(ctx, t, cut(86) + .3, 1420, 520); }, { meta: { change: true } });
+const c91b = camera([[tCb[1] - .2, { x: 1000, y: 600, z: 1.1 }], [tCb[2] - .2, { x: 1100, y: 600, z: 1.18 }]]);
+shot(tCb[1] - .2, tCb[2] - .2, (ctx, lt, t) => { c91b.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400); target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t)); crownNoFace(ctx, 300, 180, .6); }, { meta: { change: true } });
+const c91c = camera([[tCb[2] - .2, { x: 960, y: 540, z: 1.1 }], [cut(87), { x: 960, y: 520, z: 1.25 }]]);
+shot(tCb[2] - .2, cut(87), (ctx, lt, t) => { c91c.apply(ctx, t); londonRoom(ctx, t, 1); }, { meta: { change: true } });
+// 92. "here's the twist": the stamps start to shake and crack
+const c92 = camera([[cut(87), { x: 960, y: 540, z: 1.12 }], [cut(88), { x: 960, y: 540, z: 1.0 }]]);
+shot(cut(87), cut(88), (ctx, lt, t) => { c92.apply(ctx, t); banBoard(ctx, t, { shake: clamp((t - L0(87) - .5) / 2) }); }, { meta: { change: true } });
+cue(L0(87) + .3, 'sting', .45); cue(L0(87) + 2.4, 'crack', .5);
+// 93. margarine, bread, pinball and video games come back: each BANNED falls off
+const tBack = [L0(88) + 1.1, L0(88) + 3.5, L0(88) + 5.6];
+function fallStamp(ctx, t, t0, x, y) { const f = clamp((t - t0) / .8) * 1.2; if (f < 1.2) { ctx.save(); ctx.translate(x, y + 900 * f * f); ctx.rotate(-.12 + f * 2.2); ctx.globalAlpha = clamp(1.2 - f); text(ctx, 'BANNED', 0, 0, 100, '#e8413a', INK, 0); ctx.restore(); } }
+const c93a = camera([[cut(88), { x: MX + 40, y: TABLE_Y - 100, z: 1.6 }], [tBack[1] - .3, { x: MX + 60, y: TABLE_Y - 110, z: 1.75 }]]);
+shot(cut(88), tBack[1] - .3, (ctx, lt, t) => { c93a.apply(ctx, t); kitchen1900(ctx, t, (ctx, t) => margarineBlock(ctx, MX + 120, TABLE_Y, '#f7d23a')); fallStamp(ctx, t, tBack[0], MX + 120, TABLE_Y - 140); }, { tr: 'whip', dir: 'right', meta: { change: true } });
+const c93b = camera([[tBack[1] - .3, { x: MX, y: TABLE_Y - 100, z: 1.6 }], [tBack[2] - .3, { x: MX + 20, y: TABLE_Y - 100, z: 1.75 }]]);
+shot(tBack[1] - .3, tBack[2] - .3, (ctx, lt, t) => { c93b.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => loaf(ctx, MX + 40, TABLE_Y, 1)); fallStamp(ctx, t, tBack[1], MX + 40, TABLE_Y - 160); }, { tr: 'whip', dir: 'right', meta: { change: true } });
+const c93c = camera([[tBack[2] - .3, { x: 960, y: 560, z: 1.2 }], [cut(89), { x: 960, y: 540, z: 1.3 }]]);
+shot(tBack[2] - .3, cut(89), (ctx, lt, t) => {
+  c93c.apply(ctx, t); setArcade(ctx, t); pinTable(ctx, t, 640, FLOOR, 1, { seed: 4 }); crt(ctx, t, 1400, FLOOR - 120, 1, 2, 1.3);
+  fallStamp(ctx, t, tBack[2], 640, FLOOR - 560); fallStamp(ctx, t, tBack[2] + .15, 1400, FLOOR - 480);
+}, { tr: 'whip', dir: 'right', meta: { change: true } });
+tBack.forEach(x => cue(x, 'pop', .6)); cue(tBack[2] + .15, 'pop', .5);
+// 94. the thirty scrolls blow away; the wreath goes back on the door
+const tWreath = L0(89) + 2.9;
+const c94 = camera([[cut(89), { x: 960, y: 560, z: 1.0 }], [tWreath, { x: 960, y: 540, z: 1.1 }]]);
+shot(cut(89), tWreath, (ctx, lt, t) => {
+  c94.apply(ctx, t); setMedievalStreet(ctx, t); const R = rng(41), wind = clamp((t - L0(89) - .4) / 2);
+  for (let i = 0; i < 18; i++) { const x0 = 200 + R() * 1500, y0 = 200 + R() * 500, sp = .6 + R(); scroll(ctx, x0 + wind * 1800 * sp, y0 - wind * 300 * sp, 110, String(Math.round(lerp(1314, 1667, i / 17))), (R() - .5) * .5 + wind * 4 * sp); }
+  football(ctx, 960, FLOOR - 40 - Math.abs(Math.sin(t * 5)) * 140, 40, t * 6);
+}, { tr: 'whip', dir: 'left', meta: { change: true } });
+cue(L0(89) + .4, 'whoosh', .6);
+const c94b = camera([[tWreath, { x: 950, y: 560, z: 1.3 }], [cut(90), { x: 950, y: 520, z: 1.15 }]]);
+shot(tWreath, cut(90), (ctx, lt, t) => {
+  c94b.apply(ctx, t); setSnowStreet(ctx, t); const w = clamp((t - tWreath - .2) / .4); wreath(ctx, 950, lerp(-200, FLOOR - 220, backOut(w)));
+  if (t > tWreath + .8) tag(ctx, 950, 260, '13 YEARS LATER', 40, '#c8f0c8');
+}, { meta: { change: true } });
+cue(tWreath + .5, 'ding', .5);
+// 95. pull back to the whole board: every stamp gone, every card ticked
+const c95 = camera([[cut(90), { x: 960, y: 560, z: 1.3 }], [cut(91), { x: 960, y: 540, z: .95 }]]);
+shot(cut(90), cut(91), (ctx, lt, t) => { c95.apply(ctx, t); banBoard(ctx, t, { fall: () => 1.2, tick: (i, t) => backOut(clamp((t - L0(90) - .2 - i * .18) / .3)) }); }, { tr: 'zoom', meta: { kind: 'wide', change: true } });
+for (let i = 0; i < 9; i++) cue(L0(90) + .2 + i * .18, 'pop', .25);
+// 96. back in the coffee house: Bix with his cup
+const c96 = camera([[cut(91), { x: 1000, y: 560, z: 1.0 }], [cut(92), { x: 930, y: 620, z: 1.35 }, 'inout']], { drift: .5 });
+shot(cut(91), cut(92), (ctx, lt, t) => { c96.apply(ctx, t); cafeEnd(ctx, t, { torch: 1300 + (t - cut(91)) * 80 }); coffeeFront(ctx); }, { tr: 'whip', dir: 'right', meta: { change: true } });
+// 97. he drains the cup, sets it down, smiles; then the moving end card
+const END = L1(92) + 13;
+const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 2.5, { x: 960, y: 520, z: 1.0 }, 'inout'], [END, { x: 990, y: 520, z: 1.04 }]], { drift: .4 });
+shot(cut(92), END, (ctx, lt, t) => {
+  c97.apply(ctx, t); cafeEnd(ctx, t, {}); coffeeFront(ctx);
+  if (t > tEnd + 1.5) {
+    const a = clamp((t - tEnd - 1.5) / .8);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .55 * a; ctx.fillStyle = '#1a0e08'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a;
+    text(ctx, 'What will they ban next?', W / 2, H * .2, 64, '#fffdf2', INK, 8);
+    ctx.restore();
+  }
+}, { meta: { change: true } });
+cue(tDrain, 'drip', .4); cue(tDown, 'click', .5); cue(tEnd + 1.5, 'sting', .35);
