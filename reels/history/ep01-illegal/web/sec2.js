@@ -3,7 +3,7 @@
 // ---------- sets and props for this section ----------
 // a pinball table seen from the side: legs, a sloped playfield under glass, the backbox with lights
 function pinTable(ctx, t, x, y, k = 1, o = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * .65, k * .65);   // .65: playfield at a grown-up's hips, backbox just above the head
   line(ctx, -170, 0, -160, -250, 14); line(ctx, 190, 0, 180, -290, 14);
   path(ctx, [[-200, -250], [210, -300], [210, -350], [-200, -300]], true); fillStroke(ctx, '#c23b3b', 6);
   if (!o.broken) {
@@ -136,7 +136,7 @@ function gavel(ctx, x, y, ang) {
 // ---------- the cast for this section ----------
 const bixP = bix({ x: 800, flip: 1, autoTurn: false, turn: .5 });
 const tFlip = [L0(28) + .1, L0(28) + .5, L0(28) + .8, L0(28) + 1.2];
-bixP.pose(0, 'push', { hands: { L: [.85, .35], R: [.95, .3] } }).face(0, 'grin');
+bixP.pose(0, 'push', { hands: { L: [.88, .3], R: [.98, .27] } }).face(0, 'grin');
 tFlip.forEach((tf, i) => bixP.pose(tf, 'push', { hands: { L: [.85, i % 2 ? .45 : .3], R: [.95, i % 2 ? .25 : .4] }, blend: .08 }));
 const tHammer = L0(31) + .9;
 bixP.pose(cut(31), 'push', { hands: { L: [.85, .35], R: [.95, .3] } }).face(cut(31), 'happy')
@@ -158,36 +158,64 @@ shot(cut(29), cut(30), (ctx, lt, t) => {
   if (t > tNotice + .6) stamp(ctx, t, tNotice + .6, 'BANNED', 960, 470, '#e8413a', 90);
 }, { meta: { change: true } });
 cue(tNotice, 'thud', .7); cue(tNotice + .6, 'thud', .6);
-// 32. close on the coin slot: nickels and dimes drop in, then freeze as the line ends
-const c32 = camera([[cut(30), { x: 960, y: 540, z: 1.0 }], [cut(31), { x: 960, y: 520, z: 1.18 }]]);
-const coinT = [0, .9, 1.8, 2.7, 3.5].map(d => L0(30) + 1.2 + d);
+// 32. a school kid (a generic figure) feeds nickels and dimes into a machine's coin door, one after another,
+// then turns out his empty pockets as the line ends
+// a pinball machine seen from the front, at the scale of pinTable: legs, the cabinet with its coin door, the
+// playfield glass sloping back to the lit backbox
+function pinFront(ctx, t, x, y = FLOOR) {
+  line(ctx, x - 62, y, x - 58, y - 100, 12); line(ctx, x + 62, y, x + 58, y - 100, 12);
+  path(ctx, [[x - 66, y - 95], [x + 66, y - 95], [x + 66, y - 178], [x - 66, y - 178]], true); fillStroke(ctx, '#c23b3b', 6);
+  path(ctx, [[x - 66, y - 178], [x + 66, y - 178], [x + 58, y - 236], [x - 58, y - 236]], true); ctx.fillStyle = 'rgba(190,230,255,.6)'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+  for (let i = 0; i < 3; i++) { const on = Math.sin(t * 11 + i * 2.1) > 0; circle(ctx, x - 30 + i * 30, y - 205, 7); fillStroke(ctx, on ? '#ffe066' : '#7a6a3a', 3); }
+  path(ctx, [[x - 62, y - 236], [x + 62, y - 236], [x + 62, y - 400], [x - 62, y - 400]], true); fillStroke(ctx, '#2b3d8f', 6);
+  for (let i = 0; i < 4; i++) { const on = Math.sin(t * 9 + i * 1.7) > 0; circle(ctx, x - 39 + i * 26, y - 330, 8); fillStroke(ctx, on ? '#ffe066' : '#5a5030', 3); }
+  text(ctx, 'PIN', x, y - 280, 34, '#ffe066', INK, 5);
+  // the coin door: two slots, 5 and 10 cents
+  rrect(ctx, x - 40, y - 168, 80, 62, 6); fillStroke(ctx, '#d8d2c0', 4);
+  for (const dx of [-17, 17]) { rrect(ctx, x + dx - 4, y - 160, 8, 26, 3); ctx.fillStyle = '#1a1a1a'; ctx.fill(); }
+  text(ctx, '5¢', x - 17, y - 118, 13, '#7a1f1f', INK, 0); text(ctx, '10¢', x + 17, y - 118, 13, '#7a1f1f', INK, 0);
+}
+const PM = 1060, SLOT = [[PM - 17, FLOOR - 152], [PM + 17, FLOOR - 152]];
+const coinT = [0, .8, 1.6, 2.4, 3.1].map(d => L0(30) + 1.0 + d);
+const tPockets = coinT[4] + .7;
+const kid32 = kid({ x: 960, flip: 1, autoTurn: false, turn: .45, cols: ['#3d7be8', '#3d7be8'], hat: 'cap', hatCol: '#e8413a' });
+// the hand goes to the right slot for each coin, then dips back to the pocket for the next
+const slotHand = t => { const i = coinT.findIndex(x => t < x + .35); const k = i < 0 ? 4 : i, t0 = coinT[k], [sx, sy] = SLOT[k % 2];
+  const u = clamp((t - (t0 - .4)) / .4), back = clamp((t - t0) / .3); return [lerp(985, sx - 6, easeOut(u) * (1 - back * .9)), lerp(FLOOR - 112, sy + 4, easeOut(u) * (1 - back * .9))]; };
+kid32.pose(0, 'stand').face(0, 'happy')
+  .grip(cut(30), tPockets - .15, 'R', slotHand, .15)
+  .prop(cut(30), tPockets - .15, (ctx, h, fl, t) => { const k = coinT.findIndex(x => t < x); if (k < 0) return; const near = t > coinT[k] - .45; if (!near) return;
+    ctx.save(); ctx.translate(h.R[0] + 6, h.R[1] - 4); ctx.scale(.35, 1); circle(ctx, 0, 0, k % 2 ? 9 : 11); fillStroke(ctx, '#c8ccd2', 3); ctx.restore(); })
+  .pose(tPockets, 'shrug', { hands: { L: [-.25, .35], R: [.25, .35] }, blend: .2 }).face(tPockets, 'sad').emote(tPockets + .15, 'sweat', 1.3);
+const c32 = camera([[cut(30), { x: 1000, y: FLOOR - 200, z: 2.3 }], [cut(31), { x: 1010, y: FLOOR - 190, z: 2.6 }]]);
 shot(cut(30), cut(31), (ctx, lt, t) => {
-  c32.apply(ctx, t); const tf = Math.min(t, L1(30) - .1);
-  ctx.fillStyle = '#c23b3b'; ctx.fillRect(-400, -400, 2800, 1900);
-  rrect(ctx, 640, 200, 640, 680, 30); fillStroke(ctx, '#d8d2c0', 8);
-  rrect(ctx, 930, 300, 60, 200, 20); fillStroke(ctx, '#2a2a2a', 6);
-  text(ctx, '5¢', 820, 420, 70, '#7a1f1f', INK, 0); text(ctx, '10¢', 1100, 420, 70, '#7a1f1f', INK, 0);
-  coinT.forEach((t0, i) => { const u = (tf - t0) / .45; if (u < 0 || u > 1) return; coin(ctx, 960, lerp(-60, 330, easeIn(u)), i % 2 ? 44 : 52, i % 2 ? '10' : '5', u * 8); });
-  const hk = clamp((tf - L0(30) - .9) / .4); hand(ctx, 1120 + 260 * (1 - hk), 120 - 30 * Math.sin(tf * 3), Math.PI * .8, '#e2b48a');
+  c32.apply(ctx, t); setArcade(ctx, t); pinFront(ctx, t, PM);
+  kid32.draw(ctx, t);
+  // empty pockets: two white flaps turned out at the hips
+  if (t > tPockets) { const k = easeOut(clamp((t - tPockets) / .25)); for (const dx of [-26, 26]) { ctx.save(); ctx.translate(960 + dx, FLOOR - 118); ctx.scale(1, k); path(ctx, [[-14, 0], [14, 0], [9, 26], [-9, 26]], true); fillStroke(ctx, '#fffdf2', 4); ctx.restore(); } }
+  coinT.forEach((t0, i) => { if (t > t0 && t < t0 + .25) { const [sx, sy] = SLOT[i % 2]; for (let a = 0; a < 5; a++) line(ctx, sx + Math.cos(a * 1.3) * 12, sy - 14 + Math.sin(a * 1.3) * 12, sx + Math.cos(a * 1.3) * 24, sy - 14 + Math.sin(a * 1.3) * 24, 3, '#ffe066'); } });
+  if (t > coinT[2] - .2) tag(ctx, 1225, FLOOR - 330, 'NICKELS & DIMES', 22);
   if (t > L1(30) - .1) { ctx.fillStyle = 'rgba(30,20,40,.25)'; ctx.fillRect(-400, -400, 2800, 1900); }
 }, { meta: { stake: true, change: true } });
 coinT.forEach(t0 => cue(t0 + .45, 'tick', .5));
-// 33. a heavy hammer swings in from off frame (hands only); Bix ducks
-const c33 = camera([[cut(31), { x: 920, y: 560, z: 1.25 }], [tHammer + .15, { x: 980, y: 560, z: 1.4 }]]).hit(tHammer + .15, 30);
-function sledge(ctx, x, y, ang) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-  line(ctx, 0, 0, 0, -420, 26, '#8a5a32'); line(ctx, 0, 0, 0, -420, 12, '#a8703e');
-  rrect(ctx, -110, -500, 220, 110, 14); fillStroke(ctx, '#5a5a5a', 7);
-  circle(ctx, 0, -40, 40); fillStroke(ctx, '#e2b48a', 6); circle(ctx, 0, -150, 40); fillStroke(ctx, '#e2b48a', 6);
-  line(ctx, 0, -40, 200, 260, 64, '#3a3a58');
-  ctx.restore();
-}
-const tGlass = L0(31) + 1.8;
+// 33. a police officer (a generic figure; the mayor is never drawn) swings a sledgehammer down onto the glass; Bix ducks
+const c33 = camera([[cut(31), { x: 1080, y: 600, z: 1.3 }], [tHammer + .15, { x: 1120, y: 610, z: 1.45 }]]).hit(tHammer + .15, 30);
+const GLASS = [1130, FLOOR - 222], tGlass = L0(31) + 1.8;
+const cop = actor({ name: 'cop', style: 'classic', s: 390, x: 1420, y: FLOOR, flip: -1, autoTurn: false, turn: .3, cols: ['#2b3d8f', '#2b3d8f'], pants: '#1f2a5a', hat: 'cap', hatCol: '#1f2a5a' });
+// the swing: drawn back at chest height behind him, then swung across; the head of the hammer lands on the glass
+const swingK = t => easeIn(clamp((t - (tHammer - .25)) / .4));
+const copHands = t => { const k = swingK(t), up = [1600, FLOOR - 200], dn = [1275, FLOOR - 200];   // a sideways swing at chest height, below his head
+  const p = [lerp(up[0], dn[0], k), lerp(up[1], dn[1], k)]; return [p, [p[0] - 34 * (1 - k) - 30 * k, p[1] + 30 * (1 - k) - 8 * k]]; };
+cop.pose(0, 'stand').face(0, 'angry')
+  .grip(cut(31), tGlass, 'R', t => copHands(t)[0], .2).grip(cut(31), tGlass, 'L', t => copHands(t)[1], .2)
+  .prop(cut(31), tGlass, (ctx, h, fl, t) => {
+    const aHit = Math.atan2(GLASS[1] - h.R[1], GLASS[0] - h.R[0]), k = swingK(t), a = lerp(-.6, aHit > 0 ? aHit - TAU : aHit, k);   // drawn back up and behind, then over the top onto the glass
+    ctx.save(); ctx.translate(h.R[0], h.R[1]); ctx.rotate(a);
+    line(ctx, -16, 0, 140, 0, 14, '#8a5a32'); ctx.save(); ctx.translate(150, 0); rrect(ctx, -20, -36, 40, 72, 8); fillStroke(ctx, '#5a5a5a', 6); ctx.restore();
+    ctx.restore(); });
 shot(cut(31), tGlass, (ctx, lt, t) => {
-  c33.apply(ctx, t); setArcade(ctx, t); pinTable(ctx, t, 1060, FLOOR, 1, { seed: 1 }); bixP.draw(ctx, t);
-  const u = clamp((t - (tHammer - .5)) / .65), ang = lerp(1.4, -.05, easeIn(u));
-  sledge(ctx, 1520, 820, ang);
-  if (t > tHammer + .15) particles(ctx, t, Object.assign({}, FX.sparks, { t0: tHammer + .15, x: 1100, y: FLOOR - 340, n: 18 }));
+  c33.apply(ctx, t); setArcade(ctx, t); pinTable(ctx, t, 1060, FLOOR, 1, { seed: 1 }); bixP.draw(ctx, t); cop.draw(ctx, t);
+  if (t > tHammer + .15) particles(ctx, t, Object.assign({}, FX.sparks, { t0: tHammer + .15, x: GLASS[0], y: GLASS[1], n: 18 }));
 }, { meta: { change: true } });
 cue(tHammer - .4, 'whoosh', .6); cue(tHammer + .15, 'clank', .8);
 // 34. the glass breaks in slow motion (one of the film's few slow beats)
@@ -224,14 +252,32 @@ shot(cut(33), cut(34), (ctx, lt, t) => {
 }, { tr: 'zoom', meta: { kind: 'map', change: true } });
 CITY.forEach(([, , , d]) => cue(L0(33) + d + .2, 'thud', .6));
 // 37. a dusty machine under a sheet; the years run 1942 to 1976
-const c37 = camera([[cut(34), { x: 960, y: 560, z: 1.25 }], [cut(35), { x: 960, y: 540, z: 1.05 }]]);
+// a dust sheet over the table: it rests on the backbox top and the playfield's front corner, falls in folds,
+// and its wavy hem hangs a little below the playfield, so the legs show beneath it
+function dustSheet(ctx, x, y) {
+  // it covers the backbox and the back half of the playfield; the front half of the glass shows, dull with dust
+  const hem = []; for (let i = 0; i <= 10; i++) { const u = i / 10; hem.push([lerp(x + 178, x - 46, u), y - 116 + 12 * Math.sin(u * Math.PI * 4) + 6 * u]); }
+  ctx.beginPath(); ctx.moveTo(x - 40, y - 214);
+  ctx.quadraticCurveTo(x + 20, y - 238, x + 86, y - 246);
+  ctx.lineTo(x + 90, y - 404); ctx.quadraticCurveTo(x + 92, y - 420, x + 108, y - 420);
+  ctx.lineTo(x + 154, y - 420); ctx.quadraticCurveTo(x + 170, y - 420, x + 172, y - 404);
+  ctx.quadraticCurveTo(x + 182, y - 260, x + 178, y - 116);
+  hem.forEach(p => ctx.lineTo(p[0], p[1])); ctx.quadraticCurveTo(x - 52, y - 170, x - 40, y - 214); ctx.closePath();
+  ctx.fillStyle = grad(ctx, x - 50, 0, x + 180, 0, [[0, '#ece6d6'], [.6, '#ddd5c2'], [1, '#c8bfa8']]); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  for (const [ax, ay, bx, by] of [[x + 92, y - 250, x + 70, y - 120], [x + 130, y - 416, x + 128, y - 118], [x + 160, y - 410, x + 166, y - 124], [x - 20, y - 220, x - 30, y - 118], [x + 30, y - 236, x + 20, y - 112]]) {
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo((ax + bx) / 2 + 10, (ay + by) / 2, bx, by); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(120,108,88,.6)'; ctx.stroke(); }
+  ctx.fillStyle = 'rgba(150,140,120,.35)'; ellipse(ctx, x + 130, y - 424, 32, 5); ctx.fill();
+  // dust dulls the uncovered glass
+  ctx.save(); ctx.globalAlpha = .5; path(ctx, [[x - 128, y - 208], [x - 40, y - 222], [x - 40, y - 210], [x - 128, y - 196]], true); ctx.fillStyle = '#9a9080'; ctx.fill(); ctx.restore();
+}
+const c37 = camera([[cut(34), { x: 1000, y: FLOOR - 260, z: 1.9 }], [cut(35), { x: 1010, y: FLOOR - 240, z: 1.6 }]]);
 shot(cut(34), cut(35), (ctx, lt, t) => {
   c37.apply(ctx, t); ctx.fillStyle = grad(ctx, 0, 0, 0, FLOOR, [[0, '#1e1a24'], [1, '#3a3038']]); ctx.fillRect(-400, -400, 2800, FLOOR + 400);
   glow(ctx, 960, 200, 600, '255,230,180', .18); ctx.fillStyle = '#2a2224'; ctx.fillRect(-400, FLOOR, 2800, 400);
   pinTable(ctx, t, 900, FLOOR, 1, { dark: 1, seed: 2 });
-  path(ctx, [[640, FLOOR - 230], [760, FLOOR - 380], [1180, FLOOR - 650], [1220, FLOOR - 300], [1160, FLOOR - 40], [700, FLOOR - 60]], true); ctx.fillStyle = 'rgba(220,214,200,.92)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  dustSheet(ctx, 900, FLOOR);
   const R = rng(9); for (let i = 0; i < 40; i++) { const x = 300 + R() * 1300, y = ((R() * 900 + t * 30 * (.5 + R())) % 900); circle(ctx, x, y, 3); ctx.fillStyle = 'rgba(255,240,210,.5)'; ctx.fill(); }
-  calendar(ctx, 1500, 420, 'YEAR', Math.round(lerp(1942, 1976, ease(clamp((t - L0(34) - .2) / 2.4)))), '', 0);
+  calendar(ctx, 1290, FLOOR - 330, 'YEAR', Math.round(lerp(1942, 1976, ease(clamp((t - L0(34) - .2) / 2.4)))), '', 0);
 }, { meta: { change: true } });
 // 38. the courtroom, April 1976: a pinball machine is wheeled in, then Bix steps up beside it
 const bixC = bix({ x: -200, flip: 1 });
@@ -344,7 +390,7 @@ shot(L0(44) + 2.6, cut(45), (ctx, lt, t) => {
   else if (t - tPlug < .45) line(ctx, 680, 460, 1240, 460, 6, '#ffffff');
   const pu = clamp((t - tPlug + .5) / .5); line(ctx, 1180, 820, 1240 + 150 * pu, 900, 18, '#2a2a2a');
   rrect(ctx, 1240 + 150 * pu, 870, 80, 60, 8); fillStroke(ctx, '#5a5a5a', 5);
-  hand(ctx, 1340 + 150 * pu, 900, -.15, '#e2b48a');
+  // the cable is yanked from off frame; the plug flies out after it
 }, { meta: { change: true } });
 cue(tPlug, 'snap', .7);
 // 49. the court in Thessaloniki: a gavel, and the law cracks

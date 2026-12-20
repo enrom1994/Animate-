@@ -1,19 +1,20 @@
-check2d ep01-illegal: 0 errors, 18 warnings
-WARN  FACE-CUT           103.33-103.33 s  bix's face is 57% off the frame
-WARN  FACE-CUT           113.50-113.50 s  kid's face is 45% off the frame
-WARN  FACE-CUT           114.17-114.17 s  kid's face is 52% off the frame
-WARN  LIMB-ON-BODY       114.33-118.17 s  kid's hand is on kid's body (fine if meant: a push, a hug)
-WARN  FACE-CUT           118.83-119.50 s  bix's face is 89% off the frame
-WARN  FACE-CUT           156.33-156.33 s  bix's face is 64% off the frame
-WARN  LIMB-ON-BODY       224.50-224.67 s  p's hand is on p's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       225.33-225.33 s  p's hand is on p's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       225.67-226.00 s  p's hand is on p's body (fine if meant: a push, a hug)
-WARN  FACE-CUT           264.33-264.33 s  p's face is 54% off the frame
-WARN  FACE-CUT           265.17-265.67 s  p's face is 92% off the frame
-WARN  FACE-CUT           267.17-267.33 s  p's face is 63% off the frame
-WARN  FACE-CUT           268.00-268.67 s  p's face is 87% off the frame
-WARN  FACE-CUT           269.50-270.83 s  p's face is 87% off the frame
-WARN  FACE-CUT           272.00-272.00 s  p's face is 35% off the frame
-WARN  FACE-CUT           306.67-306.83 s  bix's face is 88% off the frame
-WARN  FACE-CUT           368.17-368.17 s  p's face is 62% off the frame
-WARN  FACE-CUT           369.00-369.00 s  p's face is 33% off the frame
+check2d ep01-illegal: 2 errors, 17 warnings
+WARN  FACE-CUT           103.17-103.17 s  bix's face is 65% off the frame
+WARN  FACE-CUT           113.00-113.33 s  kid's face is 61% off the frame
+WARN  LIMB-ON-BODY       114.17-118.00 s  kid's hand is on kid's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           118.67-119.33 s  bix's face is 91% off the frame
+ERROR LIMB-IN-HEAD       137.00-138.00 s  cop's arm crosses its own face
+WARN  FACE-CUT           156.17-156.17 s  bix's face is 93% off the frame
+WARN  LIMB-ON-BODY       224.83-225.67 s  p's hand is on p's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           264.17-264.17 s  p's face is 61% off the frame
+WARN  FACE-CUT           265.17-265.50 s  p's face is 75% off the frame
+WARN  FACE-CUT           267.00-267.17 s  p's face is 68% off the frame
+WARN  FACE-CUT           267.83-268.00 s  p's face is 93% off the frame
+WARN  FACE-CUT           268.50-268.50 s  p's face is 59% off the frame
+WARN  FACE-CUT           269.33-270.67 s  p's face is 88% off the frame
+WARN  FACE-CUT           271.83-271.83 s  p's face is 30% off the frame
+WARN  FACE-CUT           306.67-306.67 s  bix's face is 40% off the frame
+ERROR LABEL-ON-FACE      316.83-316.83 s  "stamp:BANNED" covers 27% of p's face
+WARN  FACE-CUT           317.33-317.33 s  p's face is 91% off the frame
+WARN  FACE-CUT           368.00-368.00 s  p's face is 74% off the frame
+WARN  FACE-CUT           368.50-368.83 s  p's face is 30% off the frame

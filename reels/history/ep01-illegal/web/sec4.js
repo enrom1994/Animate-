@@ -163,7 +163,10 @@ shot(cut(83), tChest, (ctx, lt, t) => {
   ctx.save(); ctx.setLineDash([40, 26]); ctx.lineWidth = 14; ctx.strokeStyle = '#7a1f1f'; ctx.beginPath(); ctx.moveTo(1000, -100); ctx.lineTo(1000, 1200); ctx.stroke(); ctx.restore();
   tag(ctx, 1420, 140, 'PRUSSIA', 44);
   for (let i = 0; i < 7; i++) { const st = Math.min(t, tSlap), x = 300 + i * 90 + (st - cut(83)) * 240; bean(ctx, Math.min(x, 1180 + i * 20), 560 + (i % 3) * 60 - (i % 2) * 40, i); }
-  const u = clamp((t - tSlap + .25) / .25); hand(ctx, 1120, lerp(-200, 520, easeIn(u)), -Math.PI / 2, '#e2b48a');
+  const u = clamp((t - tSlap + .25) / .25), sy = lerp(-260, 470, easeIn(u)) - (t > tSlap ? 40 * easeOut(clamp((t - tSlap - .15) / .3)) : 0);
+  // a big rubber stamp drops onto the beans at the border, then lifts a little
+  rrect(ctx, 1110, sy - 230, 60, 170, 20); fillStroke(ctx, '#6b3e22', 6); circle(ctx, 1140, sy - 240, 46); fillStroke(ctx, '#8a5a32', 6);
+  rrect(ctx, 1040, sy - 70, 200, 70, 10); fillStroke(ctx, '#4a4a4a', 6); rrect(ctx, 1040, sy - 12, 200, 16, 6); fillStroke(ctx, '#e8413a', 4);
   if (t > tSlap) stamp(ctx, t, tSlap, 'BANNED', 1400, 820, '#e8413a', 80);
 }, { tr: 'whip', dir: 'left', meta: { change: true } });
 cue(tSlap, 'hit', .8);
@@ -225,7 +228,7 @@ shot(cut(89), tWreath, (ctx, lt, t) => {
 cue(L0(89) + .4, 'whoosh', .6);
 const c94b = camera([[tWreath, { x: 950, y: 560, z: 1.3 }], [cut(90), { x: 950, y: 520, z: 1.15 }]]);
 shot(tWreath, cut(90), (ctx, lt, t) => {
-  c94b.apply(ctx, t); setSnowStreet(ctx, t); const w = clamp((t - tWreath - .2) / .4); wreath(ctx, 950, lerp(-200, FLOOR - 220, backOut(w)));
+  c94b.apply(ctx, t); setSnowStreet(ctx, t); const w = clamp((t - tWreath - .2) / .4); wreath(ctx, 950, lerp(-200, FLOOR - 300, backOut(w)));
   if (t > tWreath + .8) tag(ctx, 950, 260, '13 YEARS LATER', 40, '#c8f0c8');
 }, { meta: { change: true } });
 cue(tWreath + .5, 'ding', .5);

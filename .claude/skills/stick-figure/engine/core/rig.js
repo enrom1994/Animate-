@@ -221,9 +221,12 @@ function drawFigure(ctx, f) {
   if (dressed) nearLeg();
   // a scarf: the tail streams behind when the figure moves, hangs when it stands (f.scarf = colour)
   const T = window.__T || 0, vx = f.vx || 0, vy = f.vy || 0, spd = Math.hypot(vx, vy) / s;
-  if (f.scarf && !limbsOnly) {
-    const back = vx > 3 ? -1 : vx < -3 ? 1 : -fl, flow = clamp(spd / 1.6), n = 8, L = .4 * s, SW = .072 * s;
-    const pts = [[neckX + back * .07 * s, neckY + .03 * s]];
+  // standing, the tail hangs down the front of the chest (drawn over the body, so it never reads as a sleeve); moving, it streams out behind
+  const scarfFront = f.scarf && !limbsOnly && clamp(spd / 1.6) < .35;
+  const scarfTail = () => {
+    const back = vx > 3 ? -1 : vx < -3 ? 1 : -fl, flow = clamp(spd / 1.6), n = 8, L = (scarfFront ? .3 : .4) * s, SW = .072 * s;
+    const wk = clamp((hr + .012 * s) / (st.headOff * s), 0, 1), wX = lerp(headX, neckX, wk), wY = lerp(headY, neckY, wk);   // just under the chin
+    const pts = [scarfFront ? [wX - back * .035 * s, wY + .03 * s] : [wX + back * .07 * s, wY + .02 * s]];
     for (let i = 1; i <= n; i++) {
       const u = i / n, a = lerp(Math.PI / 2 - back * (.42 - .22 * u), back > 0 ? -.12 : Math.PI + .12, flow * (.55 + .45 * u));
       const wv = Math.sin(T * (4 + 12 * flow) - i * .9) * (.03 + .06 * flow) * s * u;
@@ -238,7 +241,8 @@ function drawFigure(ctx, f) {
       ctx.lineWidth = .014 * s; ctx.strokeStyle = INK;
       for (let k = 0; k < 4; k++) { const o = (k - 1.5) / 1.5 * SW * .4, ln = .05 * s * (1 + .15 * Math.sin(T * 9 + k)); ctx.beginPath(); ctx.moveTo(e[0] + px * o, e[1] + py * o); ctx.lineTo(e[0] + px * o + Math.cos(ang) * ln, e[1] + py * o + Math.sin(ang) * ln); ctx.stroke(); } }
     ctx.beginPath(); ctx.moveTo(lerp(d[0], e[0], .3), lerp(d[1], e[1], .3)); ctx.lineTo(lerp(d[0], e[0], .55), lerp(d[1], e[1], .55)); ctx.strokeStyle = f.scarfStripe || '#ffffff'; ctx.lineWidth = SW; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineCap = 'round';
-  }
+  };
+  if (f.scarf && !limbsOnly && !scarfFront) scarfTail();
   // body
   if (limbsOnly) { /* no body */ }
   else if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
@@ -259,7 +263,8 @@ function drawFigure(ctx, f) {
   }
   if (!dressed) nearLeg();
   // the scarf's wrap round the neck sits over the body, under the head
-  if (f.scarf && !limbsOnly) { ctx.save(); ctx.translate(neckX, neckY + .025 * s); ctx.rotate(p.lean * fl); rrect(ctx, -.115 * s, -.035 * s, .23 * s, .07 * s, .035 * s); ctx.fillStyle = f.scarf; ctx.fill(); ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+  if (scarfFront) scarfTail();
+  if (f.scarf && !limbsOnly) { const wk = clamp((hr + .012 * s) / (st.headOff * s), 0, 1); ctx.save(); ctx.translate(lerp(headX, neckX, wk), lerp(headY, neckY, wk)); ctx.rotate(p.lean * fl); rrect(ctx, -.115 * s, -.035 * s, .23 * s, .07 * s, .035 * s); ctx.fillStyle = f.scarf; ctx.fill(); ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
   // head
   if (!limbsOnly) {
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY);

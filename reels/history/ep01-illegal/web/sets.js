@@ -104,19 +104,25 @@ function coffeeFront(ctx) {
 function vigSky(ctx, top, bot) { ctx.fillStyle = grad(ctx, 0, 0, 0, FLOOR, [[0, top], [1, bot]]); ctx.fillRect(-200, -200, 2400, FLOOR + 200); }
 function setMedievalStreet(ctx, t) {
   vigSky(ctx, '#9fd0ee', '#e6f1f2');
-  const H = [[120, 380, '#e9dcc0'], [520, 460, '#d9c9a5'], [1300, 420, '#e6d6b4'], [1700, 500, '#d6c39c']];
-  for (const [x, h, c] of H) {
-    ctx.fillStyle = c; ctx.fillRect(x - 170, FLOOR - h, 340, h); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(x - 170, FLOOR - h, 340, h);
-    for (const dx of [-170, 0, 170]) line(ctx, x + dx, FLOOR - h, x + dx, FLOOR, 10, '#5a3a22');
-    line(ctx, x - 170, FLOOR - h * .55, x + 170, FLOOR - h * .55, 10, '#5a3a22'); line(ctx, x - 170, FLOOR - h, x + 170, FLOOR - h * .55, 8, '#5a3a22');
-    path(ctx, [[x - 200, FLOOR - h], [x, FLOOR - h - 170], [x + 200, FLOOR - h]]); fillStroke(ctx, '#8a4a2a', 6);
+  // two-storey timber houses: a person (about 360 px) reaches just past the door's middle
+  const H = [[120, 860, '#e9dcc0', -1], [540, 980, '#d9c9a5', 1], [1300, 900, '#e6d6b4', -1], [1720, 1020, '#d6c39c', 1]];
+  for (const [x, h, c, side] of H) {
+    const w = 190, fl = FLOOR - h * .5;
+    path(ctx, [[x - w - 30, FLOOR - h], [x, FLOOR - h - 230], [x + w + 30, FLOOR - h]]); fillStroke(ctx, '#8a4a2a', 6);
+    ctx.fillStyle = c; ctx.fillRect(x - w, FLOOR - h, 2 * w, h); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(x - w, FLOOR - h, 2 * w, h);
+    for (const dx of [-w, 0, w]) line(ctx, x + dx, FLOOR - h, x + dx, FLOOR, 10, '#5a3a22');
+    line(ctx, x - w, fl, x + w, fl, 12, '#5a3a22'); line(ctx, x - w, FLOOR - h, x, fl, 8, '#5a3a22'); line(ctx, x + w, FLOOR - h, x, fl, 8, '#5a3a22');
+    // door (about 2 m) and a window on each floor
+    const dx = x + side * 95; rrect(ctx, dx - 62, FLOOR - 430, 124, 430, 50); fillStroke(ctx, '#6a3a22', 6); circle(ctx, dx + side * -36, FLOOR - 210, 9); fillStroke(ctx, '#d8b04a', 3);
+    const wx = x - side * 95; rrect(ctx, wx - 55, FLOOR - 400, 110, 130, 8); fillStroke(ctx, '#ffe9a8', 6); line(ctx, wx, FLOOR - 400, wx, FLOOR - 270, 6, '#5a3a22');
+    for (const ux of [x - 95, x + 95]) { rrect(ctx, ux - 55, fl - 230, 110, 150, 8); fillStroke(ctx, '#bfd8e8', 6); line(ctx, ux, fl - 230, ux, fl - 80, 6, '#5a3a22'); }
   }
   ctx.fillStyle = '#b9a888'; ctx.fillRect(-200, FLOOR, 2400, 400);
   const R = rng(9); for (let i = 0; i < 40; i++) { ellipse(ctx, R() * 1920, FLOOR + 20 + R() * 160, 26, 10); ctx.fillStyle = '#a3926f'; ctx.fill(); }
 }
 function setArcade(ctx, t) {
   ctx.fillStyle = grad(ctx, 0, 0, 0, FLOOR, [[0, '#1b1030'], [1, '#3a2050']]); ctx.fillRect(-200, -200, 2400, FLOOR + 200);
-  for (let i = 0; i < 6; i++) pinballMachine(ctx, t, 160 + i * 330, FLOOR, .8, i);
+  for (let i = 0; i < 6; i++) pinballMachine(ctx, t, 160 + i * 330, FLOOR, .7, i);   // waist-high playfield, backbox about head height
   ctx.fillStyle = '#2a1a1a'; ctx.fillRect(-200, FLOOR, 2400, 400);
   for (let x = -200; x < 2200; x += 120) { ctx.fillStyle = (x / 120) % 2 ? '#e8dcc0' : '#2a2a2a'; ctx.fillRect(x, FLOOR, 120, 40); }
 }
@@ -154,10 +160,13 @@ function margarineBlock(ctx, x, y, col = '#fffdf2', stripes = 0) {
 }
 function setSnowStreet(ctx, t) {
   vigSky(ctx, '#38507a', '#8ca0c0');
-  ctx.fillStyle = '#e8dcc8'; ctx.fillRect(500, FLOOR - 560, 900, 560); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(500, FLOOR - 560, 900, 560);
-  path(ctx, [[460, FLOOR - 560], [950, FLOOR - 820], [1440, FLOOR - 560]]); fillStroke(ctx, '#6a3a2a', 6);
-  ctx.fillStyle = '#6a3a22'; ctx.fillRect(860, FLOOR - 320, 180, 320); ctx.strokeRect(860, FLOOR - 320, 180, 320);
-  for (const wx of [620, 1180]) { ctx.fillStyle = '#ffd77a'; ctx.fillRect(wx, FLOOR - 420, 120, 120); ctx.strokeRect(wx, FLOOR - 420, 120, 120); glow(ctx, wx + 60, FLOOR - 360, 160, '255,210,120', .35); }
+  // a two-storey house: the door (about 2.2 m) is taller than a person
+  path(ctx, [[300, FLOOR - 1000], [950, FLOOR - 1360], [1600, FLOOR - 1000]]); fillStroke(ctx, '#6a3a2a', 6);
+  ctx.fillStyle = '#e8dcc8'; ctx.fillRect(340, FLOOR - 1000, 1220, 1000); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(340, FLOOR - 1000, 1220, 1000);
+  line(ctx, 340, FLOOR - 520, 1560, FLOOR - 520, 8, '#b8a890');
+  ctx.fillStyle = '#6a3a22'; ctx.fillRect(840, FLOOR - 460, 220, 460); ctx.strokeRect(840, FLOOR - 460, 220, 460); line(ctx, 950, FLOOR - 460, 950, FLOOR, 5); circle(ctx, 1030, FLOOR - 230, 9); fillStroke(ctx, '#d8b04a', 3);
+  for (const wx of [500, 1260]) { ctx.fillStyle = '#ffd77a'; ctx.fillRect(wx, FLOOR - 420, 150, 180); ctx.strokeRect(wx, FLOOR - 420, 150, 180); line(ctx, wx + 75, FLOOR - 420, wx + 75, FLOOR - 240, 5); glow(ctx, wx + 75, FLOOR - 330, 200, '255,210,120', .35); }
+  for (const wx of [500, 875, 1260]) { ctx.fillStyle = '#ffd77a'; ctx.fillRect(wx, FLOOR - 900, 150, 180); ctx.strokeRect(wx, FLOOR - 900, 150, 180); line(ctx, wx + 75, FLOOR - 900, wx + 75, FLOOR - 720, 5); }
   ctx.fillStyle = '#f4f7fb'; ctx.fillRect(-200, FLOOR, 2400, 400);
   const R = rng(3); ctx.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { const x = (R() * 1920 + t * 20 * (R() - .5)) % 1920, y = (R() * 1000 + t * (60 + R() * 40)) % 1000; circle(ctx, x, y, 3 + R() * 4); ctx.fill(); }
 }

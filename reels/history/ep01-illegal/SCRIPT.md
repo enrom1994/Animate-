@@ -25,7 +25,7 @@ Bix lives every ban as an ordinary person of that time; real people are named in
 9. Start with butter. Or the stuff that looks like butter.
 10. Margarine starts out white. Plain, pale white.
 11. In the late 1880s, makers began to dye it yellow. It looked like butter, and it sold more.
-12. Dairy firms, mostly in Wisconsin, saw a threat to their business.
+12. Butter makers, mostly in Wisconsin, saw a threat to their business.
 13. By 1902, they had laws that made yellow margarine a crime.
 14. So the makers got clever. They sold white margarine with a little packet of yellow dye.
 15. You took it home and mixed the color in yourself, at the kitchen table.

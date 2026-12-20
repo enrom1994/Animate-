@@ -75,7 +75,7 @@ function setRome(ctx, t) {
   ctx.fillStyle = '#e8dcc0'; path(ctx, [[600, 300], [1000, 160], [1400, 300]], true); fillStroke(ctx, '#ece0c4', 6);
   ctx.fillStyle = '#e0d2b4'; ctx.fillRect(620, 300, 760, 340); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(620, 300, 760, 340);
   for (let i = 0; i < 6; i++) { rrect(ctx, 660 + i * 130, 320, 50, 320, 6); fillStroke(ctx, '#f4ecd8', 5); }
-  for (const x of [120, 1800]) { rrect(ctx, x - 50, FLOOR - 640, 100, 640, 8); fillStroke(ctx, '#f4ecd8', 7); rrect(ctx, x - 75, FLOOR - 680, 150, 50, 6); fillStroke(ctx, '#e8dcc0', 6); }
+  for (const x of [120, 1800]) { rrect(ctx, x - 70, FLOOR - 1100, 140, 1100, 8); fillStroke(ctx, '#f4ecd8', 7); for (let k = -1; k <= 1; k++) line(ctx, x + k * 35, FLOOR - 1060, x + k * 35, FLOOR - 40, 4, 'rgba(160,140,110,.5)'); rrect(ctx, x - 95, FLOOR - 60, 190, 60, 6); fillStroke(ctx, '#e8dcc0', 6); }
   ctx.fillStyle = '#d8c8a8'; ctx.fillRect(-400, FLOOR, 2800, 400);
   for (let x = -400; x < 2400; x += 140) line(ctx, x, FLOOR, x - 60, FLOOR + 300, 4, 'rgba(120,100,70,.4)');
 }
@@ -305,17 +305,23 @@ shot(cut(67), cut(68), (ctx, lt, t) => {
 // ================= 7. Christmas (lines 68-73) =================
 // 73. a warm door with a wreath; snow falls
 const c73 = camera([[cut(68), { x: 950, y: 520, z: 1.0 }], [cut(69), { x: 950, y: 560, z: 1.3 }, 'inout']]);
-shot(cut(68), cut(69), (ctx, lt, t) => { c73.apply(ctx, t); setSnowStreet(ctx, t); wreath(ctx, 950, FLOOR - 220); }, { tr: 'whip', dir: 'right', meta: { kind: 'establish', change: true } });
+shot(cut(68), cut(69), (ctx, lt, t) => { c73.apply(ctx, t); setSnowStreet(ctx, t); wreath(ctx, 950, FLOOR - 300); }, { tr: 'whip', dir: 'right', meta: { kind: 'establish', change: true } });
 cue(cut(68) + .2, 'ding', .3);
-// 74. 1647: a hand pulls the wreath off; BANNED
+// 74. 1647: a Puritan officer (a generic figure, not a real person) lifts the wreath off the door and carries it away; BANNED
 const tPull = L0(69) + 1.4;
+const puritan = person({ x: 1700, s: 380, flip: -1, cols: ['#2a2a2e', '#2a2a2e'], pants: '#2a2a2e', hat: 'tophat', hatCol: '#1a1a1e' });
+puritan.pose(0, 'walk').face(0, 'determined').move(cut(69), tPull - .35, 1080, null, 'out').pose(tPull - .35, 'stand')
+  .grip(tPull - .3, tPull + .2, 'L', t => [950 + 60 * clamp((t - tPull) / .2), FLOOR - 300], .15)
+  .pose(tPull + .2, 'walk').move(tPull + .3, tPull + 2.0, 2000, null, 'in')
+  .face(tPull + .2, 'smirk')
+  .prop(tPull, cut(70), (ctx, h, fl, t) => wreath(ctx, h.L[0] - 30, h.L[1] + 10, 54));
 const c74 = camera([[cut(69), { x: 950, y: 600, z: 1.5 }], [cut(70), { x: 950, y: 580, z: 1.4 }]]).hit(L0(69) + 2.6, 12);
 shot(cut(69), cut(70), (ctx, lt, t) => {
   c74.apply(ctx, t); setSnowStreet(ctx, t);
-  const u = clamp((t - tPull) / .5), wx = 950 + 700 * easeIn(u), wy = FLOOR - 220 - 120 * Math.sin(u * Math.PI);
-  wreath(ctx, wx, wy); hand(ctx, wx + 70, wy, -.1, '#e2b48a');
+  if (t < tPull) wreath(ctx, 950, FLOOR - 300);
+  puritan.draw(ctx, t);
   tag(ctx, 950, 330, '1647', 48);
-  stamp(ctx, t, L0(69) + 2.6, 'BANNED', 950, 620, '#e8413a', 100);
+  stamp(ctx, t, L0(69) + 2.6, 'BANNED', 950, 790, '#e8413a', 100);
 }, { meta: { change: true } });
 cue(tPull, 'whoosh', .5); cue(L0(69) + 2.6, 'thud', .8);
 // 75. the crowd brings out footballs; Bix heads one
@@ -357,7 +363,7 @@ const c78 = camera([[cut(73), { x: 950, y: 600, z: 1.1 }], [cut(74), { x: 950, y
 shot(cut(73), cut(74), (ctx, lt, t) => {
   c78.apply(ctx, t); setSnowStreet(ctx, t);
   const r = easeOut(clamp((t - L0(73) - .4) / 2)); glow(ctx, 1500, lerp(900, 180, r), 360, '255,220,120', .6 * r); crownNoFace(ctx, 1500, lerp(900, 180, r), .8);
-  const w = clamp((t - L0(73) - 1.8) / .4); if (w > 0) wreath(ctx, 950, lerp(-200, FLOOR - 220, backOut(w)));
+  const w = clamp((t - L0(73) - 1.8) / .4); if (w > 0) wreath(ctx, 950, lerp(-200, FLOOR - 300, backOut(w)));
   bixY.draw(ctx, t);
   if (t > L0(73) + 1.0) tag(ctx, 400, 200, '1660', 48);
 }, { meta: { change: true } });

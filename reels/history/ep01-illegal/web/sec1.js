@@ -71,7 +71,7 @@ cue(L0(16) + 1.2, 'thud', .4); cue(tStare + .2, 'sting', .3);
 const c17 = camera([[cut(17), { x: 980, y: 640, z: 1.35 }], [cut(18), { x: 1000, y: 640, z: 1.5 }]]);
 shot(cut(17), cut(18), (ctx, lt, t) => { c17.apply(ctx, t); kitchen1900(ctx, t, (ctx, t) => {
   plate(ctx, MX - 20, TABLE_Y - 4); margarineBlock(ctx, MX - 20, TABLE_Y - 6, '#fffdf2', 1);
-  const x = lerp(MX + 900, MX + 240, easeOut(clamp((t - tPink + .5) / .5))); margarineBlock(ctx, x, TABLE_Y, '#f59ac0'); hand(ctx, x + 110, TABLE_Y - 30, 0);
+  const x = lerp(MX + 900, MX + 240, easeOut(clamp((t - tPink + .5) / .5))); margarineBlock(ctx, x, TABLE_Y, '#f59ac0');   // it slides along the table on its own, slowing to a stop
 }); });
 cue(tPink - .5, 'swish', .4); cue(tPink, 'boing', .5);
 // 18. the map: Wisconsin; a calendar flips to 1967; the law page tears

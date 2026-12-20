@@ -36,33 +36,52 @@ shot(cut(2), cut(3), (ctx, lt, t) => {
   steam(ctx, t * .35, BIXX + 120, FLOOR - 330, .9);
 }, { meta: { stake: true } });
 cue(L1(2) - .35, 'boom', .55);
-// 3. outside: a hand nails the decree to a wall in torchlight
+// 3. outside: a guard (a generic figure, not anyone real) nails the decree to a wall in torchlight.
+// The notice already hangs on two nails; the top-right one still sticks out, and his near hand drives it in
+// with three blows (it sinks a little each time). His other hand holds spare nails at his side.
 const tNail = [L0(3) + .7, L0(3) + 1.3, L0(3) + 1.9];
-const cam3 = camera([[cut(3), { x: 960, y: 520, z: 1.15 }], [cut(4), { x: 1010, y: 470, z: 1.4 }, 'inout']]).hit(tNail[0], 10).hit(tNail[1], 10).hit(tNail[2], 14);
+const DEC = { x: 880, y: 640, w: 220, h: 190 };
+const NAIL = [0, 1, 2].map(() => [DEC.x + DEC.w - 20, DEC.y + 18]);
+const tFlat = L0(3) + .35;
+const guard = actor({ name: 'guard', style: 'classic', s: 440, x: 1230, y: FLOOR, flip: -1, autoTurn: false, turn: .35, cols: ['#7a2a24', '#7a2a24'], hat: 'helmet', hatCol: '#8a8a92' });
+// where the hammer hand is: up and back before each blow, snapping onto the nail at the blow
+function hammerHand(t) {
+  const i = tNail.findIndex(x => t < x + .22); const k = i < 0 ? 2 : i, tn = tNail[k], [nx, ny] = NAIL[k];
+  const u = clamp((t - (tn - .32)) / .32), down = easeIn(u), back = clamp((t - tn) / .22);
+  const hit = [nx + 70, ny + 26], up = [nx + 44, ny - 20];
+  const w = t > tn ? easeOut(back) : 1 - down;
+  return [lerp(hit[0], up[0], w), lerp(hit[1], up[1], w), w];
+}
+guard.pose(0, 'stand').face(0, 'determined')
+  .grip(cut(3), cut(4), 'L', t => { const h = hammerHand(t); return [h[0], h[1]]; }, .1)
+  .prop(cut(3), cut(4), (ctx, h, fl, t) => {
+    const [hx, hy, w] = hammerHand(t), k = tNail.findIndex(x => t < x + .22), [nx, ny] = NAIL[k < 0 ? 2 : k];
+    const aHit = (Math.atan2(ny - h.L[1], nx - h.L[0]) + TAU) % TAU, a = lerp(aHit, 4.55, w);   // raised: head up and back, turning the short way
+    ctx.save(); ctx.translate(h.L[0], h.L[1]); ctx.rotate(a);
+    line(ctx, -12, 0, 66, 0, 12, '#8a5a32'); ctx.save(); ctx.translate(72, 0); rrect(ctx, -11, -22, 22, 44, 5); fillStroke(ctx, '#5a5a5a', 5); ctx.restore();
+    ctx.restore();
+  });
 function decreeWall(ctx, t) {
   ctx.fillStyle = grad(ctx, 0, 0, 0, 1080, [[0, '#2a2420'], [1, '#4a3a2c']]); ctx.fillRect(-400, -400, 2800, 1900);
-  for (let y = -60; y < 1100; y += 90) for (let x = -400 + (y / 90 % 2) * 90; x < 2400; x += 180) { rrect(ctx, x + 4, y + 4, 172, 82, 8); ctx.fillStyle = '#5a4634'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#2a2018'; ctx.stroke(); }
+  for (let y = -60; y < FLOOR; y += 90) for (let x = -400 + (y / 90 % 2) * 90; x < 2400; x += 180) { rrect(ctx, x + 4, y + 4, 172, 82, 8); ctx.fillStyle = '#5a4634'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#2a2018'; ctx.stroke(); }
+  ctx.fillStyle = '#3a2e24'; ctx.fillRect(-400, FLOOR, 2800, 400); line(ctx, -400, FLOOR, 2400, FLOOR, 6);
   glow(ctx, 1500, 380, 700, '255,140,50', .55 + .06 * Math.sin(t * 13));
-  // the decree unrolls
-  const k = clamp((t - L0(3) - .1) / .5), top = 260, h = 520 * easeOut(k);
-  ctx.fillStyle = '#efe0bc'; ctx.fillRect(760, top, 420, h); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(760, top, 420, h);
-  ctx.save(); ctx.beginPath(); ctx.rect(760, top, 420, h); ctx.clip();
-  for (let i = 0; i < 9; i++) line(ctx, 800, top + 90 + i * 44, 1140 - (i % 3) * 50, top + 90 + i * 44, 8, '#6a5636');
-  text(ctx, 'BY ORDER', 970, top + 56, 44, '#7a1f1f', INK, 0);
+  // the notice hangs from its top-left nail and swings until the guard's hand presses it flat
+  const sw = 0;
+  ctx.save(); ctx.translate(DEC.x + 22, DEC.y + 20); ctx.rotate(sw); ctx.translate(-DEC.x - 22, -DEC.y - 20);
+  ctx.fillStyle = '#efe0bc'; ctx.fillRect(DEC.x, DEC.y, DEC.w, DEC.h); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(DEC.x, DEC.y, DEC.w, DEC.h);
+  for (let i = 0; i < 4; i++) line(ctx, DEC.x + 26, DEC.y + 92 + i * 24, DEC.x + DEC.w - 26 - (i % 3) * 34, DEC.y + 92 + i * 24, 5, '#6a5636');
+  text(ctx, 'BY ORDER', DEC.x + DEC.w / 2, DEC.y + 50, 32, '#7a1f1f', INK, 0);
   ctx.restore();
-  rrect(ctx, 740, top + h - 16, 460, 32, 14); fillStroke(ctx, '#d9c79a', 5);
-  // nails
-  tNail.forEach((tn, i) => { if (t >= tn) { circle(ctx, [800, 1140, 970][i], top + [24, 24, h - 40][i], 9); fillStroke(ctx, '#8a8a8a', 4); } });
-  // the hand and hammer (no figure: nobody real is drawn)
-  const tn = tNail.find(x => t < x + .25) ?? tNail[2], u = clamp((tn - t) / .3), ang = -.2 - 1.1 * u;
-  const hx = [800, 1140, 970][tNail.indexOf(tn)] + 40, hy = top + [24, 24, h - 40][tNail.indexOf(tn)];
-  ctx.save(); ctx.translate(hx + 140, hy + 120); ctx.rotate(ang);
-  line(ctx, 0, 0, -150, -100, 22, '#8a5a32'); line(ctx, 0, 0, -150, -100, 10, '#a8703e');
-  ctx.save(); ctx.translate(-150, -100); ctx.rotate(-.6); rrect(ctx, -28, -50, 56, 100, 8); fillStroke(ctx, '#5a5a5a', 6); ctx.restore();
-  circle(ctx, 0, 0, 34); fillStroke(ctx, '#e2b48a', 6);
-  ctx.restore();
-  line(ctx, hx + 170, hy + 150, hx + 520, hy + 520, 64, '#5a2a24');
+  // nails: the first is already in; each blow drives the next one deeper (its head sits lower and smaller)
+  circle(ctx, DEC.x + 22, DEC.y + 20, 8); fillStroke(ctx, '#8a8a8a', 4);
+  // before the first blow the nail stands out from the wall (a longer head and shank); each blow drives it in
+  { const n = tNail.filter(x => t >= x).length, out = [14, 9, 5, 0][n], [nx, ny] = NAIL[0];
+    if (out) line(ctx, nx, ny, nx + out * .6, ny - out, 4, '#6a6a6a'); circle(ctx, nx + out * .6, ny - out, 8); fillStroke(ctx, '#8a8a8a', 4); }
+  tNail.forEach(tn => { if (t > tn && t < tn + .12) { const [nx, ny] = NAIL[tNail.indexOf(tn)]; for (let a = 0; a < 6; a++) line(ctx, nx + Math.cos(a) * 18, ny + Math.sin(a) * 18, nx + Math.cos(a) * 40, ny + Math.sin(a) * 40, 4, '#ffe066'); } });
+  guard.draw(ctx, t);
 }
+const cam3 = camera([[cut(3), { x: 1040, y: 640, z: 1.45 }], [cut(4), { x: 1060, y: 650, z: 1.65 }, 'inout']]).hit(tNail[0], 10).hit(tNail[1], 10).hit(tNail[2], 14);
 shot(cut(3), cut(4), (ctx, lt, t) => { cam3.apply(ctx, t); decreeWall(ctx, t); }, { meta: { change: true } });
 tNail.forEach(tn => cue(tn, 'thud', .7));
 // 4. back inside: the door bangs open, light floods, Bix freezes; a hard cut with a hit on the sip (a black frame here read as a glitch)
@@ -90,9 +109,9 @@ vB[4].pose(0, 'cheerJump').face(0, 'laugh');
 const VIG = [
   (ctx, t) => { setCoffeeHouse(ctx, t, {}); cushion(ctx, 760); coffeeTable(ctx, t, 1000, false); vB[0].draw(ctx, t); },
   (ctx, t) => { setMedievalStreet(ctx, t); vB[1].draw(ctx, t); football(ctx, 1080, FLOOR - 40 - Math.abs(Math.sin(t * 5)) * 120, 36, t * 6); },
-  (ctx, t) => { setArcade(ctx, t); pinballMachine(ctx, t, 1180, FLOOR, 1.1, 9); vB[2].draw(ctx, t); },
+  (ctx, t) => { setArcade(ctx, t); pinballMachine(ctx, t, 1180, FLOOR, .72, 9); vB[2].draw(ctx, t); },
   (ctx, t) => { setKitchen(ctx, t, 1900); kitchenTable(ctx, 1420); vB[3].draw(ctx, t); },
-  (ctx, t) => { setSnowStreet(ctx, t); wreath(ctx, 950, FLOOR - 410); vB[4].draw(ctx, t); },
+  (ctx, t) => { setSnowStreet(ctx, t); wreath(ctx, 950, FLOOR - 300); vB[4].draw(ctx, t); },
 ];
 const L5 = [L0(5), L1(5)], step = (L5[1] - L5[0]) / 5;
 for (let k = 0; k < 5; k++) {
