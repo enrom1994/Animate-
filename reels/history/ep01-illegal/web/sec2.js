@@ -229,7 +229,7 @@ shot(tGlass, cut(32), (ctx, lt, t) => {
   }
   for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; line(ctx, 960, 520, 960 + Math.cos(a) * (220 + 200 * ts * 4), 520 + Math.sin(a) * (220 + 200 * ts * 4), 4, 'rgba(255,255,255,.6)'); }
 }, { meta: { change: true } });
-cue(tGlass, 'crack', .9); cue(tGlass + .05, 'boom', .35);
+cue(tGlass, 'glass', .9); cue(tGlass + .05, 'boom', .35);
 // 35. the night river: broken pieces fly off the pier and splash
 const throws = [0, .9, 1.7, 2.6].map(d => L0(32) + .4 + d);
 const c35 = camera([[cut(32), { x: 820, y: 520, z: 1.15 }], [cut(33), { x: 980, y: 540, z: 1.05 }]]);

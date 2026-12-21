@@ -1,6 +1,6 @@
 # Everyday Life in History, ep. 1: Things You Do Every Day That Used to Be Illegal: upload sheet
 
-**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:25, 13,344 frames, -14.0 LUFS, peak -1.5 dBFS; a 6.3 Mbps
+**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:25, 13,344 frames, -14.2 LUFS, true peak -1.0 dBFS; a 6.3 Mbps
 copy of the 804 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
 **Cover:** `cover_ep01.png` (1280×720): Bix sipping from the cup in the 1632 coffee house, "THIS WAS ILLEGAL".
 **Subtitles:** upload `subtitles.srt` as English captions (129 cues, timed to the final voice).
@@ -99,7 +99,9 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
   - Line 12 says "Butter makers, mostly in Wisconsin" instead of "dairy firms", which sounded like "dairy farms".
 - **Sound, redone 21 December 2026 (owner: effects sounded fake and thin, too many, badly timed, wrong levels):**
   - 202 of the 211 effects are real recordings (Mixkit, kit/sfx/library) instead of code-made sounds, with takes rotated.
-    Still code-made: the glass crack and snap (4 + 4) and one "fail" sting, until a Freesound key is added.
+    All 211 effects are now recordings. The last nine (pinball glass, cracks, snaps, the "fail" sting) are CC0
+    sounds from Freesound (no credit required): glass 848312, 566446, 613311; wood crack 443293, 403645;
+    snap 322411, 546121; fail 335906. They live in `.claude/kit/sfx/freesound/` with a catalog.
   - Plain cuts are silent now; only whips, zooms and flashes get a transition sound (27, down from 101).
   - Each recording's loudest moment lands on its event (it used to start there, so hits landed late).
   - Mastering is a plain gain and a fast peak limiter; the old chain squashed every hit into the voice.

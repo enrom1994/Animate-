@@ -120,6 +120,11 @@ LIB = {k: v for k, v in globals().items() if k in __doc__.split('Library:')[1].s
 # ---- real recordings (Mixkit; see .claude/kit/sfx/fetch.py). Takes rotate; (file, gain in dB, max seconds)
 KIT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../kit/sfx/library'))
 REAL = {
+    # CC0 recordings from Freesound (kit/sfx/freesound/catalog.csv lists ids and names)
+    'glass': [('../freesound/glass_848312.mp3', 0, 2.6), ('../freesound/glass_566446.mp3', 0, 1.6), ('../freesound/glass_613311.mp3', 0, 2.1)],
+    'crack': [('../freesound/crack_443293.mp3', -2, .9), ('../freesound/crack_403645.mp3', -2, .8)],
+    'snap': [('../freesound/snap_322411.mp3', -4, .6), ('../freesound/snap_546121.mp3', -4, .6)],
+    'fail': [('../freesound/fail_335906.mp3', -3, 2.2)],
   'whoosh': [('whoosh/cinematic_whoosh_fast_transition_mixkit1492.mp3', 0, 1.0), ('whoosh/air_woosh_mixkit1489.mp3', 0, 1.0),
              ('whoosh/quick_air_woosh_mixkit2605.mp3', 0, .8), ('whoosh/transition_windy_swoosh_mixkit1474.mp3', -2, 1.1)],
   'swish': [('whoosh/quick_air_woosh_mixkit2605.mp3', -3, .6), ('whoosh/air_woosh_mixkit1489.mp3', -4, .7)],
@@ -225,7 +230,7 @@ def main():
     def get(name):
         if name not in cache:
             if name not in LIB: print('unknown sound', name); cache[name] = np.zeros(10)
-            else: cache[name] = LIB[name]()
+            else: cache[name] = LIB[name if name in LIB else {'glass': 'crack'}.get(name, 'hit')]()
         return cache[name]
     # real takes: film.json "sfx_files" first, then the kit library; each name keeps a turn counter so takes rotate
     takes, turn, real_cache = {}, {}, {}
