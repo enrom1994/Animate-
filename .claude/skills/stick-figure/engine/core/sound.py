@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""core/sound.py: the shared sound for 2D films, all made from math (no samples, no AI).
+"""core/sound.py: the shared sound for 2D films: real recordings where the kit library has them, math otherwise (no AI).
 
   node <engine>/tools/render.js cues            # in the film folder: writes cues.json (the page's CUES, shots, cuts)
   python3 <engine>/core/sound.py <film> [--mux video.mp4 out.mp4]
 
 Builds <film>/audio/mix.wav at -14 LUFS:
   - every cue(t, name, gain) the shots recorded, from the library below;
-  - a sound on every cut that has none within 0.1 s (whip -> whoosh, zoom -> swish, flash -> boom, cut -> soft hit),
-    so the scroll-stop CUT-SYNC check passes by construction;
+  - a sound on every cut that has none within 0.35 s (whip -> whoosh, zoom -> swish, flash -> boom, cut -> soft hit),
+    so the scroll-stop CUT-SYNC check passes by construction. Long films set film.json "cut_sounds": "transitions":
+    plain cuts stay silent and only whips, zooms and flashes get a sound (documentary editing);
+  - REAL SOUNDS: a name in REAL below plays a recording from .claude/kit/sfx/library (Mixkit, fetched by kit/sfx/fetch.py),
+    rotating between takes so repeats differ; each take is trimmed of leading silence, levelled to the same loudness, and
+    placed so its loudest moment lands on the cue's time (a hammer's crack on the hammer's frame, a whoosh's peak on the
+    cut). film.json "sfx_files": {"name": ["path", ...]} adds or replaces takes (paths relative to the film or absolute).
+    A name with no recording falls back to its math version;
   - a music bed from film.json "music": {"style": "tense"|"playful"|"none", "bpm": 120, "gain": .5,
     "silence": [[t0, t1], ...], "build": true}  (silence windows, e.g. just before a reveal);
   - beds from film.json "beds": [{"name": "water", "t0": 0, "t1": 40, "gain": .4}];
   - a narration from film.json "voice": {"file": "audio/voice.wav", "at": 0, "gain": 1, "duck": .6}: placed at "at" seconds,
-    and the music and beds duck by "duck" (0..1) wherever the voice speaks. Music style "doc" is a quiet pad and pluck for
+    and the music and beds duck by "duck" (0..1) wherever the voice speaks; effects dip by a fifth under it. Music style "doc" is a quiet pad and pluck for
     long narrated films (documentary scoring: the voice leads, hits only on turns).
 Library: whoosh swish hit thud pop click tick clank snap boom splash drip bubble water_loop riser sting ding fail boing step crack cheer
 """
@@ -111,6 +117,45 @@ def cheer(d=1.8):
 
 LIB = {k: v for k, v in globals().items() if k in __doc__.split('Library:')[1].split() and callable(v)}
 
+# ---- real recordings (Mixkit; see .claude/kit/sfx/fetch.py). Takes rotate; (file, gain in dB, max seconds)
+KIT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../kit/sfx/library'))
+REAL = {
+  'whoosh': [('whoosh/cinematic_whoosh_fast_transition_mixkit1492.mp3', 0, 1.0), ('whoosh/air_woosh_mixkit1489.mp3', 0, 1.0),
+             ('whoosh/quick_air_woosh_mixkit2605.mp3', 0, .8), ('whoosh/transition_windy_swoosh_mixkit1474.mp3', -2, 1.1)],
+  'swish': [('whoosh/quick_air_woosh_mixkit2605.mp3', -3, .6), ('whoosh/air_woosh_mixkit1489.mp3', -4, .7)],
+  'hit': [('foley/body_punch_quick_hit_thud_mixkit2153.mp3', -4, .6), ('foley/impact_of_a_blow_thud_mixkit2150.mp3', -4, .7)],
+  'thud': [('foley/wood_hard_hit_stamp_mixkit2182.mp3', -2, .6), ('foley/impact_of_a_blow_thud_mixkit2150.mp3', -3, .7)],
+  'pop': [('cartoon/hard_pop_click_mixkit2364.mp3', -6, .4), ('cartoon/explainer_video_pops_whoosh_light_pop_mixkit3005.mp3', -6, .5)],
+  'click': [('foley/on_or_off_light_switch_tap_mixkit2585.mp3', -4, .4), ('kitchen/electric_switch_mixkit1808.mp3', -4, .4)],
+  'tick': [('foley/clinking_coins_mixkit1993.mp3', -8, .5), ('foley/coins_sound_mixkit2003.mp3', -8, .5)],
+  'clank': [('foley/metal_hammer_hit_mixkit833.mp3', -1, 1.0)],
+  'boom': [('impact/big_cinematic_impact_mixkit788.mp3', -2, 2.5), ('impact/epic_movie_impact_mixkit2901.mp3', -2, 2.5)],
+  'sting': [('impact/suspense_cinematic_impact_mixkit2917.mp3', -4, 2.0)],
+  'splash': [('water/water_splash_mixkit1311.mp3', -2, 1.5)],
+  'drip': [('water/bathroom_sink_water_drip_mixkit1879.mp3', -6, .6)],
+  'water_loop': [('ambience/river_water_flowing_mixkit2454.mp3', -4, 20)],
+  'riser': [('whoosh/cinematic_tunnel_reverb_whoosh_mixkit1486.mp3', -4, 2.5)],
+  'ding': [('foley/doorbell_single_press_mixkit333.mp3', -6, 1.2)],
+  'boing': [('cartoon/boing_hit_sound_mixkit2894.mp3', -5, .8)],
+  'step': [('foley/heavy_grass_step_mixkit1922.mp3', -6, .5)],
+  'cheer': [('ambience/auditorium_moderate_applause_and_cheering_mixkit502.mp3', -4, 3.0)],
+  'stamp': [('foley/wood_hard_hit_stamp_mixkit2182.mp3', -1, .6)],
+  'coins': [('foley/clinking_coins_mixkit1993.mp3', -4, 1.2), ('foley/coins_sound_mixkit2003.mp3', -4, 1.2)],
+  'paper': [('paper/paper_slide_mixkit1530.mp3', -4, .8), ('paper/paper_quick_movement_mixkit2380.mp3', -4, .8)],
+  'door': [('foley/door_hard_shut_mixkit196.mp3', -2, 1.0)],
+  'crowd': [('ambience/people_in_fair_ambience_and_laughter_mixkit368.mp3', -6, 4.0)],
+}
+def decode(path, maxs):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float)
+    if not len(x): return None
+    e = np.abs(x); th = .02 * e.max(); i0 = max(0, int(np.argmax(e > th)) - int(.005 * SR)); x = x[i0:]   # trim leading silence
+    x = x[:int(maxs * SR)]; f = min(len(x) // 4, int(.08 * SR)); x[-f:] *= np.linspace(1, 0, f) ** 2     # cap length with a fade
+    w = int(.03 * SR); en = np.sqrt(np.convolve(x ** 2, np.ones(w) / w, 'same'))
+    pk = int(np.argmax(en)); loud = np.sqrt(np.mean(x[max(0, pk - w * 3):pk + w * 3] ** 2)) or 1
+    return x / loud * .17, pk / SR                                                                         # level by the loud part
+
+
 # ---- music beds
 def music(dur, style='tense', bpm=120, gain=.5, silence=(), build=True):
     out = np.zeros(int(dur * SR) + SR)
@@ -182,20 +227,42 @@ def main():
             if name not in LIB: print('unknown sound', name); cache[name] = np.zeros(10)
             else: cache[name] = LIB[name]()
         return cache[name]
+    # real takes: film.json "sfx_files" first, then the kit library; each name keeps a turn counter so takes rotate
+    takes, turn, real_cache = {}, {}, {}
+    for name, lst in REAL.items(): takes[name] = [(os.path.join(KIT, f), g, m) for f, g, m in lst if os.path.exists(os.path.join(KIT, f))]
+    for name, lst in fj.get('sfx_files', {}).items():
+        takes[name] = [(p if os.path.isabs(p) else os.path.join(film, p), 0, 4.0) for p in lst]
+    def real(name):
+        tk = takes.get(name) or []
+        if not tk: return None
+        k = turn.get(name, 0); turn[name] = k + 1; path, g, m = tk[k % len(tk)]
+        if path not in real_cache: real_cache[path] = decode(path, m)
+        r = real_cache[path]
+        return None if r is None else (r[0] * 10 ** (g / 20), r[1])
     cues = list(cj.get('cues', []))
-    # a sound on every cut that has none
+    # a sound on cuts that have none nearby: every cut for Shorts, only whips, zooms and flashes for long films
+    only_tr = fj.get('cut_sounds', 'all') == 'transitions'
     for (a, b), tr in zip(cj['shots'][:-1], cj['tr'][:-1]):
         cut = b
-        if any(abs(c['t'] - cut) < .1 for c in cues): continue
-        name, at, g = {'whip': ('whoosh', cut - .21, .8), 'zoom': ('swish', cut - .12, .8), 'flash': ('boom', cut, .7)}.get(tr, ('hit', cut, .45))
+        if only_tr and tr not in ('whip', 'zoom', 'flash'): continue
+        if any(abs(c['t'] - cut) < .35 for c in cues): continue
+        name, at, g = {'whip': ('whoosh', cut, .8), 'zoom': ('swish', cut, .8), 'flash': ('boom', cut, .7)}.get(tr, ('hit', cut, .45))
         cues.append({'t': at, 'name': name, 'gain': g, 'auto': True})
-    for c in cues: put(get(c['name']), c['t'], c.get('gain', 1) * .9)
+    sfx = np.zeros_like(mix); used_real = 0
+    def puts(x, at, g):
+        i = int(at * SR); n = min(len(x), len(sfx) - max(i, 0)); j = max(0, -i)
+        if n - j > 0: sfx[max(i, 0):max(i, 0) + n - j] += x[j:n] * g
+    for c in cues:
+        r = real(c['name'])
+        if r is not None: used_real += 1; puts(r[0], c['t'] - r[1], c.get('gain', 1) * .9); c['real'] = True   # peak on the cue
+        else: puts(get(c['name']), c['t'], c.get('gain', 1) * .9)
     under = np.zeros_like(mix)
     def putu(x, at, g):
         i = int(at * SR); n = min(len(x), len(under) - i)
         if n > 0 and i >= 0: under[i:i + n] += x[:n] * g
     for bed in fj.get('beds', []):
-        loop = get(bed.get('name', 'water_loop') if bed.get('name', 'water_loop') in LIB else 'water_loop'); t0, t1 = bed['t0'], min(bed['t1'], dur)
+        bn = bed.get('name', 'water_loop'); rb = real(bn)
+        loop = rb[0] * .5 if rb is not None else get(bn if bn in LIB else 'water_loop'); t0, t1 = bed['t0'], min(bed['t1'], dur)
         n = int((t1 - t0) * SR); x = np.tile(loop, n // len(loop) + 1)[:n]; f = min(n, int(.3 * SR)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
         putu(x, t0, bed.get('gain', .4))
     mu = fj.get('music', {'style': 'tense'})
@@ -213,27 +280,35 @@ def main():
         w_ = int(.05 * SR); e = np.sqrt(np.convolve(vbuf ** 2, np.ones(w_) / w_, 'same')); on = (e > .02).astype(float)
         k = int(.25 * SR); on = np.convolve(on, np.ones(k) / k, 'same'); on = np.clip(on * 3, 0, 1)
         under *= 1 - vo.get('duck', .6) * on
+        sfx *= 1 - .2 * on
         mix += vbuf
-    mix += under
+    mix += under + sfx
+    if os.environ.get('SOUND_STEMS'):   # debugging: the effects and the voice alone, before mastering
+        np.save(f'{film}/audio/stem_sfx.npy', sfx[:int(dur * SR)].astype(np.float32)); np.save(f'{film}/audio/stem_voice.npy', (mix - under - sfx)[:int(dur * SR)].astype(np.float32))
     mix = mix[:int(dur * SR)]
     os.makedirs(f'{film}/audio', exist_ok=True)
     raw = f'{film}/audio/mix_raw.wav'; outp = f'{film}/audio/mix.wav'
     import wave
     pcm = (np.clip(norm(mix, .95), -1, 1) * 32767).astype(np.int16)
     with wave.open(raw, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    chain = 'alimiter=limit=0.7:attack=2:release=60,loudnorm=I=-12.6:TP=-2:LRA=9,alimiter=limit=0.78:attack=1:release=50:level=false'
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', chain, '-ar', str(SR), outp], check=True)
-    # the peak limiter after loudnorm pulls the level down; measure and lift towards -14 LUFS, twice
+    # mastering: one plain gain to -14 LUFS and a fast peak limiter at -2.4 dBFS (true peak under -1). (loudnorm's dynamic mode, used before,
+    # works as a compressor and flattened every hit and whoosh into the voice; the limiter only touches the peaks.)
+    def lufs(p):
+        r = subprocess.run(['ffmpeg', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        m = re.findall(r'^\s+I:\s+(-?[\d.]+) LUFS', r, re.M); return float(m[-1]) if m else -14
+    g0 = -14 - lufs(raw)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', f'volume={g0:.2f}dB,alimiter=limit=0.76:attack=4:release=80:level=false', '-ar', str(SR), outp], check=True)
+    # the limiter takes a little level off the peaks; measure and lift towards -14 LUFS, twice
     for _ in range(2):
         r = subprocess.run(['ffmpeg', '-i', outp, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
         m = re.findall(r'^\s+I:\s+(-?[\d.]+) LUFS', r, re.M)
         if not m or abs(float(m[-1]) + 14) < .4: break
         gain = -14 - float(m[-1])
         tmp = outp + '.tmp.wav'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', outp, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.89:attack=1:release=50:level=false', '-ar', str(SR), tmp], check=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', outp, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.76:attack=4:release=80:level=false', '-ar', str(SR), tmp], check=True)
         os.replace(tmp, outp)
     json.dump(sorted(cues, key=lambda c: c['t']), open(f'{film}/audio/cues_used.json', 'w'), indent=0)
-    print(f'mix: {outp} ({dur:.1f} s, {len(cues)} cues, {sum(1 for c in cues if c.get("auto"))} added on cuts)')
+    print(f'mix: {outp} ({dur:.1f} s, {len(cues)} cues, {used_real} recorded, {sum(1 for c in cues if c.get("auto"))} added on cuts)')
     if '--mux' in sys.argv:
         i = sys.argv.index('--mux'); v, o = sys.argv[i + 1], sys.argv[i + 2]
         # cut the sound to the video's own length; -shortest with a copied video stream drops its last frames

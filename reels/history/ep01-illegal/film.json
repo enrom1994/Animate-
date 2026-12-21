@@ -44,5 +44,6 @@
    "t1": 232.16,
    "gain": 0.25
   }
- ]
+ ],
+ "cut_sounds": "transitions"
 }

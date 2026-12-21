@@ -97,6 +97,13 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
   - The 1942-1976 machine is half covered by a dust sheet, so it reads as a pinball machine.
   - Bix's scarf wraps under his chin instead of below the neck line.
   - Line 12 says "Butter makers, mostly in Wisconsin" instead of "dairy firms", which sounded like "dairy farms".
+- **Sound, redone 21 December 2026 (owner: effects sounded fake and thin, too many, badly timed, wrong levels):**
+  - 202 of the 211 effects are real recordings (Mixkit, kit/sfx/library) instead of code-made sounds, with takes rotated.
+    Still code-made: the glass crack and snap (4 + 4) and one "fail" sting, until a Freesound key is added.
+  - Plain cuts are silent now; only whips, zooms and flashes get a transition sound (27, down from 101).
+  - Each recording's loudest moment lands on its event (it used to start there, so hits landed late).
+  - Mastering is a plain gain and a fast peak limiter; the old chain squashed every hit into the voice.
+    Before mastering, whooshes and booms sit level with the voice, thuds about 4 dB under, small pops about 12 dB under.
 
 ## Render
 From `reels/history/ep01-illegal`:
