@@ -1,4 +1,4 @@
-// Sections 4-7: cotton (lines 48-56), purple in Rome (57-60), football (61-67), Christmas (68-73).
+// Sections 4-7: cotton (lines 48-56; lines 57-60, Rome, were cut), football (61-67), Christmas (68-73).
 
 // ---------- generic people (never real persons) ----------
 const person = (o) => actor(Object.assign({ name: 'p', style: 'classic', s: 330, x: 0, y: FLOOR, cols: ['#8a8a8a', '#8a8a8a'] }, o));
@@ -69,16 +69,6 @@ function mill(ctx, t, x, rise, seed = 0) {
   const ch = h + 200 * rise; ctx.fillStyle = '#8a3a2a'; ctx.fillRect(x + 90, FLOOR - ch, 50, ch - h + 10); ctx.strokeRect(x + 90, FLOOR - ch, 50, ch - h + 10);
   if (rise >= 1) for (let i = 0; i < 6; i++) { const u = ((t * .5 + i / 6 + seed * .13) % 1); circle(ctx, x + 115 + u * 120, FLOOR - ch - u * 260, 30 + u * 50); ctx.fillStyle = `rgba(90,90,100,${.5 * (1 - u)})`; ctx.fill(); }
 }
-// Rome: columns, a forum at the back, warm stone
-function setRome(ctx, t) {
-  vigSky(ctx, '#7ab8e8', '#f0e6cc');
-  ctx.fillStyle = '#e8dcc0'; path(ctx, [[600, 300], [1000, 160], [1400, 300]], true); fillStroke(ctx, '#ece0c4', 6);
-  ctx.fillStyle = '#e0d2b4'; ctx.fillRect(620, 300, 760, 340); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(620, 300, 760, 340);
-  for (let i = 0; i < 6; i++) { rrect(ctx, 660 + i * 130, 320, 50, 320, 6); fillStroke(ctx, '#f4ecd8', 5); }
-  for (const x of [120, 1800]) { rrect(ctx, x - 70, FLOOR - 1100, 140, 1100, 8); fillStroke(ctx, '#f4ecd8', 7); for (let k = -1; k <= 1; k++) line(ctx, x + k * 35, FLOOR - 1060, x + k * 35, FLOOR - 40, 4, 'rgba(160,140,110,.5)'); rrect(ctx, x - 95, FLOOR - 60, 190, 60, 6); fillStroke(ctx, '#e8dcc0', 6); }
-  ctx.fillStyle = '#d8c8a8'; ctx.fillRect(-400, FLOOR, 2800, 400);
-  for (let x = -400; x < 2400; x += 140) line(ctx, x, FLOOR, x - 60, FLOOR + 300, 4, 'rgba(120,100,70,.4)');
-}
 // prison bars dropping in front (k 0..1)
 function bars(ctx, k, x0 = 600, x1 = 1320) {
   const y = lerp(-900, 0, easeIn(clamp(k)));
@@ -87,11 +77,14 @@ function bars(ctx, k, x0 = 600, x1 = 1320) {
 }
 function golfClub(ctx, x, y, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); line(ctx, 0, 0, 0, -320, 12, '#8a8a92'); rrect(ctx, -10, 0, 70, 30, 10); fillStroke(ctx, '#6a6a72', 5); line(ctx, 0, -320, 0, -250, 22, '#3a2a1a'); ctx.restore(); }
 function target(ctx, x, y, r = 110) { [['#fff', 1], ['#e8413a', .78], ['#fff', .56], ['#e8413a', .34], ['#f7d23a', .14]].forEach(([c, k]) => { circle(ctx, x, y, r * k); fillStroke(ctx, c, 5); }); line(ctx, x - 50, y + r, x - 80, y + r + 200, 10, '#5a3a22'); line(ctx, x + 50, y + r, x + 80, y + r + 200, 10, '#5a3a22'); }
+// only years a source names go on a scroll; an undated ban is a scroll of plain writing
+const BAN_YEARS = { 0: '1314', 4: '1363', 20: '1548', 30: '1667' };
 function scroll(ctx, x, y, w, label, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
   rrect(ctx, -w / 2, -w * .65, w, w * 1.3, 6); fillStroke(ctx, '#efe0bc', 5);
   rrect(ctx, -w / 2 - 10, -w * .7, w + 20, 18, 9); fillStroke(ctx, '#d9c79a', 4); rrect(ctx, -w / 2 - 10, w * .62, w + 20, 18, 9); fillStroke(ctx, '#d9c79a', 4);
-  text(ctx, label, 0, 8, w * .22, '#7a1f1f', INK, 0);
+  if (label) text(ctx, label, 0, 8, w * .22, '#7a1f1f', INK, 0);
+  else for (let i = 0; i < 4; i++) line(ctx, -w * .34, -w * .36 + i * w * .24, w * (i % 2 ? .2 : .34), -w * .36 + i * w * .24, 5, '#8a7a5a');
   ctx.restore();
 }
 function purse(ctx, x, y) { ellipse(ctx, x, y, 170, 130); fillStroke(ctx, '#8a5a32', 7); line(ctx, x - 90, y - 110, x + 90, y - 110, 12, '#5a3a22'); line(ctx, x - 40, y - 120, x - 70, y - 180, 6, '#5a3a22'); line(ctx, x + 40, y - 120, x + 70, y - 180, 6, '#5a3a22'); }
@@ -171,7 +164,7 @@ bixW.pose(0, 'sitChair', { hands: { L: [.8, .3], R: [.85, .35] } }).face(0, 'det
 for (let i = 1; i < 30; i++) bixW.pose(cut(53) + i * .25, 'sitChair', { hands: { L: [.8, .3], R: [.85, i % 2 ? .2 : .45] }, blend: .2 });
 function spinScene(ctx, t, nWheels) {
   setSpinRoom(ctx, t);
-  for (let i = 1; i <= nWheels; i++) spinWheel(ctx, t, 1100 + i * 260 - (i % 2) * 40, FLOOR - 120 * (i % 2), 1 + i * .3, .7);
+  for (let i = 1; i <= nWheels; i++) spinWheel(ctx, t, 1090 + i * 280, FLOOR, 1 + i * .3, .72);
   rrect(ctx, 700, FLOOR - 150, 140, 22, 6); fillStroke(ctx, '#5a3a22', 5);
   spinWheel(ctx, t, 1000, FLOOR, 1 + clamp((t - cut(53)) / 3) * 3); bixW.draw(ctx, t);
 }
@@ -195,43 +188,9 @@ const bixI = bix({ x: 900, flip: 1, autoTurn: false, turn: .15 });
 const tHop = L0(56) + 1.9;
 bixI.pose(0, 'think', { hands: { L: [.32, -.2] } }).face(0, 'calm').emote(L0(56) + .2, '?', 1.2)
   .pose(tHop - .2, 'pointUp', { blend: .15 }).face(tHop - .2, 'grin').emote(tHop - .2, 'idea', 1.3).jump(tHop, tHop + .45, 900, 70);
-const c61 = camera([[cut(56), { x: 920, y: FLOOR - 300, z: 1.5 }], [cut(57), { x: 920, y: FLOOR - 320, z: 1.7 }]]);
-shot(cut(56), cut(57), (ctx, lt, t) => { c61.apply(ctx, t); millTown(ctx, t + 5); bixI.draw(ctx, t); }, { meta: { change: true } });
+const c61 = camera([[cut(56), { x: 920, y: FLOOR - 300, z: 1.5 }], [cut(61), { x: 920, y: FLOOR - 320, z: 1.7 }]]);
+shot(cut(56), cut(61), (ctx, lt, t) => { c61.apply(ctx, t); millTown(ctx, t + 5); bixI.draw(ctx, t); }, { meta: { change: true } });
 cue(tHop - .2, 'ding', .5); cue(tHop + .45, 'step', .5);
-
-// ================= 5. Purple in Rome (lines 57-60) =================
-// 62. the board: MONEY slides aside, POWER drops in, a crown on a cushion
-const c62 = camera([[cut(57), { x: 960, y: 540, z: 1.15 }], [cut(58), { x: 960, y: 520, z: 1.25 }]]);
-shot(cut(57), cut(58), (ctx, lt, t) => {
-  c62.apply(ctx, t); corkBoard(ctx);
-  const sl = easeOut(clamp((t - L0(57) - .4) / .5)); reasonCard(ctx, t, -10, lerp(960, 520, sl), 420, 'MONEY', '#2f9a4a');
-  reasonCard(ctx, t, L0(57) + 3.0, 1360, 420, 'POWER', '#7a2a8a');
-  if (t > L0(57) + 3.3) { ellipse(ctx, 1360, 760, 200, 60); fillStroke(ctx, '#a8203a', 6); crownNoFace(ctx, 1360, 700, .9); }
-}, { tr: 'whip', dir: 'right', meta: { change: true } });
-cue(L0(57) + 3.0, 'thud', .7);
-// 63-64. Rome: plain tunics, and two figures with the purple stripe
-const romans = [0, 1, 2, 3, 4].map(i => person({ x: -200 - i * 230, s: 310, flip: 1, cols: ['#efe6d2', '#efe6d2'], scarf: i === 1 || i === 3 ? '#7a2a8a' : undefined, hat: ['hair', 'bun', 'hair', 'hair', 'ponytail'][i], hatCol: '#3a2618' }));
-romans.forEach((p, i) => p.pose(0, 'walk').move(cut(58), cut(60), 2100 - i * 230, null, 'linear').face(0, i === 1 || i === 3 ? 'proud' : 'calm'));
-const c63 = camera([[cut(58), { x: 700, y: 560, z: 1.05 }], [cut(59), { x: 1000, y: 560, z: 1.1 }]]);
-shot(cut(58), cut(59), (ctx, lt, t) => { c63.apply(ctx, t); setRome(ctx, t); romans.forEach(p => p.draw(ctx, t)); if (t > L0(58) + 2.6) tag(ctx, 1450, 200, 'PURPLE = POWER', 40, '#e8c8f0'); }, { meta: { kind: 'establish', change: true } });
-cue(L0(58) + 2.6, 'pop', .4);
-// 64. close: follow a purple stripe through the crowd; who had the right
-const c64 = camera([[cut(59), { x: 1100, y: FLOOR - 260, z: 1.6 }], [cut(60), { x: 1500, y: FLOOR - 260, z: 1.6 }]]);
-shot(cut(59), cut(60), (ctx, lt, t) => {
-  c64.apply(ctx, t); setRome(ctx, t); romans.forEach(p => p.draw(ctx, t));
-  const x = romans[1].x(t); if (t > L0(59) + .5) tag(ctx, x, FLOOR - 470, 'SENATOR', 30, '#e8c8f0');
-  const x3 = romans[3].x(t); if (t > L0(59) + 1.6) tag(ctx, x3, FLOOR - 470, 'JUDGE', 30, '#e8c8f0');
-}, { meta: { change: true } });
-// 65. Bix in a plain tunic on the bottom step of a rank ladder
-const bixR = bix({ x: 640, flip: 1, autoTurn: false, turn: .3, cols: ['#efe6d2', '#efe6d2'] });
-bixR.pose(0, 'stand').face(0, 'calm').look(L0(60) + .3, [.1, .9]).face(L0(60) + .3, 'sad').pose(L0(60) + 1.2, 'shrug', { blend: .25 }).look(L0(60) + 1.2, [.8, -.5]);
-const c65 = camera([[cut(60), { x: 960, y: 560, z: 1.15 }], [cut(61), { x: 900, y: 580, z: 1.25 }]]);
-shot(cut(60), cut(61), (ctx, lt, t) => {
-  c65.apply(ctx, t); setRome(ctx, t);
-  for (let i = 0; i < 4; i++) { rrect(ctx, 800 + i * 220, FLOOR - 60 - i * 120, 220, 60 + i * 120, 6); fillStroke(ctx, i === 3 ? '#b88ac8' : '#e4d8c0', 6); }
-  tag(ctx, 1460, FLOOR - 560, 'TOP RANK', 34, '#e8c8f0');
-  bixR.draw(ctx, t);
-}, { meta: { change: true } });
 
 // ================= 6. Football (lines 61-67) =================
 const bixF = bix({ x: 300, flip: 1 });
@@ -297,7 +256,7 @@ const c71 = camera([[cut(66), { x: 960, y: 560, z: 1.0 }], [cut(67), { x: 960, y
 shot(cut(66), cut(67), (ctx, lt, t) => {
   c71.apply(ctx, t); corkBoard(ctx); const R = rng(41);
   const n = Math.floor(clamp((t - L0(66) - .3) / 5) * 31);
-  for (let i = 0; i < n; i++) { const yr = Math.round(lerp(1314, 1667, i / 30)); scroll(ctx, 260 + R() * 1400, 220 + R() * 640, 130, String(yr), (R() - .5) * .5); }
+  for (let i = 0; i < n; i++) { scroll(ctx, 260 + R() * 1400, 220 + R() * 640, 130, BAN_YEARS[i] || '', (R() - .5) * .5); }
   ctx.save(); rrect(ctx, 1500, 860, 340, 140, 20); ctx.fillStyle = 'rgba(20,20,30,.82)'; ctx.fill(); ctx.restore();
   text(ctx, n >= 31 ? '30+' : String(n), 1670, 960, 90, '#fff', INK, 0);
   if (window.__BOX) __BOX.push({ type: 'label', name: 'count', x0: 1500, x1: 1840, y0: 860, y1: 1000 });
@@ -309,7 +268,7 @@ bixF2.pose(0, 'run', { rate: 1.1 }).move(cut(67), cut(68), 2000, null, 'linear')
 const c72 = camera([[cut(67), { x: 850, y: 600, z: 1.1 }], [cut(68), { x: 1230, y: 600, z: 1.1 }]]);
 shot(cut(67), cut(68), (ctx, lt, t) => {
   c72.apply(ctx, t); setMedievalStreet(ctx, t);
-  [[120, FLOOR - 160, '1314'], [520, FLOOR - 170, '1363'], [1300, FLOOR - 160, '1477'], [1700, FLOOR - 180, '1667']].forEach(([x, y, l], i) => scroll(ctx, x, y, 120, l, (i % 2 ? .06 : -.05)));
+  [[120, FLOOR - 160, '1314'], [520, FLOOR - 170, '1363'], [1300, FLOOR - 160, '1548'], [1700, FLOOR - 180, '1667']].forEach(([x, y, l], i) => scroll(ctx, x, y, 120, l, (i % 2 ? .06 : -.05)));
   bixF2.draw(ctx, t); const bx = bixF2.x(t) + 150; football(ctx, bx, FLOOR - 40 - Math.abs(Math.sin(t * 6)) * 110, 36, t * 8);
   particles(ctx, t, Object.assign({}, FX.dust, { t0: cut(67), x: bixF2.x(t), y: FLOOR, n: 6, s: .4 }));
 }, { meta: { change: true } });
@@ -371,8 +330,8 @@ for (let i = 0; i < 5; i++) cue(L0(72) + .6 + i * .44, 'tick', .5);
 // 78. 1660: a crown rises like the sun; the wreath goes back up; Bix cheers
 const bixY = bix({ x: 640, flip: 1, autoTurn: false, turn: .2 });
 bixY.pose(0, 'stand').face(0, 'calm').pose(L0(73) + 2.4, 'cheerJump').face(L0(73) + 2.4, 'laugh').emote(L0(73) + 2.5, 'love', 1.4);
-const c78 = camera([[cut(73), { x: 950, y: 600, z: 1.1 }], [cut(74), { x: 950, y: 480, z: 1.0 }]]);
-shot(cut(73), cut(74), (ctx, lt, t) => {
+const c78 = camera([[cut(73), { x: 950, y: 600, z: 1.1 }], [cut(101), { x: 950, y: 480, z: 1.0 }]]);
+shot(cut(73), cut(101), (ctx, lt, t) => {
   c78.apply(ctx, t); setSnowStreet(ctx, t);
   const r = easeOut(clamp((t - L0(73) - .4) / 2)); glow(ctx, 1500, lerp(900, 180, r), 360, '255,220,120', .6 * r); crownNoFace(ctx, 1500, lerp(900, 180, r), .8);
   const w = clamp((t - L0(73) - 1.8) / .4); if (w > 0) wreath(ctx, 950, lerp(-200, FLOOR - 300, backOut(w)));
@@ -380,3 +339,8 @@ shot(cut(73), cut(74), (ctx, lt, t) => {
   if (t > L0(73) + 1.0) tag(ctx, 400, 200, '1660', 48);
 }, { meta: { change: true } });
 cue(L0(73) + .4, 'riser', .35); cue(L0(73) + 2.2, 'ding', .5);
+// 78b. POWER fills the third slot
+const tPower = L0(101) + 1.0, guide3 = boardGuide(cut(101), tPower);
+const c101 = camera([[cut(101), { x: 960, y: 540, z: 1.0 }], [cut(74), { x: 1020, y: 520, z: 1.1 }]]);
+shot(cut(101), cut(74), (ctx, lt, t) => { c101.apply(ctx, t); reasonBoard(ctx, t, 2, tPower); guide3.draw(ctx, t); }, { tr: 'whip', dir: 'right', meta: { change: true } });
+cue(tPower + .3, 'thud', .7);

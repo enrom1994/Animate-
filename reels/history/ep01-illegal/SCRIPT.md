@@ -5,18 +5,18 @@
 Bix lives every ban as an ordinary person of that time; real people are named in the voice and never drawn (their hands, decrees, hammers and crowns only).
 
 
-## Cold open — Istanbul, 1632 (Bix is the man with the cup)
+## Cold open — Istanbul, 1633 (Bix is the man with the cup)
 
 *On screen:* Night. A coffee house, lamplight, steam. Bix lifts a tiny cup; guards' torches pass the window. On "killed" the door bangs open and we cut on the sip. The montage: Bix in five eras, one frozen beat each (holding coffee, a football, at a pinball machine, with a yellow block of margarine, under a Christmas wreath). A big red BANNED stamp hits each. On the two questions: Bix's '?' emote.
 
-1. Istanbul, 1632. A coffee house, late at night.
-2. In 1632, this cup could get you killed.
-3. The sultan, Murad the Fourth, shut every coffee house in his empire.
+1. Istanbul, 1633. A coffee house, late at night.
+2. In 1633, this cup could get you killed.
+3. The sultan, Murad the Fourth, shut the city's coffee houses.
 4. And he ordered death for anyone who broke his ban.
 5. Coffee. Football. Pinball. Yellow butter. Christmas.
 6. Every one of them, banned. Things you now do without a thought.
 7. So why would anyone ban the most normal things in life?
-8. And what happened to the people who did them anyway?
+8. And did any of those bans ever work?
 
 ## 1. Yellow margarine — money
 
@@ -86,15 +86,6 @@ Bix lives every ban as an ordinary person of that time; real people are named in
 55. When the ban ended in 1774, cotton mills took off.
 56. The ban built the very thing it tried to stop.
 
-## 5. Purple in Rome — power
-
-*On screen:* A Roman street: Bix in a plain tunic; a toga with a purple stripe passes (no face shown in close-up, a generic senator from behind). Bix looks at his own plain clothes.
-
-57. Some bans weren't about money at all. They were about who's in charge.
-58. In ancient Rome, a purple stripe on your clothes meant power.
-59. Senators and top judges had the right to wear it.
-60. Your clothes told the world your rank.
-
 ## 6. Football — 30 bans
 
 *On screen:* A medieval street, a ball bounces through; a crier reads a scroll (a crier is not a real person). Prison bars slam on 1363. Scotland: football and a golf club get crossed out, a bow and target slide in. A counter ticks up to 30+ while Bix keeps kicking the ball past each new scroll.
@@ -118,6 +109,8 @@ Bix lives every ban as an ordinary person of that time; real people are named in
 72. Celebrate, and you paid a fine of five shillings.
 73. In England, Christmas came back in 1660, with a new king.
 
+*(added)* Reason number three: power.
+
 ## 8. Back to the coffee
 
 *On screen:* Back to Istanbul, then Mecca (doors shut and reopen, shut and reopen), a London coffee house full of chatter that stays open, a papal decree card, Prussia with coffee beans crossing a border and a hand slapping them down.
@@ -129,6 +122,8 @@ Bix lives every ban as an ordinary person of that time; real people are named in
 78. In England, King Charles the Second tried to shut them down too.
 79. He said idle, unhappy people met there and spread lies about his government.
 80. The coffee houses stayed open anyway.
+
+*(added)* Reason number four: fear.
 81. In Europe, some people called it a Muslim drink and wanted it gone.
 82. Then, in 1600, Pope Clement the Eighth called it a Christian drink instead.
 83. Later, King Frederick the Great banned it in Prussia. He hated paying other lands for coffee beans.
@@ -138,11 +133,14 @@ Bix lives every ban as an ordinary person of that time; real people are named in
 *On screen:* The three reason cards (MONEY, POWER, FEAR) line up; every BANNED stamp from the film cracks and falls off in turn. Last scene: Istanbul again, Bix finishes his cup, sets it down and smiles. End.
 
 84. So look at every ban again.
-85. Money. Power. Fear of people meeting in a crowd.
-86. Butter makers guarding their sales. Kings guarding their archers. Rulers afraid of a room full of talk.
+85. Money. War. Power. Fear.
+86. Butter makers guarding their sales. Kings who wanted men with bows. Rulers afraid of a room full of talk.
 87. And here's the twist. Almost every one of these bans lost.
 88. Yellow margarine came back. Sliced bread came back in seven weeks. Pinball and video games came back.
 89. Football outlived more than thirty bans. Christmas came back in thirteen years.
 90. It turns out the things people love are very hard to ban.
-91. So next time you sip your coffee, think of that man in Istanbul.
-92. He drank his anyway.
+91. So next time you sip your coffee, think of that cup in Istanbul.
+92. It took years. But the coffee came back.
+
+
+(23 December 2026: Rome, lines 57-60, was cut; line numbers are ids and keep their old values.)

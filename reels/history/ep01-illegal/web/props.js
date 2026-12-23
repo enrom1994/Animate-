@@ -8,9 +8,9 @@ function lawPage(ctx, t, t0, x, y, title, year, w = 380, rot = -.06) {
   const h = w * 1.25;
   ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-w / 2 + 12, -h / 2 + 14, w, h);
   rrect(ctx, -w / 2, -h / 2, w, h, 10); fillStroke(ctx, '#f3ead2', 6);
-  text(ctx, title, 0, -h / 2 + 62, w * .13, '#7a1f1f', INK, 0);
+  text(ctx, title, 0, -h / 2 + 62, fitSize(ctx, title, w * .13, w * .84), '#7a1f1f', INK, 0);
   for (let i = 0; i < 7; i++) line(ctx, -w * .38, -h / 2 + 120 + i * w * .1, w * (.38 - (i % 3) * .1), -h / 2 + 120 + i * w * .1, 7, '#8a7a5a');
-  if (year) text(ctx, year, 0, h / 2 - 60, w * .17, '#221c22', INK, 0);
+  if (year) text(ctx, year, 0, h / 2 - 60, fitSize(ctx, year, w * .17, w * .82), '#221c22', INK, 0);
   ctx.restore();
   if (window.__BOX) __BOX.push({ type: 'label', name: title, x0: x - w / 2, x1: x + w / 2, y0: y - w * .62, y1: y + w * .62 });
 }
@@ -22,6 +22,41 @@ function reasonCard(ctx, t, t0, x, y, word, col) {
   rrect(ctx, -190, -70, 380, 140, 18); fillStroke(ctx, col, 8);
   text(ctx, word, 0, 26, 74, '#fff', INK, 10);
   ctx.restore();
+}
+// the largest size up to `size` at which str is no wider than maxW
+function fitSize(ctx, str, size, maxW) { ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; return w > maxW ? size * maxW / w : size; }
+// the running board of reasons: four numbered slots, each with a photo of the ban it came from. The first n are filled;
+// slot n shows its photo at once and its card drops at tNew; later slots wait as "?" (so the viewer counts along)
+const REASONS = [['MONEY', '#2f9a4a'], ['WAR', '#6a6a5a'], ['POWER', '#7a2a8a'], ['FEAR', '#c23b3b']];
+const SLOTX = [690, 1000, 1310, 1620];
+function reasonPhoto(ctx, t, k) {
+  ctx.save(); ctx.beginPath(); ctx.rect(-112, -100, 224, 190); ctx.clip();
+  ctx.fillStyle = ['#efe0b8', '#c9dfc4', '#2f4a78', '#5e3620'][k]; ctx.fillRect(-120, -110, 240, 210);
+  ctx.fillStyle = ['#d8b47c', '#a87a4a', '#f2f5fa', '#3a2014'][k]; ctx.fillRect(-120, 50, 240, 60);
+  if (k === 0) margarineBlock(ctx, 0, 52, '#f7d23a');
+  if (k === 1) { ctx.save(); ctx.translate(0, 56); ctx.scale(.62, .62); loaf(ctx, 0, 0, 1); ctx.restore(); }
+  if (k === 2) { ctx.fillStyle = '#6b3a24'; ctx.fillRect(-55, -90, 110, 142); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.strokeRect(-55, -90, 110, 142); wreath(ctx, 0, -28, 38); }
+  if (k === 3) { cup(ctx, 0, 24, 38); steam(ctx, t, 0, -30, .5, 3); }
+  ctx.restore();
+}
+function reasonBoard(ctx, t, n, tNew) {
+  corkBoard(ctx); tag(ctx, 1155, 150, 'WHY BAN IT?', 56);
+  SLOTX.forEach((x, k) => {
+    if (k > n) {
+      ctx.save(); ctx.setLineDash([22, 16]); ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(60,32,12,.6)'; rrect(ctx, x - 130, 260, 260, 480, 16); ctx.stroke(); ctx.restore();
+      text(ctx, '?', x, 510, 150, 'rgba(60,32,12,.55)', INK, 0); return;
+    }
+    ctx.save(); ctx.translate(x, 380); ctx.rotate([-.04, .03, -.03, .04][k]);
+    rrect(ctx, -128, -118, 256, 256, 6); fillStroke(ctx, '#fffdf6', 5); reasonPhoto(ctx, t, k); ctx.restore(); pin(ctx, x, 262);
+    ctx.save(); ctx.translate(x, 640); ctx.scale(.68, .68); reasonCard(ctx, t, k < n ? -10 : tNew, 0, 0, REASONS[k][0], REASONS[k][1]); ctx.restore();
+    if (k < n || t > tNew) tag(ctx, x, 760, '#' + (k + 1), 40);
+  });
+}
+// Bix in front of the board, cut at the waist by the frame: thinks, then points when the card lands
+function boardGuide(a, tNew) {
+  const b = bix({ x: 290, y: 1300, s: 820, flip: 1, autoTurn: false, turn: .5 });
+  b.pose(0, 'think', { hands: { L: [.32, -.2] } }).face(0, 'calm').look(0, [.8, -.3]).pose(tNew, 'point', { hands: { R: [.62, .02] }, blend: .15 }).face(tNew, 'grin');
+  return b;
 }
 function corkBoard(ctx) {
   ctx.fillStyle = '#b5824f'; ctx.fillRect(-600, -400, 3200, 1900);
@@ -92,7 +127,7 @@ function radio(ctx, x, y, t) {
 function calendar(ctx, x, y, month, day, year, flipK = 0) {
   rrect(ctx, x - 110, y - 130, 220, 260, 10); fillStroke(ctx, '#ffffff', 6);
   ctx.fillStyle = '#c23b3b'; ctx.fillRect(x - 107, y - 127, 214, 64);
-  text(ctx, month, x, y - 82, 34, '#fff', INK, 0); text(ctx, String(day), x, y + 40, 100, INK, INK, 0); text(ctx, String(year), x, y + 100, 30, '#555', INK, 0);
+  text(ctx, month, x, y - 82, 34, '#fff', INK, 0); text(ctx, String(day), x, y + 40, fitSize(ctx, String(day), 100, 182), INK, INK, 0); text(ctx, String(year), x, y + 100, 30, '#555', INK, 0);
   if (flipK > 0 && flipK < 1) { ctx.save(); ctx.globalAlpha = 1 - flipK; ctx.translate(x, y - 130); ctx.scale(1, 1 - flipK); rrect(ctx, -110, 0, 220, 260, 10); fillStroke(ctx, '#f4f4f4', 6); ctx.restore(); }
   if (window.__BOX) __BOX.push({ type: 'label', name: month, x0: x - 110, x1: x + 110, y0: y - 130, y1: y + 130 });
 }

@@ -4,7 +4,8 @@ Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json
 
 | # | Claim | Source (Wikipedia) | Quote |
 |---|---|---|---|
-| 1 | In 1632 Murad IV closed the coffee-houses of the Ottoman Empire and ordered execution for breaking the ban | Murad IV | "In 1632, Murad IV banned the smoking of tobacco and opium and closed coffee-houses, which were believed to be centers of sedition." / "He ordered execution for breaking this ban" |
+| 1 | In 1633 Murad IV closed Istanbul's coffee houses; people caught drinking coffee there were punished with death | TRT World, "Of coffee, conspiracies, and the Sufis"; Popular Science, "4 times drinking coffee was illegal"; History.com, "How Coffee Fueled Revolutions" | TRT: "Sultan Murad IV ... banned coffeehouses in 1633" / "The coffeehouses in Istanbul were demolished and the violators of the ban, who were found having coffee ... were punished with death". PopSci: "he banned coffeehouses in Istanbul, and imposed the death penalty for those caught drinking coffee in public". (Wikipedia's Murad IV page says 1632 and does not limit it to the city; the film first used that.) |
+| 1b | It took years, but the coffee came back | TRT World | "The coffeehouses in Istanbul were still closed after over a decade of Sultan Murad IV's death in 1640" / "The aroma of the dark brew returned to the streets of Istanbul" |
 | 2 | Coffee was called a "Muslim drink" in Europe until Pope Clement VIII declared it a Christian beverage in 1600 | Coffee | "Coffee became more widely accepted in Europe after Pope Clement VIII declared it a Christian beverage in 1600, despite appeals to ban the "Muslim drink"." |
 | 3 | Frederick the Great banned coffee in Prussia over the cost of imports | Coffee | "King Frederick the Great banned it in Prussia, concerned about the price of importing of coffee without production colonies." |
 | 4 | 1314: London's Lord Mayor banned football on behalf of Edward II | Medieval football | "In 1314 ... Nicholas de Farndone, Lord Mayor of the City of London issued a decree on behalf of King Edward II banning football." |
@@ -14,7 +15,6 @@ Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json
 | 8 | England's Puritan rulers banned Christmas in 1647; restored 1660 | Christmas | "England's Puritan rulers banned Christmas in 1647." / "Christmas was restored as a legal holiday in England with the Restoration of King Charles II in 1660" |
 | 9 | When Christmas was banned, crowds brought out footballs in protest | Christmas | "when Puritans outlawed Christmas in England in December 1647 the crowd brought out footballs as a symbol of festive misrule." |
 | 10 | Boston outlawed Christmas in 1659, fine five shillings | Christmas in Puritan New England | "Christmas observance was outlawed in Boston in 1659 ... with a fine of five shillings." |
-| 11 | Ancient Rome restricted Tyrian purple; only senators and senior magistrates wore a purple stripe | Sumptuary law | "Roman senators and senior magistrates were entitled to wear a Tyrian purple stripe on their toga and tunic." |
 | 12 | England's Calico Acts (1700, 1721) banned importing, then selling, most cotton cloth | Calico Acts | "banned the import of most cotton textiles into England, followed by the restriction of sale of most cotton textiles." |
 | 13 | The raw-cotton exemption led to cotton mills (an unintended result) | Calico Acts | "The exemption of raw cotton ... to become the basis of a new indigenous industry" |
 | 14 | Wisconsin dairy firms (the script says "butter makers") got yellow margarine banned by 1902; Wisconsin repealed in 1967 | Margarine | "succeeded in getting legislation passed to prohibit the coloring of the stark white margarine by 1902." / "Wisconsin, which finally repealed its restrictions in 1967." |
@@ -43,3 +43,5 @@ Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json
 Left out (no source read): coffee banned in Mecca in 1511; Murad IV patrolling in disguise; any "you could be executed for eating a mince pie" claim.
 Real people (Murad IV, Edward II and III, James II, La Guardia, Roger Sharpe, Charles II, Clement VIII, Frederick the Great) are named in the voice and never drawn: the screen shows their decree, crown, hammer or hand, never a figure standing in for them.
 Also left out: Singapore's chewing-gum ban (still in force, so not "used to be"); Paris's trouser ordinance (no source read).
+
+Cut 23 December 2026: ancient Rome's purple stripe (a dress rule, not a ban). The ban scrolls show only years a source names: 1314, 1363, 1548 (Edward VI) and 1667 (the end of the range); the rest carry no year.

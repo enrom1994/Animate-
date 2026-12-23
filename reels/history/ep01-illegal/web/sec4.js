@@ -51,7 +51,7 @@ function chest(ctx, x, y, open = 0) {
   line(ctx, x - 160, y - 70, x + 160, y - 70, 8, '#c8a040');
 }
 // a ban card on the board: label, and its BANNED stamp (on, or falling off with progress f)
-const BANS = [['MARGARINE', 330, 230], ['SLICED BREAD', 960, 180], ['PINBALL', 1590, 230], ['VIDEO GAMES', 1640, 560], ['COTTON', 1590, 880], ['PURPLE', 960, 940], ['FOOTBALL', 330, 880], ['CHRISTMAS', 280, 560], ['COFFEE', 960, 560]];
+const BANS = [['MARGARINE', 330, 230], ['SLICED BREAD', 960, 180], ['PINBALL', 1590, 230], ['VIDEO GAMES', 1640, 560], ['COTTON', 1300, 900], ['FOOTBALL', 620, 900], ['CHRISTMAS', 280, 560], ['COFFEE', 960, 560]];
 function banCard(ctx, t, x, y, label, f = 0, shake = 0, tick = 0) {
   const sx = shake ? Math.sin(t * 60 + x) * 4 * shake : 0;
   ctx.save(); ctx.translate(x + sx, y); rrect(ctx, -170, -95, 340, 190, 14); fillStroke(ctx, '#fffdf2', 6); text(ctx, label, 0, -30, 40, INK, INK, 0); ctx.restore();
@@ -79,7 +79,7 @@ cue(cut(74) + .2, 'swish', .3);
 const c80 = camera([[cut(75), { x: 1180, y: FLOOR - 300, z: 1.6 }], [cut(76), { x: 1220, y: FLOOR - 320, z: 1.8 }]]);
 shot(cut(75), cut(76), (ctx, lt, t) => { c80.apply(ctx, t); setCoffeeHouse(ctx, t, { torch: 1300 + (t - cut(75)) * 90 }); plotters(ctx, t); }, { meta: { change: true } });
 // 81. Bix sips and looks around nervously
-const bixE = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55, prop(ctx, h) { if (window.__cupE) cup(ctx, h.R[0] + 10, h.R[1] - 6, 20); } });
+const bixE = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55, prop(ctx, h) { if (window.__cupE) { const t = window.__tE; cupToLips(ctx, h, t < cut(77) ? 1 - ease(clamp((t - L0(76) - .3) / .4)) : ease(clamp((t - tDrain - .1) / .4)) * (1 - ease(clamp((t - tDown) / .25)))); } } });
 const tDrain = L0(92) + .1, tDown = L1(92) + .35, tEnd = L1(92) + 1.2;
 bixE.pose(0, 'sit', { hands: { R: [.44, -.52] } }).face(0, 'calm', { set: { eye: .35 } })
   .look(L0(76) + .4, [-.9, 0]).face(L0(76) + .4, 'scared').emote(L0(76) + .5, 'sweat', 1.5).look(L0(76) + 1.2, [.9, 0])
@@ -89,7 +89,7 @@ bixE.pose(0, 'sit', { hands: { R: [.44, -.52] } }).face(0, 'calm', { set: { eye:
 const cupInHandE = t => t < tDown + .2;
 function cafeEnd(ctx, t, o = {}) {
   setCoffeeHouse(ctx, t, o); cushion(ctx, BIXX); coffeeTable(ctx, t, CUPX + 40, !cupInHandE(t));
-  window.__cupE = cupInHandE(t); bixE.draw(ctx, t); window.__cupE = false;
+  window.__cupE = cupInHandE(t); window.__tE = t; bixE.draw(ctx, t); window.__cupE = false;
 }
 const c81 = camera([[cut(76), { x: BIXX + 60, y: FLOOR - 280, z: 2.1 }], [cut(77), { x: BIXX + 70, y: FLOOR - 280, z: 2.3 }]]);
 shot(cut(76), cut(77), (ctx, lt, t) => { c81.apply(ctx, t); cafeEnd(ctx, t); }, { meta: { change: true } });
@@ -132,12 +132,17 @@ shot(tGossip, cut(80), (ctx, lt, t) => { c85.apply(ctx, t); londonRoom(ctx, t, 1
 // 86. the crowd ignores the decree; the door stays open
 const walkers = [0, 1, 2].map(i => person({ x: 2200 + i * 260, s: 320, flip: -1, cols: [['#6a3a2a', '#3a5a4a', '#5a4a6a'][i], ['#6a3a2a', '#3a5a4a', '#5a4a6a'][i]], hat: ['cap', 'hair', 'bun'][i], hatCol: '#2a2a2a' }));
 walkers.forEach((p, i) => p.pose(0, 'walk').move(cut(80), cut(81) - .2, 900 + i * 120, null, 'linear').face(0, 'happy'));
-const c86 = camera([[cut(80), { x: 1100, y: 520, z: 1.0 }], [cut(81), { x: 980, y: 520, z: 1.06 }]]);
-shot(cut(80), cut(81), (ctx, lt, t) => {
+const c86 = camera([[cut(80), { x: 1100, y: 520, z: 1.0 }], [cut(102), { x: 980, y: 520, z: 1.06 }]]);
+shot(cut(80), cut(102), (ctx, lt, t) => {
   c86.apply(ctx, t); londonDoor(ctx, t, 1); lawPage(ctx, t, -1, 1300, 360, 'BY THE KING', '', 220, .05);
   walkers.forEach(p => p.draw(ctx, t));
   if (t > L0(80) + .8) tag(ctx, 960, 110, 'STILL OPEN', 40, '#c8f0c8');
 }, { meta: { change: true } });
+// 86b. FEAR fills the last slot
+const tFear = L0(102) + 1.0, guide4 = boardGuide(cut(102), tFear);
+const c102 = camera([[cut(102), { x: 960, y: 540, z: 1.0 }], [cut(81), { x: 1060, y: 520, z: 1.1 }]]);
+shot(cut(102), cut(81), (ctx, lt, t) => { c102.apply(ctx, t); reasonBoard(ctx, t, 3, tFear); guide4.draw(ctx, t); }, { tr: 'whip', dir: 'left', meta: { change: true } });
+cue(tFear + .3, 'thud', .7);
 // 87. Europe: Bix on a street lifts his cup; a crowd of finger-pointing silhouettes says no, the cup gets a red cross
 const T87 = L0(81);
 const bix87 = bix({ x: 760, flip: 1, autoTurn: false, turn: .4, prop(ctx, h) { const t = window.__t87 || 0; cup(ctx, h.R[0] + 10, h.R[1] - 6, 22); window.__cup87 = new DOMMatrix(ctx.getTransform()).transformPoint({ x: h.R[0] + 10, y: h.R[1] - 30 }); if (t < T87 + 2.6) steam(ctx, t, h.R[0] + 10, h.R[1] - 60, .6, 2); } });
@@ -154,13 +159,18 @@ shot(cut(81), cut(82), (ctx, lt, t) => {
   if (t > T87 + 2.6) { const k = backOut(clamp((t - T87 - 2.6) / .3)); const p = window.__cup87 ? new DOMMatrix(ctx.getTransform()).inverse().transformPoint(window.__cup87) : { x: 900, y: FLOOR - 330 }; ctx.save(); ctx.translate(p.x, p.y); ctx.scale(k * .6, k * .6); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
 }, { tr: 'whip', dir: 'right', meta: { change: true } });
 cue(T87 + 1.5, 'crowd', .35); cue(T87 + 2.6, 'fail', .4);
-const c87b = camera([[cut(82), { x: 960, y: 540, z: 1.2 }], [cut(83), { x: 960, y: 540, z: 1.05 }]]);
+// 87b. same street: the pope's decree lands, the cross on the cup turns into a tick, and he drinks to it
+bix87.pose(L0(82) + 3.3, 'stand', { hands: { R: [.5, -.2] } }).face(L0(82) + 3.3, 'happy').look(L0(82) + .9, [.8, -.4]).look(L0(82) + 3.3, [0, 0]);
+crowd87.forEach((p, k) => p.face(L0(82) + 1.4 + k * .1, 'shock').pose(L0(82) + 1.4 + k * .1, 'stand'));
+const c87b = camera([[cut(82), { x: 1000, y: 590, z: 1.35 }], [cut(83), { x: 960, y: 560, z: 1.15 }]]).hit(L0(82) + 1.2, 12);
 shot(cut(82), cut(83), (ctx, lt, t) => {
-  c87b.apply(ctx, t); corkBoard(ctx); bigCup(ctx, t);
-  lawPage(ctx, t, L0(82) + 1.2, 470, 520, 'DECREE', '1600', 280, -.06);
-  const tk = clamp((t - L0(82) - 3.2) / .3);
-  if (tk < 1) { ctx.save(); ctx.translate(1300, 420); ctx.scale(1 - tk, 1 - tk); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
-  if (tk > 0) { ctx.save(); ctx.translate(1300, 420); ctx.scale(backOut(tk), backOut(tk)); circle(ctx, 0, 0, 90); fillStroke(ctx, '#2f9a4a', 8); line(ctx, -38, 0, -6, 34, 20, '#fff'); line(ctx, -6, 34, 46, -34, 20, '#fff'); ctx.restore(); }
+  c87b.apply(ctx, t); setMedievalStreet(ctx, t); window.__t87 = t; crowd87.forEach(p => p.draw(ctx, t)); bix87.draw(ctx, t);
+  lawPage(ctx, t, L0(82) + 1.2, 1060, 330, 'DECREE', '1600', 260, -.05);
+  const p = new DOMMatrix(ctx.getTransform()).inverse().transformPoint(window.__cup87), tk = clamp((t - L0(82) - 3.2) / .3);
+  ctx.save(); ctx.translate(p.x, p.y);
+  if (tk < 1) { ctx.save(); ctx.scale(.6 * (1 - tk), .6 * (1 - tk)); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
+  if (tk > 0) { ctx.translate(0, -70 * tk); const k = .5 * backOut(tk); ctx.scale(k, k); circle(ctx, 0, 0, 90); fillStroke(ctx, '#2f9a4a', 8); line(ctx, -38, 0, -6, 34, 20, '#fff'); line(ctx, -6, 34, 46, -34, 20, '#fff'); }
+  ctx.restore();
 }, { meta: { change: true } });
 cue(L0(82) + 1.2, 'thud', .6); cue(L0(82) + 3.2, 'ding', .6);
 // 88. Prussia: beans cross a border; a hand slaps them down; coins leave a chest
@@ -191,13 +201,13 @@ for (let i = 0; i < 6; i++) cue(tChest + i * .25, 'tick', .3);
 // 89. the board with every ban from the film
 const c89 = camera([[cut(84), { x: 960, y: 540, z: 1.25 }], [cut(85), { x: 960, y: 540, z: 1.0 }]]);
 shot(cut(84), cut(85), (ctx, lt, t) => { c89.apply(ctx, t); banBoard(ctx, t); }, { tr: 'zoom', meta: { change: true } });
-// 90. MONEY, POWER, FEAR hit one by one
-const tR = [L0(85) + .05, L0(85) + .9, L0(85) + 1.8];
+// 90. MONEY, WAR, POWER, FEAR hit one by one
+const tR = [0, 1, 2, 3].map(k => lerp(L0(85), L1(85), k / 4) - .15);
 const c90 = camera([[cut(85), { x: 960, y: 540, z: 1.0 }], [cut(86), { x: 960, y: 540, z: 1.08 }]]);
 tR.forEach(x => c90.hit(x + .3, 10));
 shot(cut(85), cut(86), (ctx, lt, t) => {
   c90.apply(ctx, t); banBoard(ctx, t); ctx.fillStyle = 'rgba(30,20,10,.35)'; ctx.fillRect(-400, -400, 2800, 1900);
-  reasonCard(ctx, t, tR[0], 520, 560, 'MONEY', '#2f9a4a'); reasonCard(ctx, t, tR[1], 960, 560, 'POWER', '#7a2a8a'); reasonCard(ctx, t, tR[2], 1400, 560, 'FEAR', '#c23b3b');
+  REASONS.forEach(([w, c], k) => reasonCard(ctx, t, tR[k], 330 + k * 420, 560, w, c));
 }, { meta: { change: true } });
 tR.forEach(x => cue(x + .3, 'thud', .7));
 // 91. three callbacks: butter makers' sales, the king's archers, a room full of talk
@@ -205,7 +215,7 @@ const tCb = [L0(86), L0(86) + 2.35, L0(86) + 4.5];
 const c91a = camera([[cut(86), { x: 960, y: 540, z: 1.1 }], [tCb[1] - .2, { x: 1000, y: 540, z: 1.2 }]]);
 shot(cut(86), tCb[1] - .2, (ctx, lt, t) => { c91a.apply(ctx, t); factoryBelt(ctx, t); salesArrow(ctx, t, cut(86) + .3, 1420, 520); }, { meta: { change: true } });
 const c91b = camera([[tCb[1] - .2, { x: 1000, y: 600, z: 1.1 }], [tCb[2] - .2, { x: 1100, y: 600, z: 1.18 }]]);
-shot(tCb[1] - .2, tCb[2] - .2, (ctx, lt, t) => { c91b.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400); target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t)); crownNoFace(ctx, 300, 180, .6); }, { meta: { change: true } });
+shot(tCb[1] - .2, tCb[2] - .2, (ctx, lt, t) => { c91b.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400); target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t)); crownNoFace(ctx, 700, 330, .8); }, { meta: { change: true } });
 const c91c = camera([[tCb[2] - .2, { x: 960, y: 540, z: 1.1 }], [cut(87), { x: 960, y: 520, z: 1.25 }]]);
 shot(tCb[2] - .2, cut(87), (ctx, lt, t) => { c91c.apply(ctx, t); londonRoom(ctx, t, 1); }, { meta: { change: true } });
 // 92. "here's the twist": the stamps start to shake and crack
@@ -224,13 +234,14 @@ shot(tBack[2] - .3, cut(89), (ctx, lt, t) => {
   c93c.apply(ctx, t); setArcade(ctx, t); pinTable(ctx, t, 640, FLOOR, 1, { seed: 4 }); crt(ctx, t, 1400, FLOOR - 120, 1, 2, 1.3);
   fallStamp(ctx, t, tBack[2], 640, FLOOR - 560); fallStamp(ctx, t, tBack[2] + .15, 1400, FLOOR - 480);
 }, { tr: 'whip', dir: 'right', meta: { change: true } });
+bixK.pose(tBack[0], 'cheer').face(cut(88), 'calm').face(tBack[0], 'laugh');
 tBack.forEach(x => cue(x, 'pop', .6)); cue(tBack[2] + .15, 'pop', .5);
 // 94. the thirty scrolls blow away; the wreath goes back on the door
 const tWreath = L0(89) + 2.9;
 const c94 = camera([[cut(89), { x: 960, y: 560, z: 1.0 }], [tWreath, { x: 960, y: 540, z: 1.1 }]]);
 shot(cut(89), tWreath, (ctx, lt, t) => {
   c94.apply(ctx, t); setMedievalStreet(ctx, t); const R = rng(41), wind = clamp((t - L0(89) - .4) / 2);
-  for (let i = 0; i < 18; i++) { const x0 = 200 + R() * 1500, y0 = 200 + R() * 500, sp = .6 + R(); scroll(ctx, x0 + wind * 1800 * sp, y0 - wind * 300 * sp, 110, String(Math.round(lerp(1314, 1667, i / 17))), (R() - .5) * .5 + wind * 4 * sp); }
+  for (let i = 0; i < 18; i++) { const x0 = 200 + R() * 1500, y0 = 200 + R() * 500, sp = .6 + R(); scroll(ctx, x0 + wind * 1800 * sp, y0 - wind * 300 * sp, 110, ({ 0: '1314', 3: '1363', 11: '1548', 17: '1667' })[i] || '', (R() - .5) * .5 + wind * 4 * sp); }
   football(ctx, 960, FLOOR - 40 - Math.abs(Math.sin(t * 5)) * 140, 40, t * 6);
 }, { tr: 'whip', dir: 'left', meta: { change: true } });
 cue(L0(89) + .4, 'whoosh', .6);
@@ -243,7 +254,7 @@ cue(tWreath + .5, 'ding', .5);
 // 95. pull back to the whole board: every stamp gone, every card ticked
 const c95 = camera([[cut(90), { x: 960, y: 560, z: 1.3 }], [cut(91), { x: 960, y: 540, z: .95 }]]);
 shot(cut(90), cut(91), (ctx, lt, t) => { c95.apply(ctx, t); banBoard(ctx, t, { fall: () => 1.2, tick: (i, t) => backOut(clamp((t - L0(90) - .2 - i * .18) / .3)) }); }, { tr: 'zoom', meta: { kind: 'wide', change: true } });
-for (let i = 0; i < 9; i++) cue(L0(90) + .2 + i * .18, 'pop', .25);
+for (let i = 0; i < BANS.length; i++) cue(L0(90) + .2 + i * .18, 'pop', .25);
 // 96. back in the coffee house: Bix with his cup
 const c96 = camera([[cut(91), { x: 1000, y: 560, z: 1.0 }], [cut(92), { x: 930, y: 620, z: 1.35 }, 'inout']], { drift: .5 });
 shot(cut(91), cut(92), (ctx, lt, t) => { c96.apply(ctx, t); cafeEnd(ctx, t, { torch: 1300 + (t - cut(91)) * 80 }); coffeeFront(ctx); }, { tr: 'whip', dir: 'right', meta: { change: true } });

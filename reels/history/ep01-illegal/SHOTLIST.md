@@ -148,3 +148,5 @@ Line numbers refer to script.json.
 97. (L92) Bix finishes the cup, sets it down, smiles. Hold, then the end card (moving, 10–15 s, for end screens).
 
 (Lines and shots above are the plan; extra cutaways from the sets fill in to keep the average near 4 s once the voice is timed.)
+
+23 December 2026: Rome (lines 57-60) cut. A reasons board with four slots (money, war, power, fear) now fills up at the end of the margarine, bread and Christmas sections and halfway through coffee.

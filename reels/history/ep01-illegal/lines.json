@@ -1,20 +1,20 @@
 [
  {
   "line": 1,
-  "text": "Istanbul, 1632. A coffee house, late at night.",
-  "voice": "Istanbul, sixteen thirty-two. A coffee house, late at night.",
+  "text": "Istanbul, 1633. A coffee house, late at night.",
+  "voice": "Istanbul, sixteen thirty-three. A coffee house, late at night.",
   "pause": 0.8
  },
  {
   "line": 2,
-  "text": "In 1632, this cup could get you killed.",
-  "voice": "In sixteen thirty-two, this cup could get you killed.",
+  "text": "In 1633, this cup could get you killed.",
+  "voice": "In sixteen thirty-three, this cup could get you killed.",
   "pause": 0.8
  },
  {
   "line": 3,
-  "text": "The sultan, Murad the Fourth, shut every coffee house in his empire.",
-  "voice": "The sultan, Murad the Fourth, shut every coffee house in his empire.",
+  "text": "The sultan, Murad the Fourth, shut the city's coffee houses.",
+  "voice": "The sultan, Murad the Fourth, shut the city's coffee houses.",
   "pause": 0.4
  },
  {
@@ -43,8 +43,8 @@
  },
  {
   "line": 8,
-  "text": "And what happened to the people who did them anyway?",
-  "voice": "And what happened to the people who did them anyway?",
+  "text": "And did any of those bans ever work?",
+  "voice": "And did any of those bans ever work?",
   "pause": 1.1
  },
  {
@@ -338,30 +338,6 @@
   "pause": 1.1
  },
  {
-  "line": 57,
-  "text": "Some bans weren't about money at all. They were about who's in charge.",
-  "voice": "Some bans weren't about money at all. They were about who's in charge.",
-  "pause": 0.4
- },
- {
-  "line": 58,
-  "text": "In ancient Rome, a purple stripe on your clothes meant power.",
-  "voice": "In ancient Rome, a purple stripe on your clothes meant power.",
-  "pause": 0.4
- },
- {
-  "line": 59,
-  "text": "Senators and top judges had the right to wear it.",
-  "voice": "Senators and top judges had the right to wear it.",
-  "pause": 0.4
- },
- {
-  "line": 60,
-  "text": "Your clothes told the world your rank.",
-  "voice": "Your clothes told the world your rank.",
-  "pause": 1.1
- },
- {
   "line": 61,
   "text": "Football had it even worse.",
   "voice": "Football had it even worse.",
@@ -441,6 +417,12 @@
   "pause": 1.1
  },
  {
+  "line": 101,
+  "text": "Reason number three: power.",
+  "voice": "Reason number three: power.",
+  "pause": 1.1
+ },
+ {
   "line": 74,
   "text": "Which brings us back to that cup of coffee.",
   "voice": "Which brings us back to that cup of coffee.",
@@ -483,6 +465,12 @@
   "pause": 0.4
  },
  {
+  "line": 102,
+  "text": "Reason number four: fear.",
+  "voice": "Reason number four: fear.",
+  "pause": 0.8
+ },
+ {
   "line": 81,
   "text": "In Europe, some people called it a Muslim drink and wanted it gone.",
   "voice": "In Europe, some people called it a Muslim drink and wanted it gone.",
@@ -508,16 +496,15 @@
  },
  {
   "line": 85,
-  "text": "Money. Power. Fear of people meeting in a crowd.",
-  "voice": "Money. Power. Fear of people meeting in a crowd.",
+  "text": "Money. War. Power. Fear.",
+  "voice": "Money. War. Power. Fear.",
   "pause": 0.4
  },
  {
   "line": 86,
-  "text": "Butter makers guarding their sales. Kings guarding their archers. Rulers afraid of a room full of talk.",
-  "voice": "Butter makers guarding their sales. Kings guarding their archers. Rulers afraid of a room full of talk.",
-  "pause": 0.4,
-  "seed": 23
+  "text": "Butter makers guarding their sales. Kings who wanted men with bows. Rulers afraid of a room full of talk.",
+  "voice": "Butter makers guarding their sales. Kings who wanted men with bows. Rulers afraid of a room full of talk.",
+  "pause": 0.4
  },
  {
   "line": 87,
@@ -547,14 +534,14 @@
  },
  {
   "line": 91,
-  "text": "So next time you sip your coffee, think of that man in Istanbul.",
-  "voice": "So next time you sip your coffee, think of that man in Istanbul.",
+  "text": "So next time you sip your coffee, think of that cup in Istanbul.",
+  "voice": "So next time you sip your coffee, think of that cup in Istanbul.",
   "pause": 0.4
  },
  {
   "line": 92,
-  "text": "He drank his anyway.",
-  "voice": "He drank his anyway.",
+  "text": "It took years. But the coffee came back.",
+  "voice": "It took years. But the coffee came back.",
   "pause": 0.5
  }
 ]

@@ -91,12 +91,11 @@ shot(cut(19), cut(20), (ctx, lt, t) => {
   rrect(ctx, 700, 225, 420, 40, 20); fillStroke(ctx, '#ffffff', 5); rrect(ctx, 700, 225, 420 * k, 40, 20); fillStroke(ctx, '#e8413a', 5);
   ctx.save(); ctx.translate(1340, 440); ctx.scale(1.5, 1.5); margarineBlock(ctx, 0, 0); if (t > L0(19) + 1) { line(ctx, -80, -80, 80, 20, 12, '#e8413a'); line(ctx, 80, -80, -80, 20, 12, '#e8413a'); } ctx.restore();
 }, { meta: { kind: 'map', change: true } });
-// 20. reason card MONEY drops onto the board
-const c20 = camera([[cut(20), { x: 960, y: 540, z: 1.15 }], [cut(21), { x: 960, y: 520, z: 1.25 }]]);
-shot(cut(20), cut(21), (ctx, lt, t) => { c20.apply(ctx, t); corkBoard(ctx); tag(ctx, 960, 150, 'REASON #1', 44); reasonCard(ctx, t, L0(20) + 2.0, 960, 540, 'MONEY', '#2f9a4a');
-  for (let i = 0; i < 12; i++) { const k = clamp((t - L0(20) - 2.1 - i * .05) / .6); if (k > 0) { circle(ctx, 760 + i * 36, lerp(260, 680 + (i % 3) * 20, easeIn(k)), 22); fillStroke(ctx, '#f2c230', 4); } }
-}, { meta: { change: true } });
-cue(L0(20) + 1.4, 'thud', .7); cue(L0(20) + 1.7, 'ding', .5);
+// 20. the reasons board: MONEY fills the first of four slots
+const tMoney = L0(20) + 1.6, guide1 = boardGuide(cut(20), tMoney);
+const c20 = camera([[cut(20), { x: 960, y: 540, z: 1.0 }], [cut(21), { x: 900, y: 520, z: 1.12 }]]);
+shot(cut(20), cut(21), (ctx, lt, t) => { c20.apply(ctx, t); reasonBoard(ctx, t, 0, tMoney); guide1.draw(ctx, t); }, { meta: { change: true } });
+cue(tMoney + .3, 'thud', .7);
 
 // ============ Section 2: sliced bread, 1943 ============
 const bixB = bix({ x: 740, flip: 1, autoTurn: false, turn: .45, prop(ctx, h) { if (window.__saw) window.__sawH = new DOMMatrix(ctx.getTransform()).transformPoint(new DOMPoint(h.R[0], h.R[1])); } });
@@ -152,7 +151,8 @@ shot(cut(26), cut(27), (ctx, lt, t) => { c26.apply(ctx, t); kitchen1943(ctx, t, 
   calendar(ctx, 1500, 420, m, +d, 1943, ((t - L0(26)) / (1.8 / 7)) % 1);
 }, { meta: { change: true } });
 cue(tBread, 'pop', .6); cue(tBread + .05, 'ding', .5);
-// 27. WAR joins MONEY on the board
-const c27 = camera([[cut(27), { x: 960, y: 540, z: 1.2 }], [cut(28), { x: 960, y: 540, z: 1.1 }]]);
-shot(cut(27), cut(28), (ctx, lt, t) => { c27.apply(ctx, t); corkBoard(ctx); reasonCard(ctx, t, -10, 700, 540, 'MONEY', '#2f9a4a'); reasonCard(ctx, t, L0(27) + .9, 1220, 540, 'WAR', '#6a6a5a'); }, { meta: { change: true } });
-cue(L0(27) + .9, 'thud', .7);
+// 27. WAR fills the second slot
+const tWar = L0(27) + .9, guide2 = boardGuide(cut(27), tWar);
+const c27 = camera([[cut(27), { x: 960, y: 540, z: 1.0 }], [cut(28), { x: 960, y: 520, z: 1.1 }]]);
+shot(cut(27), cut(28), (ctx, lt, t) => { c27.apply(ctx, t); reasonBoard(ctx, t, 1, tWar); guide2.draw(ctx, t); }, { meta: { change: true } });
+cue(tWar + .3, 'thud', .7);

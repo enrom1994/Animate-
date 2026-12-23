@@ -3,10 +3,12 @@ const SHOTS = [];
 const shot = (start, end, draw, o = {}) => SHOTS.push(Object.assign({ start, end, tr: 'cut', draw }, o));
 const cut = n => L0(n) - .2;   // shots change just before a line starts (the picture leads the voice)
 
-// ================= Cold open: Istanbul, 1632 (lines 1-8) =================
+// ================= Cold open: Istanbul, 1633 (lines 1-8) =================
 const CUPX = 1060, BIXX = 830;
+// the cup in Bix's hand; k 0..1 brings its rim from beside the hand to his lips and tips it (a sip, not a cup at the cheek)
+function cupToLips(ctx, h, k) { ctx.save(); ctx.translate(h.R[0] + 10 - 68 * k, h.R[1] - 6 + 6 * k); ctx.rotate(-.5 * k); cup(ctx, 0, 0, 20 + 5 * k); ctx.restore(); }
 const bixCafe = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55,
-  prop(ctx, h) { if (!window.__cup) return; const k = clamp((window.__t - tSip) / .5); ctx.save(); ctx.translate(h.R[0] + 10 - 30 * k, h.R[1] - 6 - 8 * k); ctx.rotate(-.35 * k); cup(ctx, 0, 0, 20); ctx.restore(); } });
+  prop(ctx, h) { if (!window.__cup) return; const k = clamp((window.__t - tSip) / .5); cupToLips(ctx, h, ease(k)); } });
 // sit at the cushion; reach for the cup, lift it, sip; freeze when the door bangs
 const tLift = L0(1) + 2.2, tSip = cut(2) + .4, tBang = L0(4) + 1.1;
 bixCafe.pose(0, 'sit').face(0, 'calm')

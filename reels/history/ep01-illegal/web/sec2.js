@@ -300,13 +300,15 @@ shot(cut(36), cut(37), (ctx, lt, t) => {
   if (t > L0(36) + 2.5) { tag(ctx, 1010, FLOOR - 390, 'LUCK', 40, '#f6c6c0'); if (t > L0(36) + 2.9) line(ctx, 950, FLOOR - 390, 1070, FLOOR - 410, 10, '#e8413a'); }
 }, { meta: { change: true } });
 cue(L0(36) + 1.6, 'pop', .4); cue(L0(36) + 2.9, 'snap', .5);
-// 40. from above: Bix's finger draws the called shot on the glass
+// 40. the playfield, with Bix beside it pointing out the shot he is calling; the dashed line draws itself
+const bixCall = bix({ x: 250, y: 1190, s: 760, flip: 1, autoTurn: false, turn: .55 });
+bixCall.pose(0, 'think', { hands: { L: [.32, -.2] } }).face(0, 'determined').look(0, [.9, .2]).pose(L0(37) + 1.4, 'point', { hands: { R: [.85, .1] }, blend: .2 }).pose(L0(37) + 2.6, 'point', { hands: { R: [.85, -.3] }, blend: .7 }).look(L0(37) + 2.6, [.9, -.5]).face(L0(37) + 3.2, 'smirk');
 const tDraw = L0(37) + 1.6;
-const c40 = camera([[cut(37), { x: 960, y: 560, z: 1.0 }], [cut(38), { x: 960, y: 520, z: 1.12 }]]);
+const c40 = camera([[cut(37), { x: 900, y: 560, z: 1.0 }], [cut(38), { x: 860, y: 540, z: 1.08 }]]);
 shot(cut(37), cut(38), (ctx, lt, t) => {
   c40.apply(ctx, t); playfield(ctx, t, {}); pinBall(ctx, SHOT_PATH[0][0] - 60, SHOT_PATH[0][1] + 40);
   const k = clamp((t - tDraw) / 1.6); dashedPath(ctx, SHOT_PATH, k);
-  const p = along(SHOT_PATH, k); line(ctx, p[0] + 20, p[1] + 20, p[0] + 360, p[1] + 520, 54, '#1fa3a0'); circle(ctx, p[0] + 14, p[1] + 14, 32); fillStroke(ctx, '#fffdf2', 6);
+  bixCall.draw(ctx, t);
 }, { tr: 'zoom', meta: { change: true } });
 cue(tDraw, 'swish', .4);
 // 41. the flipper fires; the ball follows the line in slow motion and drops in the lane
@@ -344,11 +346,25 @@ cue(L0(40) + 1.0, 'boing', .35);
 // ================= 3b. Greece's game ban (lines 41-47) =================
 const bixG = bix({ x: 700, flip: 1, autoTurn: false, turn: .55 });
 const tPolice = L0(44) + .5;
-bixG.pose(0, 'sitChair', { hands: { L: [.75, .4], R: [.8, .35] } }).face(0, 'happy')
-  .pose(tPolice, 'sitChair', { hands: { L: [.5, .1], R: [.55, .05] }, blend: .1 }).face(tPolice, 'shock').emote(tPolice + .05, '!', 1.3).look(tPolice, [.9, -.3])
-  .pose(cut(47), 'sitChair', { hands: { L: [.75, .4], R: [.8, .35] }, blend: .3 }).face(cut(47), 'laugh');
+bixG.pose(0, 'sitChair', { hands: { L: [.72, .06], R: [.8, .02] } }).face(0, 'happy')
+  .pose(tPolice, 'sitChair', { hands: { L: [.5, -.12], R: [.55, -.16] }, blend: .1 }).face(tPolice, 'shock').emote(tPolice + .05, '!', 1.3).look(tPolice, [.9, -.3])
+  .pose(cut(47), 'sitChair', { hands: { L: [.72, .06], R: [.8, .02] }, blend: .3 }).face(cut(47), 'sad').face(L0(47) + 2.3, 'laugh');
+// his own machine goes dark while the row does (shot 46): shock, then a sulk; it is back on for the raid
+const tMine = L0(43) + .6 + 4 * .42;
+bixG.face(tMine, 'shock').emote(tMine + .05, '?', 1.2).face(tMine + 1.1, 'sad').face(cut(44), 'happy');
+// a computer seen from the side, its screen facing Bix, on his own desk in front of the row
+function sideDesk(ctx, t, on) {
+  const x = 940, top = FLOOR - 205;
+  if (on) { glow(ctx, x - 60, top - 110, 230, '120,180,255', .32 + .04 * Math.sin(t * 9)); }
+  path(ctx, [[x - 40, top - 200], [x + 40, top - 190], [x + 130, top - 150], [x + 130, top - 50], [x + 40, top - 20], [x - 40, top - 14]], true); fillStroke(ctx, '#d8d2c0', 6);
+  rrect(ctx, x - 52, top - 188, 18, 162, 6); fillStroke(ctx, on ? '#7ab8ff' : '#101418', 5);
+  rrect(ctx, x - 10, top - 18, 90, 18, 5); fillStroke(ctx, '#bfb8a6', 5);
+  path(ctx, [[x - 180, top - 4], [x - 176, top - 20], [x - 70, top - 28], [x - 66, top - 4]], true); fillStroke(ctx, '#e4dfd0', 5);
+  rrect(ctx, x - 210, top, 400, 26, 6); fillStroke(ctx, '#7a5638', 6);
+  line(ctx, x + 160, top + 26, x + 160, FLOOR, 16, '#5a3e28'); line(ctx, x - 60, top + 26, x - 60, FLOOR, 16, '#5a3e28');
+}
 function chair(ctx, x) { rrect(ctx, x - 70, FLOOR - 150, 140, 22, 6); fillStroke(ctx, '#3a3a40', 5); line(ctx, x - 50, FLOOR - 130, x - 60, FLOOR, 8); line(ctx, x + 50, FLOOR - 130, x + 60, FLOOR, 8); }
-function cafe2002(ctx, t, offN = 0, police = 0) { setCafe(ctx, t, offN, police); chair(ctx, 700); bixG.draw(ctx, t); }
+function cafe2002(ctx, t, offN = 0, police = 0) { setCafe(ctx, t, offN, police); chair(ctx, 700); sideDesk(ctx, t, offN < 5); bixG.draw(ctx, t); }
 // 44. whip to 2002: the café's monitors glow
 const c44 = camera([[cut(41), { x: 760, y: 560, z: 1.0 }], [cut(42), { x: 900, y: 600, z: 1.18 }]]);
 shot(cut(41), cut(42), (ctx, lt, t) => {
@@ -360,8 +376,8 @@ const tLaw = L0(42) + 1.0;
 const c45 = camera([[cut(42), { x: 960, y: 520, z: 1.2 }], [cut(43), { x: 960, y: 500, z: 1.35 }]]).hit(tLaw, 16);
 shot(cut(42), cut(43), (ctx, lt, t) => {
   c45.apply(ctx, t); cafe2002(ctx, t);
-  lawPage(ctx, t, tLaw, 1040, 430, 'GREECE', '2002', 340, .05);
-  if (t > tLaw + 1.1) tag(ctx, 1040, 760, 'TO FIGHT GAMBLING', 36);
+  lawPage(ctx, t, tLaw, 1290, 390, 'GREECE', '2002', 320, .05);
+  if (t > tLaw + 1.1) tag(ctx, 1290, 660, 'TO FIGHT GAMBLING', 36);
 }, { meta: { change: true } });
 cue(tLaw, 'thud', .7);
 // 46. screens go black one by one along the row
@@ -377,6 +393,20 @@ cue(tOff + 3.1, 'thud', .6);
 const c47 = camera([[cut(44), { x: 900, y: 580, z: 1.15 }], [tPolice, { x: 900, y: 580, z: 1.22 }], [L0(44) + 2.6, { x: 860, y: 560, z: 1.35 }]]).hit(tPolice, 12);
 shot(cut(44), L0(44) + 2.6, (ctx, lt, t) => { c47.apply(ctx, t); cafe2002(ctx, t, 0, clamp((t - tPolice + .3) / .3)); }, { meta: { change: true } });
 cue(tPolice, 'sting', .45);
+// chessmen in outline, standing on (x, y): P pawn, R rook, B bishop, Q queen, K king
+function chessman(ctx, x, y, p, white) {
+  const col = white ? '#fffdf2' : '#2a2530', ed = white ? INK : '#d8c8b0';
+  const fs = () => { ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = ed; ctx.stroke(); };
+  const h = { P: 26, R: 32, B: 36, Q: 40, K: 40 }[p];
+  path(ctx, [[x - 14, y], [x - 6, y - h], [x + 6, y - h], [x + 14, y]], true); fs(); rrect(ctx, x - 18, y - 7, 36, 9, 3); fs();
+  if (p === 'P') { circle(ctx, x, y - h - 3, 9); fs(); }
+  if (p === 'R') { path(ctx, [[x - 14, y - h + 4], [x - 14, y - h - 12], [x - 6, y - h - 12], [x - 6, y - h - 6], [x + 6, y - h - 6], [x + 6, y - h - 12], [x + 14, y - h - 12], [x + 14, y - h + 4]], true); fs(); }
+  if (p === 'B') { ellipse(ctx, x, y - h - 2, 9, 13); fs(); }
+  if (p === 'Q') { path(ctx, [[x - 11, y - h + 4], [x - 17, y - h - 12], [x - 6, y - h - 4], [x, y - h - 15], [x + 6, y - h - 4], [x + 17, y - h - 12], [x + 11, y - h + 4]], true); fs(); }
+  if (p === 'K') { rrect(ctx, x - 11, y - h - 5, 22, 10, 3); fs(); line(ctx, x, y - h - 5, x, y - h - 20, 4, ed); line(ctx, x - 6, y - h - 14, x + 6, y - h - 14, 4, ed); }
+}
+// a middle game: black at the top, white at the bottom
+const CHESS = [[0, 0, 'R', 0], [4, 0, 'K', 0], [7, 0, 'R', 0], [0, 1, 'P', 0], [1, 1, 'P', 0], [5, 1, 'P', 0], [6, 1, 'P', 0], [3, 2, 'Q', 0], [4, 3, 'P', 0], [2, 4, 'B', 1], [4, 4, 'P', 1], [5, 5, 'Q', 1], [0, 6, 'P', 1], [1, 6, 'P', 1], [6, 6, 'P', 1], [7, 6, 'P', 1], [0, 7, 'R', 1], [4, 7, 'K', 1], [7, 7, 'R', 1]];
 // 48. close on a screen with a chess board; a hand pulls the plug
 const tPlug = L0(44) + 3.9;
 const c48 = camera([[L0(44) + 2.6, { x: 960, y: 520, z: 1.0 }], [cut(45), { x: 960, y: 520, z: 1.12 }]]);
@@ -386,7 +416,7 @@ shot(L0(44) + 2.6, cut(45), (ctx, lt, t) => {
   const off = t > tPlug, sq = off ? clamp(1 - (t - tPlug) / .25) : 1;
   rrect(ctx, 580, 180, 760, 560, 20); fillStroke(ctx, '#101418', 6);
   if (sq > 0) { ctx.save(); ctx.translate(960, 460); ctx.scale(1, sq); for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { ctx.fillStyle = (r + c) % 2 ? '#7a5a3a' : '#e8d8b8'; ctx.fillRect(-240 + c * 60, -240 + r * 60, 60, 60); }
-    [[1, 6], [3, 6], [4, 7], [2, 1], [5, 1], [4, 0]].forEach(([c, r], i) => { circle(ctx, -210 + c * 60, -210 + r * 60, 20); fillStroke(ctx, i < 3 ? '#fff' : '#222', 4); }); ctx.restore(); }
+    CHESS.forEach(([c, r, p, w]) => chessman(ctx, -210 + c * 60, -186 + r * 60, p, w)); ctx.restore(); }
   else if (t - tPlug < .45) line(ctx, 680, 460, 1240, 460, 6, '#ffffff');
   const pu = clamp((t - tPlug + .5) / .5); line(ctx, 1180, 820, 1240 + 150 * pu, 900, 18, '#2a2a2a');
   rrect(ctx, 1240 + 150 * pu, 870, 80, 60, 8); fillStroke(ctx, '#5a5a5a', 5);
