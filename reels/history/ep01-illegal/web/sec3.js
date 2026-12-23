@@ -260,15 +260,27 @@ shot(cut(63), cut(64), (ctx, lt, t) => {
   bars(ctx, (t - tBars) / .2); tag(ctx, 960, 230, '1363', 50);
 }, { meta: { change: true } });
 cue(tBars + .2, 'clank', .9);
-// 69. Scotland 1457: a football and a golf club, both crossed out
-const c69 = camera([[cut(64), { x: 960, y: 540, z: 1.1 }], [cut(65), { x: 960, y: 520, z: 1.22 }]]);
+// 69. Scotland 1457: Bix dribbles a ball down the street, it is stamped BANNED; he tries a golf swing, BANNED too
+const T69 = L0(64);
+const bix69 = bix({ x: 420, flip: 1, autoTurn: false, turn: .35, cols: ['#efe6d2', '#efe6d2'],
+  prop(ctx, h) { const t = window.__t69 || 0; if (t > T69 + 2.0) { const up = clamp((t - T69 - 2.4) / .35), sw = clamp((t - T69 - 2.85) / .14); const a = lerp(lerp(-.75, 2.6, up * up * (3 - 2 * up)), -1.1, sw); ctx.save(); ctx.translate(h.R[0], h.R[1]); ctx.rotate(a); golfClub(ctx, 0, 300, 0); ctx.restore(); } } });
+bix69.pose(0, 'run').move(cut(64), T69 + 1.5, 880, null, 'out').face(0, 'laugh')
+  .pose(T69 + 1.55, 'stand').face(T69 + 1.65, 'shock').emote(T69 + 1.7, '!')
+  .pose(T69 + 2.0, 'carry', { hands: { R: [.55, .25] } }).face(T69 + 2.0, 'determined')
+  .pose(T69 + 2.4, 'reachUp', { hands: { R: [.25, -.3] } })
+  .pose(T69 + 2.85, 'point', { blend: .14 })
+  .pose(T69 + 3.3, 'shrug').face(T69 + 3.3, 'sad').emote(T69 + 3.4, 'sweat');
+const ball69X = t => lerp(520, 1080, clamp((t - cut(64)) / (T69 + 1.5 - cut(64))) ** .8);
+const c69 = camera([[cut(64), { x: 760, y: 600, z: 1.2 }], [T69 + 1.6, { x: 960, y: 600, z: 1.3 }], [cut(65), { x: 1000, y: 580, z: 1.45 }]]).hit(T69 + 1.6, 14).hit(T69 + 3.2, 14);
 shot(cut(64), cut(65), (ctx, lt, t) => {
-  c69.apply(ctx, t); corkBoard(ctx); tag(ctx, 960, 200, 'SCOTLAND, 1457', 48);
-  football(ctx, 700, 560, 110, .3); golfClub(ctx, 1240, 700, .4);
-  if (t > L0(64) + 1.6) { line(ctx, 560, 420, 840, 700, 18, '#e8413a'); line(ctx, 840, 420, 560, 700, 18, '#e8413a'); }
-  if (t > L0(64) + 3.2) { line(ctx, 1100, 380, 1420, 720, 18, '#e8413a'); line(ctx, 1420, 380, 1100, 720, 18, '#e8413a'); }
+  c69.apply(ctx, t); setMedievalStreet(ctx, t); tag(ctx, 960, 200, 'SCOTLAND, 1457', 48);
+  const bx = ball69X(t), rolling = t < T69 + 1.5;
+  football(ctx, bx, FLOOR - 36 - (rolling ? Math.abs(Math.sin(t * 7)) * 60 : 0), 36, rolling ? t * 8 : 0);
+  window.__t69 = t; bix69.draw(ctx, t);
+  if (t > T69 + 1.6) stamp(ctx, t, T69 + 1.6, 'BANNED', bx + 60, FLOOR - 120, '#e8413a', 50);
+  if (t > T69 + 3.2) stamp(ctx, t, T69 + 3.2, 'BANNED', 1130, FLOOR - 470, '#e8413a', 50);
 }, { tr: 'zoom', meta: { change: true } });
-cue(L0(64) + 1.6, 'snap', .6); cue(L0(64) + 3.2, 'snap', .6);
+cue(T69 + 1.6, 'stamp', .7); cue(T69 + 2.95, 'swish', .6); cue(T69 + 3.2, 'stamp', .7);
 // 70. archery instead: boys over twelve line up at the targets
 const archers = [0, 1, 2].map(i => person({ x: 420 + i * 260, s: 270, flip: 1, prop(ctx, h) { ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = '#6b4024'; ctx.beginPath(); ctx.arc(h.R[0] - 30, h.R[1], 70, -1.1, 1.1); ctx.stroke(); line(ctx, h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] - 70 * Math.sin(1.1), h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] + 70 * Math.sin(1.1), 3, '#ddd'); ctx.restore(); }, cols: [['#6a8a4a', '#8a6a3a', '#4a6a8a'][i], ['#6a8a4a', '#8a6a3a', '#4a6a8a'][i]], hat: 'hair', hatCol: '#4a2c1a' }));
 archers.forEach((p, i) => p.pose(0, 'point', { hands: { R: [.95, .3], L: [.2, .35] } }).face(0, 'determined'));

@@ -16,6 +16,7 @@ Builds <film>/audio/mix.wav at -14 LUFS:
     A name with no recording falls back to its math version;
   - a music bed from film.json "music": {"style": "tense"|"playful"|"none", "bpm": 120, "gain": .5,
     "silence": [[t0, t1], ...], "build": true}  (silence windows, e.g. just before a reveal);
+    style "tracks" plays real recordings from kit/music/library: "tracks": [{"file", "t0", "t1", "from", "gain"}];
   - beds from film.json "beds": [{"name": "water", "t0": 0, "t1": 40, "gain": .4}];
   - a narration from film.json "voice": {"file": "audio/voice.wav", "at": 0, "gain": 1, "duck": .6}: placed at "at" seconds,
     and the music and beds duck by "duck" (0..1) wherever the voice speaks; effects dip by a fifth under it. Music style "doc" is a quiet pad and pluck for
@@ -119,6 +120,7 @@ LIB = {k: v for k, v in globals().items() if k in __doc__.split('Library:')[1].s
 
 # ---- real recordings (Mixkit; see .claude/kit/sfx/fetch.py). Takes rotate; (file, gain in dB, max seconds)
 KIT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../kit/sfx/library'))
+MUSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', 'kit', 'music', 'library')
 REAL = {
     # CC0 recordings from Freesound (kit/sfx/freesound/catalog.csv lists ids and names)
     'glass': [('../freesound/glass_848312.mp3', 0, 2.6), ('../freesound/glass_566446.mp3', 0, 1.6), ('../freesound/glass_613311.mp3', 0, 2.1)],
@@ -162,13 +164,31 @@ def decode(path, maxs):
 
 
 # ---- music beds
-def music(dur, style='tense', bpm=120, gain=.5, silence=(), build=True):
+def music(dur, style='tense', bpm=120, gain=.5, silence=(), build=True, tracks=None):
     out = np.zeros(int(dur * SR) + SR)
     if style == 'none': return out[:int(dur * SR)]
     beat = 60 / bpm; t = T(dur)
     def put(x, at, g=1.):
         i = int(at * SR); n = min(len(x), len(out) - i)
         if n > 0 and i >= 0: out[i:i + n] += x[:n] * g
+    if style == 'tracks':
+        # real recordings: tracks = [{"file", "t0", "t1", "from", "gain"}], each levelled by loudness, 2 s crossfades
+        for tr in tracks or []:
+            p = tr['file'] if os.path.isabs(tr['file']) else os.path.join(MUSIC, tr['file'])
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(tr.get('from', 0)), '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+            x = np.frombuffer(raw, np.float32).astype(float)
+            if not len(x): print('music: cannot read', p); continue
+            x = x / (np.sqrt(np.mean(x ** 2)) or 1) * .12 * 10 ** (tr.get('gain', 0) / 20)
+            n = min(len(x), int((tr['t1'] - tr['t0']) * SR)); x = x[:n].copy()
+            fi, fo = int(tr.get('fade_in', 2) * SR), int(tr.get('fade_out', 2) * SR)
+            x[:min(fi, n)] *= np.linspace(0, 1, min(fi, n)); x[n - min(fo, n):] *= np.linspace(1, 0, min(fo, n))
+            put(x, tr['t0'])
+        out = out[:int(dur * SR)]
+        m = np.ones_like(out)
+        for a, b in silence:
+            i0, i1 = int(a * SR), int(b * SR); fade = int(.4 * SR)
+            m[i0:i1] = 0; m[max(0, i0 - fade):i0] *= np.linspace(1, 0, min(fade, i0)); m[i1:i1 + fade] *= np.linspace(0, 1, len(m[i1:i1 + fade]))
+        return out * gain * m
     if style == 'doc':
         beat = 60 / bpm
         for b in range(int(dur / beat) + 1):
@@ -271,7 +291,7 @@ def main():
         n = int((t1 - t0) * SR); x = np.tile(loop, n // len(loop) + 1)[:n]; f = min(n, int(.3 * SR)); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
         putu(x, t0, bed.get('gain', .4))
     mu = fj.get('music', {'style': 'tense'})
-    bedm = music(dur, mu.get('style', 'tense'), mu.get('bpm', 120), mu.get('gain', .5), mu.get('silence', []), mu.get('build', True))
+    bedm = music(dur, mu.get('style', 'tense'), mu.get('bpm', 120), mu.get('gain', .5), mu.get('silence', []), mu.get('build', True), mu.get('tracks'))
     under[:len(bedm)] += bedm
     vo = fj.get('voice')
     if vo:

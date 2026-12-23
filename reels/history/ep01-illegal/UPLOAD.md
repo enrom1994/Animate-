@@ -11,7 +11,10 @@ copy of the 804 MB master `ep01_illegal.mp4`). Not in git; render with the comma
    delete `audio/lines/085.wav`, run the voice tool on that line with a new seed, reassemble and re-render.
 2. Every claim rests on the English Wikipedia articles quoted line by line in `SOURCES.md`. They are summaries; the original
    studies and newspapers behind them have not been checked one by one.
-3. **It's 7:25 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
+3. **Keep the Music credits in the description.** The score is three CC BY 4.0 tracks by Scott Buckley; his terms
+   require the credit in the description. If YouTube still raises a copyright claim on the music, dispute it with that
+   credit (his site has a guide: scottbuckley.com.au, "Copyright Claims Release").
+4. **It's 7:25 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
 
 ## Title
 Things You Do Every Day That Used to Be Illegal
@@ -40,6 +43,11 @@ Sources (English Wikipedia and the sources each article cites)
 - Medieval football; Christmas; Christmas in Puritan New England
 
 This is an animated retelling. Real people are named, never drawn: you see their hands, hammers, crowns and decrees, not their faces.
+
+Music
+'Awakening' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+'Life in Silico' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+'Eidolon' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
 ```
 
 ## Tags
@@ -116,3 +124,14 @@ node $R segments $(seq -s, 0 107)      # or in parallel parts
 ls seg/shot_*.mp4 | sort | sed "s/.*/file '&'/" > seg/list.txt && ffmpeg -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
 python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . --mux silent.mp4 ep01_illegal.mp4
 ```
+
+## Music and pace, 23 December 2026
+- The code-made music bed is replaced by three CC BY 4.0 recordings by Scott Buckley (shortlist from the cinetic-studio
+  catalog): 'Awakening' under the cold open (0:00–0:42), 'Life in Silico' through margarine, bread and pinball
+  (0:40–3:55), 'Eidolon' from cotton to the coffee houses (3:52–6:54), and the last 33 s of 'Life in Silico' so the
+  film ends on the track's own ending. 2–3 s crossfades; the two silences (0:06 and 6:42) are kept. The tracks are not
+  committed (the artist forbids redistributing them on their own): `python3 .claude/kit/music/fetch.py` fetches them.
+- A pace check (`reels/tools/cinetic/tempo.py`) found two bare card shots where almost nothing moved: Scotland 1457
+  (4:50) and Europe (6:10). Both are rebuilt as scenes: Bix dribbles a ball down the street until it is stamped BANNED,
+  then tries a golf swing and that is stamped too; Bix lifts his coffee on a street as an angry crowd runs in and points,
+  and a red cross lands on his cup.

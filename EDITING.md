@@ -93,6 +93,8 @@ Measure and write down, per chapter: number of shots and average length; longest
 20 s; largest jump of the subject between neighbouring shots; seconds until the hook fact is spoken. A film that
 misses the targets in §3 and §4 goes back to the edit, not to the renderer.
 
+- **Pace check for long films** (added 2026-12-23): run `python3 reels/tools/cinetic/tempo.py <film>.mp4 --out <film>/pace.json --tail <end card s>` on the finished video. Every *quiet* passage over 3 s other than the end card is watched muted and either earns its stillness or gets motion.
+
 ## 6. What transfers to a new channel
 
 The rules above are style-free. A new channel ("how to", "what if this happened to you", "did you know") needs its own

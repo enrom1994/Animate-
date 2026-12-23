@@ -33,3 +33,4 @@ reels/**/out/
 reels/opuscar/**/voices/*.wav
 reels/**/review/
 reels/maps/toon/kit/node_modules/
+.claude/kit/music/library/

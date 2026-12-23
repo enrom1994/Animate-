@@ -138,14 +138,22 @@ shot(cut(80), cut(81), (ctx, lt, t) => {
   walkers.forEach(p => p.draw(ctx, t));
   if (t > L0(80) + .8) tag(ctx, 960, 110, 'STILL OPEN', 40, '#c8f0c8');
 }, { meta: { change: true } });
-// 87. Europe: a cup under a question; then the 1600 decree turns the cross to a tick
-const c87 = camera([[cut(81), { x: 960, y: 540, z: 1.1 }], [cut(82), { x: 960, y: 520, z: 1.2 }]]);
-function bigCup(ctx, t) { ctx.save(); ctx.translate(960, 640); ctx.scale(5, 5); cup(ctx, 0, 0, 22); ctx.restore(); steam(ctx, t, 960, 470, 1.4, 3); }
+// 87. Europe: Bix on a street lifts his cup; a crowd of finger-pointing silhouettes says no, the cup gets a red cross
+const T87 = L0(81);
+const bix87 = bix({ x: 760, flip: 1, autoTurn: false, turn: .4, prop(ctx, h) { const t = window.__t87 || 0; cup(ctx, h.R[0] + 10, h.R[1] - 6, 22); window.__cup87 = new DOMMatrix(ctx.getTransform()).transformPoint({ x: h.R[0] + 10, y: h.R[1] - 30 }); if (t < T87 + 2.6) steam(ctx, t, h.R[0] + 10, h.R[1] - 60, .6, 2); } });
+bix87.pose(0, 'stand', { hands: { R: [.5, .15] } }).face(0, 'happy')
+  .pose(T87 + .9, 'stand', { hands: { R: [.42, -.3] } })
+  .face(T87 + 1.8, 'shock').emote(T87 + 1.9, '?').look(T87 + 1.8, [.9, 0])
+  .pose(T87 + 2.7, 'stand', { hands: { R: [.6, .2] } }).face(T87 + 2.7, 'sad');
+const crowd87 = [1200, 1400, 1600, 1800].map((x, k) => { const p = person({ x: x + 700, s: 300 + (k % 2) * 30, flip: -1, cols: ['#3b3b46', '#3b3b46'], hat: k % 2 ? 'cap' : 'hair', hatCol: '#2a2a30' });
+  p.pose(0, 'run').move(cut(81) + .2 + k * .12, T87 + 1.3 + k * .12, x, null, 'out').face(0, 'angry').pose(T87 + 1.35 + k * .12, k ? (k % 2 ? 'armsCrossed' : 'handsHips') : 'point').say(T87 + 1.5 + k * .1, T87 + 2.6); return p; });
+const c87 = camera([[cut(81), { x: 900, y: 600, z: 1.15 }], [T87 + 2.6, { x: 1100, y: 590, z: 1.2 }], [cut(82), { x: 1000, y: 590, z: 1.35 }]]).hit(T87 + 2.6, 12);
 shot(cut(81), cut(82), (ctx, lt, t) => {
-  c87.apply(ctx, t); corkBoard(ctx); bigCup(ctx, t); tag(ctx, 960, 160, 'EUROPE', 44);
-  if (t > L0(81) + 2.6) { const k = backOut(clamp((t - L0(81) - 2.6) / .3)); ctx.save(); ctx.translate(1300, 420); ctx.scale(k, k); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
+  c87.apply(ctx, t); setMedievalStreet(ctx, t); tag(ctx, 960, 160, 'EUROPE', 44);
+  window.__t87 = t; bix87.draw(ctx, t); crowd87.forEach(p => p.draw(ctx, t));
+  if (t > T87 + 2.6) { const k = backOut(clamp((t - T87 - 2.6) / .3)); const p = window.__cup87 ? new DOMMatrix(ctx.getTransform()).inverse().transformPoint(window.__cup87) : { x: 900, y: FLOOR - 330 }; ctx.save(); ctx.translate(p.x, p.y); ctx.scale(k * .6, k * .6); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
 }, { tr: 'whip', dir: 'right', meta: { change: true } });
-cue(L0(81) + 2.6, 'fail', .4);
+cue(T87 + 1.5, 'crowd', .35); cue(T87 + 2.6, 'fail', .4);
 const c87b = camera([[cut(82), { x: 960, y: 540, z: 1.2 }], [cut(83), { x: 960, y: 540, z: 1.05 }]]);
 shot(cut(82), cut(83), (ctx, lt, t) => {
   c87b.apply(ctx, t); corkBoard(ctx); bigCup(ctx, t);

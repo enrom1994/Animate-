@@ -4,9 +4,8 @@
  "lead": 1.2,
  "format": "16:9",
  "music": {
-  "style": "doc",
-  "bpm": 80,
-  "gain": 0.32,
+  "style": "tracks",
+  "gain": 0.55,
   "silence": [
    [
     6.3,
@@ -17,7 +16,40 @@
     403.26
    ]
   ],
-  "build": false
+  "tracks": [
+   {
+    "file": "sb_awakening.mp3",
+    "t0": 0,
+    "t1": 41.8,
+    "from": 0,
+    "fade_in": 0.5,
+    "fade_out": 2.5
+   },
+   {
+    "file": "sb_lifeinsilico.mp3",
+    "t0": 39.8,
+    "t1": 235,
+    "from": 0,
+    "fade_in": 2,
+    "fade_out": 3
+   },
+   {
+    "file": "sb_eidolon.mp3",
+    "t0": 232,
+    "t1": 414,
+    "from": 0,
+    "fade_in": 2.5,
+    "fade_out": 3
+   },
+   {
+    "file": "sb_lifeinsilico.mp3",
+    "t0": 411.5,
+    "t1": 444.8,
+    "from": 203.06,
+    "fade_in": 3,
+    "fade_out": 0.3
+   }
+  ]
  },
  "voice": {
   "file": "audio/voice.wav",
