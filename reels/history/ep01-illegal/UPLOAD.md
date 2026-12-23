@@ -11,7 +11,7 @@ copy of the 804 MB master `ep01_illegal.mp4`). Not in git; render with the comma
    delete `audio/lines/085.wav`, run the voice tool on that line with a new seed, reassemble and re-render.
 2. Every claim rests on the English Wikipedia articles quoted line by line in `SOURCES.md`. They are summaries; the original
    studies and newspapers behind them have not been checked one by one.
-3. **Keep the Music credits in the description.** The score is three CC BY 4.0 tracks by Scott Buckley; his terms
+3. **Keep the Music credits in the description.** Two of the tracks are CC BY 4.0 by Scott Buckley; his terms
    require the credit in the description. If YouTube still raises a copyright claim on the music, dispute it with that
    credit (his site has a guide: scottbuckley.com.au, "Copyright Claims Release").
 4. **It's 7:25 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
@@ -46,7 +46,7 @@ This is an animated retelling. Real people are named, never drawn: you see their
 
 Music
 'Awakening' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
-'Life in Silico' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+J.S. Bach, Goldberg Variations: Aria and Aria da capo, played by Kimiko Ishizaka (Open Goldberg Variations, CC0)
 'Eidolon' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
 ```
 
@@ -138,3 +138,7 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
 - Owner's note: "the music is a bit too much, and too loud". Music lowered by about 6 dB (gain .55 → .27) and ducked
   harder under the narration (.65 → .80): it now sits about 12 dB under the voice in the pauses and about 26 dB under
   it while he speaks.
+- Owner's note: swap 'Life in Silico' for a calmer track. Replaced (both uses) by J.S. Bach's Goldberg Aria, solo piano by
+  Kimiko Ishizaka (Open Goldberg Variations, CC0): the Aria under margarine, bread and pinball, and the last 33 s of the
+  Aria da capo under the ending. Measured: darker (median brightness 600 Hz against 960) and it breathes (8.5 dB of
+  dynamics against 5.6). Mix -14.2 LUFS, true peak -1.2 dB.

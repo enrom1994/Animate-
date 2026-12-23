@@ -26,11 +26,11 @@
     "fade_out": 2.5
    },
    {
-    "file": "sb_lifeinsilico.mp3",
+    "file": "goldberg_aria.mp3",
     "t0": 39.8,
     "t1": 235,
     "from": 0,
-    "fade_in": 2,
+    "fade_in": 2.5,
     "fade_out": 3
    },
    {
@@ -42,10 +42,10 @@
     "fade_out": 3
    },
    {
-    "file": "sb_lifeinsilico.mp3",
+    "file": "goldberg_aria_dacapo.mp3",
     "t0": 411.5,
     "t1": 444.8,
-    "from": 203.06,
+    "from": 136.86,
     "fade_in": 3,
     "fade_out": 0.3
    }
