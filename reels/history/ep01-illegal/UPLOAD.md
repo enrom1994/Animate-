@@ -1,20 +1,19 @@
 # Everyday Life in History, ep. 1: Things You Do Every Day That Used to Be Illegal: upload sheet
 
-**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:25, 13,344 frames, -14.2 LUFS, true peak -1.0 dBFS; a 6.3 Mbps
-copy of the 804 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
-**Cover:** `cover_ep01.png` (1280×720): Bix sipping from the cup in the 1632 coffee house, "THIS WAS ILLEGAL".
-**Subtitles:** upload `subtitles.srt` as English captions (129 cues, timed to the final voice).
+**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:12, 12,971 frames, -14.3 LUFS, true peak -1.3 dBFS; a 6.3 Mbps
+copy of the 716 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
+**Cover:** `cover_ep01.png` (1280×720): a shocked Bix with his coffee, a guard scolding him, "BANNED".
+**Subtitles:** upload `subtitles.srt` as English captions (133 cues, timed to the final voice).
 
 ## Before you press publish
-1. **Listen to line 86 at about 6:40:** "Butter makers guarding their sales. Kings guarding their archers." The speech recogniser
-   hears "archers" as "arches" on all three takes. It may be the recogniser, or the voice dropping the "r". If it sounds wrong,
-   delete `audio/lines/085.wav`, run the voice tool on that line with a new seed, reassemble and re-render.
-2. Every claim rests on the English Wikipedia articles quoted line by line in `SOURCES.md`. They are summaries; the original
+1. **Listen once, start to finish.** The voice, music and effects were checked by measurement and speech recognition, not by ear.
+   "Bans" may sound like "bands" (about 4:46 and 6:42).
+2. The 1633 coffee ban rests on TRT World, Popular Science and History.com; every other claim rests on the English Wikipedia articles quoted line by line in `SOURCES.md`. They are summaries; the original
    studies and newspapers behind them have not been checked one by one.
 3. **Keep the Music credits in the description.** Two of the tracks are CC BY 4.0 by Scott Buckley; his terms
    require the credit in the description. If YouTube still raises a copyright claim on the music, dispute it with that
    credit (his site has a guide: scottbuckley.com.au, "Copyright Claims Release").
-4. **It's 7:25 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
+4. **It's 7:12 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
 
 ## Title
 Things You Do Every Day That Used to Be Illegal
@@ -24,22 +23,22 @@ Things You Do Every Day That Used to Be Illegal
 Drinking coffee could get you killed. Yellow margarine was against the law. New York smashed pinball machines with sledgehammers. Here are the everyday things governments once banned, why they did it, and what happened next.
 
 0:00 A cup that could get you killed
-0:37 Margarine
-1:37 Sliced bread
-2:05 Pinball
-3:00 Greece bans every video game
-3:33 Cotton
-4:18 Ancient Rome's purple stripe
-4:35 Football
-5:11 Christmas
-5:38 Coffee
-6:27 Why almost every ban lost
+0:35 Margarine
+1:35 Sliced bread
+2:04 Pinball
+2:59 Greece bans every video game
+3:32 Cotton
+4:17 Football
+4:52 Christmas
+5:22 Coffee
+6:15 Did any of these bans work?
 
 Sources (English Wikipedia and the sources each article cites)
+- Istanbul's coffee ban: TRT World, Popular Science, History.com
 - Murad IV; Coffee; Coffeehouse
 - Margarine; Sliced bread; Pinball
 - Law 3037/2002 (Greece)
-- Calico Acts; Sumptuary law
+- Calico Acts
 - Medieval football; Christmas; Christmas in Puritan New England
 
 This is an animated retelling. Real people are named, never drawn: you see their hands, hammers, crowns and decrees, not their faces.
@@ -142,3 +141,10 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
   Kimiko Ishizaka (Open Goldberg Variations, CC0): the Aria under margarine, bread and pinball, and the last 33 s of the
   Aria da capo under the ending. Measured: darker (median brightness 600 Hz against 960) and it breathes (8.5 dB of
   dynamics against 5.6). Mix -14.2 LUFS, true peak -1.2 dB.
+
+## New cut, 23 December 2026
+- Rome cut; a reasons board (money, war, power, fear) counts through the film; ten lines re-recorded (1633, not 1632; Istanbul, not
+  the empire; new question and ending). Ban scrolls show only sourced years. Drawing faults and the thumbnail fixed.
+- Checked: 106 shots, average 4.1 s; 12,971 frames; 2D check 0 errors (13 warnings); voice in sync within 10 ms and
+  every line recognised in the finished mix. The shot table in the audit above describes the previous cut.
+- Pace check: quiet at 7:02 (end card), 6:08 (Prussia's coins, 2.3 s) and 0:16 (2.2 s).
