@@ -322,7 +322,7 @@ def main():
         r = subprocess.run(['ffmpeg', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
         m = re.findall(r'^\s+I:\s+(-?[\d.]+) LUFS', r, re.M); return float(m[-1]) if m else -14
     g0 = -14 - lufs(raw)
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', f'volume={g0:.2f}dB,alimiter=limit=0.76:attack=4:release=80:level=false', '-ar', str(SR), outp], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', f'volume={g0:.2f}dB,alimiter=limit=0.72:attack=4:release=80:level=false', '-ar', str(SR), outp], check=True)
     # the limiter takes a little level off the peaks; measure and lift towards -14 LUFS, twice
     for _ in range(2):
         r = subprocess.run(['ffmpeg', '-i', outp, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -330,7 +330,7 @@ def main():
         if not m or abs(float(m[-1]) + 14) < .4: break
         gain = -14 - float(m[-1])
         tmp = outp + '.tmp.wav'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', outp, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.76:attack=4:release=80:level=false', '-ar', str(SR), tmp], check=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', outp, '-af', f'volume={gain:.2f}dB,alimiter=limit=0.72:attack=4:release=80:level=false', '-ar', str(SR), tmp], check=True)
         os.replace(tmp, outp)
     json.dump(sorted(cues, key=lambda c: c['t']), open(f'{film}/audio/cues_used.json', 'w'), indent=0)
     print(f'mix: {outp} ({dur:.1f} s, {len(cues)} cues, {used_real} recorded, {sum(1 for c in cues if c.get("auto"))} added on cuts)')

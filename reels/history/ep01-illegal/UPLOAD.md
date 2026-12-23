@@ -135,3 +135,6 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
   (4:50) and Europe (6:10). Both are rebuilt as scenes: Bix dribbles a ball down the street until it is stamped BANNED,
   then tries a golf swing and that is stamped too; Bix lifts his coffee on a street as an angry crowd runs in and points,
   and a red cross lands on his cup.
+- Owner's note: "the music is a bit too much, and too loud". Music lowered by about 6 dB (gain .55 → .27) and ducked
+  harder under the narration (.65 → .80): it now sits about 12 dB under the voice in the pauses and about 26 dB under
+  it while he speaks.
