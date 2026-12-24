@@ -1,19 +1,19 @@
 # Everyday Life in History, ep. 1: 8 Everyday Things That Were Once Illegal: upload sheet
 
-**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:12, 12,971 frames, -14.3 LUFS, true peak -1.3 dBFS; a 6.3 Mbps
-copy of the 716 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
+**File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:03, 12,699 frames, -14.2 LUFS, true peak -1.3 dBFS; a 6.3 Mbps
+copy of the full-size master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
 **Cover:** `cover_ep01.png` (1280×720): a shocked Bix with his coffee, a guard scolding him, "BANNED".
 **Subtitles:** upload `subtitles.srt` as English captions (131 cues, timed to the final voice).
 
 ## Before you press publish
 1. **Listen once, start to finish.** The voice, music and effects were checked by measurement and speech recognition, not by ear.
-   "Bans" may sound like "bands" (about 4:46 and 6:42).
+   "Bans" may sound like "bands" (about 0:24, 4:37 and 6:33).
 2. The 1633 coffee ban rests on TRT World, Popular Science and History.com; every other claim rests on the English Wikipedia articles quoted line by line in `SOURCES.md`. They are summaries; the original
    studies and newspapers behind them have not been checked one by one.
 3. **Keep the Music credits in the description.** Two of the tracks are CC BY 4.0 by Scott Buckley; his terms
    require the credit in the description. If YouTube still raises a copyright claim on the music, dispute it with that
    credit (his site has a guide: scottbuckley.com.au, "Copyright Claims Release").
-4. **It's 7:12 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
+4. **It's 7:03 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
 
 ## Title
 8 Everyday Things That Were Once Illegal
@@ -148,3 +148,10 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
 - Checked: 106 shots, average 4.1 s; 12,971 frames; 2D check 0 errors (13 warnings); voice in sync within 10 ms and
   every line recognised in the finished mix. The shot table in the audit above describes the previous cut.
 - Pace check: quiet at 7:02 (end card), 6:08 (Prussia's coins, 2.3 s) and 0:16 (2.2 s).
+
+## Cut of 24 December 2026 (this is the one to upload)
+- New opening, title and thumbnail (`HOOK_AUDIT.md`, `OPENING.md`); three lines re-recorded; Prussia scene rebuilt; mouth fix on every laugh.
+- Checked: 110 shots; 2D check 0 errors, 14 warnings; voice in sync within 10 ms; -14.2 LUFS, true peak -1.3 dBFS.
+- Opening: frame 0 brightness 117 of 255 (was 2); motion in the first 3 s 2.9 (was 1.2; the Shorts minimum is 5.0); first cut 1.7 s
+  (was 6.4 s); first ban 27 s (was 36 s).
+- Pace check: quiet at 6:54 (end card) and 2:24 (courtroom, 2 s).
