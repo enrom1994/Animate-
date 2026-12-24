@@ -173,29 +173,48 @@ shot(cut(82), cut(83), (ctx, lt, t) => {
   ctx.restore();
 }, { meta: { change: true } });
 cue(L0(82) + 1.2, 'thud', .6); cue(L0(82) + 3.2, 'ding', .6);
-// 88. Prussia: beans cross a border; a hand slaps them down; coins leave a chest
-const tSlap = L0(83) + 2.2, tChest = L0(83) + 3.4;
-const c88 = camera([[cut(83), { x: 960, y: 560, z: 1.1 }], [tChest, { x: 960, y: 540, z: 1.2 }]]).hit(tSlap, 18);
+// 88. Prussia: Bix hauls a cart of coffee to the border; the barrier drops in front of him (the ban)
+const tSlap = L0(83) + 2.2, tChest = L0(83) + 3.4, tShut = cut(84) - .75, BORD = 1040;
+const bix88 = bix({ x: 330, flip: 1 });
+bix88.pose(0, 'walk', { hands: { L: [-.62, .5] } }).face(0, 'happy').move(cut(83) - .3, tSlap - .05, 800, null, 'linear').face(tSlap, 'shock').emote(tSlap + .05, '!', 1).pose(tSlap, 'stand', { hands: { R: [.5, -.35] }, blend: .12 });
+function sackB(ctx, x, y, k = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.beginPath(); ctx.moveTo(-50, 0); ctx.bezierCurveTo(-88, -20, -78, -84, -20, -98); ctx.lineTo(-34, -126); ctx.quadraticCurveTo(0, -112, 34, -126); ctx.lineTo(20, -98); ctx.bezierCurveTo(78, -84, 88, -20, 50, 0); ctx.closePath(); fillStroke(ctx, '#b98a56', 6); line(ctx, -22, -98, 22, -98, 9, '#6b4024'); bean(ctx, 0, -52, .5); ctx.restore(); }
+function cartB(ctx, x, n = 0) {
+  sackB(ctx, x - 75, FLOOR - 118); sackB(ctx, x + 62, FLOOR - 118); sackB(ctx, x - 8, FLOOR - 212, .9);
+  rrect(ctx, x - 170, FLOOR - 130, 330, 50, 8); fillStroke(ctx, '#8a5a32', 7); line(ctx, x + 155, FLOOR - 106, x + 290, FLOOR - 150, 13, '#6b4024');
+  const a = x / 58; circle(ctx, x - 10, FLOOR - 58, 58); fillStroke(ctx, '#a8703c', 9); for (let i = 0; i < 4; i++) { const q = a + i * Math.PI / 4; line(ctx, x - 10 - 52 * Math.cos(q), FLOOR - 58 - 52 * Math.sin(q), x - 10 + 52 * Math.cos(q), FLOOR - 58 + 52 * Math.sin(q), 6, '#5a3a22'); }
+}
+function setBorder(ctx, t, down) {   // rolling fields, a guard hut and a barrier; down 0..1 lowers the arm
+  vigSky(ctx, '#9fd0ee', '#e6f1f2');
+  for (let i = 0; i < 4; i++) puff(ctx, ((i * 640 + t * 26) % 2900) - 400, 170 + (i % 2) * 90, .9);
+  ctx.fillStyle = '#a9cf88'; ctx.beginPath(); ctx.moveTo(-400, FLOOR); for (let x = -400; x <= 2400; x += 60) ctx.lineTo(x, FLOOR - 120 - 60 * Math.sin(x / 330)); ctx.lineTo(2400, FLOOR); ctx.fill();
+  ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 700); ctx.fillStyle = '#d8c49a'; ctx.fillRect(-400, FLOOR + 6, 2800, 90);
+  rrect(ctx, BORD + 40, FLOOR - 430, 170, 430, 8); fillStroke(ctx, '#f4efe2', 7); path(ctx, [[BORD + 15, FLOOR - 430], [BORD + 125, FLOOR - 520], [BORD + 235, FLOOR - 430]], true); fillStroke(ctx, '#3a3a44', 7); rrect(ctx, BORD + 80, FLOOR - 300, 90, 300, 40); fillStroke(ctx, '#3a3a44', 6);
+  ctx.save(); ctx.translate(BORD + 20, FLOOR - 190); ctx.rotate(lerp(1.25, 0, down)); for (let i = 0; i < 4; i++) { rrect(ctx, -50 - i * 50, -13, 50, 26, 3); fillStroke(ctx, i % 2 ? '#fffdf2' : '#e8413a', 5); } ctx.restore();
+  rrect(ctx, BORD + 5, FLOOR - 215, 34, 215, 6); fillStroke(ctx, '#3a3a44', 6);
+  tag(ctx, BORD + 330, FLOOR - 590, 'PRUSSIA', 44);
+}
+const c88 = camera([[cut(83), { x: 700, y: 590, z: 1.3 }], [tSlap, { x: 900, y: 590, z: 1.3 }], [tChest, { x: 900, y: 600, z: 1.45 }]]).hit(tSlap, 18);
 shot(cut(83), tChest, (ctx, lt, t) => {
-  c88.apply(ctx, t); ctx.fillStyle = '#c8d8a8'; ctx.fillRect(-400, -400, 2800, 1900);
-  ctx.save(); ctx.setLineDash([40, 26]); ctx.lineWidth = 14; ctx.strokeStyle = '#7a1f1f'; ctx.beginPath(); ctx.moveTo(1000, -100); ctx.lineTo(1000, 1200); ctx.stroke(); ctx.restore();
-  tag(ctx, 1420, 140, 'PRUSSIA', 44);
-  for (let i = 0; i < 7; i++) { const st = Math.min(t, tSlap), x = 300 + i * 90 + (st - cut(83)) * 240; bean(ctx, Math.min(x, 1180 + i * 20), 560 + (i % 3) * 60 - (i % 2) * 40, i); }
-  const u = clamp((t - tSlap + .25) / .25), sy = lerp(-260, 470, easeIn(u)) - (t > tSlap ? 40 * easeOut(clamp((t - tSlap - .15) / .3)) : 0);
-  // a big rubber stamp drops onto the beans at the border, then lifts a little
-  rrect(ctx, 1110, sy - 230, 60, 170, 20); fillStroke(ctx, '#6b3e22', 6); circle(ctx, 1140, sy - 240, 46); fillStroke(ctx, '#8a5a32', 6);
-  rrect(ctx, 1040, sy - 70, 200, 70, 10); fillStroke(ctx, '#4a4a4a', 6); rrect(ctx, 1040, sy - 12, 200, 16, 6); fillStroke(ctx, '#e8413a', 4);
-  if (t > tSlap) stamp(ctx, t, tSlap, 'BANNED', 1400, 820, '#e8413a', 80);
+  c88.apply(ctx, t); setBorder(ctx, t, easeIn(clamp((t - tSlap + .22) / .22)));
+  cartB(ctx, bix88.x(t) - 330); bix88.draw(ctx, t);
+  if (t > tSlap) stamp(ctx, t, tSlap, 'BANNED', 520, 330, '#e8413a', 80);
 }, { tr: 'whip', dir: 'left', meta: { change: true } });
 cue(tSlap, 'hit', .8);
-const c88b = camera([[tChest, { x: 960, y: 600, z: 1.2 }], [cut(84), { x: 960, y: 560, z: 1.05 }]]);
+// 88b. why: the king's coins (a crown over a chest, no figure) stream out over the border to the coffee cart, until the chest slams shut
+const COINS = Array.from({ length: 16 }, (_, i) => tChest + .05 + i * .14).filter(x => x + .8 < tShut + .3);
+const HEAP = []; for (let r = 0; r < 5; r++) for (let k = 0; k < 7 - r; k++) HEAP.push([815 + r * 20 + k * 40 + 60, FLOOR + 2 - r * 30]);
+const c88b = camera([[tChest, { x: 1330, y: 560, z: 1.3 }], [tChest + 1.5, { x: 960, y: 570, z: 1.05 }, 'inout'], [tShut, { x: 1000, y: 570, z: 1.08 }], [cut(84), { x: 1160, y: 570, z: 1.25 }]]).hit(tShut, 16);
+bix88.face(tChest, 'laugh').pose(tChest, 'cheer').face(tShut, 'sad').pose(tShut, 'stand');
 shot(tChest, cut(84), (ctx, lt, t) => {
-  c88b.apply(ctx, t); ctx.fillStyle = '#6b4a30'; ctx.fillRect(-400, -400, 2800, 1900);
-  chest(ctx, 760, 820, 1);
-  for (let i = 0; i < 9; i++) { const u = clamp((t - tChest - i * .25) / 1.0); if (u > 0 && u < 1) coin(ctx, lerp(760, 1700, u), 700 - 380 * Math.sin(u * Math.PI), 40, ''); }
-  if (t > tChest + .6) tag(ctx, 1400, 200, 'PAID TO OTHER LANDS', 36);
+  c88b.apply(ctx, t); setBorder(ctx, t, 1);
+  const got = COINS.filter(x => t > x + .8).length; cartB(ctx, bix88.x(t) - 330); bix88.draw(ctx, t);
+  for (let i = 0; i < got; i++) coin(ctx, HEAP[i][0], HEAP[i][1], 24, '');
+  const shut = easeIn(clamp((t - tShut + .15) / .15)); chest(ctx, 1560, FLOOR, 1 - shut);
+  const last = COINS.filter(x => t > x).pop() || 0; crownNoFace(ctx, 1600 + Math.sin(t * 50) * 8 * clamp(1 - (t - last) / .12), lerp(FLOOR - 470, FLOOR - 255, shut), .95);
+  COINS.forEach((x, i) => { const u = (t - x) / .8; if (u > 0 && u < 1) coin(ctx, lerp(1560, HEAP[i][0], u), lerp(FLOOR - 170, HEAP[i][1], u) - 330 * Math.sin(u * Math.PI), 34, '', u * 7); });
 }, { meta: { change: true } });
-for (let i = 0; i < 6; i++) cue(tChest + i * .25, 'tick', .3);
+COINS.forEach((x, i) => { if (i % 2 === 0) cue(x + .8, 'tick', .3); });
+cue(tShut, 'thud', .8);
 
 // ================= 9. The answer (lines 84-92) =================
 // 89. the board with every ban from the film

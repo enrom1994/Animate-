@@ -443,11 +443,14 @@ function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
   const mx = lerp(cx, x + dirF * r * .58, prof) + (fc.asym ? fl * r * .06 : 0), my = y + r * .4, mw = r * .3 * (1 - prof * .45), open = clamp((fc.open || 0) + (f.talk || 0) * .55, 0, 1.2), cv = fc.curve || 0;
   ctx.lineWidth = r * .11;
   if (open > .12) {
-    ctx.beginPath();
-    if (fc.round) ellipse(ctx, mx, my + r * .02, mw * .55 * open, r * .2 * open);
-    else { ctx.moveTo(mx - mw, my - cv * r * .08); ctx.quadraticCurveTo(mx, my + r * (.05 + .38 * open) + cv * r * .1, mx + mw, my - cv * r * .08 - (fc.asym ? r * .06 : 0)); ctx.quadraticCurveTo(mx, my + r * .02 * open - cv * r * .05, mx - mw, my - cv * r * .08); }
-    ctx.fillStyle = '#5a1e24'; ctx.fill();
-    if (open > .55 && !fc.round) { ctx.save(); ctx.clip(); ellipse(ctx, mx + fl * mw * .1, my + r * (.05 + .38 * open) + cv * r * .1 - r * .03, mw * .5, r * .1 * open); ctx.fillStyle = '#e8616e'; ctx.fill(); ctx.restore(); }
+    const mouth = () => {
+      ctx.beginPath();
+      if (fc.round) ellipse(ctx, mx, my + r * .02, mw * .55 * open, r * .2 * open);
+      else { ctx.moveTo(mx - mw, my - cv * r * .08); ctx.quadraticCurveTo(mx, my + r * (.05 + .38 * open) + cv * r * .1, mx + mw, my - cv * r * .08 - (fc.asym ? r * .06 : 0)); ctx.quadraticCurveTo(mx, my + r * .02 * open - cv * r * .05, mx - mw, my - cv * r * .08); }
+    };
+    mouth(); ctx.fillStyle = '#5a1e24'; ctx.fill();
+    // the tongue sits inside the mouth's lowest point; the mouth is traced again after it, or its outline lands on the chin
+    if (open > .55 && !fc.round) { ctx.save(); ctx.clip(); ellipse(ctx, mx + fl * mw * .1, my + r * (.04 + .2 * open), mw * .5, r * .09 * open); ctx.fillStyle = '#e8616e'; ctx.fill(); ctx.restore(); mouth(); }
     ctx.stroke();
   } else {
     ctx.beginPath(); ctx.moveTo(mx - mw * .85, my - cv * r * .12); ctx.quadraticCurveTo(mx, my + cv * r * .26, mx + mw * .85, my - cv * r * .12 - (fc.asym ? r * .1 : 0)); ctx.stroke();
