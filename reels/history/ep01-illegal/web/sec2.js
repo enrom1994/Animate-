@@ -81,12 +81,13 @@ function setCourtroom(ctx, t) {
   ctx.fillStyle = '#4a2a1a'; ctx.fillRect(-400, FLOOR, 2800, 400);
 }
 // committee silhouettes (backs of heads and shoulders) along the front edge; hands can rise for the vote
-function committee(ctx, t, vote = 0) {
+function committee(ctx, t, vote = 0, watch = null) {   // watch: the x their heads turn towards
   for (let i = 0; i < 5; i++) {
     const x = 220 + i * 370, y = 1080, rise = clamp(vote * 2.2 - i * .25);
     if (rise > 0) { const hy = y - 330 - 160 * easeOut(rise); line(ctx, x + 70, y - 250, x + 90, hy, 30, '#1a1414'); circle(ctx, x + 90, hy, 28); ctx.fillStyle = '#1a1414'; ctx.fill(); }
     ellipse(ctx, x, y - 60, 170, 170); ctx.fillStyle = '#1a1414'; ctx.fill();
-    circle(ctx, x, y - 260, 92); ctx.fillStyle = '#1a1414'; ctx.fill();
+    const lean = (watch == null ? 0 : clamp((watch - x) / 600, -1, 1) * 34) + Math.sin(t * 1.7 + i * 2.3) * 9, nod = Math.max(0, Math.sin(t * 2.6 + i * 1.9)) * 12;
+    circle(ctx, x + lean, y - 260 + nod, 92); ctx.fillStyle = '#1a1414'; ctx.fill();
   }
 }
 // a 2002 internet café: a row of desks and CRT monitors; screens can be off (dark) one by one
@@ -279,19 +280,28 @@ shot(cut(34), cut(35), (ctx, lt, t) => {
   const R = rng(9); for (let i = 0; i < 40; i++) { const x = 300 + R() * 1300, y = ((R() * 900 + t * 30 * (.5 + R())) % 900); circle(ctx, x, y, 3); ctx.fillStyle = 'rgba(255,240,210,.5)'; ctx.fill(); }
   calendar(ctx, 1290, FLOOR - 330, 'YEAR', Math.round(lerp(1942, 1976, ease(clamp((t - L0(34) - .2) / 2.4)))), '', 0);
 }, { meta: { change: true } });
-// 38. the courtroom, April 1976: a pinball machine is wheeled in, then Bix steps up beside it
-const bixC = bix({ x: -200, flip: 1 });
-const tWalk = L0(35) + 3.6;
-bixC.pose(0, 'stand').face(0, 'calm').pose(tWalk, 'walk').move(tWalk, tWalk + 1.6, 760, null, 'out').pose(tWalk + 1.6, 'stand').face(tWalk + 1.6, 'determined');
-const c38 = camera([[cut(35), { x: 960, y: 560, z: 1.05 }], [tWalk, { x: 980, y: 580, z: 1.12 }], [cut(36), { x: 900, y: 600, z: 1.3 }, 'inout']]);
-shot(cut(35), cut(36), (ctx, lt, t) => {
+// 38. the courtroom, April 1976: Bix wheels the pinball machine in from the first frame; the committee's heads follow him
+const tStood = L0(35) + 4.5;                       // "stood": cut in closer
+const tPushEnd = L0(35) + 3.9;
+const bixCart = bix({ x: 120, flip: 1, autoTurn: false, turn: .7 });
+bixCart.pose(0, 'walk', { hands: { L: [.92, .1], R: [.95, .02] } }).move(cut(35), tPushEnd, 830, null, 'linear').face(0, 'determined').pose(tPushEnd, 'stand', { blend: .15 }).face(tPushEnd, 'smirk');
+const c38 = camera([[cut(35), { x: 800, y: 600, z: 1.2 }], [tPushEnd, { x: 1010, y: 610, z: 1.32 }], [tStood, { x: 1010, y: 610, z: 1.36 }]]).hit(tPushEnd, 8);
+shot(cut(35), tStood, (ctx, lt, t) => {
   c38.apply(ctx, t); setCourtroom(ctx, t);
-  const mx = lerp(2300, 1100, easeOut(clamp((t - L0(35) - .3) / 2)));
-  pinTable(ctx, t, mx, FLOOR, 1, { seed: 3 }); bixC.draw(ctx, t);
-  if (t > L0(35) + .8) tag(ctx, 1500, 200, 'APRIL 1976', 46);
-  committee(ctx, t, 0);
-}, { tr: 'whip', dir: 'right', meta: { kind: 'establish', change: true } });
-cue(L0(35) + .3, 'riser', .3);
+  const mx = bixCart.x(t) + 270, roll = t < tPushEnd ? Math.abs(Math.sin(t * 13)) * 5 : 0;
+  pinTable(ctx, t, mx, FLOOR - roll, 1, { seed: 3 }); bixCart.draw(ctx, t);
+  if (t > L0(35) + .5) tag(ctx, 1010, 260, 'APRIL 1976', 46);
+  committee(ctx, t, 0, mx - 130);
+}, { meta: { kind: 'establish', change: true } });
+cue(L0(35) + .1, 'riser', .3); cue(tPushEnd, 'thud', .5);
+// 38b. he stands beside it, shows it off with a sweep of the arm, then squares up to the committee
+const bixC = bix({ x: 760, flip: 1, autoTurn: false, turn: .35 });
+bixC.pose(0, 'stand').face(0, 'calm').pose(tStood + .35, 'point', { blend: .22 }).face(tStood + .35, 'grin').pose(tStood + 2.3, 'stand', { blend: .25 }).face(tStood + 2.3, 'determined');
+const c38b = camera([[tStood, { x: 940, y: FLOOR - 250, z: 1.75 }], [cut(36), { x: 900, y: FLOOR - 270, z: 2.05 }]]);
+shot(tStood, cut(36), (ctx, lt, t) => {
+  c38b.apply(ctx, t); setCourtroom(ctx, t); pinTable(ctx, t, 1100, FLOOR, 1, { seed: 3 }); bixC.draw(ctx, t);
+}, { tr: 'whip', dir: 'right', meta: { change: true } });
+cue(tStood + .5, 'pop', .4);
 // 39. close on Bix: skill, not luck
 const c39 = camera([[cut(36), { x: 820, y: FLOOR - 300, z: 2.0 }], [cut(37), { x: 840, y: FLOOR - 310, z: 2.25 }]]);
 shot(cut(36), cut(37), (ctx, lt, t) => {
