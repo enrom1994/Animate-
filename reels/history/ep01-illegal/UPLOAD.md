@@ -156,6 +156,6 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
   (was 6.4 s); first ban 27 s (was 36 s).
 - Pace check: quiet at 6:54 (end card) and 2:24 (courtroom, 2 s).
 - Later on 24 December: the courtroom (2:22) rebuilt as two moving shots (Bix wheels the machine in, then a closer shot); now 111 shots.
-- Thumbnail to use: `cover_ep01_title.png` (title layout after the owner's reference, drawn in code, only objects that are in the film).
+- Thumbnails to use (made by the owner in ChatGPT): `thumb_A_banned.jpg` first, `thumb_B_title.jpg` as the test version. Earlier: `cover_ep01_title.png` (title layout after the owner's reference, drawn in code, only objects that are in the film).
 - Final file: 12,699 frames, -14.2 LUFS, true peak -1.1 dBFS. The pace check no longer flags the courtroom; it still flags the end card
   (6:54), and lists two short quiet spots at 4:33 and 5:02.

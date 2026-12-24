@@ -39,7 +39,7 @@ year): three references over 300,000 views, uploaded this year, each at 20x or m
 Fetch them as files (YouTube refuses downloads from cloud machines, so this is done on the user's computer or by upload, never by
 working round the block), then run `tools_research.py analyze <film> <files>`. `<film>/REFERENCES.md` must say "Enough to write the
 script" before any script is written. The script takes their structure (hook, pacing, turns, ending), never their words.
-No AI image or video generators anywhere in the pipeline.
+No AI image or video generators anywhere in the pipeline. One exception (2026-12-24): thumbnails the owner makes in ChatGPT; they may only show things that are in the film.
 
 ## "Now What, Sam?" films (`reels/howto/`)
 
