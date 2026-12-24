@@ -1,4 +1,4 @@
-# Sources: "Things You Do Every Day That Used to Be Illegal" (history ep. 1)
+# Sources: "8 Everyday Things That Were Once Illegal" (history ep. 1)
 
 Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json`). Each line of the script cites one row.
 

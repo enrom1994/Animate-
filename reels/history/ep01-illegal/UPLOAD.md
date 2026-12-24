@@ -1,9 +1,9 @@
-# Everyday Life in History, ep. 1: Things You Do Every Day That Used to Be Illegal: upload sheet
+# Everyday Life in History, ep. 1: 8 Everyday Things That Were Once Illegal: upload sheet
 
 **File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:12, 12,971 frames, -14.3 LUFS, true peak -1.3 dBFS; a 6.3 Mbps
 copy of the 716 MB master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
 **Cover:** `cover_ep01.png` (1280×720): a shocked Bix with his coffee, a guard scolding him, "BANNED".
-**Subtitles:** upload `subtitles.srt` as English captions (133 cues, timed to the final voice).
+**Subtitles:** upload `subtitles.srt` as English captions (131 cues, timed to the final voice).
 
 ## Before you press publish
 1. **Listen once, start to finish.** The voice, music and effects were checked by measurement and speech recognition, not by ear.
@@ -16,22 +16,22 @@ copy of the 716 MB master `ep01_illegal.mp4`). Not in git; render with the comma
 4. **It's 7:12 long, under the 8 minutes YouTube needs before it allows mid-roll ads.** Only pre-roll and end ads can run.
 
 ## Title
-Things You Do Every Day That Used to Be Illegal
+8 Everyday Things That Were Once Illegal
 
 ## Description
 ```
 Drinking coffee could get you killed. Yellow margarine was against the law. New York smashed pinball machines with sledgehammers. Here are the everyday things governments once banned, why they did it, and what happened next.
 
-0:00 A cup that could get you killed
-0:35 Margarine
-1:35 Sliced bread
-2:04 Pinball
-2:59 Greece bans every video game
-3:32 Cotton
-4:17 Football
-4:52 Christmas
-5:22 Coffee
-6:15 Did any of these bans work?
+0:00 A cup of coffee that could get you killed
+0:26 Margarine
+1:26 Sliced bread
+1:55 Pinball
+2:50 Greece bans every video game
+3:23 Cotton
+4:08 Football
+4:43 Christmas
+5:13 Coffee
+6:06 Did any of these bans work?
 
 Sources (English Wikipedia and the sources each article cites)
 - Istanbul's coffee ban: TRT World, Popular Science, History.com

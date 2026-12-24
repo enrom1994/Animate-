@@ -1,4 +1,4 @@
-# Shot list: "Things You Do Every Day That Used to Be Illegal" (16:9, 2D core engine, Bix leads)
+# Shot list: "8 Everyday Things That Were Once Illegal" (16:9, 2D core engine, Bix leads)
 
 Targets (EDITING.md §3, long film): shots 3–5 s on average, 7 s ceiling unless something inside the shot changes; every shot
 travels; three depth layers where the shot allows; the subject stays within about 10% of the last shot's subject across a cut;

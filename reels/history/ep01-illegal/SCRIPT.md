@@ -1,20 +1,19 @@
-# Script: "Things You Do Every Day That Used to Be Illegal" (history ep. 1, led by Bix)
+# Script: "8 Everyday Things That Were Once Illegal" (history ep. 1, led by Bix)
 
-92 spoken lines, 1003 words. Every line passes the 4 S's line rules (16 words or fewer per sentence, no passive voice, no 4-syllable words except names). Each fact cites SOURCES.md.
+89 spoken lines, 954 words. Every line passes the 4 S's line rules (16 words or fewer per sentence, no passive voice, no 4-syllable words except names). Each fact cites SOURCES.md.
 
 Bix lives every ban as an ordinary person of that time; real people are named in the voice and never drawn (their hands, decrees, hammers and crowns only).
 
 
 ## Cold open — Istanbul, 1633 (Bix is the man with the cup)
 
-*On screen:* Night. A coffee house, lamplight, steam. Bix lifts a tiny cup; guards' torches pass the window. On "killed" the door bangs open and we cut on the sip. The montage: Bix in five eras, one frozen beat each (holding coffee, a football, at a pinball machine, with a yellow block of margarine, under a Christmas wreath). A big red BANNED stamp hits each. On the two questions: Bix's '?' emote.
+*On screen:* see OPENING.md (rebuilt 24 December 2026; line 1 was cut).
 
-1. Istanbul, 1633. A coffee house, late at night.
-2. In 1633, this cup could get you killed.
-3. The sultan, Murad the Fourth, shut the city's coffee houses.
+2. In 1633, this cup of coffee could get you killed. Why?
+3. The sultan, Murad the Fourth, shut Istanbul's coffee houses.
 4. And he ordered death for anyone who broke his ban.
 5. Coffee. Football. Pinball. Yellow butter. Christmas.
-6. Every one of them, banned. Things you now do without a thought.
+6. Every one of them, banned.
 7. So why would anyone ban the most normal things in life?
 8. And did any of those bans ever work?
 

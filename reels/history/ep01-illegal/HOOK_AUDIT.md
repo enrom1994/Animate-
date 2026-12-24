@@ -42,3 +42,5 @@ The scorer did not count "killed", "death", "illegal", "banned" or "jail" as sta
 2. The decree, the death order, the five-ban montage: kept, a cut at least every 3 s.
 3. "Every one of them, banned." ("Things you now do without a thought" goes.) Then both questions, over the title card.
 4. Title: "8 Everyday Things That Were Once Illegal". Thumbnail: same drawing, lit brighter.
+
+**Built on 24 December.** See OPENING.md for the opening as it now is.

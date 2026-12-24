@@ -1,531 +1,523 @@
 1
-00:00:01,200 --> 00:00:03,859
-Istanbul, 1633.
+00:00:00,200 --> 00:00:04,230
+In 1633, this cup of coffee could get you killed.
 
 2
-00:00:03,879 --> 00:00:05,876
-A coffee house, late at night.
+00:00:04,250 --> 00:00:05,150
+Why?
 
 3
-00:00:06,638 --> 00:00:10,343
-In 1633, this cup could get you killed.
+00:00:05,289 --> 00:00:09,361
+The sultan, Murad the Fourth, shut Istanbul's coffee houses.
 
 4
-00:00:11,105 --> 00:00:14,896
-The sultan, Murad the Fourth, shut the city's coffee houses.
-
-5
-00:00:15,277 --> 00:00:18,433
+00:00:09,742 --> 00:00:12,898
 And he ordered death for anyone who broke his ban.
 
-6
-00:00:19,195 --> 00:00:19,910
+5
+00:00:13,660 --> 00:00:14,375
 Coffee.
 
-7
-00:00:19,930 --> 00:00:20,595
+6
+00:00:14,395 --> 00:00:15,060
 Football.
 
-8
-00:00:20,615 --> 00:00:21,433
+7
+00:00:15,080 --> 00:00:15,898
 Pinball.
 
-9
-00:00:21,453 --> 00:00:22,500
+8
+00:00:15,918 --> 00:00:16,965
 Yellow butter.
 
-10
-00:00:22,520 --> 00:00:23,420
+9
+00:00:16,985 --> 00:00:17,860
 Christmas.
 
-11
-00:00:23,527 --> 00:00:25,868
+10
+00:00:17,880 --> 00:00:19,475
 Every one of them, banned.
 
-12
-00:00:25,888 --> 00:00:28,311
-Things you now do without a thought.
-
-13
-00:00:28,692 --> 00:00:32,261
+11
+00:00:19,904 --> 00:00:23,473
 So why would anyone ban the most normal things in life?
 
-14
-00:00:32,631 --> 00:00:34,947
+12
+00:00:23,842 --> 00:00:26,158
 And did any of those bans ever work?
 
-15
-00:00:35,994 --> 00:00:37,333
+13
+00:00:26,920 --> 00:00:28,259
 Start with butter.
 
-16
-00:00:37,353 --> 00:00:39,166
+14
+00:00:28,279 --> 00:00:30,091
 Or the stuff that looks like butter.
 
-17
-00:00:39,547 --> 00:00:41,551
+15
+00:00:30,472 --> 00:00:32,476
 Margarine starts out white.
 
-18
-00:00:41,571 --> 00:00:42,946
+16
+00:00:32,496 --> 00:00:33,871
 Plain, pale white.
 
-19
-00:00:43,327 --> 00:00:47,360
+17
+00:00:34,252 --> 00:00:38,285
 In the late 1880s, makers began to dye it yellow.
 
-20
-00:00:47,380 --> 00:00:49,845
+18
+00:00:38,305 --> 00:00:40,771
 It looked like butter, and it sold more.
 
-21
-00:00:50,226 --> 00:00:54,221
+19
+00:00:41,152 --> 00:00:45,147
 Butter makers, mostly in Wisconsin, saw a threat to their business.
 
-22
-00:00:54,602 --> 00:00:59,419
+20
+00:00:45,528 --> 00:00:50,344
 By 1902, they had laws that made yellow margarine a crime.
 
-23
-00:00:59,800 --> 00:01:02,087
+21
+00:00:50,725 --> 00:00:53,012
 So the makers got clever.
 
-24
-00:01:02,107 --> 00:01:05,555
+22
+00:00:53,032 --> 00:00:56,481
 They sold white margarine with a little packet of yellow dye.
 
-25
-00:01:05,936 --> 00:01:09,059
+23
+00:00:56,862 --> 00:00:59,985
 You took it home and mixed the color in yourself,
 
-26
-00:01:09,079 --> 00:01:10,360
+24
+00:01:00,005 --> 00:01:01,285
 at the kitchen table.
 
-27
-00:01:10,741 --> 00:01:14,229
+25
+00:01:01,666 --> 00:01:05,154
 If you didn't mix it well, dinner came out striped.
 
-28
-00:01:14,610 --> 00:01:16,365
+26
+00:01:05,535 --> 00:01:07,290
 Some states went further.
 
-29
-00:01:16,385 --> 00:01:20,162
+27
+00:01:07,310 --> 00:01:11,087
 They made makers dye margarine pink, so nobody would want it.
 
-30
-00:01:20,391 --> 00:01:25,556
+28
+00:01:11,317 --> 00:01:16,482
 Wisconsin, the last state to hold out, dropped its rules in 1967.
 
-31
-00:01:25,937 --> 00:01:32,261
+29
+00:01:16,863 --> 00:01:23,186
 And in Canada, margarine itself was against the law from 1886 to 1948.
 
-32
-00:01:32,642 --> 00:01:35,185
+30
+00:01:23,567 --> 00:01:26,111
 Reason number one for a ban: money.
 
-33
-00:01:36,233 --> 00:01:37,749
+31
+00:01:27,158 --> 00:01:28,675
 Next, sliced bread.
 
-34
-00:01:38,130 --> 00:01:42,947
+32
+00:01:29,056 --> 00:01:33,872
 On January 18, 1943, the United States banned it.
 
-35
-00:01:43,327 --> 00:01:46,897
+33
+00:01:34,253 --> 00:01:37,823
 It was wartime, and the country wanted to save what it could.
 
-36
-00:01:47,278 --> 00:01:50,325
+34
+00:01:38,204 --> 00:01:41,250
 Families had to cut every loaf by hand again.
 
-37
-00:01:50,706 --> 00:01:53,257
+35
+00:01:41,631 --> 00:01:44,182
 One mother wrote to The New York Times.
 
-38
-00:01:53,277 --> 00:01:56,562
+36
+00:01:44,202 --> 00:01:47,488
 Her husband and four kids were all in a rush at breakfast.
 
-39
-00:01:56,943 --> 00:02:00,993
+37
+00:01:47,869 --> 00:01:51,919
 Seven weeks later, on March 8, the government gave up.
 
-40
-00:02:01,374 --> 00:02:03,366
+38
+00:01:52,300 --> 00:01:54,291
 Reason number two: war.
 
-41
-00:02:04,417 --> 00:02:05,496
+39
+00:01:55,343 --> 00:01:56,422
 Now, pinball.
 
-42
-00:02:05,877 --> 00:02:09,441
+40
+00:01:56,803 --> 00:02:00,367
 In the early 1940s, New York City banned it.
 
-43
-00:02:09,758 --> 00:02:14,169
+41
+00:02:00,684 --> 00:02:05,095
 The mayor, Fiorello La Guardia, said it robbed school kids of their
 
-44
-00:02:14,189 --> 00:02:15,379
+42
+00:02:05,115 --> 00:02:06,304
 nickels and dimes.
 
-45
-00:02:15,760 --> 00:02:19,113
+43
+00:02:06,685 --> 00:02:10,039
 He joined police raids, swinging a heavy hammer.
 
-46
-00:02:19,494 --> 00:02:23,508
+44
+00:02:10,420 --> 00:02:14,433
 They smashed the machines and dumped the pieces in the city's rivers.
 
-47
-00:02:23,889 --> 00:02:27,347
+45
+00:02:14,814 --> 00:02:18,273
 Chicago, Los Angeles and Philadelphia banned it too.
 
-48
-00:02:27,728 --> 00:02:30,732
+46
+00:02:18,654 --> 00:02:21,658
 New York's ban lasted more than thirty years.
 
-49
-00:02:31,113 --> 00:02:33,857
+47
+00:02:22,039 --> 00:02:24,783
 Then came April 1976.
 
-50
-00:02:33,877 --> 00:02:37,514
+48
+00:02:24,803 --> 00:02:28,440
 A man named Roger Sharpe stood in a Manhattan courtroom,
 
-51
-00:02:37,534 --> 00:02:39,064
+49
+00:02:28,460 --> 00:02:29,989
 next to a pinball machine.
 
-52
-00:02:39,445 --> 00:02:42,992
+50
+00:02:30,370 --> 00:02:33,917
 He had to prove that pinball took skill, not luck.
 
-53
-00:02:43,373 --> 00:02:45,208
+51
+00:02:34,298 --> 00:02:36,133
 So he called his shot.
 
-54
-00:02:45,228 --> 00:02:47,419
+52
+00:02:36,153 --> 00:02:38,345
 He said exactly where the ball would go.
 
-55
-00:02:47,800 --> 00:02:49,307
+53
+00:02:38,726 --> 00:02:40,232
 And then the ball went there.
 
-56
-00:02:49,688 --> 00:02:52,958
+54
+00:02:40,613 --> 00:02:43,883
 The stunned committee voted to end the ban.
 
-57
-00:02:52,978 --> 00:02:55,273
+55
+00:02:43,903 --> 00:02:46,199
 At least, that's how the story goes.
 
-58
-00:02:55,654 --> 00:02:58,404
+56
+00:02:46,580 --> 00:02:49,329
 Sharpe has since said the shot was partly luck.
 
-59
-00:02:59,452 --> 00:03:03,113
+57
+00:02:50,377 --> 00:02:54,039
 And pinball wasn't the last game a government tried to ban.
 
-60
-00:03:03,494 --> 00:03:07,803
+58
+00:02:54,419 --> 00:02:58,728
 In 2002, Greece passed a law to fight illegal gambling.
 
-61
-00:03:08,184 --> 00:03:11,993
+59
+00:02:59,109 --> 00:03:02,919
 It banned every computer and video game in public places.
 
-62
-00:03:12,374 --> 00:03:14,803
+60
+00:03:03,300 --> 00:03:05,729
 Police raided internet cafés.
 
-63
-00:03:14,823 --> 00:03:18,268
+61
+00:03:05,749 --> 00:03:09,194
 Owners went to court for letting customers play chess online.
 
-64
-00:03:18,649 --> 00:03:23,481
+62
+00:03:09,575 --> 00:03:14,406
 A court in Thessaloniki ruled the law broke the country's highest law.
 
-65
-00:03:23,862 --> 00:03:28,194
+63
+00:03:14,787 --> 00:03:19,119
 More than 300 people gathered outside to back the café owners.
 
-66
-00:03:28,575 --> 00:03:31,297
+64
+00:03:19,500 --> 00:03:22,222
 Greece finally dropped the law in 2011.
 
-67
-00:03:32,345 --> 00:03:35,156
+65
+00:03:23,270 --> 00:03:26,081
 Here's one you might be wearing right now.
 
-68
-00:03:35,176 --> 00:03:36,025
+66
+00:03:26,101 --> 00:03:26,951
 Cotton.
 
-69
-00:03:36,045 --> 00:03:40,406
+67
+00:03:26,971 --> 00:03:31,332
 Three hundred years ago, ships brought cotton cloth from India into
 
-70
-00:03:40,426 --> 00:03:41,742
+68
+00:03:31,352 --> 00:03:32,667
 England by the bale.
 
-71
-00:03:42,123 --> 00:03:45,848
+69
+00:03:33,048 --> 00:03:36,773
 It took sales from English wool and linen makers.
 
-72
-00:03:45,868 --> 00:03:50,712
+70
+00:03:36,793 --> 00:03:41,637
 So in 1700, England banned most cotton cloth from coming in.
 
-73
-00:03:51,067 --> 00:03:54,857
+71
+00:03:41,993 --> 00:03:45,783
 In 1721, it banned selling most cotton at all.
 
-74
-00:03:55,237 --> 00:03:57,449
+72
+00:03:46,163 --> 00:03:48,375
 But the law left one gap.
 
-75
-00:03:57,469 --> 00:03:59,647
+73
+00:03:48,395 --> 00:03:50,572
 Raw cotton could still come in.
 
-76
-00:04:00,028 --> 00:04:04,194
+74
+00:03:50,953 --> 00:03:55,120
 So people in England began to spin and weave their own.
 
-77
-00:04:04,575 --> 00:04:07,777
+75
+00:03:55,501 --> 00:03:58,703
 That gap became the start of a whole new trade.
 
-78
-00:04:08,158 --> 00:04:12,672
+76
+00:03:59,084 --> 00:04:03,597
 When the ban ended in 1774, cotton mills took off.
 
-79
-00:04:13,052 --> 00:04:16,348
+77
+00:04:03,978 --> 00:04:07,274
 The ban built the very thing it tried to stop.
 
-80
-00:04:17,396 --> 00:04:19,176
+78
+00:04:08,321 --> 00:04:10,101
 Football had it even worse.
 
-81
-00:04:19,557 --> 00:04:22,979
+79
+00:04:10,482 --> 00:04:13,904
 In 1314, the mayor of London banned it,
 
-82
-00:04:22,999 --> 00:04:25,059
+80
+00:04:13,924 --> 00:04:15,984
 in the name of King Edward the Second.
 
-83
-00:04:25,440 --> 00:04:29,623
+81
+00:04:16,365 --> 00:04:20,548
 In 1363, King Edward the Third made it a crime.
 
-84
-00:04:29,643 --> 00:04:31,591
+82
+00:04:20,568 --> 00:04:22,517
 Play, and you could go to prison.
 
-85
-00:04:31,972 --> 00:04:35,778
+83
+00:04:22,898 --> 00:04:26,704
 In 1457, the king of Scotland banned football,
 
-86
-00:04:35,798 --> 00:04:36,844
+84
+00:04:26,724 --> 00:04:27,770
 and golf too.
 
-87
-00:04:37,225 --> 00:04:41,432
+85
+00:04:28,151 --> 00:04:32,357
 He wanted every man over twelve to practice archery instead.
 
-88
-00:04:41,813 --> 00:04:48,144
+86
+00:04:32,738 --> 00:04:39,070
 Between 1314 and 1667, England banned football more than thirty times.
 
-89
-00:04:48,525 --> 00:04:49,851
+87
+00:04:39,450 --> 00:04:40,776
 Thirty bans.
 
-90
-00:04:49,871 --> 00:04:52,004
+88
+00:04:40,796 --> 00:04:42,930
 Which tells you people kept on playing.
 
-91
-00:04:53,052 --> 00:04:55,074
+89
+00:04:43,977 --> 00:04:45,999
 Now, the biggest one of all.
 
-92
-00:04:55,094 --> 00:04:55,994
+90
+00:04:46,019 --> 00:04:46,919
 Christmas.
 
-93
-00:04:56,123 --> 00:05:00,525
+91
+00:04:47,048 --> 00:04:51,450
 In 1647, England's Puritan rulers banned it.
 
-94
-00:05:00,897 --> 00:05:02,802
+92
+00:04:51,822 --> 00:04:53,727
 So what did the crowds do?
 
-95
-00:05:02,822 --> 00:05:05,792
+93
+00:04:53,747 --> 00:04:56,718
 They brought out footballs, just to break the rules.
 
-96
-00:05:06,173 --> 00:05:10,377
+94
+00:04:57,099 --> 00:05:01,302
 Across the ocean, Boston banned Christmas in 1659.
 
-97
-00:05:10,758 --> 00:05:14,035
+95
+00:05:01,683 --> 00:05:04,961
 Celebrate, and you paid a fine of five shillings.
 
-98
-00:05:14,416 --> 00:05:17,689
+96
+00:05:05,342 --> 00:05:08,615
 In England, Christmas came back in 1660,
 
-99
-00:05:17,709 --> 00:05:19,045
+97
+00:05:08,635 --> 00:05:09,971
 with a new king.
 
-100
-00:05:20,093 --> 00:05:21,939
+98
+00:05:11,018 --> 00:05:12,865
 Reason number three: power.
 
-101
-00:05:22,987 --> 00:05:25,195
+99
+00:05:13,912 --> 00:05:16,121
 Which brings us back to that cup of coffee.
 
-102
-00:05:25,576 --> 00:05:30,718
+100
+00:05:16,502 --> 00:05:21,644
 Murad the Fourth saw coffee houses as places where plots against him began.
 
-103
-00:05:31,099 --> 00:05:33,068
+101
+00:05:22,025 --> 00:05:23,994
 He wasn't the only one who feared coffee.
 
-104
-00:05:33,449 --> 00:05:38,254
+102
+00:05:24,375 --> 00:05:29,180
 A century before him, leaders in Mecca banned coffee houses again
 
-105
-00:05:38,274 --> 00:05:39,702
+103
+00:05:29,200 --> 00:05:30,628
 and again.
 
-106
-00:05:39,722 --> 00:05:42,764
+104
+00:05:30,648 --> 00:05:33,689
 That was 1512 to 1524.
 
-107
-00:05:43,145 --> 00:05:47,250
+105
+00:05:34,070 --> 00:05:38,175
 In England, King Charles the Second tried to shut them down too.
 
-108
-00:05:47,631 --> 00:05:52,516
+106
+00:05:38,556 --> 00:05:43,442
 He said idle, unhappy people met there and spread lies about his government.
 
-109
-00:05:52,897 --> 00:05:54,992
+107
+00:05:43,823 --> 00:05:45,918
 The coffee houses stayed open anyway.
 
-110
-00:05:55,373 --> 00:05:57,420
+108
+00:05:46,299 --> 00:05:48,346
 Reason number four: fear.
 
-111
-00:05:58,182 --> 00:06:02,191
+109
+00:05:49,108 --> 00:05:53,116
 In Europe, some people called it a Muslim drink and wanted it gone.
 
-112
-00:06:02,572 --> 00:06:08,000
+110
+00:05:53,497 --> 00:05:58,925
 Then, in 1600, Pope Clement the Eighth called it a Christian drink instead.
 
-113
-00:06:08,381 --> 00:06:11,839
+111
+00:05:59,306 --> 00:06:02,764
 Later, King Frederick the Great banned it in Prussia.
 
-114
-00:06:11,859 --> 00:06:14,619
+112
+00:06:02,784 --> 00:06:05,544
 He hated paying other lands for coffee beans.
 
-115
-00:06:15,666 --> 00:06:18,048
+113
+00:06:06,592 --> 00:06:08,973
 So look at every ban again.
 
-116
-00:06:18,429 --> 00:06:19,231
+114
+00:06:09,354 --> 00:06:10,156
 Money.
 
-117
-00:06:19,251 --> 00:06:20,069
+115
+00:06:10,176 --> 00:06:10,994
 War.
 
-118
-00:06:20,089 --> 00:06:20,831
+116
+00:06:11,014 --> 00:06:11,756
 Power.
 
-119
-00:06:20,851 --> 00:06:21,699
+117
+00:06:11,776 --> 00:06:12,625
 Fear.
 
-120
-00:06:21,719 --> 00:06:24,546
+118
+00:06:12,645 --> 00:06:15,472
 Butter makers guarding their sales.
 
-121
-00:06:24,566 --> 00:06:26,604
+119
+00:06:15,492 --> 00:06:17,530
 Kings who wanted men with bows.
 
-122
-00:06:26,624 --> 00:06:28,832
+120
+00:06:17,550 --> 00:06:19,757
 Rulers afraid of a room full of talk.
 
-123
-00:06:29,213 --> 00:06:30,860
+121
+00:06:20,138 --> 00:06:21,785
 And here's the twist.
 
-124
-00:06:30,880 --> 00:06:33,586
+122
+00:06:21,805 --> 00:06:24,511
 Almost every one of these bans lost.
 
-125
-00:06:33,967 --> 00:06:36,520
+123
+00:06:24,892 --> 00:06:27,445
 Yellow margarine came back.
 
-126
-00:06:36,540 --> 00:06:39,339
+124
+00:06:27,465 --> 00:06:30,264
 Sliced bread came back in seven weeks.
 
-127
-00:06:39,359 --> 00:06:41,768
+125
+00:06:30,284 --> 00:06:32,694
 Pinball and video games came back.
 
-128
-00:06:42,149 --> 00:06:45,269
+126
+00:06:33,075 --> 00:06:36,195
 Football outlived more than thirty bans.
 
-129
-00:06:45,289 --> 00:06:48,000
+127
+00:06:36,215 --> 00:06:38,926
 Christmas came back in thirteen years.
 
-130
-00:06:48,381 --> 00:06:52,227
+128
+00:06:39,306 --> 00:06:43,152
 It turns out the things people love are very hard to ban.
 
-131
-00:06:52,608 --> 00:06:56,230
+129
+00:06:43,533 --> 00:06:47,156
 So next time you sip your coffee, think of that cup in Istanbul.
 
-132
-00:06:56,611 --> 00:06:58,045
+130
+00:06:47,537 --> 00:06:48,971
 It took years.
 
-133
-00:06:58,065 --> 00:06:59,383
+131
+00:06:48,991 --> 00:06:50,309
 But the coffee came back.

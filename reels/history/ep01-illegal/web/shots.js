@@ -4,44 +4,57 @@ const shot = (start, end, draw, o = {}) => SHOTS.push(Object.assign({ start, end
 const cut = n => L0(n) - .2;   // shots change just before a line starts (the picture leads the voice)
 
 // ================= Cold open: Istanbul, 1633 (lines 1-8) =================
-const CUPX = 1060, BIXX = 830;
+const CUPX = 1060, BIXX = 830, CUPAT = [868, 715];   // CUPAT: the cup when it is at his lips
 // the cup in Bix's hand; k 0..1 brings its rim from beside the hand to his lips and tips it (a sip, not a cup at the cheek)
-function cupToLips(ctx, h, k) { ctx.save(); ctx.translate(h.R[0] + 10 - 68 * k, h.R[1] - 6 + 6 * k); ctx.rotate(-.5 * k); cup(ctx, 0, 0, 20 + 5 * k); ctx.restore(); }
+function cupToLips(ctx, h, k) { ctx.save(); ctx.translate(h.R[0] + 10 - 56 * k, h.R[1] - 6 + 8 * k); ctx.rotate(-.5 * k); cup(ctx, 0, 0, 20 + 13 * k); ctx.restore(); }
 const bixCafe = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55,
-  prop(ctx, h) { if (!window.__cup) return; const k = clamp((window.__t - tSip) / .5); cupToLips(ctx, h, ease(k)); } });
-// sit at the cushion; reach for the cup, lift it, sip; freeze when the door bangs
-const tLift = L0(1) + 2.2, tSip = cut(2) + .4, tBang = L0(4) + 1.1;
-bixCafe.pose(0, 'sit').face(0, 'calm')
-  .pose(tLift - .6, 'sit', { hands: { R: [.75, .55] }, blend: .4 })
-  .pose(tLift, 'sit', { hands: { R: [.6, .05] }, blend: .5 })
-  .pose(tSip, 'sit', { hands: { R: [.44, -.52] }, blend: .5 }).face(tSip, 'calm', { set: { eye: .35 } })
-  .pose(tBang, 'sit', { hands: { R: [.62, -.05], L: [-.1, .35] }, blend: .12 }).face(tBang, 'shock').emote(tBang + .05, '!', 1.2).look(tBang, [-.9, 0]).turn(tBang, -.2);
-const cupInHand = t => t >= tLift - .15;
-function cafe(ctx, t, o = {}) {
-  setCoffeeHouse(ctx, t, o);
-  cushion(ctx, BIXX);
-  coffeeTable(ctx, t, CUPX + 40, !cupInHand(t));
-  window.__cup = cupInHand(t); window.__t = t; bixCafe.draw(ctx, t); window.__cup = false;
+  prop(ctx, h) { if (!window.__cup) return; cupToLips(ctx, h, window.__t < 0 ? 0 : 1); } });
+// The hook: he is already sipping at frame 0; the door bangs open on "killed"; then he tries to hide the cup
+const tSip = -1, tCupW = HOOK.cup - .08, tBang = HOOK.killed, tWhy = HOOK.why - .1, tDeath = L0(4) + 1.45, tHide = tDeath + .45;
+bixCafe.pose(-1, 'sit', { hands: { R: [.44, -.52] } }).face(-1, 'calm').look(.45, [.9, -.1]).face(.45, 'calm', { set: { eye: 1.15, browUp: .4 } })
+  .pose(tBang, 'sit', { hands: { R: [.62, -.05], L: [-.1, .35] }, blend: .1 }).face(tBang, 'shock').emote(tBang + .05, '!', .9).look(tBang, [-.9, 0]).turn(tBang, -.35)
+  .look(tWhy + .15, [.7, .3]).look(cut(4), [-.9, -.1]).face(cut(4), 'scared')
+  .pose(tHide, 'sit', { hands: { R: [-.1, .42], L: [-.15, .35] }, blend: .3 }).face(tHide + .25, 'grin').look(tHide + .3, [-.9, -.2]);
+const cupInHand = t => t < tHide + .16;
+const guardIn = actor({ name: 'guardIn', style: 'classic', s: 440, x: -330, y: FLOOR, flip: 1, autoTurn: false, turn: .5, cols: ['#7a2a24', '#7a2a24'], hat: 'helmet', hatCol: '#8a8a92' });
+guardIn.pose(0, 'run').face(0, 'angry').move(tBang, tBang + .5, 330, null, 'out').pose(tBang + .45, 'point', { blend: .15 }).face(tDeath - .5, 'shout');
+// a helmeted guard's shadow creeps up the wall behind him from frame 0
+function guardShadow(ctx, t) {
+  const k = clamp(t / (tBang + .01)); ctx.save(); ctx.translate(lerp(1230, 1085, easeOut(k)), FLOOR - 330); ctx.scale(lerp(.8, 1.15, k), lerp(.8, 1.15, k)); ctx.globalAlpha = .5; ctx.fillStyle = '#160a05';
+  // one path, so the overlaps do not darken
+  ctx.beginPath(); ctx.arc(0, 0, 76, 0, TAU); ctx.rect(-98, -16, 196, 16); ctx.roundRect(-80, 60, 160, 420, 60); ctx.rect(118, -230, 12, 700); ctx.moveTo(104, -225); ctx.lineTo(124, -300); ctx.lineTo(144, -225); ctx.closePath(); ctx.fill('nonzero'); ctx.restore();
 }
-// 1. push in through the window: lamplight, steam, Bix lifts the cup; a torch passes outside
-const cam1 = camera([[0, { x: 1000, y: 560, z: 1.0 }], [cut(2), { x: 930, y: 660, z: 1.5 }, 'inout']], { drift: .6 });
-shot(0, cut(2), (ctx, lt, t) => {
-  cam1.apply(ctx, t); cafe(ctx, t, { torch: 1250 + (t / cut(2)) * 520 }); coffeeFront(ctx);
-  if (cupInHand(t)) steam(ctx, t, BIXX + 120, FLOOR - 300, .5);
-  if (t < 1.2) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(0,0,0,${1 - t / 1.2})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-}, { meta: { stake: true, kind: 'establish' } });
-cue(.3, 'riser', .25);
-// 2. close on the cup at his lips; silence, a low drum on "killed"
-const cam2 = camera([[cut(2), { x: BIXX + 70, y: FLOOR - 270, z: 2.5 }], [cut(3), { x: BIXX + 80, y: FLOOR - 280, z: 2.85 }, 'inout']]);
-shot(cut(2), cut(3), (ctx, lt, t) => {
-  cam2.apply(ctx, t); cafe(ctx, t, { torch: 1820 });
-  steam(ctx, t * .35, BIXX + 120, FLOOR - 330, .9);
+function cafe(ctx, t, o = {}) {
+  setCoffeeHouse(ctx, t, o); glow(ctx, BIXX + 90, FLOOR - 330, 760, '255,196,120', .6);
+  if (o.shadow) guardShadow(ctx, t);
+  cushion(ctx, BIXX); coffeeTable(ctx, t, CUPX + 40, false);
+  if (o.guard) guardIn.draw(ctx, t);
+  window.__cup = cupInHand(t); window.__t = t < tBang ? 0 : -9; bixCafe.draw(ctx, t); window.__cup = false;
+}
+// 1. frame 0: close on Bix mid-sip, the shadow rising behind him
+const cam1 = camera([[0, { x: BIXX + 95, y: FLOOR - 275, z: 2.7 }], [tCupW, { x: BIXX + 95, y: FLOOR - 270, z: 3.15 }]]);
+shot(0, tCupW, (ctx, lt, t) => {
+  cam1.apply(ctx, t); cafe(ctx, t, { shadow: true }); steam(ctx, t, BIXX + 130, FLOOR - 330, .9);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); tag(ctx, 330, 130, 'ISTANBUL, 1633', 58); ctx.restore();
 }, { meta: { stake: true } });
-cue(L1(2) - .35, 'boom', .55);
+// 2. "this cup": in on the cup at his lips
+const cam2 = camera([[tCupW, { x: CUPAT[0], y: CUPAT[1], z: 5.2 }], [tBang, { x: CUPAT[0], y: CUPAT[1], z: 6.6 }]]);
+shot(tCupW, tBang, (ctx, lt, t) => { cam2.apply(ctx, t); cafe(ctx, t, { shadow: true }); steam(ctx, t, CUPAT[0] + 10, CUPAT[1] - 30, .55, 2); }, { meta: { stake: true, change: true } });
+// 2b. "killed": the door bangs open and a guard charges in
+const camB = camera([[tBang, { x: 420, y: 560, z: 1.12 }], [tWhy, { x: 470, y: 570, z: 1.22 }]]).hit(tBang, 30);
+shot(tBang, tWhy, (ctx, lt, t) => {
+  camB.apply(ctx, t); cafe(ctx, t, { door: easeOut(clamp((t - tBang) / .15)), guard: true });
+  if (t < tBang + .3) { ctx.save(); ctx.globalAlpha = .45 * (1 - (t - tBang) / .3); ctx.fillStyle = '#fff3d8'; ctx.fillRect(-4000, -4000, 9000, 9000); ctx.restore(); }
+}, { meta: { stake: true, change: true } });
+cue(tBang, 'boom', .9);
+// 2c. "Why?": his frozen face
+const camW = camera([[tWhy, { x: BIXX + 30, y: FLOOR - 270, z: 2.5 }], [cut(3), { x: BIXX + 30, y: FLOOR - 275, z: 2.9 }]]);
+shot(tWhy, cut(3), (ctx, lt, t) => { camW.apply(ctx, t); cafe(ctx, t, { door: 1 }); }, { meta: { stake: true, change: true } });
+cue(tWhy + .1, 'pop', .4);
 // 3. outside: a guard (a generic figure, not anyone real) nails the decree to a wall in torchlight.
 // The notice already hangs on two nails; the top-right one still sticks out, and his near hand drives it in
 // with three blows (it sinks a little each time). His other hand holds spare nails at his side.
-const tNail = [L0(3) + .7, L0(3) + 1.3, L0(3) + 1.9];
+const tNail = [L0(3) + .3, L0(3) + .85, L0(3) + 1.4], tShutIst = L0(3) + 2.35;
 const DEC = { x: 880, y: 640, w: 220, h: 190 };
 const NAIL = [0, 1, 2].map(() => [DEC.x + DEC.w - 20, DEC.y + 18]);
 const tFlat = L0(3) + .35;
@@ -83,17 +96,24 @@ function decreeWall(ctx, t) {
   tNail.forEach(tn => { if (t > tn && t < tn + .12) { const [nx, ny] = NAIL[tNail.indexOf(tn)]; for (let a = 0; a < 6; a++) line(ctx, nx + Math.cos(a) * 18, ny + Math.sin(a) * 18, nx + Math.cos(a) * 40, ny + Math.sin(a) * 40, 4, '#ffe066'); } });
   guard.draw(ctx, t);
 }
-const cam3 = camera([[cut(3), { x: 1040, y: 640, z: 1.45 }], [cut(4), { x: 1060, y: 650, z: 1.65 }, 'inout']]).hit(tNail[0], 10).hit(tNail[1], 10).hit(tNail[2], 14);
-shot(cut(3), cut(4), (ctx, lt, t) => { cam3.apply(ctx, t); decreeWall(ctx, t); }, { meta: { change: true } });
+const cam3 = camera([[cut(3), { x: 1040, y: 640, z: 1.6 }], [tShutIst - .45, { x: 1060, y: 650, z: 1.95 }]]).hit(tNail[0], 10).hit(tNail[1], 10).hit(tNail[2], 14);
+shot(cut(3), tShutIst - .45, (ctx, lt, t) => { cam3.apply(ctx, t); decreeWall(ctx, t); }, { meta: { change: true } });
 tNail.forEach(tn => cue(tn, 'thud', .7));
-// 4. back inside: the door bangs open, light floods, Bix freezes; a hard cut with a hit on the sip (a black frame here read as a glitch)
-const cam4 = camera([[cut(4), { x: 760, y: 560, z: 1.25 }], [tBang, { x: 740, y: 560, z: 1.3 }], [tBang + .3, { x: 600, y: 540, z: 1.12 }, 'out']]).hit(tBang, 26);
-const blackAt = L1(4) + .15;
-shot(cut(4), cut(5), (ctx, lt, t) => {
-  cam4.apply(ctx, t); cafe(ctx, t, { door: easeOut(clamp((t - tBang) / .18)) });
-  if (t > tBang) { ctx.save(); ctx.globalAlpha = clamp(.35 - (t - tBang) * .3); ctx.fillStyle = '#fff3d8'; ctx.fillRect(-4000, -4000, 9000, 9000); ctx.restore(); }
-}, { meta: { change: true } });
-cue(tBang, 'boom', .9); cue(blackAt, 'hit', .4);
+// 3b. a coffee house's doors slam shut in the night street
+const cam3b = camera([[tShutIst - .45, { x: 960, y: 590, z: 1.05 }], [cut(4), { x: 960, y: 600, z: 1.22 }]]).hit(tShutIst, 22);
+shot(tShutIst - .45, cut(4), (ctx, lt, t) => {
+  cam3b.apply(ctx, t); vigSky(ctx, '#182a54', '#3a4a7c'); const open = 1 - easeIn(clamp((t - tShutIst + .2) / .2));
+  archDoor(ctx, t, 960, 1 - open); if (open > 0) glow(ctx, 960, 640, 620, '255,200,110', .5 * open);
+  tag(ctx, 960, 215, 'COFFEE HOUSE', 46);
+  if (t > tShutIst + .1) stamp(ctx, t, tShutIst + .1, 'CLOSED', 960, 640, '#e8413a', 100);
+}, { tr: 'whip', dir: 'left', meta: { change: true } });
+cue(tShutIst, 'hit', .8);
+// 4. "he ordered death": the guard points at Bix and his cup; then Bix slides the cup behind his back
+const cam4 = camera([[cut(4), { x: 560, y: 600, z: 1.45 }], [tDeath, { x: 600, y: 605, z: 1.6 }]]);
+shot(cut(4), tDeath, (ctx, lt, t) => { cam4.apply(ctx, t); cafe(ctx, t, { door: 1, guard: true }); }, { tr: 'cut', meta: { stake: true, change: true } });
+const cam4b = camera([[tDeath, { x: BIXX + 10, y: FLOOR - 250, z: 2.2 }], [cut(5), { x: BIXX, y: FLOOR - 255, z: 2.6 }]]);
+shot(tDeath, cut(5), (ctx, lt, t) => { cam4b.apply(ctx, t); cafe(ctx, t, { door: 1 }); }, { meta: { stake: true, change: true } });
+cue(tDeath, 'boom', .6); cue(tHide, 'whoosh', .35);
 
 // ================= the montage: one era per word (line 5), then the grid of bans (line 6) =================
 const vB = [
@@ -123,7 +143,7 @@ for (let k = 0; k < 5; k++) {
 }
 // 6. the five tile into a grid; a red BANNED stamp hits each
 const GRID = [[40, 60], [660, 60], [1280, 60], [350, 560], [970, 560]], GW = 600, GH = 338;
-const tStamp = k => L0(6) + .55 + k * .42;
+const tStamp = k => L0(6) + .15 + k * .26;
 const cam6 = camera([[cut(6), { x: 960, y: 540, z: 1.0 }], [cut(7), { x: 960, y: 540, z: 1.06 }]]);
 shot(cut(6), cut(7), (ctx, lt, t) => {
   cam6.apply(ctx, t);
@@ -144,16 +164,23 @@ bixNow.pose(0, 'stand', { hands: { R: [.55, .15] } }).face(0, 'calm').pose(L0(7)
   .emote(L0(7) + 1.4, '?', 1.8).look(L0(7) + 1.2, [.3, -.4])
   .pose(cut(8) + .9, 'shrug', { hand: { R: 'fist' }, blend: .3 }).look(cut(8) + .8, [0, 0]).turn(cut(8) + .8, 0).face(cut(8) + .9, 'smirk');
 const cam7 = camera([[cut(7), { x: 960, y: 560, z: 1.5 }], [cut(8), { x: 960, y: 520, z: 1.12 }, 'inout'], [cut(9), { x: 960, y: 500, z: 1.0 }, 'inout']]);
-function todayShot(ctx, t) { setTodayKitchen(ctx, t); bixNow.draw(ctx, t); }
+// "the most normal things in life" pop up around him and bob
+const NORMAL = [[(c) => football(c, 0, 0, 62, 0), 520, 470], [(c) => margarineBlock(c, 0, 30, '#f7d23a'), 1400, 700], [(c) => wreath(c, 0, 0, 72), 1420, 470], [(c) => loaf(c, 0, 40), 480, 720]];
+const tNorm = k => L0(7) + 1.0 + k * .42; NORMAL.forEach((n, k) => cue(tNorm(k), 'pop', .45));
+function todayShot(ctx, t) {
+  setTodayKitchen(ctx, t);
+  NORMAL.forEach(([d, x, y], k) => { const u = clamp((t - tNorm(k)) / .3); if (u <= 0) return; ctx.save(); ctx.translate(x, y + Math.sin(t * 3 + k * 1.7) * 16); ctx.rotate(Math.sin(t * 2.2 + k) * .09); const q = backOut(u); ctx.scale(q, q); d(ctx); ctx.restore(); });
+  bixNow.draw(ctx, t);
+}
 shot(cut(7), cut(8), (ctx, lt, t) => { cam7.apply(ctx, t); todayShot(ctx, t); }, { tr: 'zoom', meta: { stake: true } });
 // 8. the title slides down
 shot(cut(8), cut(9), (ctx, lt, t) => {
   cam7.apply(ctx, t); todayShot(ctx, t);
-  const k = backOut(clamp((t - L0(8) - .5) / .5));
+  const k = backOut(clamp((t - L0(8) - .15) / .4));
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(W / 2, lerp(-200, 200, k));
   rrect(ctx, -760, -110, 1520, 220, 26); fillStroke(ctx, '#221c22', 0); ctx.fillStyle = 'rgba(34,28,34,.92)'; ctx.fill();
-  text(ctx, 'THINGS YOU DO EVERY DAY', 0, -32, 70, '#ffffff', INK, 0); text(ctx, 'THAT USED TO BE ILLEGAL', 0, 50, 70, '#ffc21a', INK, 0);
+  text(ctx, '8 EVERYDAY THINGS', 0, -32, 78, '#ffffff', INK, 0); text(ctx, 'THAT WERE ONCE ILLEGAL', 0, 52, 74, '#ffc21a', INK, 0);
   ctx.restore();
 }, { meta: {} });
-cue(L0(8) + .5, 'whoosh', .5);
+cue(L0(8) + .15, 'whoosh', .5);
 

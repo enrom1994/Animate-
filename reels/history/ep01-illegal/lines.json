@@ -1,21 +1,17 @@
 [
  {
-  "line": 1,
-  "text": "Istanbul, 1633. A coffee house, late at night.",
-  "voice": "Istanbul, sixteen thirty-three. A coffee house, late at night.",
-  "pause": 0.8
- },
- {
   "line": 2,
-  "text": "In 1633, this cup could get you killed.",
-  "voice": "In sixteen thirty-three, this cup could get you killed.",
-  "pause": 0.8
+  "text": "In 1633, this cup of coffee could get you killed. Why?",
+  "voice": "In sixteen thirty-three, this cup of coffee could get you killed. Why?",
+  "pause": 0.55,
+  "seed": 7
  },
  {
   "line": 3,
-  "text": "The sultan, Murad the Fourth, shut the city's coffee houses.",
-  "voice": "The sultan, Murad the Fourth, shut the city's coffee houses.",
-  "pause": 0.4
+  "text": "The sultan, Murad the Fourth, shut Istanbul's coffee houses.",
+  "voice": "The sultan, Murad the Fourth, shut Istanbul's coffee houses.",
+  "pause": 0.4,
+  "seed": 7
  },
  {
   "line": 4,
@@ -27,13 +23,14 @@
   "line": 5,
   "text": "Coffee. Football. Pinball. Yellow butter. Christmas.",
   "voice": "Coffee. Football. Pinball. Yellow butter. Christmas.",
-  "pause": 0.4
+  "pause": 0.3
  },
  {
   "line": 6,
-  "text": "Every one of them, banned. Things you now do without a thought.",
-  "voice": "Every one of them, banned. Things you now do without a thought.",
-  "pause": 0.4
+  "text": "Every one of them, banned.",
+  "voice": "Every one of them, banned.",
+  "pause": 0.45,
+  "seed": 7
  },
  {
   "line": 7,
@@ -45,7 +42,7 @@
   "line": 8,
   "text": "And did any of those bans ever work?",
   "voice": "And did any of those bans ever work?",
-  "pause": 1.1
+  "pause": 0.8
  },
  {
   "line": 9,
@@ -261,7 +258,7 @@
  },
  {
   "line": 44,
-  "text": "Police raided internet cafés. Owners went to court for letting customers play chess online.",
+  "text": "Police raided internet caf\u00e9s. Owners went to court for letting customers play chess online.",
   "voice": "Police raided internet cafes. Owners went to court for letting customers play chess online.",
   "pause": 0.4
  },
@@ -273,7 +270,7 @@
  },
  {
   "line": 46,
-  "text": "More than 300 people gathered outside to back the café owners.",
+  "text": "More than 300 people gathered outside to back the caf\u00e9 owners.",
   "voice": "More than three hundred people gathered outside to back the cafe owners.",
   "pause": 0.4
  },

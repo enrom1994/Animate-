@@ -1,10 +1,10 @@
 # Opening (long film: no hook formula, opens inside the moment)
 
-**First 30 seconds (as a scene):** Night, a coffee-house in 1633 Istanbul. Bix, the channel's lead, lifts a small cup (he plays an ordinary man of the time; the sultan is never drawn). Steam. Outside, guards' torches.
-Narration: "In 1633, this cup could get you killed." The door slams open; cut to black on the sip. Then fast, three more scenes
-under one line each: a London street, 1314, a football bounces and a crier reads a ban; a heavy hammer (hands only) swings into a
-pinball machine; a housewife mixes yellow dye into white margarine. "Coffee. Football. Pinball. Yellow butter. Christmas.
-All illegal. Every one of them, a thing you do without thinking."
+**First 30 seconds (rebuilt 24 December after HOOK_AUDIT.md):** Frame 0 is a bright close-up of Bix mid-sip, a guard's shadow on the
+wall behind him, "ISTANBUL, 1633" on screen. Voice at 0.2 s: "In 1633, this cup of coffee could get you killed. Why?" A cut in on the
+cup at 1.7 s; the door bangs open on "killed" (3.5 s) and a guard charges in; his frozen face on "Why?". Then the decree, a coffee
+house's doors slamming shut, the guard pointing, Bix hiding the cup, the five-ban montage and grid, and the title card at 24 s.
+The first ban starts at 27 s (it was 36 s).
 
 **The question it leaves:** Why would anyone ban the most ordinary things in life, and did any of those bans ever work?
 
