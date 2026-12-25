@@ -51,3 +51,4 @@ Both reviewers then checked the six map shots. Editor: publish. Designer: one mu
 Fixed: the margarine sits on a plate in a wrapper, named; Newfoundland and Labrador left out of Canada's 1886-1948 colour (joined in 1949); CANADA label moved
 off Lake Winnipeg; country names dropped from the 1659 Boston map; Bix's poke at 0:31 now lands on the margarine (it went under the table).
 Left: New York and Philadelphia pins overlap (true positions); borders are today's.
+Re-check of the final cut (25 December, 10:04 UTC): designer says publish, no must-fix or should-fix left. The editor had already said publish and did not re-check the fixes.
