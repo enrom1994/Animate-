@@ -172,3 +172,4 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
 - New ending (owner's note: the silent end card was weak): the narrator asks "So, what will they ban next? Tell me in the comments. And
   subscribe, so you don't miss the next story." A speech bubble and a subscribe badge appear with the words. The WATCH NEXT box is gone.
 - Final file: 7:01.5, 12,645 frames; `subtitles.srt` has the two new lines; the chapters still fit.
+- Final checks: -14.3 LUFS, true peak -1.1 dBFS; 2D check of the ending 0 errors; only the last shot differs from the previous cut.
