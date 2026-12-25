@@ -72,16 +72,27 @@ function tag(ctx, x, y, str, size = 44, col = '#fffdf2') {
   if (window.__BOX) __BOX.push({ type: 'label', name: str, x0: x - w / 2, x1: x + w / 2, y0: y - size * .8, y1: y + size * .6 });
 }
 // a stylised North America on the board (paper cut-out): Canada above, the US below, Wisconsin and Boston marked
-const NA_CAN = [[180, 160], [520, 90], [900, 120], [1260, 80], [1560, 170], [1700, 330], [1560, 420], [1300, 440], [1000, 470], [600, 470], [300, 460], [200, 360]];
-const NA_US = [[300, 470], [600, 470], [1000, 470], [1300, 440], [1560, 430], [1640, 520], [1560, 640], [1400, 700], [1360, 860], [1240, 760], [1000, 800], [760, 900], [560, 820], [360, 760], [260, 620]];
-const WISC = [[1010, 470], [1120, 470], [1150, 560], [1060, 600], [990, 560]];
+// a map sheet on the cork board: sea, faint latitude lines, then draw() clipped to the sheet
+function mapSheet(ctx, draw) {
+  corkBoard(ctx); ctx.fillStyle = 'rgba(40,20,8,.35)'; rrect(ctx, 112, 64, 1720, 960, 14); ctx.fill();
+  ctx.save(); rrect(ctx, 100, 50, 1720, 960, 14); ctx.fillStyle = '#cfe4ec'; ctx.fill(); ctx.clip();
+  for (let y = 130; y < 1010; y += 110) line(ctx, 100, y, 1820, y, 2, 'rgba(255,255,255,.45)');
+  draw(); ctx.restore();
+  rrect(ctx, 100, 50, 1720, 960, 14); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  for (const [x, y] of [[130, 80], [1790, 80], [130, 980], [1790, 980]]) { circle(ctx, x, y, 9); fillStroke(ctx, '#e8413a', 3); }
+}
+function geoPath(ctx, rings) { ctx.beginPath(); for (const r of rings) { ctx.moveTo(r[0], r[1]); for (let i = 2; i < r.length; i += 2) ctx.lineTo(r[i], r[i + 1]); ctx.closePath(); } }
+function land(ctx, rings, col, lw = 4, edge = INK) { geoPath(ctx, rings); ctx.fillStyle = col; ctx.fill('evenodd'); if (lw) { ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.strokeStyle = edge; ctx.stroke(); } }
+// Canada and the United States from real outlines (maps.js), Wisconsin and Canada coloured on request
 function mapNA(ctx, t, o = {}) {
-  corkBoard(ctx);
-  ctx.fillStyle = '#e9f2f6'; rrect(ctx, 100, 50, 1720, 960, 14); fillStroke(ctx, '#cfe6ef', 6);
-  path(ctx, NA_CAN); fillStroke(ctx, o.can || '#f3ead2', 6);
-  path(ctx, NA_US); fillStroke(ctx, '#f3ead2', 6);
-  path(ctx, WISC); fillStroke(ctx, o.wisc || '#f3ead2', 5);
-  if (o.labels !== false) { text(ctx, 'CANADA', 850, 330, 56, '#8a7a5a', INK, 0); text(ctx, 'UNITED STATES', 900, 680, 56, '#8a7a5a', INK, 0); }
+  mapSheet(ctx, () => {
+    land(ctx, GEO_NA.other, '#e2dccb', 3, '#8f8776');
+    land(ctx, GEO_NA.CAN, o.can || '#efe4c6'); land(ctx, GEO_NA.USA, '#f8f0da');
+    geoPath(ctx, GEO_NA.states); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(120,100,70,.5)'; ctx.stroke();
+    land(ctx, GEO_NA.lakes, '#cfe4ec', 2.5, '#5d8aa0');
+    if (o.wisc) land(ctx, GEO_NA.WI, o.wisc, 4);
+    if (o.labels !== false) { text(ctx, 'CANADA', 790, 372, 46, '#7a6a4a', INK, 0); text(ctx, 'UNITED STATES', 905, 720, 38, '#7a6a4a', INK, 0); }
+  });
 }
 function barn(ctx, x, y, k = 1, frown = false) {
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k);

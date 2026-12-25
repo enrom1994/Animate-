@@ -163,7 +163,7 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
 
 ## Cut of 25 December 2026 (this is the one to upload)
 - A video editor and a graphic designer (fresh eyes, separate agents) reviewed the 24 December file: `EDIT_REVIEW.md`. Every must-fix and
-  should-fix point is done, except the order of "reason four" (script kept) and the rough maps (next episode).
+  should-fix point is done, except the order of "reason four" (script kept) and the rough maps (redrawn from real outline data later the same day).
 - They then reviewed the fixed film. Both: publish, no must-fix points. Their best remaining suggestions were done as well, in the final file:
   butter stays yellow under its stamp, London arms, a candle for the plotters, crowd counter off the temple, chips clear of the cards.
 - New: an "N OF 8" counter at each topic; labels pinned to the screen; end card with a WATCH NEXT box and music to the last second.

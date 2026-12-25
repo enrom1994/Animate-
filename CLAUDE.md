@@ -32,6 +32,10 @@ A new lesson (a retention curve, a reference, a fault we shipped) goes into SCRO
 - **Super clear:** short, punchy and active. A sentence over 16 words fails. Passive voice fails ("it was thrown", "it can be fed"): say who does it ("kids throw it").
 A line that has to break Simple or Super clear (a foreign name, say) is kept only with a `# keep N: reason` line in `hooks.txt`.
 
+**The finished-film review, before any upload** (set 2026-12-25): run the `yt-review` skill (`.claude/skills/yt-review/`), a video editor and a
+graphic designer who did not make the film. Their notes and the answers go in `<film>/EDIT_REVIEW.md`; both must say "publish". Maps are drawn from
+real outline data (Natural Earth, see `reels/history/ep01-illegal/tools/make_maps.py`), never by hand.
+
 **The research gate, for every new Short (before the hooks and the script).** Run
 `python3 reels/maps/tools_research.py find <film> "<query>" ...` and pick at least three reference Shorts with over 1,000,000 views, uploaded this year (the default; a decade-old video's lifetime views say little about today's Shorts feed).
 **The rules channel (`reels/maps/rules/`) has its own bar** (set 2026-12-19, because no topic in that format has three 1M+ Shorts this

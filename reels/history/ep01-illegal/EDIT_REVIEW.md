@@ -42,3 +42,8 @@ sudden loud chord in the end-card music 6:51 and 7:01.
 Left as they are (minor): the cup sits at the corner of his mouth 0:00; wreath over the officer's legs 4:50; Bix slightly clipped 5:48; knife over the
 tabletop 1:41; raised hand at Bix's head 2:42; archer's draw is small 4:28; even door thuds 5:25 (quieter now); two bubbles cut by the frame 5:42;
 "at" and "after breakfast" (the source says "during and after"); "reason four" before the last two coffee stories; rough maps.
+
+## Maps redrawn (25 December, after the second review)
+The owner asked for the rough maps to be fixed now. All six map shots (0:41, 1:11, 1:16, 2:14, 3:29, 4:57) are drawn from Natural Earth outline
+data (public domain) through `tools/make_maps.py` -> `web/maps.js`: real coastlines, US state lines, the Great Lakes, Wisconsin's true shape,
+England as part of its own island, cities at their true positions, and the sea route round the Cape of Good Hope. Borders are today's.

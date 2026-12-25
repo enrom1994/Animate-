@@ -27,14 +27,10 @@ function setDock(ctx, t) {
 }
 // a simple world map: Europe/England top-left, India right, a dashed route between
 function setWorldMap(ctx, t, k = 1) {
-  corkBoard(ctx);
-  ctx.fillStyle = '#e9f2f6'; rrect(ctx, 100, 50, 1720, 960, 14); fillStroke(ctx, '#cfe6ef', 6);
-  path(ctx, [[300, 160], [700, 120], [900, 260], [860, 420], [640, 480], [420, 420], [280, 300]], true); fillStroke(ctx, '#f3ead2', 6);
-  path(ctx, [[330, 200], [380, 180], [400, 250], [350, 290], [320, 250]], true); fillStroke(ctx, '#f7d23a', 5);
-  path(ctx, [[640, 520], [1000, 480], [1080, 700], [900, 900], [700, 820], [620, 650]], true); fillStroke(ctx, '#f3ead2', 6);
-  path(ctx, [[1200, 360], [1520, 340], [1560, 520], [1420, 760], [1340, 820], [1260, 640], [1180, 480]], true); fillStroke(ctx, '#f6c6c0', 6);
-  tag(ctx, 330, 128, 'ENGLAND', 34); tag(ctx, 1380, 560, 'INDIA', 40);
-  const pts = [[1330, 640], [1100, 900], [700, 940], [420, 700], [365, 260]];
+  mapSheet(ctx, () => { land(ctx, GEO_WORLD.land, '#f3ead2', 3, '#8f8776'); land(ctx, GEO_WORLD.IND, '#f4b8b0', 5); land(ctx, GEO_WORLD.ENG, '#f7d23a', 4); });
+  // the sea route of the time: down past India's coast, round the Cape of Good Hope, up the Atlantic to the Channel
+  const pts = [[72.3, 19.5], [66, 10], [59, -4], [55, -18], [46, -30], [34, -36.5], [22, -38], [13, -34], [3, -20], [-10, -4], [-20, 9], [-21, 22], [-16, 36], [-11, 45], [-5.6, 49.2]].map(p => geoWorld(...p));
+  pin(ctx, ...pts[0]); tag(ctx, ...geoWorld(93, 24), 'INDIA', 40); tag(ctx, ...geoWorld(-19, 55), 'ENGLAND', 36);
   dashedPath(ctx, pts, k, '#e8413a');
 }
 // a market with three stalls (WOOL, LINEN, COTTON)
@@ -122,7 +118,7 @@ shot(cut(49), tMap49, (ctx, lt, t) => {
   line(ctx, 1400, FLOOR - 760, bx, by - 110, 5, '#5a3a22'); bale(ctx, bx, by);
 }, { tr: 'whip', dir: 'left', meta: { kind: 'establish', change: true } });
 // 53b. the map: a dashed route from India to England
-const c53b = camera([[tMap49, { x: 900, y: 540, z: 1.0 }], [cut(50), { x: 860, y: 560, z: 1.08 }]]);
+const c53b = camera([[tMap49, { x: 1060, y: 540, z: 1.14 }], [cut(50), { x: 880, y: 545, z: 1.1 }, 'inout']]);
 shot(tMap49, cut(50), (ctx, lt, t) => { c53b.apply(ctx, t); setWorldMap(ctx, t, clamp((t - tMap49 - .1) / 2.2)); }, { meta: { kind: 'map', change: true } });
 cue(tMap49 + .1, 'swish', .4);
 // 54. the market: shoppers leave the wool and linen stalls for the cotton stall
@@ -323,11 +319,11 @@ shot(cut(70), cut(71), (ctx, lt, t) => {
 }, { meta: { change: true } });
 cue(tHead, 'boing', .5); cue(L0(70) + 1.2, 'cheer', .35);
 // 76. across the ocean: Boston, 1659
-const c76 = camera([[cut(71), { x: 1300, y: 460, z: 1.1 }], [cut(72), { x: 1500, y: 460, z: 1.5 }, 'inout']]);
+const c76 = camera([[cut(71), { x: 1100, y: 560, z: 1.2 }], [cut(72), { x: 1330, y: 530, z: 2.0 }, 'inout']]);
 shot(cut(71), cut(72), (ctx, lt, t) => {
   c76.apply(ctx, t); mapNA(ctx, t, {});
-  pin(ctx, 1600, 455); if (t > L0(71) + 1.6) tag(ctx, 1500, 540, 'BOSTON, 1659', 36);
-  stamp(ctx, t, L0(71) + 2.6, 'BANNED', 1560, 380, '#e8413a', 56);
+  pin(ctx, ...geoNA(-71.06, 42.36)); if (t > L0(71) + 1.6) tag(ctx, 1490, 620, 'BOSTON, 1659', 32);
+  stamp(ctx, t, L0(71) + 2.6, 'BANNED', 1480, 470, '#e8413a', 56);
 }, { tr: 'zoom', meta: { kind: 'map', change: true } });
 cue(L0(71) + 2.6, 'thud', .6);
 // 77. a purse: five shillings counted out

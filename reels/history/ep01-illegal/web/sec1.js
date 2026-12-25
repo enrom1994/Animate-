@@ -28,12 +28,12 @@ cue(tPoke, 'boing', .4);
 const c11 = camera([[cut(11), { x: 900, y: 560, z: 1.0 }], [cut(12), { x: 1050, y: 540, z: 1.12 }]]);
 shot(cut(11), cut(12), (ctx, lt, t) => { c11.apply(ctx, t); factoryBelt(ctx, t); salesArrow(ctx, t, L0(11) + 3.2, 1420, 520); text(ctx, '1880s', 360, 200, 80, '#fff', INK, 10); }, { tr: 'whip', dir: 'right', meta: { change: true } });
 // 12. the map: Wisconsin lights up; frowning dairy barns
-const c12 = camera([[cut(12), { x: 960, y: 540, z: 1.0 }], [cut(13), { x: 1060, y: 540, z: 1.6 }, 'inout']]);
+const c12 = camera([[cut(12), { x: 960, y: 600, z: 1.1 }], [cut(13), { x: 1070, y: 580, z: 2.1 }, 'inout']]);
 shot(cut(12), cut(13), (ctx, lt, t) => {
   c12.apply(ctx, t); const k = clamp((t - L0(12) - 1.6) / .4);
   mapNA(ctx, t, { wisc: k > 0 ? '#f7d23a' : '#f3ead2' });
-  [[1040, 520], [1100, 545], [1060, 575]].forEach(([x, y], i) => { if (t > L0(12) + 2 + i * .25) barn(ctx, x, y, .45, true); });
-  if (k > 0) tag(ctx, 1240, 430, 'WISCONSIN', 40);
+  [[1032, 560], [1078, 556], [1060, 594]].forEach(([x, y], i) => { if (t > L0(12) + 2 + i * .25) barn(ctx, x, y, .3, true); });
+  if (k > 0) tag(ctx, 1200, 455, 'WISCONSIN', 32);
 }, { tr: 'cut', meta: { kind: 'map' } });
 // 13. a law page slams onto a yellow block: 1902, BANNED
 const c13 = camera([[cut(13), { x: MX, y: TABLE_Y - 120, z: 1.6 }], [cut(14), { x: MX, y: TABLE_Y - 140, z: 1.75 }]]).hit(L0(13) + 1.1, 18);
@@ -79,16 +79,16 @@ shot(cut(17), cut(18), (ctx, lt, t) => { c17.apply(ctx, t); kitchen1900(ctx, t, 
 }); });
 cue(tPink - .5, 'swish', .4); cue(tPink, 'boing', .5);
 // 18. the map: Wisconsin; a calendar flips to 1967; the law page tears
-const c18 = camera([[cut(18), { x: 1060, y: 540, z: 1.5 }], [cut(19), { x: 1000, y: 540, z: 1.3 }]]);
+const c18 = camera([[cut(18), { x: 1130, y: 580, z: 1.9 }], [cut(19), { x: 1090, y: 590, z: 1.7 }]]);
 shot(cut(18), cut(19), (ctx, lt, t) => {
-  c18.apply(ctx, t); mapNA(ctx, t, { wisc: '#f7d23a' }); tag(ctx, 1240, 430, 'WISCONSIN', 40);
+  c18.apply(ctx, t); mapNA(ctx, t, { wisc: '#f7d23a' }); tag(ctx, 1200, 455, 'WISCONSIN', 32);
   const yr = Math.round(lerp(1902, 1967, easeOut(clamp((t - L0(18) - .4) / 3))));
-  calendar(ctx, 1420, 720, 'YEAR', yr, '', 0);
-  if (t > L0(18) + 3.6) stamp(ctx, t, L0(18) + 3.6, 'REPEALED', 1030, 800, '#2f9a4a', 60);
+  calendar(ctx, 1450, 700, 'YEAR', yr, '', 0);
+  if (t > L0(18) + 3.6) stamp(ctx, t, L0(18) + 3.6, 'REPEALED', 1060, 815, '#2f9a4a', 56);
 }, { tr: 'whip', dir: 'left', meta: { kind: 'map', change: true } });
 cue(L0(18) + 3.6, 'thud', .6);
 // 19. Canada: 1886 to 1948, the whole of margarine banned
-const c19 = camera([[cut(19), { x: 900, y: 380, z: 1.3 }], [cut(20), { x: 880, y: 360, z: 1.45 }]]);
+const c19 = camera([[cut(19), { x: 930, y: 420, z: 1.3 }], [cut(20), { x: 920, y: 400, z: 1.42 }]]);
 shot(cut(19), cut(20), (ctx, lt, t) => {
   c19.apply(ctx, t); const k = clamp((t - L0(19) - 1.2) / 3.5);
   mapNA(ctx, t, { can: '#f6c6c0', wisc: '#f7d23a' }); tag(ctx, 640, 250, '1886', 40); tag(ctx, 1180, 250, '1948', 40);

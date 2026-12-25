@@ -244,12 +244,12 @@ shot(cut(32), cut(33), (ctx, lt, t) => {
 }, { meta: { change: true } });
 throws.forEach(t0 => { cue(t0, 'whoosh', .35); cue(t0 + 1, 'splash', .6); });
 // 36. the map: Chicago, Los Angeles and Philadelphia stamp BANNED
-const CITY = [['CHICAGO', 1110, 590, .3], ['LOS ANGELES', 420, 720, 1.2], ['PHILADELPHIA', 1500, 600, 2.3, 150]];
-const c36 = camera([[cut(33), { x: 960, y: 520, z: 1.0 }], [cut(34), { x: 960, y: 540, z: 1.12 }]]);
+const CITY = [['CHICAGO', 1098, 610, .3], ['LOS ANGELES', 557, 746, 1.2], ['PHILADELPHIA', 1308, 621, 2.3, 118]];
+const c36 = camera([[cut(33), { x: 960, y: 670, z: 1.4 }], [cut(34), { x: 965, y: 680, z: 1.52 }]]);
 shot(cut(33), cut(34), (ctx, lt, t) => {
   c36.apply(ctx, t); mapNA(ctx, t, { labels: false });
-  pin(ctx, 1560, 520); tag(ctx, 1600, 470, 'NEW YORK', 32);
-  CITY.forEach(([name, x, y, d, dy = -70]) => { const t0 = L0(33) + d; if (t < t0) return; pin(ctx, x, y); tag(ctx, x, y + 70, name, 34); stamp(ctx, t, t0 + .2, 'BANNED', x, y + dy, '#e8413a', 54); });
+  pin(ctx, 1324, 601); tag(ctx, 1430, 570, 'NEW YORK', 28);
+  CITY.forEach(([name, x, y, d, dy = -70]) => { const t0 = L0(33) + d; if (t < t0) return; pin(ctx, x, y); tag(ctx, x + (dy > 0 ? 90 : 0), y + 50, name, 28); stamp(ctx, t, t0 + .2, 'BANNED', x + (dy > 0 ? 40 : 0), y + dy, '#e8413a', 44); });
 }, { tr: 'zoom', meta: { kind: 'map', change: true } });
 CITY.forEach(([, , , d]) => cue(L0(33) + d + .2, 'thud', .6));
 // 37. a dusty machine under a sheet; the years run 1942 to 1976
