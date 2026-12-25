@@ -69,3 +69,5 @@ Second pass, designer (25 December): publish, no must-fix. Its should-fixes are 
 lanes so no arrow crosses another man, the drawing fist holds the string, the chest lid is hinged at its corner, the football stamp clears Bix's curl.
 Second pass, editor (25 December): the rebuilt scenes work; two must-fix leftovers, one old frame at 4:32.5 and one at 6:16.9 (the old crown), because the shot after
 a rebuilt one had not been re-rendered. Fixed: every following shot re-rendered; release and hit sounds added to the second volley (6:16).
+Final check on the upload copy (25 December): **editor: publish** (no must-fix, no should-fix). **Designer: publish.** Left: one-frame pose change at 3:37.4, before a cut.
+Nobody in the review can hear the mix; the owner listens once before publishing.
