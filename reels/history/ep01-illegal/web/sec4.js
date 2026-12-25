@@ -83,7 +83,7 @@ const c80 = camera([[cut(75), { x: 1180, y: FLOOR - 300, z: 1.6 }], [cut(76), { 
 shot(cut(75), cut(76), (ctx, lt, t) => { c80.apply(ctx, t); setCoffeeHouse(ctx, t, { torch: 1300 + (t - cut(75)) * 90 }); plotters(ctx, t); }, { meta: { change: true } });
 // 81. Bix sips and looks around nervously
 const bixE = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55, prop(ctx, h) { if (window.__cupE) { const t = window.__tE; cupToLips(ctx, h, t < cut(77) ? 1 - ease(clamp((t - L0(76) - .3) / .4)) : ease(clamp((t - tDrain - .1) / .4)) * (1 - ease(clamp((t - tDown) / .25)))); } } });
-const tDrain = L0(92) + .1, tDown = L1(92) + .35, tEnd = L1(92) + 1.2;
+const tDrain = L0(92) + .1, tDown = L1(92) + .35, tEnd = L1(92) + .55, tAsk = L0(93), tTell = L0(93) + 2.2, tSub = L0(94) + .3;
 bixE.pose(0, 'sit', { hands: { R: [.3, -.5] } }).face(0, 'calm', { set: { eye: .35 } })
   .look(L0(76) + .4, [-.9, 0]).face(L0(76) + .4, 'scared').emote(L0(76) + .5, 'sweat', 1.5).look(L0(76) + 1.2, [.9, 0])
   .pose(cut(91), 'sit', { hands: { R: [.6, .05] } }).face(cut(91), 'calm').look(cut(91), [0, 0])
@@ -281,21 +281,37 @@ for (let i = 0; i < BANS.length; i++) cue(L0(90) + .2 + i * .18, 'pop', .25);
 const c96 = camera([[cut(91), { x: 1000, y: 560, z: 1.0 }], [cut(92), { x: 930, y: 620, z: 1.35 }, 'inout']], { drift: .5 });
 shot(cut(91), cut(92), (ctx, lt, t) => { c96.apply(ctx, t); cafeEnd(ctx, t, { torch: 1300 + (t - cut(91)) * 80 }); coffeeFront(ctx); }, { tr: 'whip', dir: 'right', meta: { change: true } });
 // 97. he drains the cup, sets it down, smiles; then the moving end card
-const END = L1(92) + 13;
-const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 2.5, { x: 960, y: 540, z: 1.0 }, 'inout'], [END, { x: 960, y: 545, z: 1.05 }, 'inout']], { drift: .4 });
-bixE.pose(tEnd + 2.4, 'sit', { hands: { R: [.85, -.35] }, blend: .3 }).face(tEnd + 2.4, 'grin').look(tEnd + 2.4, [.9, -.3]);
-for (let i = 1; i < 34; i++) bixE.pose(tEnd + 2.4 + i * .28, 'sit', { hands: { R: [.85, i % 2 ? -.5 : -.3] }, blend: .26 });
-// the end card: a sign across the top, and a framed space on the right where YouTube's next-video box goes
+const END = L1(94) + 3.3;
+const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 1.3, { x: 960, y: 540, z: 1.0 }, 'inout'], [END, { x: 960, y: 545, z: 1.05 }, 'inout']], { drift: .4 });
+// he looks up at the question, waves for an answer, then points at the subscribe spot
+bixE.face(tAsk, 'calm').look(tAsk, [0, -.8]).pose(tAsk + .3, 'sit', { hands: { R: [.62, -.35] }, blend: .3 });
+bixE.face(tTell, 'grin').look(tTell, [-.7, -.4]);
+for (let i = 0; i < 8; i++) if (tTell + .1 + i * .26 < tSub - .2) bixE.pose(tTell + .1 + i * .26, 'sit', { hands: { R: [i % 2 ? .75 : .45, -.75] }, blend: .24 });
+bixE.look(tSub, [.9, -.3]);
+for (let i = 0; tSub + i * .28 < END; i++) bixE.pose(tSub + i * .28, 'sit', { hands: { R: [.85, i % 2 ? -.5 : -.3] }, blend: .26 });
+// the end card: the question on a sign, a speech bubble for the comments, and a round spot where YouTube's own subscribe button goes
+function bixBadge(ctx, x, y, r) {
+  circle(ctx, x, y, r); fillStroke(ctx, '#2f8f86', 8); ctx.save(); circle(ctx, x, y, r - 4); ctx.clip();
+  ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = r * .17; ctx.beginPath(); ctx.moveTo(x, y - r * .4); ctx.bezierCurveTo(x + r * .02, y - r * .95, x + r * .5, y - r * .85, x + r * .3, y - r * .62); ctx.stroke();
+  rrect(ctx, x - r * .45, y + r * .5, r * .9, r * .5, 14); fillStroke(ctx, '#f7b91c', 6); circle(ctx, x, y + r * .08, r * .52); fillStroke(ctx, '#f6f2ea', 6);
+  for (const s of [-1, 1]) { circle(ctx, x + s * r * .19, y, r * .075); ctx.fillStyle = INK; ctx.fill(); }
+  ctx.lineWidth = r * .06; ctx.beginPath(); ctx.arc(x, y + r * .16, r * .2, .25, Math.PI - .25); ctx.stroke(); ctx.restore();
+}
 shot(cut(92), END, (ctx, lt, t) => {
   c97.apply(ctx, t); cafeEnd(ctx, t, {}); coffeeFront(ctx);
-  const e = t - tEnd - 1.5;
+  const e = t - tAsk, q = t - tTell, u = t - tSub;
   if (e > 0) {
-    const a = easeOut(clamp(e / .5)), b = backOut(clamp((e - .5) / .5));
+    const a = easeOut(clamp(e / .4)), b = backOut(clamp(q / .4)), d = backOut(clamp(u / .45));
+    const box = (name, x0, y0, x1, y1) => { if (window.__BOX) __BOX.push({ type: 'label', name, x0, x1, y0, y1 }); };
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.save(); ctx.translate(W / 2, lerp(-120, 118, a) + Math.sin(e * 1.4) * 5); rrect(ctx, -560, -66, 1120, 132, 18); fillStroke(ctx, '#e8413a', 8); text(ctx, 'What will they ban next?', 0, 4, 74, '#fff', INK, 9); ctx.restore();
-    if (b > 0) { ctx.save(); ctx.translate(1490, 490); ctx.scale(b, b); rrect(ctx, -350, -230, 700, 440, 20); fillStroke(ctx, '#f7d23a', 8); rrect(ctx, -322, -160, 644, 346, 12); fillStroke(ctx, '#3a2418', 6);
-      text(ctx, 'WATCH NEXT', 0, -192, 46, INK, INK, 0); text(ctx, '?', 0, 18 + Math.sin(e * 2.2) * 10, 230 * (1 + .05 * Math.sin(e * 3)), '#f7d23a', INK, 0); ctx.restore(); }
+    if (a >= 1) box('question', 400, 52, 1520, 184);
+    if (q > 0) { ctx.save(); ctx.translate(400, 430); ctx.scale(b, b); ctx.rotate(-.02 + Math.sin(q * 2) * .008);
+      rrect(ctx, -290, -120, 580, 230, 36); fillStroke(ctx, '#fffdf2', 8); path(ctx, [[150, 104], [250, 104], [300, 176]], true); fillStroke(ctx, '#fffdf2', 8); ctx.fillStyle = '#fffdf2'; ctx.fillRect(146, 84, 112, 22);
+      text(ctx, 'TELL ME IN', 0, -52, 62, INK, INK, 0); text(ctx, 'THE COMMENTS', 0, 32, 62, '#e8413a', INK, 0); ctx.restore(); box('comments', 110, 310, 690, 540); }
+    if (u > 0) { ctx.save(); ctx.translate(1490, 470); ctx.scale(d, d); rrect(ctx, -270, -230, 540, 460, 24); fillStroke(ctx, '#f7d23a', 8);
+      bixBadge(ctx, 0, -56, 138 * (1 + .025 * Math.sin(u * 4))); rrect(ctx, -220, 112, 440, 88, 44); fillStroke(ctx, '#e8413a', 6); text(ctx, 'SUBSCRIBE', 0, 158, 58, '#fff', INK, 0); ctx.restore(); box('subscribe', 1220, 240, 1760, 700); }
     ctx.restore();
   }
 }, { meta: { change: true } });
-cue(tDrain, 'drip', .4); cue(tDown, 'click', .5); cue(tEnd + 1.5, 'swish', .4); cue(tEnd + 2.1, 'pop', .5);
+cue(tDrain, 'drip', .4); cue(tDown, 'click', .5); cue(tAsk, 'swish', .35); cue(tTell, 'pop', .4); cue(tSub, 'pop', .5);

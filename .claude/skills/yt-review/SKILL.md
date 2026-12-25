@@ -24,6 +24,10 @@ thumbnails, but not the maker's opinion of the film. They look at every sheet, a
   position, picture against words (years, names, counts), repeated shots, where sounds land, the ending.
 - **Graphic designer:** drawing faults (limbs through things, floating or cut objects), text size and contrast at phone size,
   labels covering things, colour, consistency of characters and props, maps, thumbnail against title.
+- **Both, the two-second test:** ignore every word on screen. Does the picture alone still show what is happening? If only
+  labels and boxes are left, the shot needs an object or an action.
+- **Both, build order:** things appear in the order the narrator says them, and the last one holds about a second before the cut.
+- **The ending:** a spoken last line and one clear request; no silent card, no empty box.
 
 ## 3. What each one returns
 
@@ -47,3 +51,4 @@ SAME two reviewers. Keep it all in `<film>/EDIT_REVIEW.md`.
 - The drop-off table is a prediction. Once the film is up, `yt-retention` reads the real curve; trust that over this.
 
 The drop-off table and open-loop check are adapted from claude-watch by Alex Larcheveque (MIT licence).
+The two-second test and the build-order check are adapted from doorlessai/explainer-video (MIT licence).

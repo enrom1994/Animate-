@@ -258,7 +258,7 @@
  },
  {
   "line": 44,
-  "text": "Police raided internet caf\u00e9s. Owners went to court for letting customers play chess online.",
+  "text": "Police raided internet cafés. Owners went to court for letting customers play chess online.",
   "voice": "Police raided internet cafes. Owners went to court for letting customers play chess online.",
   "pause": 0.4
  },
@@ -270,7 +270,7 @@
  },
  {
   "line": 46,
-  "text": "More than 300 people gathered outside to back the caf\u00e9 owners.",
+  "text": "More than 300 people gathered outside to back the café owners.",
   "voice": "More than three hundred people gathered outside to back the cafe owners.",
   "pause": 0.4
  },
@@ -539,6 +539,20 @@
   "line": 92,
   "text": "It took years. But the coffee came back.",
   "voice": "It took years. But the coffee came back.",
-  "pause": 0.5
+  "pause": 1.05
+ },
+ {
+  "line": 93,
+  "text": "So, what will they ban next? Tell me in the comments.",
+  "voice": "So, what will they ban next? Tell me in the comments.",
+  "pause": 0.4,
+  "seed": 23
+ },
+ {
+  "line": 94,
+  "text": "And subscribe, so you don't miss the next story.",
+  "voice": "And subscribe, so you don't miss the next story.",
+  "pause": 0.5,
+  "seed": 7
  }
 ]

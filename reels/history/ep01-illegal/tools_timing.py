@@ -3,9 +3,9 @@
 import json, os
 D = os.path.dirname(os.path.abspath(__file__)); t = json.load(open(D + '/timing.json')); it = t['items']
 L = {x['line']: [round(x['start'], 3), round(x['end'], 3)] for x in it}; order = [x['line'] for x in it]
-for n in range(1, 93):
+for n in range(1, 95):
     if n in L: continue
-    nx = next(x for x in it if x['line'] <= 92 and x['line'] > n); pv = ([x for x in it if x['line'] < n] or [{'end': 0}])[-1]
+    nx = next(x for x in it if x['line'] <= 94 and x['line'] > n); pv = ([x for x in it if x['line'] < n] or [{'end': 0}])[-1]
     L[n] = [round(nx['start'], 3), round(pv['end'], 3)]
 # the hook's word times, for cuts that land on a word
 hw = {w['w'].strip('.,?').lower(): w['s'] for w in json.load(open(D + '/words.json')) if w['s'] < L[2][1]}

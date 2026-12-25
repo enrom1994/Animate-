@@ -1,6 +1,6 @@
 {
 "tempo": 1.05,
-"duration": 411.785,
+"duration": 419.176,
 "items": [
 {
 "i": 0,
@@ -712,6 +712,22 @@
 "text": "It took years. But the coffee came back.",
 "start": 407.537,
 "end": 410.309,
+"voiced": true
+},
+{
+"i": 89,
+"line": 93,
+"text": "So, what will they ban next? Tell me in the comments.",
+"start": 411.309,
+"end": 414.538,
+"voiced": true
+},
+{
+"i": 90,
+"line": 94,
+"text": "And subscribe, so you don't miss the next story.",
+"start": 414.919,
+"end": 417.699,
 "voiced": true
 }
 ]
