@@ -50,7 +50,7 @@ function londonRoom(ctx, t, bubbles = 0) {
 function bean(ctx, x, y, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ellipse(ctx, 0, 0, 22, 15); fillStroke(ctx, '#5a3420', 4); line(ctx, -14, 0, 14, 0, 3, '#2a1a10'); ctx.restore(); }
 function chest(ctx, x, y, open = 0) {
   rrect(ctx, x - 160, y - 130, 320, 130, 10); fillStroke(ctx, '#7a4a24', 7);
-  ctx.save(); ctx.translate(x - 160, y - 130); ctx.rotate(-1.1 * open); rrect(ctx, 0, -60, 320, 60, 18); fillStroke(ctx, '#8a5a2a', 7); ctx.restore();
+  ctx.save(); ctx.translate(x - 157, y - 128); ctx.rotate(-1.1 * open); rrect(ctx, 0, -56, 320, 60, 5); fillStroke(ctx, '#8a5a2a', 7); ctx.restore();
   line(ctx, x - 160, y - 70, x + 160, y - 70, 8, '#c8a040');
 }
 // a ban card on the board: label, and its BANNED stamp (on, or falling off with progress f)

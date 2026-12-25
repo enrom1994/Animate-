@@ -355,6 +355,10 @@ const GRIPS = { R: [.36, .6], L: [.32, .52] };
 golfer.pose(0, 'stand', { hands: GRIPS, lean: .14, head: .1 }).face(0, 'determined').look(0, [.6, .8]).pose(tSw - 1.0, 'stand', { hands: { R: [-.66, -.12], L: [-.6, -.04] }, lean: -.02, blend: .5 }).pose(tSw - .1, 'stand', { hands: GRIPS, lean: .14, blend: .1 }).pose(tSw + .02, 'stand', { hands: { R: [.6, -.1], L: [.54, -.02] }, lean: -.06, blend: .16 }).face(tSw + .2, 'grin').look(tSw + .15, [.8, -.7])
   .pose(tGolf + .1, 'stand', { hands: GRIPS, lean: .1, blend: .3 }).face(tGolf, 'shock').face(tGolf + .5, 'sad').look(tGolf, [-.4, -.4]);
 const clubA = track([[0, .72, 'linear'], [tSw - 1.0, .72, 'linear'], [tSw - .45, 3.75, 'inout'], [tSw - .16, 3.75, 'linear'], [tSw, .72, 'in'], [tSw + .22, -1.0, 'out'], [tGolf, -1.0, 'linear'], [tGolf + .4, .72, 'inout']]);
+// both fists stay on the grip through the whole swing
+const gX = track([[0, 1395, 'linear'], [tSw - 1.0, 1395, 'linear'], [tSw - .45, 1280, 'inout'], [tSw - .16, 1280, 'linear'], [tSw, 1395, 'in'], [tSw + .22, 1408, 'out'], [tGolf, 1408, 'linear'], [tGolf + .4, 1395, 'inout']]);
+const gY = track([[0, 802, 'linear'], [tSw - 1.0, 802, 'linear'], [tSw - .45, 722, 'inout'], [tSw - .16, 722, 'linear'], [tSw, 802, 'in'], [tSw + .22, 722, 'out'], [tGolf, 722, 'linear'], [tGolf + .4, 802, 'inout']]);
+golfer.grip(0, 1e9, 'R', t => [gX.at(t), gY.at(t)], .01).grip(0, 1e9, 'L', t => [gX.at(t) - 24 * Math.cos(clubA.at(t)), gY.at(t) - 24 * Math.sin(clubA.at(t))], .01);
 golfer.prop(0, 1e9, (ctx, h, fl, t) => { const a = clubA.at(t), x0 = h.R[0], y0 = h.R[1], L = Math.min(178, Math.sin(a) > .1 ? (FLOOR - 14 - y0) / Math.sin(a) : 178), x1 = x0 + Math.cos(a) * L, y1 = y0 + Math.sin(a) * L; line(ctx, x0 - Math.cos(a) * 26, y0 - Math.sin(a) * 26, x1, y1, 7, '#a8743a'); line(ctx, x0 - Math.cos(a) * 26, y0 - Math.sin(a) * 26, x0 + Math.cos(a) * 34, y0 + Math.sin(a) * 34, 15, '#3a2a1a'); ctx.save(); ctx.translate(x1, y1); ctx.rotate(a - Math.PI / 2); path(ctx, [[-7, -12], [4, -12], [10, -4], [42, 0], [40, 13], [-5, 13]], true); fillStroke(ctx, '#5a3420', 4); ctx.restore(); });
 const c69 = camera([[cut(64), { x: 960, y: 560, z: 1.0 }], [T69 + 1.8, { x: 960, y: 590, z: 1.1 }], [cut(65), { x: 960, y: 590, z: 1.14 }]]).hit(tFoot, 12).hit(tGolf, 12);
 shot(cut(64), cut(65), (ctx, lt, t) => {
@@ -364,14 +368,14 @@ shot(cut(64), cut(65), (ctx, lt, t) => {
   golfer.draw(ctx, t); const g = t < tSw ? [1546, FLOOR - 8] : arcBall(t, tSw, tSw + 1.0, 1546, 2150, 420, FLOOR - 8); circle(ctx, g[0], g[1], 12); fillStroke(ctx, '#fffdf2', 5);
   pinTag(ctx, 960, 100, 'SCOTLAND, 1457', 56);
   if (t > T69 + 1.0) { tag(ctx, 525, FLOOR + 74, 'FOOTBALL', 40); tag(ctx, 1380, FLOOR + 74, 'GOLF', 40); }
-  stamp(ctx, t, tFoot, 'BANNED', 525, FLOOR - 455, '#e8413a', 76); stamp(ctx, t, tGolf, 'BANNED', 1420, FLOOR - 465, '#e8413a', 76);
+  stamp(ctx, t, tFoot, 'BANNED', 525, FLOOR - 490, '#e8413a', 76); stamp(ctx, t, tGolf, 'BANNED', 1420, FLOOR - 465, '#e8413a', 76);
 }, { tr: 'zoom', meta: { change: true } });
 cue(tKa, 'hit', .35); cue(tKb, 'hit', .3); cue(tKc, 'hit', .3); cue(tSw - .05, 'swish', .5); cue(tSw, 'click', .8); cue(tFoot, 'stamp', .75); cue(tGolf, 'stamp', .75);
 // 70. archery instead: the same king watches every man over twelve practise
 // three archers, each in his own lane (the far one higher up the field): fist on the bow, the other hand draws the string,
 // and all three loose together. tLoose = the two moments they shoot (here, and in the callback near the end)
 const tLoose = [L0(65) + 2.0, L0(86) + 3.55];
-const LANE = [[1000, -70, 1700, .84], [790, 0, 1600, .92], [560, 80, 1490, 1]];   // x, how far down the field, target x, size
+const LANE = [[1010, -168, 1660, .7], [790, -26, 1610, .79], [560, 145, 1540, .86]];   // x, how far down the field, target x, size
 const ss01 = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 const loose = t => t < tLoose[0] + 4 ? tLoose[0] : tLoose[1];
 const drawn = t => { const d = t - loose(t); return d < 0 ? ss01((d + 1.3) / 1) : 0; };
@@ -381,12 +385,14 @@ const archers = LANE.map(([x, dy, tx, k], i) => person({ name: 'archer' + i, x, 
   prop: (ctx, h) => { const t = window.__AT, [bx, by] = bowAt(i), [sx, sy] = stringAt(i, t), dr = drawn(t);
     ctx.lineWidth = 9 * k; ctx.strokeStyle = '#6b4024'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(bx - (30 + 14 * dr) * k, by - 92 * k); ctx.quadraticCurveTo(bx + 30 * k, by - 40 * k, bx, by); ctx.quadraticCurveTo(bx + 30 * k, by + 40 * k, bx - (30 + 14 * dr) * k, by + 92 * k); ctx.stroke();
     line(ctx, bx - (30 + 14 * dr) * k, by - 92 * k, sx, sy, 3, '#fffdf2'); line(ctx, sx, sy, bx - (30 + 14 * dr) * k, by + 92 * k, 3, '#fffdf2');
-    if (t < loose(t)) arrow(ctx, sx + 132 * k, sy, k); } }));
-archers.forEach((p, i) => p.pose(0, 'point', { hands: { R: [.95, .1], L: [.3, .2] } }).face(0, 'determined').grip(0, 1e9, 'R', () => bowAt(i), .01).grip(0, 1e9, 'L', t => stringAt(i, t), .01));
+    if (t < loose(t)) arrow(ctx, sx + 132 * k, sy, k);
+    // the drawing arm, over the chest: shoulder, elbow, fist on the string
+    ctx.lineWidth = 13 * k; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(x - 14 * k, sy - 4 * k); ctx.lineTo(lerp(x + 40 * k, x - 72 * k, dr), sy + lerp(34, 10, dr) * k); ctx.lineTo(sx, sy); ctx.stroke(); circle(ctx, sx, sy, 14 * k); ctx.fillStyle = INK; ctx.fill(); } }));
+archers.forEach((p, i) => p.pose(0, 'point', { hands: { R: [.95, .1], L: [.3, .2] } }).face(0, 'determined').grip(0, 1e9, 'R', () => bowAt(i), .01).grip(0, 1e9, 'L', () => [LANE[i][0], FLOOR + LANE[i][1] - 150 * LANE[i][3]], .01));
 function arrow(ctx, x, y, k = 1) { line(ctx, x - 132 * k, y, x, y, 6 * k, '#5a3a22'); path(ctx, [[x + 14 * k, y], [x - 8 * k, y - 9 * k], [x - 8 * k, y + 9 * k]], true); ctx.fillStyle = '#5a5a66'; ctx.fill(); for (const d of [-1, 1]) line(ctx, x - 130 * k, y, x - 146 * k, y + d * 10 * k, 5 * k, '#fffdf2'); }
 function range(ctx, t) {
   window.__AT = t; const u = clamp((t - loose(t)) / .24);
-  LANE.forEach(([x, dy, tx, k], i) => { ctx.save(); ctx.translate(tx, bowAt(i)[1]); ctx.scale(.62 * k, .62 * k); target(ctx, 0, 0); ctx.restore(); });
+  LANE.forEach(([x, dy, tx, k], i) => { ctx.save(); ctx.translate(tx, bowAt(i)[1]); ctx.scale(.7 * k, .7 * k); target(ctx, 0, 0); ctx.restore(); });
   LANE.forEach(([x, dy, tx, k], i) => { archers[i].draw(ctx, t); if (t >= loose(t)) arrow(ctx, lerp(bowAt(i)[0] + 10, tx - 4, u), bowAt(i)[1] - 26 * k * Math.sin(u * Math.PI), k); });
 }
 const kingA = king({ x: 250, s: 350, robe: '#2f6a4a', cols: ['#4a8a62', '#4a8a62'], beard: '#c4622a', flip: 1 });

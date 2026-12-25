@@ -64,3 +64,6 @@ Owner: the kings were only crowns, the football ban was a ball in a cage, the mi
 - **Archers:** fist on the bow, string drawn, one volley in each shot.
 - **Mills:** built floor by floor behind scaffolding; building-site sound and hammer hits on each strike.
 - First pass verdict, both: don't publish (club like a mallet, lock floating, archers not shooting, Murad missing, notice blank). All fixed; second pass below.
+
+Second pass, designer (25 December): publish, no must-fix. Its should-fixes are done: both of the golfer's fists stay on the grip, the archers stand in separate
+lanes so no arrow crosses another man, the drawing fist holds the string, the chest lid is hinged at its corner, the football stamp clears Bix's curl.
