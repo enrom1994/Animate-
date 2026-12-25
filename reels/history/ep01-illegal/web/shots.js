@@ -94,9 +94,13 @@ function decreeWall(ctx, t) {
   { const n = tNail.filter(x => t >= x).length, out = [14, 9, 5, 0][n], [nx, ny] = NAIL[0];
     if (out) line(ctx, nx, ny, nx + out * .6, ny - out, 4, '#6a6a6a'); circle(ctx, nx + out * .6, ny - out, 8); fillStroke(ctx, '#8a8a8a', 4); }
   tNail.forEach(tn => { if (t > tn && t < tn + .12) { const [nx, ny] = NAIL[tNail.indexOf(tn)]; for (let a = 0; a < 6; a++) line(ctx, nx + Math.cos(a) * 18, ny + Math.sin(a) * 18, nx + Math.cos(a) * 40, ny + Math.sin(a) * 40, 4, '#ffe066'); } });
-  guard.draw(ctx, t);
+  guard.draw(ctx, t); sultanA.draw(ctx, t);
 }
-const cam3 = camera([[cut(3), { x: 1040, y: 640, z: 1.6 }], [tShutIst - .45, { x: 1060, y: 650, z: 1.95 }]]).hit(tNail[0], 10).hit(tNail[1], 10).hit(tNail[2], 14);
+// the sultan himself (a generic figure: a turban and a robe, no likeness) stands over the guard and orders it
+const sultan = (o) => actor(Object.assign({ name: 'sultan', style: 'classic', y: FLOOR, s: 470, hat: 'turban', hatCol: '#b8322a', robe: '#8a1f2a', cols: ['#2f7f6a', '#2f7f6a'], pants: '#3a2a3a', beard: '#2a1a14', autoTurn: false, turn: .5 }, o));
+const sultanA = sultan({ x: 640, flip: 1 });
+sultanA.pose(0, 'handsHips').face(0, 'angry').pose(cut(3) + .2, 'point', { hands: { L: [-.62, .5], R: [.95, .22] }, blend: .15 }).face(cut(3) + .2, 'shout').say(cut(3) + .2, cut(3) + 1.6).pose(cut(3) + 1.9, 'handsHips', { blend: .25 }).face(cut(3) + 1.9, 'angry');
+const cam3 = camera([[cut(3), { x: 950, y: 610, z: 1.5 }], [tShutIst - .45, { x: 940, y: 610, z: 1.62 }]]).hit(tNail[0], 10).hit(tNail[1], 10).hit(tNail[2], 14);
 shot(cut(3), tShutIst - .45, (ctx, lt, t) => { cam3.apply(ctx, t); decreeWall(ctx, t); }, { meta: { change: true } });
 tNail.forEach(tn => cue(tn, 'thud', .7));
 // 3b. a coffee house's doors slam shut in the night street

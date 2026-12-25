@@ -286,8 +286,8 @@ function drawFigure(ctx, f) {
   if (f.style === 'classic') { ctx.save(); circle(ctx, headX, headY, hr); ctx.clip(); ctx.beginPath(); ctx.arc(headX, headY, hr + 1, 0, TAU); ctx.arc(headX - fl * hr * .24, headY - hr * .22, hr, 0, TAU, true); ctx.fillStyle = RIG_HEAD_SH; ctx.fill(); ctx.restore(); }
   circle(ctx, headX, headY, hr); ctx.lineWidth = st.outline * s; ctx.strokeStyle = f.style === 'trait' ? ink : INK; ctx.stroke();
   if (f.beard) {   // a full beard along the jaw to a soft point; the mouth is drawn on top of it
-    ctx.beginPath(); ctx.moveTo(headX - hr * .99, headY + hr * .1); ctx.quadraticCurveTo(headX - hr * .98, headY + hr * 1.0, headX + fl * hr * .12, headY + hr * 1.42); ctx.quadraticCurveTo(headX + hr * .98, headY + hr * 1.0, headX + hr * .99, headY + hr * .1);
-    ctx.quadraticCurveTo(headX + hr * .62, headY + hr * .34, headX + fl * hr * .16, headY + hr * .27); ctx.quadraticCurveTo(headX - hr * .62, headY + hr * .34, headX - hr * .99, headY + hr * .1); ctx.closePath();
+    ctx.beginPath(); ctx.moveTo(headX - hr * .98, headY - hr * .22); ctx.quadraticCurveTo(headX - hr * 1.06, headY + hr * 1.0, headX + fl * hr * .12, headY + hr * 1.42); ctx.quadraticCurveTo(headX + hr * 1.06, headY + hr * 1.0, headX + hr * .98, headY - hr * .22);
+    ctx.quadraticCurveTo(headX + hr * .74, headY + hr * .36, headX + fl * hr * .16, headY + hr * .3); ctx.quadraticCurveTo(headX - hr * .74, headY + hr * .36, headX - hr * .98, headY - hr * .22); ctx.closePath();
     ctx.fillStyle = f.beard; ctx.fill(); ctx.lineWidth = st.outline * s * .8; ctx.strokeStyle = INK; ctx.stroke();
   }
   if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
@@ -415,7 +415,7 @@ function drawHat(ctx, kind, x, y, r, col, fl, lw) {
   else if (kind === 'bun') { fringe(); circle(ctx, x - fl * r * .15, y - r * 1.12, r * .34); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
   else if (kind === 'spiky') { ctx.beginPath(); const n = 10; for (let i = 0; i <= n; i++) { const a = Math.PI * (1.04 + .92 * i / n), rr = r * (i % 2 ? 1.4 : 1.0); ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.quadraticCurveTo(x + fl * r * .2, y - r * .5, x - r * .99, y - r * .12); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
   else if (kind === 'tophat') { rrect(ctx, x - r * 1.15, y - r * .82, r * 2.3, r * .2, r * .08); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); rrect(ctx, x - r * .7, y - r * 1.85, r * 1.4, r * 1.08, r * .08); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c23a3a'; ctx.fillRect(x - r * .7, y - r * 1.0, r * 1.4, r * .16); }
-  else if (kind === 'helmet') { ctx.beginPath(); ctx.arc(x, y - r * .05, r * 1.1, Math.PI * 1.02, -Math.PI * .02); ctx.lineTo(x + fl * r * 1.35, y - r * .05); ctx.lineTo(x - fl * r * 1.12, y - r * .05); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y - r * 1.15); ctx.lineTo(x, y - r * .1); ctx.stroke(); }
+  else if (kind === 'helmet') { ctx.beginPath(); ctx.arc(x, y - r * .05, r * 1.1, Math.PI * 1.13, -Math.PI * .13); ctx.lineTo(x + fl * r * 1.3, y - r * .44); ctx.lineTo(x - fl * r * 1.1, y - r * .44); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y - r * 1.15); ctx.lineTo(x, y - r * .48); ctx.stroke(); }
   else if (kind === 'beanie') { ctx.beginPath(); ctx.arc(x, y - r * .42, r * .98, Math.PI * 1.0, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); rrect(ctx, x - r * 1.04, y - r * .6, r * 2.08, r * .26, r * .12); ctx.fillStyle = shadeHex(col, -.15); ctx.fill(); ctx.stroke(); circle(ctx, x, y - r * 1.42, r * .17); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
   else if (kind === 'cap') { ctx.beginPath(); ctx.ellipse(x, y - r * .4, r * 1.0, r * .66, 0, Math.PI, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x + fl * r * .85, y - r * .42, r * .6, r * .12, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
   else if (kind === 'hair') { ctx.beginPath(); ctx.arc(x, y, r * 1.02, Math.PI * 1.05, -Math.PI * .05); ctx.quadraticCurveTo(x + fl * r * .3, y - r * .55, x - fl * r * .2, y - r * .45); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
@@ -426,6 +426,13 @@ function drawHat(ctx, kind, x, y, r, col, fl, lw) {
     ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.stroke();
     for (const [dx, dy] of [[-1.12, pk + r * .12], [-.02, pk - r * .12], [1.12, pk + r * .12]]) { circle(ctx, x + w * dx, dy, r * .11); ctx.fillStyle = '#fff2b0'; ctx.fill(); ctx.stroke(); }
     [-.55, 0, .55].forEach((dx, i) => { circle(ctx, x + w * dx, y0 - r * .1 + (i === 1 ? r * .05 : 0), r * .1); ctx.fillStyle = i === 1 ? '#2f6fd8' : '#d6342c'; ctx.fill(); ctx.lineWidth = lw * .6; ctx.stroke(); ctx.lineWidth = lw; });
+  }
+  else if (kind === 'turban') {   // a large wrapped turban with a jewel and a plume
+    ctx.beginPath(); ctx.ellipse(x + fl * r * .1, y - r * 1.62, r * .34, r * .3, 0, 0, TAU); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - r * .98, y - r * .42); ctx.bezierCurveTo(x - r * 1.62, y - r * .8, x - r * 1.05, y - r * 1.68, x, y - r * 1.62); ctx.bezierCurveTo(x + r * 1.05, y - r * 1.68, x + r * 1.62, y - r * .8, x + r * .98, y - r * .42); ctx.quadraticCurveTo(x, y - r * .26, x - r * .98, y - r * .42); ctx.closePath(); ctx.fillStyle = '#fffdf2'; ctx.fill(); ctx.stroke();
+    ctx.lineWidth = lw * .55; ctx.beginPath(); ctx.moveTo(x - r * 1.2, y - r * .86); ctx.quadraticCurveTo(x - r * .1, y - r * .62, x + r * .82, y - r * 1.46); ctx.moveTo(x - r * .98, y - r * 1.24); ctx.quadraticCurveTo(x - r * .1, y - r * 1.0, x + r * .34, y - r * 1.58); ctx.moveTo(x + r * 1.22, y - r * .84); ctx.quadraticCurveTo(x + r * .6, y - r * .62, x + r * .1, y - r * .72); ctx.stroke();
+    ctx.lineWidth = lw * .8; ctx.beginPath(); ctx.moveTo(x + fl * r * .3, y - r * .9); ctx.quadraticCurveTo(x + fl * r * .1, y - r * 1.7, x + fl * r * .5, y - r * 2.15); ctx.quadraticCurveTo(x + fl * r * .75, y - r * 1.6, x + fl * r * .3, y - r * .9); ctx.fillStyle = '#e8b04a'; ctx.fill(); ctx.stroke();
+    circle(ctx, x + fl * r * .3, y - r * .84, r * .15); ctx.fillStyle = '#2f9a6a'; ctx.fill(); ctx.stroke();
   }
   else if (kind === 'beret') {   // a soft medieval cap that flops to the back, with a feather
     ctx.beginPath(); ctx.moveTo(x + fl * r * .95, y - r * .5); ctx.quadraticCurveTo(x + fl * r * .85, y - r * 1.25, x - fl * r * .2, y - r * 1.2); ctx.quadraticCurveTo(x - fl * r * 1.5, y - r * 1.1, x - fl * r * 1.35, y - r * .42); ctx.quadraticCurveTo(x - fl * r * .2, y - r * .28, x + fl * r * .95, y - r * .5); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
