@@ -67,3 +67,5 @@ Owner: the kings were only crowns, the football ban was a ball in a cage, the mi
 
 Second pass, designer (25 December): publish, no must-fix. Its should-fixes are done: both of the golfer's fists stay on the grip, the archers stand in separate
 lanes so no arrow crosses another man, the drawing fist holds the string, the chest lid is hinged at its corner, the football stamp clears Bix's curl.
+Second pass, editor (25 December): the rebuilt scenes work; two must-fix leftovers, one old frame at 4:32.5 and one at 6:16.9 (the old crown), because the shot after
+a rebuilt one had not been re-rendered. Fixed: every following shot re-rendered; release and hit sounds added to the second volley (6:16).

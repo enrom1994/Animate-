@@ -95,3 +95,6 @@ The 2D check now fails on LIMB-IN-HEAD (an arm through any head) and warns on LI
 
 Royals and period clothes (all on any actor): `hat: 'crown'` or `'beret'` (a soft medieval cap with a feather), `robe: '#7a1f3a'` (a cape with a fur hem and collar;
 `fur: false` for plain cloth), `chain: true` (a gold chain of office), `beard: '#8a5a34'`. A king in a story is a figure who acts, never a floating crown.
+
+Re-rendering one shot: re-render the shot after it too. Shot times are rounded to frames, so a shot's first frame can still show the one before it
+(history ep. 1 kept one frame of an old scene at two joins this way, 2026-12-25).

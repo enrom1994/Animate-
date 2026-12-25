@@ -403,7 +403,7 @@ shot(cut(65), cut(66), (ctx, lt, t) => {
   range(ctx, t);
   if (t > L0(65) + .95) tag(ctx, 700, 260, 'EVERY MAN OVER 12', 40);
 }, { meta: { change: true } });
-cue(tLoose[0] - .02, 'swish', .5); cue(tLoose[0] + .24, 'thud', .55);
+tLoose.forEach(x => { cue(x - .02, 'swish', .5); cue(x + .24, 'thud', .55); });
 // 71. the scrolls pile up: more than thirty bans, 1314 to 1667
 const c71 = camera([[cut(66), { x: 960, y: 560, z: 1.0 }], [cut(67), { x: 960, y: 540, z: 1.12 }]]);
 shot(cut(66), cut(67), (ctx, lt, t) => {
