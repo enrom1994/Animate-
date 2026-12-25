@@ -55,3 +55,12 @@ Re-check of the final cut (25 December, 10:04 UTC): designer says publish, no mu
 
 New voiced ending (25 December): both reviewers say publish, no must-fix. Editor's should-fix done: the speech bubble leaves when the badge lands, so the
 left side is free for a next-video tile, and the hold is longer. Bix looks curious during the question; hearts no longer overlap it; end music louder.
+
+## Round 4 (2026-12-25): the owner's notes on the kings, football, golf and mills
+Owner: the kings were only crowns, the football ban was a ball in a cage, the mill scene had the wrong sound, football and golf looked like something else. Both reviewers had missed all of it.
+- **Every ruler is now a figure who acts**, generic and unlabelled by likeness: Murad (3 s, 317 s), Edward II, Edward III, the Scottish king, the king of 1660, the king at the London door, Frederick at his barrier.
+- **Football:** a street game, the mayor reading the ban, the throne, the arrest, a cell door closing. Every ban scroll shows a crossed-out ball. The later "outlived" shot has two players instead of a lone ball.
+- **Scotland 1457:** football on the left, a golfer with a club and a flag on the right; the king bans one, then the other.
+- **Archers:** fist on the bow, string drawn, one volley in each shot.
+- **Mills:** built floor by floor behind scaffolding; building-site sound and hammer hits on each strike.
+- First pass verdict, both: don't publish (club like a mallet, lock floating, archers not shooting, Murad missing, notice blank). All fixed; second pass below.

@@ -41,7 +41,7 @@ Sources (English Wikipedia and the sources each article cites)
 - Calico Acts
 - Medieval football; Christmas; Christmas in Puritan New England
 
-This is an animated retelling. Real people are named, never drawn: you see their hands, hammers, crowns and decrees, not their faces.
+This is an animated retelling. The sultan, the kings and London's mayor are simple cartoon figures, not portraits of the real people.
 
 Music
 'Awakening' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
@@ -81,7 +81,7 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
   outcome given away. The stake ("this cup could get you killed") is spoken at 6.5 s over silence; the question it raises (why
   people kept drinking it) is answered at 6:27. Five shots and seven sound cues in the first 20 s. See `OPENING.md`.
 - **Camera:** every shot has a keyframed move; three depth layers in every set.
-- **Real people:** named, never drawn (the sultan, La Guardia, the kings, the pope as a decree page). Bix plays the everyman,
+- **Real people:** the sultan, the kings and London's mayor are generic cartoon figures, not likenesses; La Guardia and the pope are still shown by a hammer and a decree page. Bix plays the everyman,
   including the courtroom player, who is never named on screen as Roger Sharpe.
 - **Sound:** documentary score (pad and pluck under the voice, ducked 65%), sound from the place (radio, river, arcade,
   dock), hits only on turns, silence under line 3 and under the final turn. Mix -14.0 LUFS integrated, true peak -2.1 dBFS
@@ -100,7 +100,7 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
   - No more lone arms: a guard nails the decree (0:11), a school kid feeds the coin slot and turns out empty pockets
     (2:11), a police officer swings the sledgehammer (2:17) and a Puritan officer takes the wreath (5:14). The pink
     margarine slides in on its own, the plug is yanked from off frame and Prussia's ban is a falling rubber stamp.
-    Real people are still named, never drawn.
+    The rulers are generic figures, no likenesses (changed 25 December).
   - Pinball machines are at real size (playfield at a grown-up's hips, backbox about head height); Bix's hands rest on
     the front edge of the glass.
   - Houses are two storeys with doors taller than Bix; Rome's columns are full height.
@@ -173,3 +173,5 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
   subscribe, so you don't miss the next story." A speech bubble and a subscribe badge appear with the words. The WATCH NEXT box is gone.
 - Final file: 7:01.5, 12,645 frames; `subtitles.srt` has the two new lines; the chapters still fit.
 - Final checks: -14.3 LUFS, true peak -1.1 dBFS; 2D check of the ending 0 errors; only the last shot differs from the previous cut.
+- 25 December, owner's notes on the kings, football, golf and mills: every ruler now acts on screen (Murad, five kings, the 1314 mayor), new street game, arrest, cell, Scotland, archers and
+  mill-building scenes, building-site sounds, crossed-out balls on the ban scrolls. The voice, captions and chapters did not change. The description's line about real people changed: paste it again.

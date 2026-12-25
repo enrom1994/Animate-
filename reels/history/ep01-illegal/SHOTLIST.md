@@ -3,7 +3,7 @@
 Targets (EDITING.md §3, long film): shots 3–5 s on average, 7 s ceiling unless something inside the shot changes; every shot
 travels; three depth layers where the shot allows; the subject stays within about 10% of the last shot's subject across a cut;
 labels live in the scene. Sound (§4, long film): scored like a documentary, sound from the place, hits only on the turns,
-silence under the heaviest lines. Real people are never drawn: hands, decrees, hammers, crowns, silhouettes from behind.
+silence under the heaviest lines. Rulers are generic figures who act (changed 2026-12-25; the crown, cage and paper-only shots in lines 66-84 below were replaced, see EDIT_REVIEW.md round 4).
 
 97 planned shots over about 7½ minutes (about 4.6 s each); cutaways from the same sets bring it to about 110 (about 4 s each). Shot boundaries snap to word starts once the voice is timed.
 Line numbers refer to script.json.
