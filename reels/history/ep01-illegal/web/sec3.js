@@ -193,7 +193,7 @@ function millTown(ctx, t) {
   vigSky(ctx, '#b8c4cc', '#e8e2d4'); ctx.fillStyle = '#9a8e7a'; ctx.fillRect(-400, FLOOR, 2800, 400);
   [260, 700, 1180, 1640].forEach((x, i) => mill(ctx, t, x, clamp((t - tMill - i * .75) / 1.5), i));
 }
-shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(945, 180); ctx.scale(1.1, 1.1); calendar(ctx, 0, 0, 'BAN ENDS', 1774, '', 0); ctx.restore(); }, { meta: { kind: 'wide', change: true } });
+shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(1770, 180); ctx.scale(1.1, 1.1); calendar(ctx, 0, 0, 'BAN ENDS', 1774, '', 0); ctx.restore(); }, { meta: { kind: 'wide', change: true } });
 [0, 1, 2, 3].forEach(i => cue(tMill + .5 + i * .75, 'thud', .4));
 // 61. Bix's idea hop in front of the mills: the ban built the very thing it tried to stop
 const bixI = bix({ x: 900, flip: 1, autoTurn: false, turn: .15 });

@@ -2,7 +2,7 @@
 
 **File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:03, 12,699 frames, -14.2 LUFS, true peak -1.3 dBFS; a 6.3 Mbps
 copy of the full-size master `ep01_illegal.mp4`). Not in git; render with the commands at the bottom.
-**Cover:** `cover_ep01.png` (1280×720): a shocked Bix with his coffee, a guard scolding him, "BANNED".
+**Thumbnail:** `thumb_A_banned.jpg` (main); `thumb_B_title.jpg` is the test version.
 **Subtitles:** upload `subtitles.srt` as English captions (131 cues, timed to the final voice).
 
 ## Before you press publish
@@ -55,7 +55,8 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
 ## Settings
 - Altered or synthetic content: **No** [Likely]. The label is for realistic footage of things that didn't happen. This film is
   plainly drawn and the events are real. The narration is a synthetic voice that doesn't imitate a real person.
-- Made for kids: No. Category: Education. End screen: the last 13 s ("What will they ban next?") are held for it.
+- Made for kids: No. Category: Education. End screen: from about 6:54 to the end. Put a video element
+  over the "WATCH NEXT" box on the right. A new channel has no second video yet, so come back and add it when episode 2 is up.
 
 ## Audit (EDITING.md §5, with the long-film rules in §4 and CLAUDE.md), 20 December 2026
 | Chapter | Starts | Shots | Average shot | Longest shot |
@@ -149,7 +150,7 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
   every line recognised in the finished mix. The shot table in the audit above describes the previous cut.
 - Pace check: quiet at 7:02 (end card), 6:08 (Prussia's coins, 2.3 s) and 0:16 (2.2 s).
 
-## Cut of 24 December 2026 (this is the one to upload)
+## Cut of 24 December 2026 (replaced by the cut of 25 December)
 - New opening, title and thumbnail (`HOOK_AUDIT.md`, `OPENING.md`); three lines re-recorded; Prussia scene rebuilt; mouth fix on every laugh.
 - Checked: 110 shots; 2D check 0 errors, 14 warnings; voice in sync within 10 ms; -14.2 LUFS, true peak -1.3 dBFS.
 - Opening: frame 0 brightness 117 of 255 (was 2); motion in the first 3 s 2.9 (was 1.2; the Shorts minimum is 5.0); first cut 1.7 s
@@ -159,3 +160,11 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
 - Thumbnails to use (made by the owner in ChatGPT): `thumb_A_banned.jpg` first, `thumb_B_title.jpg` as the test version. Earlier: `cover_ep01_title.png` (title layout after the owner's reference, drawn in code, only objects that are in the film).
 - Final file: 12,699 frames, -14.2 LUFS, true peak -1.1 dBFS. The pace check no longer flags the courtroom; it still flags the end card
   (6:54), and lists two short quiet spots at 4:33 and 5:02.
+
+## Cut of 25 December 2026 (this is the one to upload)
+- A video editor and a graphic designer (fresh eyes, separate agents) reviewed the 24 December file: `EDIT_REVIEW.md`. Every must-fix and
+  should-fix point is done, except the order of "reason four" (script kept) and the rough maps (next episode).
+- They then reviewed the fixed film. Both: publish, no must-fix points. Their best remaining suggestions were done as well, in the final file:
+  butter stays yellow under its stamp, London arms, a candle for the plotters, crowd counter off the temple, chips clear of the cards.
+- New: an "N OF 8" counter at each topic; labels pinned to the screen; end card with a WATCH NEXT box and music to the last second.
+- Timing is unchanged, so `subtitles.srt` and the chapters still fit.

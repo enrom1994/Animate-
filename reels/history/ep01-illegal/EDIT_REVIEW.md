@@ -33,3 +33,12 @@ maps crude, England drawn inside Europe (19, 25, 41, 60, 79); steady thuds 5:25-
 Letter 1:44: the paper says "after breakfast", the voice "at breakfast"; the source says "during and after", so both are true.
 
 Thumbnails: A ("BANNED") approved by the designer; B is the weaker one.
+
+## Second review, 25 December 2026 (the fixed film)
+Editor: "YES, publish. No must-fix picture faults." Designer: "publish, yes. No must-fix items." No black strips in an edge scan at 10 samples a second.
+Fixed after it: calendar over a chimney 4:01; butter white under its stamp 0:48; London forearms 5:34, 5:41, 6:17; plotters' lantern in
+mid-air 5:16; crowd counter on the temple roof 3:15; MONEY chip on the Football card 6:09; barrier over Bix's forearm 6:03; the 0.8 s gap and the
+sudden loud chord in the end-card music 6:51 and 7:01.
+Left as they are (minor): the cup sits at the corner of his mouth 0:00; wreath over the officer's legs 4:50; Bix slightly clipped 5:48; knife over the
+tabletop 1:41; raised hand at Bix's head 2:42; archer's draw is small 4:28; even door thuds 5:25 (quieter now); two bubbles cut by the frame 5:42;
+"at" and "after breakfast" (the source says "during and after"); "reason four" before the last two coffee stories; rough maps.

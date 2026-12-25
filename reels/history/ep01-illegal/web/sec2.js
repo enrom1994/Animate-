@@ -448,9 +448,9 @@ const c50 = camera([[cut(46), { x: 960, y: 600, z: 1.15 }], [cut(47), { x: 960, 
 shot(cut(46), cut(47), (ctx, lt, t) => {
   c50.apply(ctx, t); setCourthouse(ctx, t);
   const k = easeOut(clamp((t - L0(46) - .2) / 3.2)); miniCrowd(ctx, t, Math.round(150 * k));
-  const v = Math.round(300 * k); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); rrect(ctx, 1420, 120, 340, 130, 20); ctx.fillStyle = 'rgba(20,20,30,.78)'; ctx.fill();
-  text(ctx, (v >= 300 ? '300+' : String(v)), 1590, 190, 90, '#fff', INK, 0); ctx.restore();
-  if (window.__BOX) __BOX.push({ type: 'label', name: 'count', x0: 1420, x1: 1760, y0: 120, y1: 250 });
+  const v = Math.round(300 * k); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); rrect(ctx, 1540, 40, 340, 130, 20); ctx.fillStyle = 'rgba(20,20,30,.78)'; ctx.fill();
+  text(ctx, (v >= 300 ? '300+' : String(v)), 1710, 110, 90, '#fff', INK, 0); ctx.restore();
+  if (window.__BOX) __BOX.push({ type: 'label', name: 'count', x0: 1540, x1: 1880, y0: 40, y1: 170 });
 }, { meta: { change: true } });
 cue(L0(46) + .2, 'cheer', .45);
 // 51. 2011: the ban goes, the screens light up, Bix plays on

@@ -7,7 +7,10 @@ plot2.forEach((p, i) => p.pose(0, 'stand', { hands: { R: [.5, .25], L: [.35, .6]
   .face(cut(75) + 2, i ? 'determined' : 'scared').look(cut(75) + 2.4, [-.9, 0]).look(cut(75) + 3.2, [.7, 0]));
 function plotters(ctx, t) {
   plot2.forEach(p => p.draw(ctx, t));
-  rrect(ctx, 1090, FLOOR - 128, 200, 22, 6); fillStroke(ctx, '#8a5a2a', 6); line(ctx, 1190, FLOOR - 106, 1190, FLOOR, 14, '#5a3a22'); lantern(ctx, 1190, FLOOR - 180, t, 5);
+  rrect(ctx, 1090, FLOOR - 128, 200, 22, 6); fillStroke(ctx, '#8a5a2a', 6); line(ctx, 1190, FLOOR - 106, 1190, FLOOR, 14, '#5a3a22'); 
+  // a candle standing on the table between them
+  glow(ctx, 1190, FLOOR - 195, 260, '255,190,100', .5 + .05 * Math.sin(t * 9)); rrect(ctx, 1179, FLOOR - 178, 22, 50, 4); fillStroke(ctx, '#f3e8cc', 5);
+  ctx.save(); ctx.translate(1190, FLOOR - 184); ctx.scale(1 + .08 * Math.sin(t * 13), 1 + .12 * Math.sin(t * 11)); path(ctx, [[-9, 0], [0, -30], [9, 0]], true); fillStroke(ctx, '#ffb83a', 4); ctx.restore();
 }
 // a door that swings shut and open (k 0 = open, 1 = shut), in a pointed arch
 function archDoor(ctx, t, x, k) {
@@ -23,8 +26,8 @@ function archDoor(ctx, t, x, k) {
   ctx.fillStyle = '#c8b48a'; ctx.fillRect(-400, FLOOR, 2800, 400);
 }
 // a busy London coffee house: long tables, people (generic) and speech bubbles
-const londoners = [0, 1, 2, 3, 4].map(i => person({ x: 300 + i * 320, y: FLOOR - 50, s: 430, prop(ctx, h) { if (i % 2 === 0) cup(ctx, h.R[0] + 6, h.R[1] - 8, 20); }, flip: i % 2 ? -1 : 1, cols: [['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i], ['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i]], hat: ['cap', 'hair', 'bun', 'hair', 'cap'][i], hatCol: '#2a2a2a' }));
-londoners.forEach((p, i) => p.pose(0, 'sitChair', { hands: { R: [.62, .1], L: [-.25, .3] } }).face(0, ['laugh', 'happy', 'grin', 'shout', 'smirk'][i]).say(cut(78) + i * .3, cut(81)));
+const londoners = [0, 1, 2, 3, 4].map(i => person({ x: 300 + i * 320, y: FLOOR - 75, s: 430, prop(ctx, h) { if (i % 2 === 0) cup(ctx, h.R[0] + 6, h.R[1] - 8, 20); }, flip: i % 2 ? -1 : 1, cols: [['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i], ['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i]], hat: ['cap', 'hair', 'bun', 'hair', 'cap'][i], hatCol: '#2a2a2a' }));
+londoners.forEach((p, i) => p.pose(0, 'sitChair', { hands: { R: i % 2 ? [.5, .42] : [.6, -.15], L: [-.45, .42] } }).face(0, ['laugh', 'happy', 'grin', 'shout', 'smirk'][i]).say(cut(78) + i * .3, cut(81)));
 function bubble(ctx, x, y, str, k = 1) {
   if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
   rrect(ctx, -70, -50, 140, 80, 30); fillStroke(ctx, '#fffdf2', 5); path(ctx, [[-20, 28], [0, 28], [-30, 60]], true); fillStroke(ctx, '#fffdf2', 5);
@@ -176,7 +179,7 @@ cue(L0(82) + 1.2, 'thud', .6); cue(L0(82) + 3.2, 'ding', .6);
 // 88. Prussia: Bix hauls a cart of coffee to the border; the barrier drops in front of him (the ban)
 const tSlap = L0(83) + 2.2, tChest = L0(83) + 3.4, tShut = cut(84) - .75, BORD = 1040;
 const bix88 = bix({ x: 330, flip: 1 });
-bix88.pose(0, 'walk', { hands: { L: [-.62, .5] } }).face(0, 'happy').move(cut(83) - .3, tSlap - .05, 800, null, 'linear').face(tSlap, 'shock').emote(tSlap + .05, '!', 1).pose(tSlap, 'stand', { hands: { R: [.5, -.35] }, blend: .12 });
+bix88.pose(0, 'walk', { hands: { L: [-.62, .5] } }).face(0, 'happy').move(cut(83) - .3, tSlap - .05, 800, null, 'linear').face(tSlap, 'shock').emote(tSlap + .05, '!', 1).pose(tSlap, 'stand', { hands: { R: [.3, .1] }, blend: .12 });
 function sackB(ctx, x, y, k = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.beginPath(); ctx.moveTo(-50, 0); ctx.bezierCurveTo(-88, -20, -78, -84, -20, -98); ctx.lineTo(-34, -126); ctx.quadraticCurveTo(0, -112, 34, -126); ctx.lineTo(20, -98); ctx.bezierCurveTo(78, -84, 88, -20, 50, 0); ctx.closePath(); fillStroke(ctx, '#b98a56', 6); line(ctx, -22, -98, 22, -98, 9, '#6b4024'); bean(ctx, 0, -52, .5); ctx.restore(); }
 function cartB(ctx, x, n = 0) {
   sackB(ctx, x - 75, FLOOR - 118); sackB(ctx, x + 62, FLOOR - 118); sackB(ctx, x - 8, FLOOR - 212, .9);
@@ -226,7 +229,7 @@ const c90 = camera([[cut(85), { x: 960, y: 540, z: 1.0 }], [cut(86), { x: 960, y
 tR.forEach(x => c90.hit(x + .3, 10));
 shot(cut(85), cut(86), (ctx, lt, t) => {
   c90.apply(ctx, t); banBoard(ctx, t); ctx.fillStyle = 'rgba(30,20,10,.35)'; ctx.fillRect(-400, -400, 2800, 1900);
-  REASONS.forEach(([w, c], k) => { ctx.save(); ctx.translate(330 + k * 420, 730); ctx.scale(.88, .88); reasonCard(ctx, t, tR[k], 0, 0, w, c); ctx.restore(); });
+  REASONS.forEach(([w, c], k) => { ctx.save(); ctx.translate(330 + k * 420, 730); ctx.scale(.8, .8); reasonCard(ctx, t, tR[k], 0, 0, w, c); ctx.restore(); });
 }, { meta: { change: true } });
 tR.forEach(x => cue(x + .3, 'thud', .7));
 // 91. three callbacks: butter makers' sales, the king's archers, a room full of talk

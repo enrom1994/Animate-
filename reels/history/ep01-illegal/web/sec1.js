@@ -35,10 +35,10 @@ shot(cut(12), cut(13), (ctx, lt, t) => {
   [[1040, 520], [1100, 545], [1060, 575]].forEach(([x, y], i) => { if (t > L0(12) + 2 + i * .25) barn(ctx, x, y, .45, true); });
   if (k > 0) tag(ctx, 1240, 430, 'WISCONSIN', 40);
 }, { tr: 'cut', meta: { kind: 'map' } });
-// 13. a law page slams onto a yellow block: 1902; the block turns white
+// 13. a law page slams onto a yellow block: 1902, BANNED
 const c13 = camera([[cut(13), { x: MX, y: TABLE_Y - 120, z: 1.6 }], [cut(14), { x: MX, y: TABLE_Y - 140, z: 1.75 }]]).hit(L0(13) + 1.1, 18);
 shot(cut(13), cut(14), (ctx, lt, t) => { c13.apply(ctx, t); kitchen1900(ctx, t, (ctx, t) => {
-  const yel = t < L0(13) + 2.8; margarineBlock(ctx, MX - 20, TABLE_Y, yel ? '#f7d23a' : '#fffdf2');
+  margarineBlock(ctx, MX - 20, TABLE_Y, '#f7d23a');   // it stays yellow under the stamp: yellow is what the law banned
   lawPage(ctx, t, L0(13) + 1.1, MX + 250, TABLE_Y - 240, 'LAW', '1902', 260);
   stamp(ctx, t, L0(13) + 2.8, 'BANNED', MX - 20, TABLE_Y - 25, '#e8413a', 44);
 }); });
