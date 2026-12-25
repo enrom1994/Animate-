@@ -155,6 +155,12 @@ REAL = {
   'door': [('foley/door_hard_shut_mixkit196.mp3', -2, 1.0)],
   'crowd': [('ambience/people_in_fair_ambience_and_laughter_mixkit368.mp3', -6, 4.0)],
 }
+def smooth(x, k):
+    # the same as np.convolve(x, np.ones(k) / k, 'same') for len(x) >= k, by a running sum (seconds instead of half an hour on a long film)
+    c = np.concatenate([[0.], np.cumsum(x)]); n = len(x); hi = np.arange(n) + (k - 1) // 2 + 1
+    return (c[np.minimum(hi, n)] - c[np.maximum(hi - k, 0)]) / k
+
+
 def decode(path, maxs, start=None):
     raw = subprocess.run(['ffmpeg', '-v', 'error', *(['-ss', str(start)] if start else []), '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     x = np.frombuffer(raw, np.float32).astype(float)
@@ -306,8 +312,8 @@ def main():
         if vr != SR: raw_v = np.interp(np.arange(int(len(raw_v) * SR / vr)) * vr / SR, np.arange(len(raw_v)), raw_v)
         vbuf = np.zeros_like(mix); i0 = int(vo.get('at', 0) * SR); n = min(len(raw_v), len(vbuf) - i0); vbuf[i0:i0 + n] = raw_v[:n] * vo.get('gain', 1)
         # duck the music and beds under the voice: a smoothed envelope of where it speaks
-        w_ = int(.05 * SR); e = np.sqrt(np.convolve(vbuf ** 2, np.ones(w_) / w_, 'same')); on = (e > .02).astype(float)
-        k = int(.25 * SR); on = np.convolve(on, np.ones(k) / k, 'same'); on = np.clip(on * 3, 0, 1)
+        w_ = int(.05 * SR); e = np.sqrt(np.maximum(smooth(vbuf ** 2, w_), 0)); on = (e > .02).astype(float)
+        k = int(.25 * SR); on = smooth(on, k); on = np.clip(on * 3, 0, 1)
         under *= 1 - vo.get('duck', .6) * on
         sfx *= 1 - .2 * on
         mix += vbuf
