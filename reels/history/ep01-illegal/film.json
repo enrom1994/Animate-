@@ -52,11 +52,11 @@
    {
     "file": "goldberg_aria.mp3",
     "t0": 410.1,
-    "t1": 421.0,
+    "t1": 421.5,
     "from": 11.8,
     "fade_in": 0.6,
-    "fade_out": 1.8,
-    "gain": 5
+    "fade_out": 1.0,
+    "gain": 9
    }
   ]
  },
