@@ -52,3 +52,6 @@ Fixed: the margarine sits on a plate in a wrapper, named; Newfoundland and Labra
 off Lake Winnipeg; country names dropped from the 1659 Boston map; Bix's poke at 0:31 now lands on the margarine (it went under the table).
 Left: New York and Philadelphia pins overlap (true positions); borders are today's.
 Re-check of the final cut (25 December, 10:04 UTC): designer says publish, no must-fix or should-fix left. The editor had already said publish and did not re-check the fixes.
+
+New voiced ending (25 December): both reviewers say publish, no must-fix. Editor's should-fix done: the speech bubble leaves when the badge lands, so the
+left side is free for a next-video tile, and the hold is longer. Bix looks curious during the question; hearts no longer overlap it; end music louder.

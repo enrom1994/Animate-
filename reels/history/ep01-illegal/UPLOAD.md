@@ -55,8 +55,10 @@ history, banned, illegal, things that used to be illegal, everyday life in histo
 ## Settings
 - Altered or synthetic content: **No** [Likely]. The label is for realistic footage of things that didn't happen. This film is
   plainly drawn and the events are real. The narration is a synthetic voice that doesn't imitate a real person.
-- Made for kids: No. Category: Education. End screen: from about 6:54 to the end. Put a video element
-  over the "WATCH NEXT" box on the right. A new channel has no second video yet, so come back and add it when episode 2 is up.
+- Made for kids: No. Category: Education. End screen: start it at **6:56.0** and run it to the end (5.5 s; YouTube's minimum is 5).
+  Put the Subscribe element over Bix's face on the yellow badge (right side). When episode 2 is up, add a video element on the empty wall
+  at the left; no new upload is needed. If Studio insists on a video element now, choose "Best for viewer" and put it in the same place.
+- Pinned comment (post it yourself after publishing): "What do you think they will ban next?"
 
 ## Audit (EDITING.md §5, with the long-film rules in §4 and CLAUDE.md), 20 December 2026
 | Chapter | Starts | Shots | Average shot | Longest shot |
@@ -166,6 +168,7 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
   should-fix point is done, except the order of "reason four" (script kept) and the rough maps (redrawn from real outline data later the same day).
 - They then reviewed the fixed film. Both: publish, no must-fix points. Their best remaining suggestions were done as well, in the final file:
   butter stays yellow under its stamp, London arms, a candle for the plotters, crowd counter off the temple, chips clear of the cards.
-- New: an "N OF 8" counter at each topic; labels pinned to the screen; end card with a WATCH NEXT box and music to the last second.
-- Final file: 12,699 frames, -14.2 LUFS, true peak -1.1 dBFS; 2D check 0 errors.
-- Timing is unchanged, so `subtitles.srt` and the chapters still fit.
+- New: an "N OF 8" counter at each topic; labels pinned to the screen.
+- New ending (owner's note: the silent end card was weak): the narrator asks "So, what will they ban next? Tell me in the comments. And
+  subscribe, so you don't miss the next story." A speech bubble and a subscribe badge appear with the words. The WATCH NEXT box is gone.
+- Final file: 7:01.5, 12,645 frames; `subtitles.srt` has the two new lines; the chapters still fit.

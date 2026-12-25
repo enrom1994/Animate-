@@ -140,6 +140,8 @@ Bix lives every ban as an ordinary person of that time; real people are named in
 90. It turns out the things people love are very hard to ban.
 91. So next time you sip your coffee, think of that cup in Istanbul.
 92. It took years. But the coffee came back.
+93. So, what will they ban next? Tell me in the comments.
+94. And subscribe, so you don't miss the next story.
 
 
 (23 December 2026: Rome, lines 57-60, was cut; line numbers are ids and keep their old values.)
