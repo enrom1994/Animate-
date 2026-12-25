@@ -244,12 +244,12 @@ shot(cut(32), cut(33), (ctx, lt, t) => {
 }, { meta: { change: true } });
 throws.forEach(t0 => { cue(t0, 'whoosh', .35); cue(t0 + 1, 'splash', .6); });
 // 36. the map: Chicago, Los Angeles and Philadelphia stamp BANNED
-const CITY = [['CHICAGO', 1110, 590, .3], ['LOS ANGELES', 420, 720, 1.2], ['PHILADELPHIA', 1500, 600, 2.3]];
+const CITY = [['CHICAGO', 1110, 590, .3], ['LOS ANGELES', 420, 720, 1.2], ['PHILADELPHIA', 1500, 600, 2.3, 150]];
 const c36 = camera([[cut(33), { x: 960, y: 520, z: 1.0 }], [cut(34), { x: 960, y: 540, z: 1.12 }]]);
 shot(cut(33), cut(34), (ctx, lt, t) => {
   c36.apply(ctx, t); mapNA(ctx, t, { labels: false });
   pin(ctx, 1560, 520); tag(ctx, 1600, 470, 'NEW YORK', 32);
-  CITY.forEach(([name, x, y, d]) => { const t0 = L0(33) + d; if (t < t0) return; pin(ctx, x, y); tag(ctx, x, y + 70, name, 34); stamp(ctx, t, t0 + .2, 'BANNED', x, y - 70, '#e8413a', 54); });
+  CITY.forEach(([name, x, y, d, dy = -70]) => { const t0 = L0(33) + d; if (t < t0) return; pin(ctx, x, y); tag(ctx, x, y + 70, name, 34); stamp(ctx, t, t0 + .2, 'BANNED', x, y + dy, '#e8413a', 54); });
 }, { tr: 'zoom', meta: { kind: 'map', change: true } });
 CITY.forEach(([, , , d]) => cue(L0(33) + d + .2, 'thud', .6));
 // 37. a dusty machine under a sheet; the years run 1942 to 1976
@@ -333,14 +333,14 @@ shot(cut(38), cut(39), (ctx, lt, t) => {
 cue(tFire, 'click', .6); cue(tIn, 'ding', .7); cue(tIn + .02, 'hit', .5);
 // 42. the committee votes: hands go up, the BANNED stamp cracks; "that's how the story goes"
 const tVote = L0(39) + .5, tStory = L0(39) + 3.0;
+bixC.face(tVote + 1.2, 'laugh').pose(tVote + 1.2, 'cheer', { blend: .15 }).pose(tVote + 2.8, 'stand', { blend: .25 }).face(tVote + 2.8, 'happy');
 const c42 = camera([[cut(39), { x: 960, y: 600, z: 1.1 }], [tStory, { x: 960, y: 580, z: 1.0 }], [cut(40), { x: 960, y: 560, z: .95 }]]);
 shot(cut(39), cut(40), (ctx, lt, t) => {
   c42.apply(ctx, t); setCourtroom(ctx, t); pinTable(ctx, t, 1100, FLOOR, 1, { seed: 3 }); bixC.draw(ctx, t);
-  lawPage(ctx, t, cut(39), 520, 440, 'PINBALL BAN', '1976', 260, -.04);
+  lawPage(ctx, t, cut(39), 520, 440, 'PINBALL BAN', 'EARLY 1940s', 260, -.04);
   if (t < tVote + 1.2) stamp(ctx, t, cut(39), 'BANNED', 520, 470, '#e8413a', 64);
   else { const u = t - tVote - 1.2; ctx.save(); ctx.translate(520, 470 + u * u * 900); ctx.rotate(-.12 + u * 1.5); ctx.globalAlpha = clamp(1 - u); text(ctx, 'BANNED', 0, 0, 64, '#e8413a', INK, 0); ctx.restore(); }
   committee(ctx, t, clamp((t - tVote) / 1.2));
-  if (t > tStory) { ctx.save(); ctx.globalAlpha = clamp((t - tStory) / .6) * .35; ctx.fillStyle = '#c8a060'; ctx.fillRect(-400, -400, 2800, 1900); ctx.restore(); }
 }, { meta: { change: true } });
 cue(tVote, 'cheer', .3); cue(tVote + 1.2, 'crack', .7);
 // 43. Bix gives the camera a sheepish shrug: partly luck
@@ -361,7 +361,7 @@ bixG.pose(0, 'sitChair', { hands: { L: [.72, .06], R: [.8, .02] } }).face(0, 'ha
   .pose(cut(47), 'sitChair', { hands: { L: [.72, .06], R: [.8, .02] }, blend: .3 }).face(cut(47), 'sad').face(L0(47) + 2.3, 'laugh');
 // his own machine goes dark while the row does (shot 46): shock, then a sulk; it is back on for the raid
 const tMine = L0(43) + .6 + 4 * .42;
-bixG.face(tMine, 'shock').emote(tMine + .05, '?', 1.2).face(tMine + 1.1, 'sad').face(cut(44), 'happy');
+bixG.face(tMine, 'shock').emote(tMine + .05, '?', 1.2).face(tMine + 1.1, 'sad').face(cut(44), 'smirk');
 // a computer seen from the side, its screen facing Bix, on his own desk in front of the row
 function sideDesk(ctx, t, on) {
   const x = 940, top = FLOOR - 205;
@@ -374,7 +374,7 @@ function sideDesk(ctx, t, on) {
   line(ctx, x + 160, top + 26, x + 160, FLOOR, 16, '#5a3e28'); line(ctx, x - 60, top + 26, x - 60, FLOOR, 16, '#5a3e28');
 }
 function chair(ctx, x) { rrect(ctx, x - 70, FLOOR - 150, 140, 22, 6); fillStroke(ctx, '#3a3a40', 5); line(ctx, x - 50, FLOOR - 130, x - 60, FLOOR, 8); line(ctx, x + 50, FLOOR - 130, x + 60, FLOOR, 8); }
-function cafe2002(ctx, t, offN = 0, police = 0) { setCafe(ctx, t, offN, police); chair(ctx, 700); sideDesk(ctx, t, offN < 5); bixG.draw(ctx, t); }
+function cafe2002(ctx, t, offN = 0, police = 0, mine = offN < 5) { setCafe(ctx, t, offN, police); chair(ctx, 700); sideDesk(ctx, t, mine); bixG.draw(ctx, t); }
 // 44. whip to 2002: the café's monitors glow
 const c44 = camera([[cut(41), { x: 760, y: 560, z: 1.0 }], [cut(42), { x: 900, y: 600, z: 1.18 }]]);
 shot(cut(41), cut(42), (ctx, lt, t) => {
@@ -401,8 +401,8 @@ for (let i = 0; i < 7; i++) cue(tOff + i * .42, 'click', .35);
 cue(tOff + 3.1, 'thud', .6);
 // 47. blue police light through the window; Bix freezes mid game
 const c47 = camera([[cut(44), { x: 900, y: 580, z: 1.15 }], [tPolice, { x: 900, y: 580, z: 1.22 }], [L0(44) + 2.6, { x: 860, y: 560, z: 1.35 }]]).hit(tPolice, 12);
-shot(cut(44), L0(44) + 2.6, (ctx, lt, t) => { c47.apply(ctx, t); cafe2002(ctx, t, 0, clamp((t - tPolice + .3) / .3)); }, { meta: { change: true } });
-cue(tPolice, 'sting', .45);
+shot(cut(44), L0(44) + 2.6, (ctx, lt, t) => { c47.apply(ctx, t); cafe2002(ctx, t, 7, clamp((t - tPolice + .3) / .3), t > cut(44) + .22); }, { meta: { change: true } });
+cue(tPolice, 'sting', .45); cue(cut(44) + .22, 'click', .4);
 // chessmen in outline, standing on (x, y): P pawn, R rook, B bishop, Q queen, K king
 function chessman(ctx, x, y, p, white) {
   const col = white ? '#fffdf2' : '#2a2530', ed = white ? INK : '#d8c8b0';
@@ -448,8 +448,8 @@ const c50 = camera([[cut(46), { x: 960, y: 600, z: 1.15 }], [cut(47), { x: 960, 
 shot(cut(46), cut(47), (ctx, lt, t) => {
   c50.apply(ctx, t); setCourthouse(ctx, t);
   const k = easeOut(clamp((t - L0(46) - .2) / 3.2)); miniCrowd(ctx, t, Math.round(150 * k));
-  const v = Math.round(300 * k); ctx.save(); rrect(ctx, 1420, 120, 340, 130, 20); ctx.fillStyle = 'rgba(20,20,30,.78)'; ctx.fill(); ctx.restore();
-  text(ctx, (v >= 300 ? '300+' : String(v)), 1590, 215, 90, '#fff', INK, 0);
+  const v = Math.round(300 * k); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); rrect(ctx, 1420, 120, 340, 130, 20); ctx.fillStyle = 'rgba(20,20,30,.78)'; ctx.fill();
+  text(ctx, (v >= 300 ? '300+' : String(v)), 1590, 190, 90, '#fff', INK, 0); ctx.restore();
   if (window.__BOX) __BOX.push({ type: 'label', name: 'count', x0: 1420, x1: 1760, y0: 120, y1: 250 });
 }, { meta: { change: true } });
 cue(L0(46) + .2, 'cheer', .45);

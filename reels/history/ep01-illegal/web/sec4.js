@@ -1,16 +1,13 @@
 // Section 8: back to the coffee (lines 74-83). Section 9: the answer (lines 84-92) and the end card.
 
 // ---------- props ----------
-// dark figures leaning together at a back table, whispering
+// two generic men in dark clothes, heads together over their cups at a back table, whispering
+const plot2 = [0, 1].map(i => person({ x: [1050, 1330][i], s: 360, flip: i ? -1 : 1, turn: .6, cols: [['#3e4a3a', '#3e4a3a'], ['#4a3448', '#4a3448']][i], hat: ['cap', 'hair'][i], hatCol: ['#5a2a24', '#241812'][i], prop(ctx, h) { cup(ctx, h.R[0] + 6, h.R[1] - 8, 16); } }));
+plot2.forEach((p, i) => p.pose(0, 'stand', { hands: { R: [.5, .25], L: [.35, .6] }, lean: .16 }).face(0, i ? 'scared' : 'determined').say(cut(75) + (i ? 1.8 : .1), cut(75) + (i ? 4.2 : 1.7))
+  .face(cut(75) + 2, i ? 'determined' : 'scared').look(cut(75) + 2.4, [-.9, 0]).look(cut(75) + 3.2, [.7, 0]));
 function plotters(ctx, t) {
-  [[1080, -1], [1260, 1]].forEach(([x, d], i) => {
-    const lean = Math.sin(t * 2 + i) * 6;
-    ctx.save(); ctx.translate(x + lean * d, FLOOR); ctx.rotate(.12 * d);
-    ellipse(ctx, 0, -120, 80, 130); ctx.fillStyle = '#1a100a'; ctx.fill();
-    circle(ctx, 0, -290, 64); ctx.fillStyle = '#1a100a'; ctx.fill();
-    ctx.restore();
-  });
-  for (let i = 0; i < 3; i++) { const u = ((t * .6 + i / 3) % 1); circle(ctx, 1170 + Math.sin(u * 6) * 20, FLOOR - 380 - u * 120, 10 - u * 6); ctx.fillStyle = `rgba(255,230,180,${.7 * (1 - u)})`; ctx.fill(); }
+  plot2.forEach(p => p.draw(ctx, t));
+  rrect(ctx, 1090, FLOOR - 128, 200, 22, 6); fillStroke(ctx, '#8a5a2a', 6); line(ctx, 1190, FLOOR - 106, 1190, FLOOR, 14, '#5a3a22'); lantern(ctx, 1190, FLOOR - 180, t, 5);
 }
 // a door that swings shut and open (k 0 = open, 1 = shut), in a pointed arch
 function archDoor(ctx, t, x, k) {
@@ -26,8 +23,8 @@ function archDoor(ctx, t, x, k) {
   ctx.fillStyle = '#c8b48a'; ctx.fillRect(-400, FLOOR, 2800, 400);
 }
 // a busy London coffee house: long tables, people (generic) and speech bubbles
-const londoners = [0, 1, 2, 3, 4].map(i => person({ x: 300 + i * 320, s: 300, flip: i % 2 ? -1 : 1, cols: [['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i], ['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i]], hat: ['cap', 'hair', 'bun', 'hair', 'cap'][i], hatCol: '#2a2a2a' }));
-londoners.forEach((p, i) => p.pose(0, 'sitChair', { hands: { R: [.7, .2] } }).face(0, ['laugh', 'happy', 'grin', 'shout', 'smirk'][i]).say(cut(78) + i * .3, cut(81)));
+const londoners = [0, 1, 2, 3, 4].map(i => person({ x: 300 + i * 320, y: FLOOR - 50, s: 430, prop(ctx, h) { if (i % 2 === 0) cup(ctx, h.R[0] + 6, h.R[1] - 8, 20); }, flip: i % 2 ? -1 : 1, cols: [['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i], ['#5a4a6a', '#6a3a2a', '#3a5a4a', '#7a6a4a', '#4a4a6a'][i]], hat: ['cap', 'hair', 'bun', 'hair', 'cap'][i], hatCol: '#2a2a2a' }));
+londoners.forEach((p, i) => p.pose(0, 'sitChair', { hands: { R: [.62, .1], L: [-.25, .3] } }).face(0, ['laugh', 'happy', 'grin', 'shout', 'smirk'][i]).say(cut(78) + i * .3, cut(81)));
 function bubble(ctx, x, y, str, k = 1) {
   if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
   rrect(ctx, -70, -50, 140, 80, 30); fillStroke(ctx, '#fffdf2', 5); path(ctx, [[-20, 28], [0, 28], [-30, 60]], true); fillStroke(ctx, '#fffdf2', 5);
@@ -38,8 +35,11 @@ function londonRoom(ctx, t, bubbles = 0) {
   for (let x = -400; x < 2400; x += 260) { rrect(ctx, x + 40, 160, 180, 260, 8); fillStroke(ctx, '#c8d8e0', 8); line(ctx, x + 130, 160, x + 130, 420, 6); }
   for (const x of [380, 1260]) lantern(ctx, x, 120, t, x);
   londoners.forEach(p => p.draw(ctx, t));
-  ctx.fillStyle = '#6b4024'; ctx.fillRect(-200, FLOOR - 150, 2400, 30); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(-200, FLOOR - 150, 2400, 30);
-  for (let i = 0; i < 6; i++) cup(ctx, 220 + i * 300, FLOOR - 166, 18);
+  // a long table with a plank front, its top at chest height
+  ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.fillStyle = '#573320'; ctx.fillRect(-400, FLOOR - 130, 2800, 130); ctx.strokeRect(-400, FLOOR - 130, 2800, 130);
+  for (let x = -400; x < 2400; x += 140) line(ctx, x, FLOOR - 126, x, FLOOR, 4, 'rgba(20,10,5,.5)');
+  ctx.fillStyle = '#8a5a34'; ctx.fillRect(-400, FLOOR - 156, 2800, 30); ctx.strokeRect(-400, FLOOR - 156, 2800, 30);
+  for (const x of [150, 540, 1180, 1750]) cup(ctx, x, FLOOR - 170, 20);
   ctx.fillStyle = '#3a2618'; ctx.fillRect(-400, FLOOR, 2800, 400);
   if (bubbles) ['!', '?!', '...', '!!', '?'].forEach((s, i) => { const u = ((t * .35 + i * .21) % 1); bubble(ctx, 300 + i * 320 + Math.sin(t + i) * 20, FLOOR - 470 - u * 260, s, clamp(u * 4) * clamp((1 - u) * 4)); });
 }
@@ -59,8 +59,8 @@ function banCard(ctx, t, x, y, label, f = 0, shake = 0, tick = 0) {
   if (f >= 1.2) return;
   ctx.save(); ctx.translate(x + sx, y + 45 + 900 * f * f); ctx.rotate(-.08 + f * 2.2); ctx.globalAlpha = clamp(1.2 - f);
   ctx.font = '800 44px Poppins'; const w = ctx.measureText('BANNED').width + 30;
-  rrect(ctx, -w / 2, -34, w, 56, 8); ctx.lineWidth = 6; ctx.strokeStyle = '#e8413a'; ctx.stroke();
-  text(ctx, 'BANNED', 0, 12, 44, '#e8413a', INK, 0);
+  rrect(ctx, -w / 2, -31, w, 62, 8); ctx.lineWidth = 6; ctx.strokeStyle = '#e8413a'; ctx.stroke();
+  text(ctx, 'BANNED', 0, 3, 44, '#e8413a', INK, 0);
   if (shake > .5) { line(ctx, -60, -40, -20, 0, 4, '#7a1f1f'); line(ctx, -20, 0, -40, 30, 4, '#7a1f1f'); }
   ctx.restore();
 }
@@ -81,10 +81,10 @@ shot(cut(75), cut(76), (ctx, lt, t) => { c80.apply(ctx, t); setCoffeeHouse(ctx, 
 // 81. Bix sips and looks around nervously
 const bixE = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55, prop(ctx, h) { if (window.__cupE) { const t = window.__tE; cupToLips(ctx, h, t < cut(77) ? 1 - ease(clamp((t - L0(76) - .3) / .4)) : ease(clamp((t - tDrain - .1) / .4)) * (1 - ease(clamp((t - tDown) / .25)))); } } });
 const tDrain = L0(92) + .1, tDown = L1(92) + .35, tEnd = L1(92) + 1.2;
-bixE.pose(0, 'sit', { hands: { R: [.44, -.52] } }).face(0, 'calm', { set: { eye: .35 } })
+bixE.pose(0, 'sit', { hands: { R: [.3, -.5] } }).face(0, 'calm', { set: { eye: .35 } })
   .look(L0(76) + .4, [-.9, 0]).face(L0(76) + .4, 'scared').emote(L0(76) + .5, 'sweat', 1.5).look(L0(76) + 1.2, [.9, 0])
   .pose(cut(91), 'sit', { hands: { R: [.6, .05] } }).face(cut(91), 'calm').look(cut(91), [0, 0])
-  .pose(tDrain, 'sit', { hands: { R: [.44, -.52] }, blend: .35 }).face(tDrain, 'calm', { set: { eye: .3 } })
+  .pose(tDrain, 'sit', { hands: { R: [.3, -.5] }, blend: .35 }).face(tDrain, 'calm', { set: { eye: .3 } })
   .pose(tDown, 'sit', { hands: { R: [.75, .55] }, blend: .35 }).face(tDown, 'happy').emote(tDown + .2, 'love', 1.4);
 const cupInHandE = t => t < tDown + .2;
 function cafeEnd(ctx, t, o = {}) {
@@ -98,17 +98,17 @@ cue(L0(76) + .4, 'tick', .4);
 const tMecca2 = L0(77) + 4.3;
 const doorK = t => { const u = (t - L0(77) - .6) / .8; return u < 0 ? 0 : (Math.floor(u) % 2 ? 1 - clamp((u % 1) * 3) : clamp((u % 1) * 3)); };
 const c82 = camera([[cut(77), { x: 960, y: 520, z: 1.0 }], [tMecca2, { x: 960, y: 540, z: 1.12 }]]);
-shot(cut(77), tMecca2, (ctx, lt, t) => { c82.apply(ctx, t); vigSky(ctx, '#e8a860', '#f6dcb0'); archDoor(ctx, t, 960, doorK(t)); tag(ctx, 960, 60, 'MECCA', 46); },
+shot(cut(77), tMecca2, (ctx, lt, t) => { c82.apply(ctx, t); vigSky(ctx, '#e8a860', '#f6dcb0'); archDoor(ctx, t, 960, doorK(t)); pinTag(ctx, 230, 110, 'MECCA', 60); },
   { tr: 'whip', dir: 'right', meta: { kind: 'establish', change: true } });
 const c82b = camera([[tMecca2, { x: 960, y: 600, z: 1.35 }], [cut(78), { x: 960, y: 620, z: 1.5 }]]);
 shot(tMecca2, cut(78), (ctx, lt, t) => {
   c82b.apply(ctx, t); vigSky(ctx, '#e8a860', '#f6dcb0'); archDoor(ctx, t, 960, doorK(t));
   calendar(ctx, 1380, 520, 'YEAR', Math.round(lerp(1512, 1524, clamp((t - tMecca2) / 4))), '', 0);
 }, { meta: { change: true } });
-for (let i = 0; i < 11; i++) cue(L0(77) + .6 + i * .8, 'thud', .35);
+for (let i = 0; i < 11; i++) cue(L0(77) + .6 + i * .8, 'thud', i < 2 ? .35 : i < 4 ? .2 : .1);
 // 83. a London coffee house, loud and busy
-const c83 = camera([[cut(78), { x: 800, y: 560, z: 1.05 }], [cut(79), { x: 1100, y: 560, z: 1.12 }]]);
-shot(cut(78), cut(79), (ctx, lt, t) => { c83.apply(ctx, t); londonRoom(ctx, t); tag(ctx, 1500, 80, 'LONDON', 44); }, { tr: 'whip', dir: 'left', meta: { kind: 'establish', change: true } });
+const c83 = camera([[cut(78), { x: 820, y: 600, z: 1.2 }], [cut(79), { x: 1080, y: 600, z: 1.35 }]]);
+shot(cut(78), cut(79), (ctx, lt, t) => { c83.apply(ctx, t); londonRoom(ctx, t); pinTag(ctx, 240, 110, 'LONDON', 60); }, { tr: 'whip', dir: 'left', meta: { kind: 'establish', change: true } });
 cue(cut(78) + .3, 'cheer', .3);
 // 84. a royal decree nailed to the door (a crown on the paper, no face)
 const tDecree = L0(79) + .6, tGossip = L0(79) + 2.6;
@@ -127,7 +127,7 @@ shot(cut(79), tGossip, (ctx, lt, t) => {
 }, { meta: { change: true } });
 cue(tDecree, 'thud', .7);
 // 85. inside: gossip bubbles drift up
-const c85 = camera([[tGossip, { x: 960, y: 520, z: 1.1 }], [cut(80), { x: 900, y: 500, z: 1.18 }]]);
+const c85 = camera([[tGossip, { x: 960, y: 580, z: 1.25 }], [cut(80), { x: 900, y: 580, z: 1.38 }]]);
 shot(tGossip, cut(80), (ctx, lt, t) => { c85.apply(ctx, t); londonRoom(ctx, t, 1); }, { meta: { change: true } });
 // 86. the crowd ignores the decree; the door stays open
 const walkers = [0, 1, 2].map(i => person({ x: 2200 + i * 260, s: 320, flip: -1, cols: [['#6a3a2a', '#3a5a4a', '#5a4a6a'][i], ['#6a3a2a', '#3a5a4a', '#5a4a6a'][i]], hat: ['cap', 'hair', 'bun'][i], hatCol: '#2a2a2a' }));
@@ -154,7 +154,7 @@ const crowd87 = [1200, 1400, 1600, 1800].map((x, k) => { const p = person({ x: x
   p.pose(0, 'run').move(cut(81) + .2 + k * .12, T87 + 1.3 + k * .12, x, null, 'out').face(0, 'angry').pose(T87 + 1.35 + k * .12, k ? (k % 2 ? 'armsCrossed' : 'handsHips') : 'point').say(T87 + 1.5 + k * .1, T87 + 2.6); return p; });
 const c87 = camera([[cut(81), { x: 900, y: 600, z: 1.15 }], [T87 + 2.6, { x: 1100, y: 590, z: 1.2 }], [cut(82), { x: 1000, y: 590, z: 1.35 }]]).hit(T87 + 2.6, 12);
 shot(cut(81), cut(82), (ctx, lt, t) => {
-  c87.apply(ctx, t); setMedievalStreet(ctx, t); tag(ctx, 960, 160, 'EUROPE', 44);
+  c87.apply(ctx, t); setMedievalStreet(ctx, t); pinTag(ctx, 240, 110, 'EUROPE', 60);
   window.__t87 = t; bix87.draw(ctx, t); crowd87.forEach(p => p.draw(ctx, t));
   if (t > T87 + 2.6) { const k = backOut(clamp((t - T87 - 2.6) / .3)); const p = window.__cup87 ? new DOMMatrix(ctx.getTransform()).inverse().transformPoint(window.__cup87) : { x: 900, y: FLOOR - 330 }; ctx.save(); ctx.translate(p.x, p.y); ctx.scale(k * .6, k * .6); line(ctx, -70, -70, 70, 70, 22, '#e8413a'); line(ctx, 70, -70, -70, 70, 22, '#e8413a'); ctx.restore(); }
 }, { tr: 'whip', dir: 'right', meta: { change: true } });
@@ -191,7 +191,7 @@ function setBorder(ctx, t, down) {   // rolling fields, a guard hut and a barrie
   rrect(ctx, BORD + 40, FLOOR - 430, 170, 430, 8); fillStroke(ctx, '#f4efe2', 7); path(ctx, [[BORD + 15, FLOOR - 430], [BORD + 125, FLOOR - 520], [BORD + 235, FLOOR - 430]], true); fillStroke(ctx, '#3a3a44', 7); rrect(ctx, BORD + 80, FLOOR - 300, 90, 300, 40); fillStroke(ctx, '#3a3a44', 6);
   ctx.save(); ctx.translate(BORD + 20, FLOOR - 190); ctx.rotate(lerp(1.25, 0, down)); for (let i = 0; i < 4; i++) { rrect(ctx, -50 - i * 50, -13, 50, 26, 3); fillStroke(ctx, i % 2 ? '#fffdf2' : '#e8413a', 5); } ctx.restore();
   rrect(ctx, BORD + 5, FLOOR - 215, 34, 215, 6); fillStroke(ctx, '#3a3a44', 6);
-  tag(ctx, BORD + 330, FLOOR - 590, 'PRUSSIA', 44);
+  pinTag(ctx, 1590, 100, 'PRUSSIA', 60); pinTag(ctx, 1590, 182, 'now mostly Germany and Poland', 30);
 }
 const c88 = camera([[cut(83), { x: 700, y: 590, z: 1.3 }], [tSlap, { x: 900, y: 590, z: 1.3 }], [tChest, { x: 900, y: 600, z: 1.45 }]]).hit(tSlap, 18);
 shot(cut(83), tChest, (ctx, lt, t) => {
@@ -204,7 +204,7 @@ cue(tSlap, 'hit', .8);
 const COINS = Array.from({ length: 16 }, (_, i) => tChest + .05 + i * .14).filter(x => x + .8 < tShut + .3);
 const HEAP = []; for (let r = 0; r < 5; r++) for (let k = 0; k < 7 - r; k++) HEAP.push([815 + r * 20 + k * 40 + 60, FLOOR + 2 - r * 30]);
 const c88b = camera([[tChest, { x: 1330, y: 560, z: 1.3 }], [tChest + 1.5, { x: 960, y: 570, z: 1.05 }, 'inout'], [tShut, { x: 1000, y: 570, z: 1.08 }], [cut(84), { x: 1160, y: 570, z: 1.25 }]]).hit(tShut, 16);
-bix88.face(tChest, 'laugh').pose(tChest, 'cheer').face(tShut, 'sad').pose(tShut, 'stand');
+bix88.face(tChest, 'scared').look(tChest + .2, [.9, -.2]).face(tShut, 'sad').pose(tShut, 'stand');
 shot(tChest, cut(84), (ctx, lt, t) => {
   c88b.apply(ctx, t); setBorder(ctx, t, 1);
   const got = COINS.filter(x => t > x + .8).length; cartB(ctx, bix88.x(t) - 330); bix88.draw(ctx, t);
@@ -226,7 +226,7 @@ const c90 = camera([[cut(85), { x: 960, y: 540, z: 1.0 }], [cut(86), { x: 960, y
 tR.forEach(x => c90.hit(x + .3, 10));
 shot(cut(85), cut(86), (ctx, lt, t) => {
   c90.apply(ctx, t); banBoard(ctx, t); ctx.fillStyle = 'rgba(30,20,10,.35)'; ctx.fillRect(-400, -400, 2800, 1900);
-  REASONS.forEach(([w, c], k) => reasonCard(ctx, t, tR[k], 330 + k * 420, 560, w, c));
+  REASONS.forEach(([w, c], k) => { ctx.save(); ctx.translate(330 + k * 420, 730); ctx.scale(.88, .88); reasonCard(ctx, t, tR[k], 0, 0, w, c); ctx.restore(); });
 }, { meta: { change: true } });
 tR.forEach(x => cue(x + .3, 'thud', .7));
 // 91. three callbacks: butter makers' sales, the king's archers, a room full of talk
@@ -235,7 +235,7 @@ const c91a = camera([[cut(86), { x: 960, y: 540, z: 1.1 }], [tCb[1] - .2, { x: 1
 shot(cut(86), tCb[1] - .2, (ctx, lt, t) => { c91a.apply(ctx, t); factoryBelt(ctx, t); salesArrow(ctx, t, cut(86) + .3, 1420, 520); }, { meta: { change: true } });
 const c91b = camera([[tCb[1] - .2, { x: 1000, y: 600, z: 1.1 }], [tCb[2] - .2, { x: 1100, y: 600, z: 1.18 }]]);
 shot(tCb[1] - .2, tCb[2] - .2, (ctx, lt, t) => { c91b.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400); target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t)); crownNoFace(ctx, 700, 330, .8); }, { meta: { change: true } });
-const c91c = camera([[tCb[2] - .2, { x: 960, y: 540, z: 1.1 }], [cut(87), { x: 960, y: 520, z: 1.25 }]]);
+const c91c = camera([[tCb[2] - .2, { x: 960, y: 580, z: 1.25 }], [cut(87), { x: 960, y: 580, z: 1.42 }]]);
 shot(tCb[2] - .2, cut(87), (ctx, lt, t) => { c91c.apply(ctx, t); londonRoom(ctx, t, 1); }, { meta: { change: true } });
 // 92. "here's the twist": the stamps start to shake and crack
 const c92 = camera([[cut(87), { x: 960, y: 540, z: 1.12 }], [cut(88), { x: 960, y: 540, z: 1.0 }]]);
@@ -250,8 +250,8 @@ const c93b = camera([[tBack[1] - .3, { x: MX, y: TABLE_Y - 100, z: 1.6 }], [tBac
 shot(tBack[1] - .3, tBack[2] - .3, (ctx, lt, t) => { c93b.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => loaf(ctx, MX + 40, TABLE_Y, 1)); fallStamp(ctx, t, tBack[1], MX + 40, TABLE_Y - 160); }, { tr: 'whip', dir: 'right', meta: { change: true } });
 const c93c = camera([[tBack[2] - .3, { x: 960, y: 560, z: 1.2 }], [cut(89), { x: 960, y: 540, z: 1.3 }]]);
 shot(tBack[2] - .3, cut(89), (ctx, lt, t) => {
-  c93c.apply(ctx, t); setArcade(ctx, t); pinTable(ctx, t, 640, FLOOR, 1, { seed: 4 }); crt(ctx, t, 1400, FLOOR - 120, 1, 2, 1.3);
-  fallStamp(ctx, t, tBack[2], 640, FLOOR - 560); fallStamp(ctx, t, tBack[2] + .15, 1400, FLOOR - 480);
+  c93c.apply(ctx, t); setArcade(ctx, t); pinTable(ctx, t, 640, FLOOR, 1, { seed: 4 }); rrect(ctx, 1200, FLOOR - 162, 400, 28, 6); fillStroke(ctx, '#7a5638', 6); line(ctx, 1230, FLOOR - 134, 1230, FLOOR, 14, '#5a3e28'); line(ctx, 1570, FLOOR - 134, 1570, FLOOR, 14, '#5a3e28'); crt(ctx, t, 1400, FLOOR - 183, 1, 2, 1.3);
+  fallStamp(ctx, t, tBack[2], 640, FLOOR - 560); fallStamp(ctx, t, tBack[2] + .15, 1400, FLOOR - 540);
 }, { tr: 'whip', dir: 'right', meta: { change: true } });
 bixK.pose(tBack[0], 'cheer').face(cut(88), 'calm').face(tBack[0], 'laugh');
 tBack.forEach(x => cue(x, 'pop', .6)); cue(tBack[2] + .15, 'pop', .5);
@@ -279,14 +279,20 @@ const c96 = camera([[cut(91), { x: 1000, y: 560, z: 1.0 }], [cut(92), { x: 930, 
 shot(cut(91), cut(92), (ctx, lt, t) => { c96.apply(ctx, t); cafeEnd(ctx, t, { torch: 1300 + (t - cut(91)) * 80 }); coffeeFront(ctx); }, { tr: 'whip', dir: 'right', meta: { change: true } });
 // 97. he drains the cup, sets it down, smiles; then the moving end card
 const END = L1(92) + 13;
-const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 2.5, { x: 960, y: 520, z: 1.0 }, 'inout'], [END, { x: 1060, y: 470, z: 1.2 }, 'inout']], { drift: .6 });
+const c97 = camera([[cut(92), { x: BIXX + 70, y: FLOOR - 280, z: 2.2 }], [tEnd, { x: BIXX + 70, y: FLOOR - 280, z: 2.35 }], [tEnd + 2.5, { x: 960, y: 540, z: 1.0 }, 'inout'], [END, { x: 960, y: 545, z: 1.05 }, 'inout']], { drift: .4 });
+bixE.pose(tEnd + 2.4, 'sit', { hands: { R: [.85, -.35] }, blend: .3 }).face(tEnd + 2.4, 'grin').look(tEnd + 2.4, [.9, -.3]);
+for (let i = 1; i < 34; i++) bixE.pose(tEnd + 2.4 + i * .28, 'sit', { hands: { R: [.85, i % 2 ? -.5 : -.3] }, blend: .26 });
+// the end card: a sign across the top, and a framed space on the right where YouTube's next-video box goes
 shot(cut(92), END, (ctx, lt, t) => {
   c97.apply(ctx, t); cafeEnd(ctx, t, {}); coffeeFront(ctx);
-  if (t > tEnd + 1.5) {
-    const a = clamp((t - tEnd - 1.5) / .8);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .55 * a; ctx.fillStyle = '#1a0e08'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a;
-    const e = t - tEnd - 1.5; text(ctx, 'What will they ban next?', W / 2, H * .2 + Math.sin(e * 1.3) * 8, 64 * (1 + .04 * Math.min(1, e / 8)), '#fffdf2', INK, 8);
+  const e = t - tEnd - 1.5;
+  if (e > 0) {
+    const a = easeOut(clamp(e / .5)), b = backOut(clamp((e - .5) / .5));
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.save(); ctx.translate(W / 2, lerp(-120, 118, a) + Math.sin(e * 1.4) * 5); rrect(ctx, -560, -66, 1120, 132, 18); fillStroke(ctx, '#e8413a', 8); text(ctx, 'What will they ban next?', 0, 4, 74, '#fff', INK, 9); ctx.restore();
+    if (b > 0) { ctx.save(); ctx.translate(1490, 490); ctx.scale(b, b); rrect(ctx, -350, -230, 700, 440, 20); fillStroke(ctx, '#f7d23a', 8); rrect(ctx, -322, -160, 644, 346, 12); fillStroke(ctx, '#3a2418', 6);
+      text(ctx, 'WATCH NEXT', 0, -192, 46, INK, INK, 0); text(ctx, '?', 0, 18 + Math.sin(e * 2.2) * 10, 230 * (1 + .05 * Math.sin(e * 3)), '#f7d23a', INK, 0); ctx.restore(); }
     ctx.restore();
   }
 }, { meta: { change: true } });
-cue(tDrain, 'drip', .4); cue(tDown, 'click', .5); cue(tEnd + 1.5, 'sting', .35);
+cue(tDrain, 'drip', .4); cue(tDown, 'click', .5); cue(tEnd + 1.5, 'swish', .4); cue(tEnd + 2.1, 'pop', .5);

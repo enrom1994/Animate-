@@ -33,7 +33,7 @@ function setWorldMap(ctx, t, k = 1) {
   path(ctx, [[330, 200], [380, 180], [400, 250], [350, 290], [320, 250]], true); fillStroke(ctx, '#f7d23a', 5);
   path(ctx, [[640, 520], [1000, 480], [1080, 700], [900, 900], [700, 820], [620, 650]], true); fillStroke(ctx, '#f3ead2', 6);
   path(ctx, [[1200, 360], [1520, 340], [1560, 520], [1420, 760], [1340, 820], [1260, 640], [1180, 480]], true); fillStroke(ctx, '#f6c6c0', 6);
-  tag(ctx, 360, 340, 'ENGLAND', 34); tag(ctx, 1380, 560, 'INDIA', 40);
+  tag(ctx, 330, 128, 'ENGLAND', 34); tag(ctx, 1380, 560, 'INDIA', 40);
   const pts = [[1330, 640], [1100, 900], [700, 940], [420, 700], [365, 260]];
   dashedPath(ctx, pts, k, '#e8413a');
 }
@@ -71,7 +71,7 @@ function mill(ctx, t, x, rise, seed = 0) {
 }
 // prison bars dropping in front (k 0..1)
 function bars(ctx, k, x0 = 600, x1 = 1320) {
-  const y = lerp(-900, 0, easeIn(clamp(k)));
+  const y = lerp(-1300, 0, easeIn(clamp(k)));
   for (let x = x0; x <= x1; x += 90) { line(ctx, x, y - 200, x, y + 1100, 22, '#3a3a40'); line(ctx, x, y - 200, x, y + 1100, 8, '#6a6a72'); }
   line(ctx, x0 - 40, y + 120, x1 + 40, y + 120, 26, '#3a3a40');
 }
@@ -87,7 +87,13 @@ function scroll(ctx, x, y, w, label, rot = 0) {
   else for (let i = 0; i < 4; i++) line(ctx, -w * .34, -w * .36 + i * w * .24, w * (i % 2 ? .2 : .34), -w * .36 + i * w * .24, 5, '#8a7a5a');
   ctx.restore();
 }
-function purse(ctx, x, y) { ellipse(ctx, x, y, 170, 130); fillStroke(ctx, '#8a5a32', 7); line(ctx, x - 90, y - 110, x + 90, y - 110, 12, '#5a3a22'); line(ctx, x - 40, y - 120, x - 70, y - 180, 6, '#5a3a22'); line(ctx, x + 40, y - 120, x + 70, y - 180, 6, '#5a3a22'); }
+// a drawstring money bag: a ruffled mouth, a tied neck, a round belly
+function purse(ctx, x, y) {
+  ctx.beginPath(); ctx.moveTo(x - 52, y - 90); ctx.bezierCurveTo(x - 210, y - 40, x - 215, y + 150, x - 90, y + 160); ctx.lineTo(x + 90, y + 160); ctx.bezierCurveTo(x + 215, y + 150, x + 210, y - 40, x + 52, y - 90);
+  ctx.lineTo(x + 100, y - 175); ctx.quadraticCurveTo(x + 66, y - 158, x + 40, y - 182); ctx.quadraticCurveTo(x + 10, y - 160, x - 14, y - 184); ctx.quadraticCurveTo(x - 50, y - 158, x - 100, y - 175); ctx.closePath(); fillStroke(ctx, '#8a5a32', 7);
+  for (const d of [-1, 1]) line(ctx, x + d * 24, y - 70, x + d * 60, y + 10, 5, '#5a3a22');
+  line(ctx, x - 58, y - 90, x + 58, y - 90, 15, '#e0a820'); line(ctx, x + 40, y - 88, x + 92, y - 30, 8, '#e0a820'); line(ctx, x + 46, y - 88, x + 116, y - 56, 8, '#e0a820');
+}
 function crownNoFace(ctx, x, y, k = 1) {
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
   path(ctx, [[-120, 40], [-120, -60], [-70, -10], [0, -90], [70, -10], [120, -60], [120, 40]], true); fillStroke(ctx, '#f2c230', 7);
@@ -103,7 +109,7 @@ bixT.pose(0, 'stand').face(0, 'calm').pose(L0(48) + .8, 'stand', { hands: { L: [
 const c52 = camera([[cut(48), { x: 920, y: FLOOR - 280, z: 1.6 }], [cut(49), { x: 920, y: FLOOR - 300, z: 1.85 }]]);
 shot(cut(48), cut(49), (ctx, lt, t) => {
   c52.apply(ctx, t); setTodayKitchen(ctx, t); bixT.draw(ctx, t);
-  if (t > L0(48) + 2.4) tag(ctx, 1130, FLOOR - 430, '100% COTTON', 30);
+  if (t > L0(48) + 2.4) tag(ctx, 1200, FLOOR - 240, '100% COTTON', 34);
 }, { tr: 'whip', dir: 'right', meta: { change: true } });
 cue(L0(48) + 2.4, 'pop', .4);
 // 53a. 300 years ago: a ship at the dock, bales swing ashore on a rope
@@ -152,12 +158,18 @@ cue(L0(51) + 1.6, 'thud', .8);
 const c57 = camera([[cut(52), { x: 960, y: 560, z: 1.15 }], [cut(53), { x: 1000, y: 560, z: 1.3 }]]);
 shot(cut(52), cut(53), (ctx, lt, t) => {
   c57.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#b9a888'; ctx.fillRect(-400, FLOOR, 2800, 400);
-  for (let y = 0; y < FLOOR; y += 80) for (let x = 400 + (y / 80 % 2) * 70; x < 1520; x += 140) { if (Math.abs(x + 70 - 960) < 80 && y > 260 && y < 720) continue; rrect(ctx, x + 3, y + 3, 134, 74, 6); fillStroke(ctx, '#b8604a', 4); }
-  path(ctx, [[930, 270], [990, 320], [960, 420], [1000, 520], [960, 640], [990, 720], [930, 720], [900, 600], [940, 500], [900, 400], [940, 300]], true); ctx.fillStyle = '#2a1a1a'; ctx.fill();
-  for (let i = 0; i < 4; i++) { const u = clamp((t - L0(52) - 1.6 - i * .5) / 1.1); if (u > 0) bale(ctx, lerp(960, 1620 + i * 90, u), lerp(560, FLOOR - 10, u * u) - 160 * Math.sin(u * Math.PI), 1, lerp(.35, .9, u)); }
+  ctx.fillStyle = '#2a1a1a'; ctx.fillRect(560, 330, 800, FLOOR - 400);
+  for (let y = 0; y < FLOOR; y += 80) for (let x = 400 + (y / 80 % 2) * 70; x < 1520; x += 140) { if (Math.abs(x + 70 - 960) < 150 && y > 380 && y < FLOOR - 160) continue; rrect(ctx, x + 3, y + 3, 134, 74, 6); fillStroke(ctx, '#b8604a', 4); }
+  // each bale comes up out of the dark inside the hole, hops through it, drops to the ground in front and rolls aside
+  for (let i = 0; i < 4; i++) {
+    const u = (t - L0(52) - .9 - i * .65); if (u < 0) continue;
+    const a = clamp(u / .45), b = clamp((u - .45) / .35), c = easeOut(clamp((u - .8) / .5)), dir = i % 2 ? 1 : -1;
+    const x = 960 + dir * c * (230 + 130 * Math.floor(i / 2) * 1.6), y = lerp(690, FLOOR + 70, b * b) - 60 * Math.sin(a * Math.PI) * (b ? 0 : 1);
+    ctx.save(); if (b <= 0) ctx.globalAlpha = clamp(a * 2.5); bale(ctx, x, y, 1, lerp(.3, .85, easeOut(a)) + .4 * b); ctx.restore();
+  }
   if (t > L0(52) + 2.4) tag(ctx, 1500, 300, 'RAW COTTON', 40, '#c8f0c8');
 }, { meta: { change: true } });
-cue(L0(52) + 1.6, 'swish', .4);
+[0, 1, 2, 3].forEach(i => cue(L0(52) + 1.7 + i * .65, 'thud', .35));
 // 58. the spinning room: Bix at a wheel that turns faster and faster
 const bixW = bix({ x: 780, flip: 1, autoTurn: false, turn: .5 });
 bixW.pose(0, 'sitChair', { hands: { L: [.8, .3], R: [.85, .35] } }).face(0, 'determined').pose(L0(54), 'sitChair', { hands: { L: [.8, .3], R: [.85, .35] } }).face(L0(54) + .5, 'happy');
@@ -175,14 +187,14 @@ const c59 = camera([[cut(54), { x: 1100, y: 560, z: 1.1 }], [cut(55), { x: 1300,
 shot(cut(54), cut(55), (ctx, lt, t) => { c59.apply(ctx, t); spinScene(ctx, t, Math.min(4, Math.floor((t - cut(54)) / .7) + 1)); }, { meta: { change: true } });
 for (let i = 0; i < 4; i++) cue(cut(54) + i * .7, 'pop', .3);
 // 60. 1774: mills rise, chimneys smoke, the camera cranes up
-const tMill = L0(55) + 3.3;
-const c60 = camera([[cut(55), { x: 960, y: 720, z: 1.2 }], [cut(56), { x: 960, y: 440, z: 1.0 }, 'inout']]);
+const tMill = cut(55) + .15;
+const c60 = camera([[cut(55), { x: 960, y: 620, z: 1.15 }], [cut(56), { x: 960, y: 440, z: 1.0 }, 'inout']]);
 function millTown(ctx, t) {
   vigSky(ctx, '#b8c4cc', '#e8e2d4'); ctx.fillStyle = '#9a8e7a'; ctx.fillRect(-400, FLOOR, 2800, 400);
-  [260, 700, 1180, 1640].forEach((x, i) => mill(ctx, t, x, clamp((t - tMill - i * .35) / .6), i));
+  [260, 700, 1180, 1640].forEach((x, i) => mill(ctx, t, x, clamp((t - tMill - i * .75) / 1.5), i));
 }
-shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); const k = easeOut(clamp((t - tMill + .2) / .6)); calendar(ctx, lerp(960, 1720, k), lerp(430, 240, k), 'BAN ENDS', 1774, '', 0); }, { meta: { kind: 'wide', change: true } });
-[0, 1, 2, 3].forEach(i => cue(tMill + i * .35, 'thud', .45));
+shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(945, 180); ctx.scale(1.1, 1.1); calendar(ctx, 0, 0, 'BAN ENDS', 1774, '', 0); ctx.restore(); }, { meta: { kind: 'wide', change: true } });
+[0, 1, 2, 3].forEach(i => cue(tMill + .5 + i * .75, 'thud', .4));
 // 61. Bix's idea hop in front of the mills: the ban built the very thing it tried to stop
 const bixI = bix({ x: 900, flip: 1, autoTurn: false, turn: .15 });
 const tHop = L0(56) + 1.9;
@@ -195,7 +207,7 @@ cue(tHop - .2, 'ding', .5); cue(tHop + .45, 'step', .5);
 // ================= 6. Football (lines 61-67) =================
 const bixF = bix({ x: 300, flip: 1 });
 bixF.pose(0, 'run').move(cut(61), cut(62), 1100, null, 'linear').face(0, 'laugh').pose(cut(62), 'stand').face(L0(62) + 1.2, 'shock');
-const c66 = camera([[cut(61), { x: 600, y: 600, z: 1.1 }], [cut(62), { x: 1000, y: 600, z: 1.1 }]]);
+const c66 = camera([[cut(61), { x: 700, y: 600, z: 1.12 }], [cut(62), { x: 1000, y: 600, z: 1.1 }]]);
 const ballX = t => lerp(500, 1300, clamp((t - cut(61)) / (cut(62) - cut(61))));
 shot(cut(61), cut(62), (ctx, lt, t) => {
   c66.apply(ctx, t); setMedievalStreet(ctx, t); bixF.draw(ctx, t);
@@ -208,7 +220,7 @@ const c67 = camera([[cut(62), { x: 1100, y: 580, z: 1.15 }], [cut(63), { x: 1200
 shot(cut(62), cut(63), (ctx, lt, t) => {
   c67.apply(ctx, t); setMedievalStreet(ctx, t); bixF.draw(ctx, t); football(ctx, 1240, FLOOR - 36, 36, 0); crier.draw(ctx, t);
   scroll(ctx, 1370, FLOOR - 160, 100, '1314', .05);
-  if (t > L0(62) + 1.5) tag(ctx, 1500, FLOOR - 560, 'LONDON', 34);
+  if (t > L0(62) + 1.5) tag(ctx, 1480, FLOOR - 540, 'LONDON', 34);
 }, { meta: { change: true } });
 cue(L0(62) + .4, 'sting', .3);
 // 68. 1363: prison bars slam down in front of a ball
@@ -216,7 +228,7 @@ const tBars = L0(63) + 2.6;
 const c68 = camera([[cut(63), { x: 960, y: 600, z: 1.3 }], [cut(64), { x: 960, y: 580, z: 1.4 }]]).hit(tBars + .2, 20);
 shot(cut(63), cut(64), (ctx, lt, t) => {
   c68.apply(ctx, t); setMedievalStreet(ctx, t); football(ctx, 960, FLOOR - 36, 46, 0);
-  bars(ctx, (t - tBars) / .2); tag(ctx, 960, 230, '1363', 50);
+  bars(ctx, (t - tBars) / .2); pinTag(ctx, 960, 120, '1363', 64);
 }, { meta: { change: true } });
 cue(tBars + .2, 'clank', .9);
 // 69. Scotland 1457: Bix dribbles a ball down the street, it is stamped BANNED; he tries a golf swing, BANNED too
@@ -232,7 +244,7 @@ bix69.pose(0, 'run').move(cut(64), T69 + 1.5, 880, null, 'out').face(0, 'laugh')
 const ball69X = t => lerp(520, 1080, clamp((t - cut(64)) / (T69 + 1.5 - cut(64))) ** .8);
 const c69 = camera([[cut(64), { x: 760, y: 600, z: 1.2 }], [T69 + 1.6, { x: 960, y: 600, z: 1.3 }], [cut(65), { x: 1000, y: 580, z: 1.45 }]]).hit(T69 + 1.6, 14).hit(T69 + 3.2, 14);
 shot(cut(64), cut(65), (ctx, lt, t) => {
-  c69.apply(ctx, t); setMedievalStreet(ctx, t); tag(ctx, 960, 200, 'SCOTLAND, 1457', 48);
+  c69.apply(ctx, t); setMedievalStreet(ctx, t); pinTag(ctx, 960, 110, 'SCOTLAND, 1457', 56);
   const bx = ball69X(t), rolling = t < T69 + 1.5;
   football(ctx, bx, FLOOR - 36 - (rolling ? Math.abs(Math.sin(t * 7)) * 60 : 0), 36, rolling ? t * 8 : 0);
   window.__t69 = t; bix69.draw(ctx, t);
@@ -243,6 +255,7 @@ cue(T69 + 1.6, 'stamp', .7); cue(T69 + 2.95, 'swish', .6); cue(T69 + 3.2, 'stamp
 // 70. archery instead: boys over twelve line up at the targets
 const archers = [0, 1, 2].map(i => person({ x: 420 + i * 260, s: 270, flip: 1, prop(ctx, h) { ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = '#6b4024'; ctx.beginPath(); ctx.arc(h.R[0] - 30, h.R[1], 70, -1.1, 1.1); ctx.stroke(); line(ctx, h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] - 70 * Math.sin(1.1), h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] + 70 * Math.sin(1.1), 3, '#ddd'); ctx.restore(); }, cols: [['#6a8a4a', '#8a6a3a', '#4a6a8a'][i], ['#6a8a4a', '#8a6a3a', '#4a6a8a'][i]], hat: 'hair', hatCol: '#4a2c1a' }));
 archers.forEach((p, i) => p.pose(0, 'point', { hands: { R: [.95, .3], L: [.2, .35] } }).face(0, 'determined'));
+archers[2].pose(L0(65) + 1.0, 'point', { hands: { R: [.95, .3], L: [-.15, .15] }, blend: .5 }).pose(L0(65) + 1.8, 'point', { hands: { R: [.95, .3], L: [.45, .3] }, blend: .06 });
 const c70 = camera([[cut(65), { x: 900, y: 600, z: 1.1 }], [cut(66), { x: 1060, y: 600, z: 1.15 }]]);
 shot(cut(65), cut(66), (ctx, lt, t) => {
   c70.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400);
@@ -257,8 +270,8 @@ shot(cut(66), cut(67), (ctx, lt, t) => {
   c71.apply(ctx, t); corkBoard(ctx); const R = rng(41);
   const n = Math.floor(clamp((t - L0(66) - .3) / 5) * 31);
   for (let i = 0; i < n; i++) { scroll(ctx, 260 + R() * 1400, 220 + R() * 640, 130, BAN_YEARS[i] || '', (R() - .5) * .5); }
-  ctx.save(); rrect(ctx, 1500, 860, 340, 140, 20); ctx.fillStyle = 'rgba(20,20,30,.82)'; ctx.fill(); ctx.restore();
-  text(ctx, n >= 31 ? '30+' : String(n), 1670, 960, 90, '#fff', INK, 0);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); rrect(ctx, 1500, 860, 340, 140, 20); ctx.fillStyle = 'rgba(20,20,30,.82)'; ctx.fill();
+  text(ctx, n >= 31 ? '30+' : String(n), 1670, 935, 90, '#fff', INK, 0); ctx.restore();
   if (window.__BOX) __BOX.push({ type: 'label', name: 'count', x0: 1500, x1: 1840, y0: 860, y1: 1000 });
 }, { meta: { change: true } });
 for (let i = 0; i < 10; i++) cue(L0(66) + .3 + i * .5, 'tick', .3);

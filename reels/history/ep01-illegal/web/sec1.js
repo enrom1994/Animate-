@@ -38,7 +38,7 @@ shot(cut(12), cut(13), (ctx, lt, t) => {
 // 13. a law page slams onto a yellow block: 1902; the block turns white
 const c13 = camera([[cut(13), { x: MX, y: TABLE_Y - 120, z: 1.6 }], [cut(14), { x: MX, y: TABLE_Y - 140, z: 1.75 }]]).hit(L0(13) + 1.1, 18);
 shot(cut(13), cut(14), (ctx, lt, t) => { c13.apply(ctx, t); kitchen1900(ctx, t, (ctx, t) => {
-  const yel = t < L0(13) + 2.4; margarineBlock(ctx, MX - 20, TABLE_Y, yel ? '#f7d23a' : '#fffdf2');
+  const yel = t < L0(13) + 2.8; margarineBlock(ctx, MX - 20, TABLE_Y, yel ? '#f7d23a' : '#fffdf2');
   lawPage(ctx, t, L0(13) + 1.1, MX + 250, TABLE_Y - 240, 'LAW', '1902', 260);
   stamp(ctx, t, L0(13) + 2.8, 'BANNED', MX - 20, TABLE_Y - 25, '#e8413a', 44);
 }); });
@@ -55,9 +55,13 @@ const c15 = camera([[cut(15), { x: 960, y: 500, z: 1.0 }], [cut(16), { x: 960, y
 shot(cut(15), cut(16), (ctx, lt, t) => {
   c15.apply(ctx, t); ctx.fillStyle = '#f4f0e6'; ctx.fillRect(-600, -400, 3200, 1900);
   ctx.save(); for (let i = 0; i < 40; i++) for (let j = 0; j < 24; j++) if ((i + j) % 2) { ctx.fillStyle = '#d6453a'; ctx.fillRect(-600 + i * 80, -400 + j * 80, 80, 80); } ctx.restore();
-  bowl(ctx, 960, 760, clamp((t - cut(15)) / 3), t);
-  const a = t * 7, sx = 960 + Math.cos(a) * 70, sy = 690 + Math.sin(a) * 14; line(ctx, sx, sy, sx + 260, sy - 300, 22, INK); line(ctx, sx, sy, sx + 260, sy - 300, 12, '#c8955a'); ellipse(ctx, sx, sy, 34, 22, -.8); fillStroke(ctx, '#c8955a', 6);
-  speedLines(ctx, t, 960, 690, .35, '#ffffff', 18);
+  // the bowl from above, like the cloth: a rim, white margarine, and the dye swirling through it
+  circle(ctx, 974, 646, 262); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill();
+  circle(ctx, 960, 630, 260); fillStroke(ctx, '#7aa7c7', 7); circle(ctx, 960, 630, 218); fillStroke(ctx, '#fffdf2', 6);
+  { const mk = clamp((t - cut(15)) / 3); ctx.save(); circle(ctx, 960, 630, 214); ctx.clip(); ctx.globalAlpha = .4 + .6 * mk; ctx.lineWidth = 26 + 26 * mk; ctx.strokeStyle = '#f7d23a'; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); for (let j = 0; j <= 40; j++) { const q = j / 40, aa = q * 5 + t * 3 + i * TAU / 3, rr = 14 + q * 190; const xx = 960 + Math.cos(aa) * rr, yy = 630 + Math.sin(aa) * rr; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } ctx.restore(); }
+  const a = t * 7, sx = 960 + Math.cos(a) * 90, sy = 630 + Math.sin(a) * 90; line(ctx, sx, sy, sx + 260, sy - 300, 22, INK); line(ctx, sx, sy, sx + 260, sy - 300, 12, '#c8955a'); ellipse(ctx, sx, sy, 34, 22, -.8); fillStroke(ctx, '#c8955a', 6);
+  
 }, { meta: { change: true } });
 cue(cut(15) + .3, 'swish', .3);
 // 16. a striped slice lands on his plate; he stares; push in
@@ -80,7 +84,7 @@ shot(cut(18), cut(19), (ctx, lt, t) => {
   c18.apply(ctx, t); mapNA(ctx, t, { wisc: '#f7d23a' }); tag(ctx, 1240, 430, 'WISCONSIN', 40);
   const yr = Math.round(lerp(1902, 1967, easeOut(clamp((t - L0(18) - .4) / 3))));
   calendar(ctx, 1420, 720, 'YEAR', yr, '', 0);
-  if (t > L0(18) + 3.6) stamp(ctx, t, L0(18) + 3.6, 'REPEALED', 1060, 700, '#2f9a4a', 60);
+  if (t > L0(18) + 3.6) stamp(ctx, t, L0(18) + 3.6, 'REPEALED', 1030, 800, '#2f9a4a', 60);
 }, { tr: 'whip', dir: 'left', meta: { kind: 'map', change: true } });
 cue(L0(18) + 3.6, 'thud', .6);
 // 19. Canada: 1886 to 1948, the whole of margarine banned
@@ -131,7 +135,7 @@ cue(cut(23) + .2, 'click', .4);
 const c24 = camera([[cut(24), { x: 1000, y: TABLE_Y - 120, z: 1.7 }], [cut(25), { x: 1040, y: TABLE_Y - 110, z: 1.9 }]]);
 shot(cut(24), cut(25), (ctx, lt, t) => { window.__saw = 1; c24.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => {
   const n = Math.max(0, Math.min(4, Math.floor((t - tSaw) / .7))), hw = handWorld(ctx) || [MX - 100, TABLE_Y - 150];
-  const kx = hw[0]; loaf(ctx, kx + 130, TABLE_Y, 0, 1, n, 1); breadKnife(ctx, kx, hw[1]);
+  const kx = hw[0]; loaf(ctx, kx + 130, TABLE_Y, 0, 1, n); breadKnife(ctx, kx, hw[1]);
   if (t > tSaw) particles(ctx, t, Object.assign({}, FX.dust, { t0: tSaw, x: kx, y: TABLE_Y - 10, n: 12, s: .5, col: '#e8c890' }));
 }); window.__saw = 0; }, { meta: { change: true } });
 // 25. the breakfast rush; the letter to the paper slides in
@@ -139,16 +143,16 @@ const kids = [0, 1, 2, 3].map(i => kid({ x: -300 - i * 260, cols: [['#e86fa3', '
 kids.forEach((k, i) => k.pose(0, 'run').move(tRush + i * .25, tRush + 1.8 + i * .25, 2300, null, 'linear').face(0, 'shout'));
 const c25 = camera([[cut(25), { x: 960, y: 600, z: 1.1 }], [cut(26), { x: 960, y: 560, z: 1.0 }]]);
 shot(cut(25), cut(26), (ctx, lt, t) => { c25.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => { loaf(ctx, MX - 40, TABLE_Y, 0, 1, 4); kids.forEach(k => k.draw(ctx, t)); });
-  newspaper(ctx, t, L0(25) + 2.3, 960, 470, 'THE NEW YORK TIMES', '"all in a rush... after breakfast"'); }, { meta: { change: true } });
+  newspaper(ctx, t, L0(25) + 2.3, 1370, 400, 'THE NEW YORK TIMES', '"all in a rush... after breakfast"'); }, { meta: { change: true } });
 cue(tRush, 'whoosh', .5); cue(L0(25) + 2.3, 'swish', .5);
 // 26. the calendar flips week by week to March 8; the stamp peels; a sliced loaf drops back; Bix's idea hop
-const c26 = camera([[cut(26), { x: 1500, y: 450, z: 1.4 }], [L0(26) + 2.0, { x: 1400, y: 470, z: 1.35 }], [cut(27), { x: 1000, y: 600, z: 1.3 }, 'inout']]);
+const c26 = camera([[cut(26), { x: 1500, y: 450, z: 1.4 }], [L0(26) + 2.0, { x: 1290, y: 470, z: 1.3 }], [cut(27), { x: 1000, y: 600, z: 1.3 }, 'inout']]);
 const weeks = ['JANUARY 18', 'JANUARY 25', 'FEBRUARY 1', 'FEBRUARY 8', 'FEBRUARY 15', 'FEBRUARY 22', 'MARCH 1', 'MARCH 8'];
 shot(cut(26), cut(27), (ctx, lt, t) => { c26.apply(ctx, t); kitchen1943(ctx, t, (ctx, t) => {
   if (t < tBread) { loaf(ctx, MX - 40, TABLE_Y, 0, 1, 4); } else { loaf(ctx, MX + 40, lerp(TABLE_Y - 300, TABLE_Y, backOut(clamp((t - tBread) / .3))), 1); }
 });
   const w = Math.min(7, Math.floor(clamp((t - L0(26)) / 1.8) * 7.99)); const [m, d] = weeks[w].split(' ');
-  calendar(ctx, 1500, 420, m, +d, 1943, ((t - L0(26)) / (1.8 / 7)) % 1);
+  calendar(ctx, 1500, 420, m, +d, 1943, w < 7 ? clamp((t - L0(26)) / 1.8) * 7.99 % 1 : 0);
 }, { meta: { change: true } });
 cue(tBread, 'pop', .6); cue(tBread + .05, 'ding', .5);
 // 27. WAR fills the second slot

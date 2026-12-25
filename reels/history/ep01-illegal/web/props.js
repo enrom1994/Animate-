@@ -9,18 +9,20 @@ function lawPage(ctx, t, t0, x, y, title, year, w = 380, rot = -.06) {
   ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-w / 2 + 12, -h / 2 + 14, w, h);
   rrect(ctx, -w / 2, -h / 2, w, h, 10); fillStroke(ctx, '#f3ead2', 6);
   text(ctx, title, 0, -h / 2 + 62, fitSize(ctx, title, w * .13, w * .84), '#7a1f1f', INK, 0);
-  for (let i = 0; i < 7; i++) line(ctx, -w * .38, -h / 2 + 120 + i * w * .1, w * (.38 - (i % 3) * .1), -h / 2 + 120 + i * w * .1, 7, '#8a7a5a');
+  for (let i = 0; i < (year ? w < 300 ? 5 : 6 : 7); i++) line(ctx, -w * .38, -h / 2 + 120 + i * w * .1, w * (.38 - (i % 3) * .1), -h / 2 + 120 + i * w * .1, 7, '#8a7a5a');
   if (year) text(ctx, year, 0, h / 2 - 60, fitSize(ctx, year, w * .17, w * .82), '#221c22', INK, 0);
   ctx.restore();
   if (window.__BOX) __BOX.push({ type: 'label', name: title, x0: x - w / 2, x1: x + w / 2, y0: y - w * .62, y1: y + w * .62 });
 }
 // a reason card (MONEY, WAR, POWER, FEAR) that drops onto a board
+// a label fixed to the screen, so no camera move can push it out of the frame
+function pinTag(ctx, x, y, str, size = 54, col = '#fffdf2') { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); tag(ctx, x, y, str, size, col); ctx.restore(); }
 function reasonCard(ctx, t, t0, x, y, word, col) {
   const k = clamp((t - t0) / .35); if (k <= 0) return;
   const yy = lerp(y - 500, y, backOut(k));
   ctx.save(); ctx.translate(x, yy); ctx.rotate(.04 * Math.sin(x));
   rrect(ctx, -190, -70, 380, 140, 18); fillStroke(ctx, col, 8);
-  text(ctx, word, 0, 26, 74, '#fff', INK, 10);
+  text(ctx, word, 0, 4, 74, '#fff', INK, 10);
   ctx.restore();
 }
 // the largest size up to `size` at which str is no wider than maxW

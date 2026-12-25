@@ -101,7 +101,7 @@ function coffeeFront(ctx) {
 }
 
 // ---- small vignettes for the montage (each fills a 1920 x 1080 frame in its own space)
-function vigSky(ctx, top, bot) { ctx.fillStyle = grad(ctx, 0, 0, 0, FLOOR, [[0, top], [1, bot]]); ctx.fillRect(-200, -200, 2400, FLOOR + 200); }
+function vigSky(ctx, top, bot) { ctx.fillStyle = grad(ctx, 0, 0, 0, FLOOR, [[0, top], [1, bot]]); ctx.fillRect(-900, -900, 3800, FLOOR + 900); }
 function setMedievalStreet(ctx, t) {
   vigSky(ctx, '#9fd0ee', '#e6f1f2');
   // two-storey timber houses: a person (about 360 px) reaches just past the door's middle
@@ -117,7 +117,7 @@ function setMedievalStreet(ctx, t) {
     const wx = x - side * 95; rrect(ctx, wx - 55, FLOOR - 400, 110, 130, 8); fillStroke(ctx, '#ffe9a8', 6); line(ctx, wx, FLOOR - 400, wx, FLOOR - 270, 6, '#5a3a22');
     for (const ux of [x - 95, x + 95]) { rrect(ctx, ux - 55, fl - 230, 110, 150, 8); fillStroke(ctx, '#bfd8e8', 6); line(ctx, ux, fl - 230, ux, fl - 80, 6, '#5a3a22'); }
   }
-  ctx.fillStyle = '#b9a888'; ctx.fillRect(-200, FLOOR, 2400, 400);
+  ctx.fillStyle = '#b9a888'; ctx.fillRect(-900, FLOOR, 3800, 700);
   const R = rng(9); for (let i = 0; i < 40; i++) { ellipse(ctx, R() * 1920, FLOOR + 20 + R() * 160, 26, 10); ctx.fillStyle = '#a3926f'; ctx.fill(); }
 }
 function setArcade(ctx, t) {

@@ -6,12 +6,12 @@ const cut = n => L0(n) - .2;   // shots change just before a line starts (the pi
 // ================= Cold open: Istanbul, 1633 (lines 1-8) =================
 const CUPX = 1060, BIXX = 830, CUPAT = [868, 715];   // CUPAT: the cup when it is at his lips
 // the cup in Bix's hand; k 0..1 brings its rim from beside the hand to his lips and tips it (a sip, not a cup at the cheek)
-function cupToLips(ctx, h, k) { ctx.save(); ctx.translate(h.R[0] + 10 - 56 * k, h.R[1] - 6 + 8 * k); ctx.rotate(-.5 * k); cup(ctx, 0, 0, 20 + 13 * k); ctx.restore(); }
+function cupToLips(ctx, h, k) { ctx.save(); ctx.translate(h.R[0] + 10 - 58 * k, h.R[1] - 6 + 8 * k); ctx.rotate(-.5 * k); cup(ctx, 0, 0, 20 + 13 * k); ctx.restore(); if (k > .5) { ellipse(ctx, h.R[0] - 12, h.R[1] + 2, 17, 14, .3); ctx.fillStyle = INK; ctx.fill(); } }
 const bixCafe = bix({ x: BIXX, flip: 1, autoTurn: false, turn: .55,
   prop(ctx, h) { if (!window.__cup) return; cupToLips(ctx, h, window.__t < 0 ? 0 : 1); } });
 // The hook: he is already sipping at frame 0; the door bangs open on "killed"; then he tries to hide the cup
 const tSip = -1, tCupW = HOOK.cup - .08, tBang = HOOK.killed, tWhy = HOOK.why - .1, tDeath = L0(4) + 1.45, tHide = tDeath + .45;
-bixCafe.pose(-1, 'sit', { hands: { R: [.44, -.52] } }).face(-1, 'calm').look(.45, [.9, -.1]).face(.45, 'calm', { set: { eye: 1.15, browUp: .4 } })
+bixCafe.pose(-1, 'sit', { hands: { R: [.3, -.5] } }).face(-1, 'calm').look(.45, [.9, -.1]).face(.45, 'calm', { set: { eye: 1.15, browUp: .4 } })
   .pose(tBang, 'sit', { hands: { R: [.62, -.05], L: [-.1, .35] }, blend: .1 }).face(tBang, 'shock').emote(tBang + .05, '!', .9).look(tBang, [-.9, 0]).turn(tBang, -.35)
   .look(tWhy + .15, [.7, .3]).look(cut(4), [-.9, -.1]).face(cut(4), 'scared')
   .pose(tHide, 'sit', { hands: { R: [-.1, .42], L: [-.15, .35] }, blend: .3 }).face(tHide + .25, 'grin').look(tHide + .3, [-.9, -.2]);
