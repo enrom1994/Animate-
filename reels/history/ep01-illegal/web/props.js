@@ -72,6 +72,13 @@ function tag(ctx, x, y, str, size = 44, col = '#fffdf2') {
   if (window.__BOX) __BOX.push({ type: 'label', name: str, x0: x - w / 2, x1: x + w / 2, y0: y - size * .8, y1: y + size * .6 });
 }
 // a stylised North America on the board (paper cut-out): Canada above, the US below, Wisconsin and Boston marked
+// margarine on a china plate in an opened paper wrapper, with its name: readable away from the kitchen
+function margarinePlate(ctx, x, y) {
+  ellipse(ctx, x, y + 6, 130, 24); fillStroke(ctx, '#dfe8ee', 5); ellipse(ctx, x, y + 2, 92, 14); fillStroke(ctx, '#f4f8fa', 3);
+  margarineBlock(ctx, x, y);
+  path(ctx, [[x - 78, y - 54], [x + 6, y - 54], [x + 22, y - 40], [x + 4, y - 26], [x + 20, y - 12], [x + 4, y + 3], [x - 78, y + 3]], true); fillStroke(ctx, '#4f9bd0', 5);
+  for (let i = 0; i < 3; i++) line(ctx, x - 66 + i * 24, y - 48, x - 66 + i * 24, y - 3, 7, 'rgba(255,255,255,.55)');
+}
 // a map sheet on the cork board: sea, faint latitude lines, then draw() clipped to the sheet
 function mapSheet(ctx, draw) {
   corkBoard(ctx); ctx.fillStyle = 'rgba(40,20,8,.35)'; rrect(ctx, 112, 64, 1720, 960, 14); ctx.fill();
@@ -87,11 +94,11 @@ function land(ctx, rings, col, lw = 4, edge = INK) { geoPath(ctx, rings); ctx.fi
 function mapNA(ctx, t, o = {}) {
   mapSheet(ctx, () => {
     land(ctx, GEO_NA.other, '#e2dccb', 3, '#8f8776');
-    land(ctx, GEO_NA.CAN, o.can || '#efe4c6'); land(ctx, GEO_NA.USA, '#f8f0da');
+    land(ctx, GEO_NA.CAN, o.can || '#efe4c6'); if (o.can) land(ctx, GEO_NA.NL, '#e2dccb', 3, '#8f8776');   /* Newfoundland and Labrador joined Canada only in 1949 */ land(ctx, GEO_NA.USA, '#f8f0da');
     geoPath(ctx, GEO_NA.states); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(120,100,70,.5)'; ctx.stroke();
     land(ctx, GEO_NA.lakes, '#cfe4ec', 2.5, '#5d8aa0');
     if (o.wisc) land(ctx, GEO_NA.WI, o.wisc, 4);
-    if (o.labels !== false) { text(ctx, 'CANADA', 790, 372, 46, '#7a6a4a', INK, 0); text(ctx, 'UNITED STATES', 905, 720, 38, '#7a6a4a', INK, 0); }
+    if (o.labels !== false) { text(ctx, 'CANADA', 755, 372, 46, '#7a6a4a', INK, 0); text(ctx, 'UNITED STATES', 905, 720, 38, '#7a6a4a', INK, 0); }
   });
 }
 function barn(ctx, x, y, k = 1, frown = false) {

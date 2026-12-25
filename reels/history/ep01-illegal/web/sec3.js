@@ -321,7 +321,7 @@ cue(tHead, 'boing', .5); cue(L0(70) + 1.2, 'cheer', .35);
 // 76. across the ocean: Boston, 1659
 const c76 = camera([[cut(71), { x: 1100, y: 560, z: 1.2 }], [cut(72), { x: 1330, y: 530, z: 2.0 }, 'inout']]);
 shot(cut(71), cut(72), (ctx, lt, t) => {
-  c76.apply(ctx, t); mapNA(ctx, t, {});
+  c76.apply(ctx, t); mapNA(ctx, t, { labels: false });
   pin(ctx, ...geoNA(-71.06, 42.36)); if (t > L0(71) + 1.6) tag(ctx, 1490, 620, 'BOSTON, 1659', 32);
   stamp(ctx, t, L0(71) + 2.6, 'BANNED', 1480, 470, '#e8413a', 56);
 }, { tr: 'zoom', meta: { kind: 'map', change: true } });

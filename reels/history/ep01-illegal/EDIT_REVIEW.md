@@ -47,3 +47,7 @@ tabletop 1:41; raised hand at Bix's head 2:42; archer's draw is small 4:28; even
 The owner asked for the rough maps to be fixed now. All six map shots (0:41, 1:11, 1:16, 2:14, 3:29, 4:57) are drawn from Natural Earth outline
 data (public domain) through `tools/make_maps.py` -> `web/maps.js`: real coastlines, US state lines, the Great Lakes, Wisconsin's true shape,
 England as part of its own island, cities at their true positions, and the sea route round the Cape of Good Hope. Borders are today's.
+Both reviewers then checked the six map shots. Editor: publish. Designer: one must-fix (the white margarine on the Canada map read as an empty label).
+Fixed: the margarine sits on a plate in a wrapper, named; Newfoundland and Labrador left out of Canada's 1886-1948 colour (joined in 1949); CANADA label moved
+off Lake Winnipeg; country names dropped from the 1659 Boston map; Bix's poke at 0:31 now lands on the margarine (it went under the table).
+Left: New York and Philadelphia pins overlap (true positions); borders are today's.

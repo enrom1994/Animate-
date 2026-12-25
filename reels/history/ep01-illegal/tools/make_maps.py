@@ -31,13 +31,14 @@ def rings(g, pr, tol, amin, ok):
 load = lambda f: json.load(open(f'{D}/{f}.json'))['features']
 ctry, st, units, lakes = load('ne_50m_admin_0_countries'), load('ne_50m_admin_1_states_provinces_lakes'), load('ne_50m_admin_0_map_units'), load('ne_50m_lakes')
 okN = lambda lon, lat: -179 < lon < -10 and lat > 5
-NAc = 'MEX GTM BLZ HND SLV NIC CUB HTI DOM JAM BHS PRI GRL ISL'.split(); m = {'other': [], 'CAN': [], 'USA': [], 'states': [], 'WI': [], 'lakes': []}
+NAc = 'MEX GTM BLZ HND SLV NIC CUB HTI DOM JAM BHS PRI GRL ISL'.split(); m = {'other': [], 'CAN': [], 'USA': [], 'states': [], 'WI': [], 'NL': [], 'lakes': []}
 for f in ctry:
     a = f['properties']['ADM0_A3']
     if a in NAc: m['other'] += rings(f['geometry'], na, .8, 30, okN)
     if a in ('CAN', 'USA'): m[a] += rings(f['geometry'], na, .7, 25, okN)
 for f in st:
     p = f['properties']
+    if p.get('adm0_a3') == 'CAN' and p.get('postal') == 'NL': m['NL'] = rings(f['geometry'], na, .7, 25, okN)
     if p.get('adm0_a3') == 'USA' and p.get('postal') not in ('AK', 'HI'):
         r = rings(f['geometry'], na, .7, 25, okN); m['states'] += r
         if p['postal'] == 'WI': m['WI'] = r

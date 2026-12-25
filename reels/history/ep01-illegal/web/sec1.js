@@ -4,7 +4,7 @@ const bixK = bix({ x: 740, flip: 1, autoTurn: false, turn: .45 });
 // line by line: stand, poke the white block, open the dye packet, knead, stare at the striped slice, recoil from the pink block
 const tPoke = L0(10) + 1.0, tPack = L0(14) + 2.4, tKnead = cut(15) + .2, tStare = L0(16) + 1.6, tPink = L0(17) + 1.5;
 bixK.pose(0, 'stand').face(0, 'calm')
-  .pose(tPoke - .3, 'point', { hands: { R: [.95, .45] }, blend: .3 }).pose(tPoke + .6, 'stand', { blend: .4 }).face(tPoke, 'smirk')
+  .pose(cut(10), 'point', { hands: { R: [.92, -.3] }, blend: .02 }).pose(tPoke - .15, 'point', { hands: { R: [1.12, .04] }, blend: .15 }).pose(tPoke + .5, 'point', { hands: { R: [.94, -.24] }, blend: .3 }).pose(cut(11), 'stand', { blend: .02 }).face(tPoke, 'smirk')
   .pose(cut(14), 'stand', { hands: { L: [.75, .35], R: [.8, .3] }, blend: .3 }).face(tPack, 'grin').emote(tPack, 'stars', 1)
   .pose(tKnead, 'pound', { rate: 2.2 }).face(tKnead, 'determined')
   .pose(cut(16), 'stand', { blend: .25 }).face(cut(16), 'calm').pose(tStare, 'stand', { blend: .2 }).face(tStare, 'bored').look(tStare, [.6, .6])
@@ -93,7 +93,7 @@ shot(cut(19), cut(20), (ctx, lt, t) => {
   c19.apply(ctx, t); const k = clamp((t - L0(19) - 1.2) / 3.5);
   mapNA(ctx, t, { can: '#f6c6c0', wisc: '#f7d23a' }); tag(ctx, 640, 250, '1886', 40); tag(ctx, 1180, 250, '1948', 40);
   rrect(ctx, 700, 225, 420, 40, 20); fillStroke(ctx, '#ffffff', 5); rrect(ctx, 700, 225, 420 * k, 40, 20); fillStroke(ctx, '#e8413a', 5);
-  ctx.save(); ctx.translate(1340, 440); ctx.scale(1.5, 1.5); margarineBlock(ctx, 0, 0); if (t > L0(19) + 1) { line(ctx, -80, -80, 80, 20, 12, '#e8413a'); line(ctx, 80, -80, -80, 20, 12, '#e8413a'); } ctx.restore();
+  ctx.save(); ctx.translate(1432, 625); ctx.scale(1.25, 1.25); margarinePlate(ctx, 0, 0); if (t > L0(19) + 1) { line(ctx, -80, -80, 80, 20, 12, '#e8413a'); line(ctx, 80, -80, -80, 20, 12, '#e8413a'); } ctx.restore(); tag(ctx, 1432, 690, 'MARGARINE', 34);
 }, { meta: { kind: 'map', change: true } });
 // 20. the reasons board: MONEY fills the first of four slots
 const tMoney = L0(20) + 1.6, guide1 = boardGuide(cut(20), tMoney);
