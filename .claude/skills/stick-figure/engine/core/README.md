@@ -92,3 +92,6 @@ to a point cannot move, so stage the gripped thing where the arm can reach it wi
 The 2D check now fails on LIMB-IN-HEAD (an arm through any head) and warns on LIMB-ON-BODY and HEADS-OVERLAP.
 `core_demo/` renders the pose sheet (0.5 s), the mood sheet (1.5 s), an acting test (2–14.6 s) and the effects (14.6–25.2 s):
 `cd engine/core_demo && node ../tools/render.js stills 0.5,1.5`. Look at both sheets after any change to `rig.js`.
+
+Royals and period clothes (all on any actor): `hat: 'crown'` or `'beret'` (a soft medieval cap with a feather), `robe: '#7a1f3a'` (a cape with a fur hem and collar;
+`fur: false` for plain cloth), `chain: true` (a gold chain of office), `beard: '#8a5a34'`. A king in a story is a figure who acts, never a floating crown.

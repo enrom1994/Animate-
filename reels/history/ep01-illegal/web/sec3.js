@@ -58,10 +58,18 @@ function setSpinRoom(ctx, t) {
   ctx.fillStyle = '#7a5a3a'; ctx.fillRect(-400, FLOOR, 2800, 400);
 }
 // a mill with a chimney that smokes; rise 0..1
+// while it is being built: floor by floor, behind a timber scaffold, with dust at each new floor
 function mill(ctx, t, x, rise, seed = 0) {
-  if (rise <= 0) return; const h = 420 * easeOut(rise);
+  if (rise <= 0) return; const fq = Math.min(3.999, rise * 4), fr = fq % 1, h = rise >= 1 ? 420 : 105 * (Math.floor(fq) + backOut(clamp(fr * 2.4)));
+  if (rise < 1) {
+    for (const sx of [-200, -70, 70, 200]) line(ctx, x + sx, FLOOR, x + sx, FLOOR - 105 * Math.min(4.6, Math.ceil(fq + .01) + .6), 12, '#b98a50');
+  }
   ctx.fillStyle = '#a8503a'; ctx.fillRect(x - 160, FLOOR - h, 320, h); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(x - 160, FLOOR - h, 320, h);
   for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const wy = FLOOR - h + 40 + r * 90; if (wy < FLOOR - 40) { ctx.fillStyle = '#ffe09a'; ctx.fillRect(x - 130 + c * 76, wy, 44, 50); ctx.strokeRect(x - 130 + c * 76, wy, 44, 50); } }
+  if (rise < 1) {
+    for (let k = 1; k <= Math.ceil(fq); k++) line(ctx, x - 215, FLOOR - 105 * k + 6, x + 215, FLOOR - 105 * k + 6, 12, '#d3a263');
+    const du = clamp(fr / .8); for (let i = 0; i < 6; i++) { circle(ctx, x - 190 + i * 76, FLOOR - h - 10 - 40 * du, 22 + 26 * du); ctx.fillStyle = `rgba(225,205,175,${.6 * (1 - du)})`; ctx.fill(); }
+  }
   const ch = h + 200 * rise; ctx.fillStyle = '#8a3a2a'; ctx.fillRect(x + 90, FLOOR - ch, 50, ch - h + 10); ctx.strokeRect(x + 90, FLOOR - ch, 50, ch - h + 10);
   if (rise >= 1) for (let i = 0; i < 6; i++) { const u = ((t * .5 + i / 6 + seed * .13) % 1); circle(ctx, x + 115 + u * 120, FLOOR - ch - u * 260, 30 + u * 50); ctx.fillStyle = `rgba(90,90,100,${.5 * (1 - u)})`; ctx.fill(); }
 }
@@ -189,8 +197,16 @@ function millTown(ctx, t) {
   vigSky(ctx, '#b8c4cc', '#e8e2d4'); ctx.fillStyle = '#9a8e7a'; ctx.fillRect(-400, FLOOR, 2800, 400);
   [260, 700, 1180, 1640].forEach((x, i) => mill(ctx, t, x, clamp((t - tMill - i * .75) / 1.5), i));
 }
-shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(1770, 180); ctx.scale(1.1, 1.1); calendar(ctx, 0, 0, 'BAN ENDS', 1774, '', 0); ctx.restore(); }, { meta: { kind: 'wide', change: true } });
-[0, 1, 2, 3].forEach(i => cue(tMill + .5 + i * .75, 'thud', .4));
+// two builders hammering at the foot of the walls; each strike has its sound
+const STRIKE = .62, builders = [[480, 1, '#c98a2a'], [1410, -1, '#4a7a9a']].map(([x, fl, c], i) => {
+  const p = person({ name: 'builder' + i, x, s: 300, flip: fl, cols: [c, c], hat: i ? 'cap' : 'hair', hatCol: i ? '#5a4632' : '#3a2618', smear: false,
+    prop(ctx, h) { const u = (((window.__T || 0) - cut(55) - i * .31) % STRIKE + STRIKE) % STRIKE / STRIKE, a = u < .7 ? lerp(.9, -.9, easeOut(u / .7)) : lerp(-.9, .9, ((u - .7) / .3) ** 2); ctx.save(); ctx.translate(h.R[0], h.R[1]); ctx.scale(fl, 1); ctx.rotate(a); line(ctx, -14, 0, 74, 0, 14, '#8a5a32'); rrect(ctx, 62, -34, 32, 68, 6); fillStroke(ctx, '#7a7f88', 5); ctx.restore(); } });
+  p.face(0, 'determined').pose(0, 'stand', { hands: { L: [.4, .5], R: [.72, .3] } });
+  for (let n = 0; n < 9; n++) { const t0 = cut(55) + i * .31 + n * STRIKE; p.pose(t0 + .02, 'stand', { hands: { L: [.4, .5], R: [.6, -.35] }, lean: -.04, blend: .3 }).pose(t0 + .42, 'stand', { hands: { L: [.4, .5], R: [.8, .3] }, lean: .12, blend: .18 }); if (t0 + STRIKE > cut(55) + .2 && t0 + STRIKE < cut(56) - .1) cue(t0 + STRIKE, 'hammer', i ? .4 : .5); }
+  return p;
+});
+cue(cut(55) + .02, 'build', .8);
+shot(cut(55), cut(56), (ctx, lt, t) => { c60.apply(ctx, t); millTown(ctx, t); builders.forEach((p, i) => { p.draw(ctx, t); line(ctx, [606, 1284][i], FLOOR, [606, 1284][i], FLOOR - 118, 20, '#b98a50'); }); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(1770, 180); ctx.scale(1.1, 1.1); calendar(ctx, 0, 0, 'BAN ENDS', 1774, '', 0); ctx.restore(); }, { meta: { kind: 'wide', change: true } });
 // 61. Bix's idea hop in front of the mills: the ban built the very thing it tried to stop
 const bixI = bix({ x: 900, flip: 1, autoTurn: false, turn: .15 });
 const tHop = L0(56) + 1.9;
@@ -201,62 +217,161 @@ shot(cut(56), cut(61), (ctx, lt, t) => { c61.apply(ctx, t); millTown(ctx, t + 5)
 cue(tHop - .2, 'ding', .5); cue(tHop + .45, 'step', .5);
 
 // ================= 6. Football (lines 61-67) =================
-const bixF = bix({ x: 300, flip: 1 });
-bixF.pose(0, 'run').move(cut(61), cut(62), 1100, null, 'linear').face(0, 'laugh').pose(cut(62), 'stand').face(L0(62) + 1.2, 'shock');
-const c66 = camera([[cut(61), { x: 700, y: 600, z: 1.12 }], [cut(62), { x: 1000, y: 600, z: 1.1 }]]);
-const ballX = t => lerp(500, 1300, clamp((t - cut(61)) / (cut(62) - cut(61))));
+// the kings are generic figures (a crown and a robe, no likeness of a real person): each one differs in robe and beard, and each one acts
+const king = (o) => person(Object.assign({ name: 'king', s: 380, hat: 'crown', robe: '#7a1f3a', cols: ['#a8324a', '#a8324a'], pants: '#3a2a3a', beard: '#7a4a2a', autoTurn: false, turn: .3 }, o));
+const villager = (i, o) => person(Object.assign({ name: 'vil' + i, s: [325, 340, 315, 335, 320][i % 5], cols: [['#8a5a3a', '#8a5a3a'], ['#6a7a3a', '#6a7a3a'], ['#7a4a5a', '#7a4a5a'], ['#4a6a7a', '#4a6a7a'], ['#a07a3a', '#a07a3a']][i % 5], pants: '#5a4632', shoes: '#4a3222', hat: ['hair', 'beret', 'bun', 'hair', 'spiky'][i % 5], hatCol: ['#4a2c1a', '#6a3a2a', '#7a4a22', '#2a1a12', '#8a5a2a'][i % 5] }, o));
+const soldier = (o) => person(Object.assign({ name: 'guard', s: 370, cols: ['#8a8f9a', '#8a8f9a'], pants: '#3a3a44', hat: 'helmet', hatCol: '#a4a9b4' }, o));
+function halberd(ctx, x, y) { line(ctx, x, y - 330, x, y + 128, 12, '#6b4024'); path(ctx, [[x - 10, y - 330], [x, y - 420], [x + 10, y - 330]], true); fillStroke(ctx, '#c4c9d2', 5); path(ctx, [[x + 6, y - 320], [x + 62, y - 336], [x + 54, y - 250], [x + 6, y - 266]], true); fillStroke(ctx, '#c4c9d2', 5); }
+// a kick with the right foot: wind up, strike at tk, recover
+const kick = (p, tk, land = 'stand') => p.pose(tk - .24, 'stand', { feet: { L: [-.05, .98], R: [-.62, .72] }, hands: { L: [.5, .4], R: [-.5, .5] }, lean: .1, blend: .16 }).pose(tk - .05, 'stand', { feet: { L: [-.08, .98], R: [.84, .5] }, hands: { L: [-.6, .3], R: [.45, .5] }, lean: -.2, blend: .08 }).pose(tk + .3, land, { blend: .25 });
+const arcBall = (t, t0, t1, x0, x1, h, y = FLOOR - 36) => { const u = clamp((t - t0) / (t1 - t0)); return [lerp(x0, x1, u), y - h * 4 * u * (1 - u)]; };
+// 66. a street game: two sides chase one ball, Bix gets there first and kicks it over their heads
+const tK1 = cut(61) + 1.15;
+const bixF = bix({ x: 420, flip: 1 });
+bixF.pose(0, 'run').move(cut(61) - .3, tK1 - .3, 900, null, 'linear').face(0, 'laugh'); kick(bixF, tK1); bixF.face(tK1 + .1, 'grin');
+const team = [villager(0, { x: 240 }), villager(1, { x: 1540, flip: -1 }), villager(2, { x: 1720, flip: -1 }), villager(4, { x: 40 })];
+[[0, 610], [3, 400]].forEach(([i, x]) => team[i].pose(0, 'run').move(cut(61) - .3, cut(62) + .2, x, null, 'linear').face(0, 'laugh'));
+team[1].pose(0, 'run').move(cut(61) - .3, tK1 - .1, 1340, null, 'linear').face(0, 'determined').face(tK1, 'shock').jump(tK1 + .15, tK1 + .65, 1360, 80);
+team[2].pose(0, 'run').move(cut(61) - .3, cut(62), 1600, null, 'linear').face(0, 'laugh').look(tK1, [0, -.8]);
+const c66 = camera([[cut(61), { x: 860, y: 610, z: 1.15 }], [cut(62), { x: 1080, y: 590, z: 1.12 }]]);
 shot(cut(61), cut(62), (ctx, lt, t) => {
-  c66.apply(ctx, t); setMedievalStreet(ctx, t); bixF.draw(ctx, t);
-  football(ctx, ballX(t), FLOOR - 40 - Math.abs(Math.sin(t * 5)) * 140, 36, t * 6);
+  c66.apply(ctx, t); setMedievalStreet(ctx, t); team.forEach(p => p.draw(ctx, t)); bixF.draw(ctx, t);
+  const b = t < tK1 ? [lerp(620, 1035, clamp((t - cut(61) + .3) / (tK1 - cut(61) + .3))), FLOOR - 36 - Math.abs(Math.sin(t * 7)) * 26] : arcBall(t, tK1, tK1 + 1.3, 1035, 1900, 540);
+  football(ctx, b[0], b[1], 36, t * 8);
 }, { tr: 'whip', dir: 'left', meta: { change: true } });
-// 67. a crier reads the 1314 scroll; the ball stops dead
-const crier = person({ x: 1500, s: 330, flip: -1, cols: ['#2f6f8f', '#2f6f8f'], hat: 'cap', hatCol: '#a8203a' });
-crier.pose(0, 'carry', { hands: { L: [.6, .1], R: [.66, .08] } }).face(0, 'shout').say(L0(62) + .2, L1(62) - .2);
-const c67 = camera([[cut(62), { x: 1100, y: 580, z: 1.15 }], [cut(63), { x: 1200, y: 560, z: 1.3 }]]);
-shot(cut(62), cut(63), (ctx, lt, t) => {
-  c67.apply(ctx, t); setMedievalStreet(ctx, t); bixF.draw(ctx, t); football(ctx, 1240, FLOOR - 36, 36, 0); crier.draw(ctx, t);
-  scroll(ctx, 1370, FLOOR - 160, 100, '1314', .05);
-  if (t > L0(62) + 1.5) tag(ctx, 1480, FLOOR - 540, 'LONDON', 34);
+cue(tK1, 'hit', .55); cue(cut(61) + .2, 'crowd', .35);
+// 67. 1314: the mayor reads the ban out loud; Bix and his friends stop dead
+const tDeed = L0(62) + 2.35, tKing1 = L0(62) + 3.3;
+const mayor = person({ name: 'mayor', x: 1330, y: FLOOR - 90, s: 380, flip: -1, hat: 'beret', hatCol: '#2f4f8f', robe: '#2f4f8f', cols: ['#d8c08a', '#d8c08a'], pants: '#3a2a3a', chain: true, autoTurn: false, turn: .4 });
+mayor.pose(0, 'carry', { hands: { L: [.62, .12], R: [.74, .1] } }).face(0, 'shout').say(L0(62) + .1, tKing1).look(0, [.3, .3]);
+const bix67 = bix({ x: 700, flip: 1, autoTurn: false, turn: .5 });
+bix67.pose(0, 'stand').face(0, 'happy').face(tDeed - .3, 'shock').emote(tDeed - .25, '!', 1);
+const mates = [villager(0, { x: 470, name: 'm0' }), villager(2, { x: 270, name: 'm1' })];
+mates.forEach((p, i) => p.pose(0, 'stand').face(0, 'calm').face(tDeed + i * .12, 'sad'));
+// the notice he holds: a ball crossed out
+function banNotice(ctx, t, x, y, w, tx) {
+  ctx.save(); ctx.translate(x, y); rrect(ctx, -w / 2, -w * .62, w, w * 1.24, 6); fillStroke(ctx, '#f3e6c4', 5);
+  for (const yy of [-w * .68, w * .58]) { rrect(ctx, -w / 2 - 12, yy, w + 24, 20, 10); fillStroke(ctx, '#d9c79a', 4); }
+  football(ctx, 0, 0, w * .27, .3); const k = clamp((t - tx) / .18); if (k > 0) { const q = w * .38; line(ctx, -q, -q, -q + 2 * q * Math.min(1, k * 2), -q + 2 * q * Math.min(1, k * 2), 15, '#d6342c'); if (k > .5) line(ctx, q, -q, q - 2 * q * (k * 2 - 1), -q + 2 * q * (k * 2 - 1), 15, '#d6342c'); }
+  ctx.restore();
+}
+const c67 = camera([[cut(62), { x: 860, y: 560, z: 1.2 }], [tKing1, { x: 960, y: 560, z: 1.34 }]]).hit(tDeed, 10);
+shot(cut(62), tKing1, (ctx, lt, t) => {
+  c67.apply(ctx, t); setMedievalStreet(ctx, t);
+  rrect(ctx, 1180, FLOOR - 90, 300, 90, 8); fillStroke(ctx, '#8a5a32', 7); line(ctx, 1184, FLOOR - 45, 1476, FLOOR - 45, 5, '#5a3a22');
+  mates.forEach(p => p.draw(ctx, t)); football(ctx, 860, FLOOR - 36, 36, .4); bix67.draw(ctx, t);
+  const h = mayor.draw(ctx, t); banNotice(ctx, t, 1085, FLOOR - 300, 170, tDeed);
+  pinTag(ctx, 960, 110, 'LONDON, 1314', 56);
 }, { meta: { change: true } });
-cue(L0(62) + .4, 'sting', .3);
-// 68. 1363: prison bars slam down in front of a ball
-const tBars = L0(63) + 2.6;
-const c68 = camera([[cut(63), { x: 960, y: 600, z: 1.3 }], [cut(64), { x: 960, y: 580, z: 1.4 }]]).hit(tBars + .2, 20);
-shot(cut(63), cut(64), (ctx, lt, t) => {
-  c68.apply(ctx, t); setMedievalStreet(ctx, t); football(ctx, 960, FLOOR - 36, 46, 0);
-  bars(ctx, (t - tBars) / .2); pinTag(ctx, 960, 120, '1363', 64);
-}, { meta: { change: true } });
-cue(tBars + .2, 'clank', .9);
-// 69. Scotland 1457: Bix dribbles a ball down the street, it is stamped BANNED; he tries a golf swing, BANNED too
-const T69 = L0(64);
-const bix69 = bix({ x: 420, flip: 1, autoTurn: false, turn: .35, cols: ['#efe6d2', '#efe6d2'],
-  prop(ctx, h) { const t = window.__t69 || 0; if (t > T69 + 2.0) { const up = clamp((t - T69 - 2.4) / .35), sw = clamp((t - T69 - 2.85) / .14); const a = lerp(lerp(-.75, 2.6, up * up * (3 - 2 * up)), -1.1, sw); ctx.save(); ctx.translate(h.R[0], h.R[1]); ctx.rotate(a); golfClub(ctx, 0, 300, 0); ctx.restore(); } } });
-bix69.pose(0, 'run').move(cut(64), T69 + 1.5, 880, null, 'out').face(0, 'laugh')
-  .pose(T69 + 1.55, 'stand').face(T69 + 1.65, 'shock').emote(T69 + 1.7, '!')
-  .pose(T69 + 2.0, 'carry', { hands: { R: [.55, .25] } }).face(T69 + 2.0, 'determined')
-  .pose(T69 + 2.4, 'reachUp', { hands: { R: [.25, -.3] } })
-  .pose(T69 + 2.85, 'point', { blend: .14 })
-  .pose(T69 + 3.3, 'shrug').face(T69 + 3.3, 'sad').emote(T69 + 3.4, 'sweat');
-const ball69X = t => lerp(520, 1080, clamp((t - cut(64)) / (T69 + 1.5 - cut(64))) ** .8);
-const c69 = camera([[cut(64), { x: 760, y: 600, z: 1.2 }], [T69 + 1.6, { x: 960, y: 600, z: 1.3 }], [cut(65), { x: 1000, y: 580, z: 1.45 }]]).hit(T69 + 1.6, 14).hit(T69 + 3.2, 14);
+cue(tDeed + .1, 'stamp', .6);
+// the throne room: stone walls, banners, a red carpet; k = a different hall for a different king
+function setThrone(ctx, t, col = '#8a2438', wall = '#8d8a94') {
+  ctx.fillStyle = wall; ctx.fillRect(-600, -600, 3200, FLOOR + 600);
+  for (let y = -600; y < FLOOR; y += 90) { line(ctx, -600, y, 2600, y, 4, 'rgba(30,25,45,.22)'); for (let x = -600 + ((y / 90) & 1) * 90; x < 2600; x += 180) line(ctx, x, y, x, y + 90, 4, 'rgba(30,25,45,.22)'); }
+  for (const x of [330, 1590]) { archPath(ctx, x, 560, 150, 400); fillStroke(ctx, '#bfe0f2', 8); line(ctx, x, 165, x, 560, 8, '#4a4655'); line(ctx, x - 75, 380, x + 75, 380, 8, '#4a4655'); }
+  for (const x of [600, 1320]) { path(ctx, [[x - 62, 60], [x + 62, 60], [x + 62, 470], [x, 410], [x - 62, 470]], true); fillStroke(ctx, col, 6); path(ctx, [[x, 180], [x + 32, 230], [x, 280], [x - 32, 230]], true); fillStroke(ctx, '#f2c230', 5); }
+  for (const x of [470, 1450]) { line(ctx, x, 560, x, 470, 14, '#4a3222'); glow(ctx, x, 440, 190 + 14 * Math.sin(t * 11 + x), '255,190,90', .5); path(ctx, [[x - 20, 470], [x + 6 * Math.sin(t * 13 + x), 400], [x + 20, 470]], true); fillStroke(ctx, '#ff9a2a', 5); }
+  ctx.fillStyle = '#5f5b68'; ctx.fillRect(-600, FLOOR, 3200, 500); ctx.lineWidth = 6; ctx.strokeStyle = INK; line(ctx, -600, FLOOR, 2600, FLOOR, 6);
+  rrect(ctx, 640, FLOOR - 40, 640, 40, 4); fillStroke(ctx, '#77737f', 6); path(ctx, [[800, FLOOR - 40], [1120, FLOOR - 40], [1240, FLOOR + 400], [680, FLOOR + 400]], true); ctx.fillStyle = col; ctx.fill();
+  rrect(ctx, 830, FLOOR - 530, 260, 490, 26); fillStroke(ctx, '#c8963a', 7); rrect(ctx, 862, FLOOR - 495, 196, 330, 18); fillStroke(ctx, col, 5); for (const x of [835, 1085]) { circle(ctx, x, FLOOR - 540, 24); fillStroke(ctx, '#f2c230', 6); }
+}
+// 67b. "in the name of King Edward the Second": the king orders it from his throne; the mayor bows out with the ball
+const kingE2 = king({ x: 960, y: FLOOR - 40, s: 400, robe: '#2f5a8f', cols: ['#4a7ab0', '#4a7ab0'], beard: '#a8743a', flip: 1 });
+kingE2.pose(0, 'handsHips').face(0, 'angry').pose(tKing1 + .55, 'point', { hands: { L: [-.62, .5], R: [.95, .3] }, blend: .16 }).face(tKing1 + .5, 'shout').say(tKing1 + .5, tKing1 + 1.5).look(tKing1 + .5, [.8, .5]);
+const mayorB = person({ name: 'mayorB', x: 1500, s: 370, flip: -1, hat: 'beret', hatCol: '#2f4f8f', robe: '#2f4f8f', cols: ['#d8c08a', '#d8c08a'], pants: '#3a2a3a', chain: true, autoTurn: false, turn: .5 });
+mayorB.pose(0, 'carry', { hands: { L: [.55, .35], R: [.62, .32] }, lean: .08 }).face(0, 'calm').pose(tKing1 + 1.0, 'carry', { hands: { L: [.55, .5], R: [.62, .46] }, lean: .42, head: .2, blend: .3 }).face(tKing1 + .8, 'scared').prop(0, 1e9, (ctx, h) => football(ctx, h.R[0] - 26, h.R[1] - 34, 36, .3));
+const c67b = camera([[tKing1, { x: 1130, y: 560, z: 1.12 }], [cut(63), { x: 1180, y: 570, z: 1.28 }]]).hit(tKing1 + .62, 9);
+shot(tKing1, cut(63), (ctx, lt, t) => { c67b.apply(ctx, t); setThrone(ctx, t, '#2f4a7a'); kingE2.draw(ctx, t); mayorB.draw(ctx, t); }, { tr: 'cut', meta: { change: true } });
+cue(tKing1 + .1, 'sting', .3);
+// 68. 1363: another king makes it a crime: he points at the ball, a guard slams his halberd down
+const tPlay = L0(63) + 4.0, tCrime = L0(63) + 3.4, tCell = L0(63) + 5.05;
+const kingE3 = king({ x: 860, y: FLOOR - 40, s: 420, robe: '#6a2a6a', cols: ['#8a4a8a', '#8a4a8a'], beard: '#cfc8bc', flip: 1 });
+kingE3.pose(0, 'armsCrossed').face(0, 'bored').look(0, [.6, .4]).pose(L0(63) + 1.4, 'handsHips').face(L0(63) + 1.4, 'angry').emote(L0(63) + 1.6, 'anger', 1.6).pose(tCrime - .25, 'pointUp', { blend: .15 }).pose(tCrime, 'point', { hands: { L: [-.6, .5], R: [.93, .42] }, blend: .1 }).face(tCrime - .3, 'shout').say(tCrime - .3, tPlay - .1);
+const guardA = soldier({ x: 1650, flip: -1, name: 'guardA', autoTurn: false }); guardA.pose(0, 'stand', { hands: { L: [-.28, .93], R: [.55, .35] } }).face(0, 'determined').prop(0, 1e9, (ctx, h) => halberd(ctx, h.R[0], h.R[1]));
+const c68 = camera([[cut(63), { x: 1120, y: 540, z: 1.1 }], [tCrime - .2, { x: 1100, y: 560, z: 1.24 }], [tPlay, { x: 1120, y: 570, z: 1.32 }]]).hit(tCrime + .05, 16);
+shot(cut(63), tPlay, (ctx, lt, t) => {
+  c68.apply(ctx, t); setThrone(ctx, t, '#6a2a6a', '#9a917f'); guardA.draw(ctx, t); kingE3.draw(ctx, t); football(ctx, 1290, FLOOR - 40, 44, .4);
+  stamp(ctx, t, tCrime + .05, 'A CRIME', 1290, FLOOR - 175, '#e8413a', 66); pinTag(ctx, 960, 110, '1363', 60);
+}, { tr: 'cut', meta: { change: true } });
+cue(tCrime + .05, 'stamp', .8);
+// 68b. "Play": Bix kicks a ball, and a guard's hand lands on his shoulder
+const tK2 = tPlay + .42, bix68 = bix({ x: 820, flip: 1, autoTurn: false, turn: .45 });
+bix68.pose(0, 'stand').face(0, 'laugh'); kick(bix68, tK2); bix68.face(tK2 + .44, 'shock').emote(tK2 + .42, '!', .8);
+const guardB = soldier({ x: 60, flip: 1, name: 'guardB', s: 390 });
+guardB.pose(0, 'run').move(tPlay - .1, tK2 + .4, 560, null, 'linear').face(0, 'angry').pose(tK2 + .32, 'point', { hands: { R: [.97, .1] }, blend: .1 });
+const c68b = camera([[tPlay, { x: 840, y: 600, z: 1.3 }], [tCell, { x: 760, y: 600, z: 1.42 }]]).hit(tK2 + .42, 8);
+shot(tPlay, tCell, (ctx, lt, t) => {
+  c68b.apply(ctx, t); setMedievalStreet(ctx, t); bix68.draw(ctx, t); guardB.draw(ctx, t);
+  const b = t < tK2 ? [955, FLOOR - 36] : arcBall(t, tK2, tK2 + .9, 955, 1700, 260); football(ctx, b[0], b[1], 36, t * 7);
+}, { tr: 'cut', meta: { change: true } });
+cue(tK2, 'hit', .55); cue(tK2 + .42, 'thud', .5);
+// 68c. "you could go to prison": the cell door slides shut in front of Bix
+const tBars = tCell + .5, tEndCell = cut(64);
+const bixCell = bix({ x: 960, flip: 1, autoTurn: false, turn: .1 });
+bixCell.pose(0, 'stand').face(0, 'scared').grip(tBars + .12, 1e9, 'L', () => [870, FLOOR - 235], .12).grip(tBars + .12, 1e9, 'R', () => [1050, FLOOR - 235], .12).face(tBars + .1, 'sad');
+function setCell(ctx, t) {
+  ctx.fillStyle = '#6a6672'; ctx.fillRect(-600, -600, 3200, 2200);
+  for (let y = -600; y < FLOOR; y += 80) { line(ctx, -600, y, 2600, y, 4, 'rgba(20,18,32,.35)'); for (let x = -600 + (((y + 600) / 80) & 1) * 80; x < 2600; x += 160) line(ctx, x, y, x, y + 80, 4, 'rgba(20,18,32,.35)'); }
+  rrect(ctx, 1200, 330, 170, 150, 8); fillStroke(ctx, '#bfe0f2', 8); for (const x of [1243, 1285, 1327]) line(ctx, x, 330, x, 480, 10, '#33303c');
+  ctx.save(); ctx.beginPath(); ctx.moveTo(1200, 480); ctx.lineTo(1370, 480); ctx.lineTo(1080, FLOOR); ctx.lineTo(760, FLOOR); ctx.closePath(); ctx.fillStyle = 'rgba(210,232,250,.14)'; ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#4a4652'; ctx.fillRect(-600, FLOOR, 3200, 600); line(ctx, -600, FLOOR, 2600, FLOOR, 6);
+  rrect(ctx, 480, FLOOR - 130, 230, 26, 6); fillStroke(ctx, '#7a5230', 6); for (const x of [510, 680]) line(ctx, x, FLOOR - 104, x, FLOOR, 14, '#5a3a22');
+}
+function cellDoor(ctx, k) {   // the frame stands still; the barred door slides across it (k 0 open, 1 shut)
+  const dx = lerp(-900, 0, k); ctx.save(); ctx.beginPath(); ctx.rect(560, 160, 800, 860); ctx.clip(); ctx.translate(dx, 0);
+  for (let x = 690; x <= 1230; x += 180) { line(ctx, x, 170, x, 1010, 22, '#2e2e36'); line(ctx, x - 4, 170, x - 4, 1010, 6, '#7a7a86'); }
+  for (const y of [300, 800]) line(ctx, 560, y, 1360, y, 24, '#2e2e36'); rrect(ctx, 1275, 520, 80, 110, 8); fillStroke(ctx, '#5a5a66', 6); circle(ctx, 1315, 565, 12); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
+}
+const c68c = camera([[tCell, { x: 960, y: 600, z: 1.4 }], [tEndCell, { x: 960, y: 610, z: 1.52 }]]).hit(tBars, 20);
+shot(tCell, tEndCell, (ctx, lt, t) => { c68c.apply(ctx, t); setCell(ctx, t); football(ctx, 1150, FLOOR - 34, 34, .3); bixCell.draw(ctx, t); cellDoor(ctx, easeIn(clamp((t - tBars + .3) / .3)));   if (t > tBars + .1) for (const x of [870, 1050]) { rrect(ctx, x - 20, FLOOR - 254, 40, 38, 15); ctx.fillStyle = INK; ctx.fill(); } }, { tr: 'cut', meta: { change: true } });
+cue(tBars, 'cell', .9);
+// 69. Scotland, 1457: football on one side of the links, golf on the other; the king bans the one, then the other
+const T69 = L0(64), tFoot = T69 + 3.2, tGolf = T69 + 4.15;
+function setLinks(ctx, t) {   // a grey sea, green hills, a stone tower house
+  vigSky(ctx, '#a9c9dc', '#eef1ea'); for (let i = 0; i < 4; i++) puff(ctx, ((i * 620 + t * 22) % 2800) - 400, 150 + (i % 2) * 80, .9);
+  ctx.fillStyle = '#5f8ea6'; ctx.fillRect(-600, FLOOR - 250, 3200, 260); for (let i = 0; i < 9; i++) { const x = ((i * 330 + t * 24) % 3000) - 500; line(ctx, x, FLOOR - 222 + (i % 2) * 26, x + 90, FLOOR - 222 + (i % 2) * 26, 5, 'rgba(255,255,255,.4)'); }
+  ctx.fillStyle = '#7f9f6a'; ctx.beginPath(); ctx.moveTo(-600, FLOOR); for (let x = -600; x <= 2600; x += 40) ctx.lineTo(x, FLOOR - 120 - 170 * Math.exp(-(((x - 960) / 330) ** 2)) - 26 * Math.sin(x / 170)); ctx.lineTo(2600, FLOOR + 10); ctx.closePath(); ctx.fill();
+  const cx = 1800, cy = FLOOR - 120; rrect(ctx, cx - 75, cy - 260, 150, 270, 4); fillStroke(ctx, '#a7a39c', 6); for (let i = 0; i < 4; i++) { rrect(ctx, cx - 81 + i * 44, cy - 290, 30, 36, 2); fillStroke(ctx, '#a7a39c', 5); } for (const y of [cy - 200, cy - 110]) { rrect(ctx, cx - 14, y, 28, 46, 12); fillStroke(ctx, '#4a4655', 4); }
+  ctx.fillStyle = '#86b562'; ctx.fillRect(-600, FLOOR - 60, 3200, 700); for (let i = 0; i < 40; i++) { const x = -500 + ((i * 397) % 3000), y = FLOOR - 40 + ((i * 53) % 260); line(ctx, x, y, x + 7, y - 20, 5, '#6b9a4a'); line(ctx, x + 10, y, x + 14, y - 16, 5, '#6b9a4a'); }
+}
+const kingS = king({ x: 960, y: FLOOR - 200, s: 340, robe: '#2f6a4a', cols: ['#4a8a62', '#4a8a62'], beard: '#c4622a', flip: -1, turn: 0 });
+kingS.pose(0, 'handsHips').face(0, 'bored').look(T69 + .4, [-.8, .4]).look(T69 + 1.2, [.8, .4]).face(T69 + 1.6, 'angry').emote(T69 + 1.8, 'anger', 1.3)
+  .pose(tFoot - .3, 'point', { hands: { L: [-.62, .5], R: [.95, .22] }, blend: .14 }).face(tFoot - .3, 'shout').say(tFoot - .4, tFoot + .5).turn(tFoot - .3, .5)
+  .flip(tGolf - .3, 1).pose(tGolf - .3, 'point', { hands: { L: [-.62, .5], R: [.95, .22] }, blend: .14 }).say(tGolf - .3, tGolf + .5);
+const bix69 = bix({ x: 330, s: 350, flip: 1, autoTurn: false, turn: .4 }), mate69 = villager(3, { x: 720, s: 330, flip: -1, name: 'mate69', autoTurn: false });
+const tKa = T69 + .75, tKb = T69 + 1.75, tKc = T69 + 2.6;
+bix69.pose(0, 'stand').face(0, 'laugh'); kick(bix69, tKa); kick(bix69, tKc); bix69.face(tFoot, 'shock').pose(tFoot + .4, 'shrug').face(tFoot + .5, 'sad');
+mate69.pose(0, 'stand').face(0, 'laugh'); kick(mate69, tKb); mate69.face(tFoot, 'shock').face(tFoot + .5, 'sad');
+function ball69(t) { const L = 440, Rr = 610; if (t < tKa) return [L, FLOOR - 34]; if (t < tKb) return arcBall(t, tKa, tKb, L, Rr, 90, FLOOR - 34); if (t < tKc) return arcBall(t, tKb, tKc, Rr, L, 90, FLOOR - 34); return arcBall(t, tKc, tKc + .7, L, Rr - 40, 60, FLOOR - 34); }
+// the golfer: both hands on a slim club; address, backswing, strike at tSw, follow-through
+const tSw = T69 + 2.35, golfer = person({ name: 'golfer', x: 1320, s: 350, flip: 1, cols: ['#b0702a', '#b0702a'], pants: '#5a4632', shoes: '#4a3222', hat: 'beret', hatCol: '#3a5a3a', autoTurn: false, turn: .25, smear: false });
+const GRIPS = { R: [.36, .6], L: [.32, .52] };
+golfer.pose(0, 'stand', { hands: GRIPS, lean: .14, head: .1 }).face(0, 'determined').look(0, [.6, .8]).pose(tSw - 1.0, 'stand', { hands: { R: [-.5, .16], L: [-.42, .2] }, lean: .06, blend: .5 }).pose(tSw - .1, 'stand', { hands: GRIPS, lean: .14, blend: .1 }).pose(tSw + .02, 'stand', { hands: { R: [.86, -.02], L: [.8, .06] }, lean: -.06, blend: .16 }).face(tSw + .2, 'grin').look(tSw + .15, [.8, -.7])
+  .pose(tGolf + .1, 'stand', { hands: GRIPS, lean: .1, blend: .3 }).face(tGolf, 'shock').face(tGolf + .5, 'sad').look(tGolf, [-.4, -.4]);
+const clubA = track([[0, .72, 'linear'], [tSw - 1.0, .72, 'linear'], [tSw - .45, 3.75, 'inout'], [tSw - .16, 3.75, 'linear'], [tSw, .72, 'in'], [tSw + .22, -1.0, 'out'], [tGolf, -1.0, 'linear'], [tGolf + .4, .72, 'inout']]);
+golfer.prop(0, 1e9, (ctx, h, fl, t) => { const a = clubA.at(t), x0 = h.R[0], y0 = h.R[1], L = Math.min(178, Math.sin(a) > .1 ? (FLOOR - 14 - y0) / Math.sin(a) : 178), x1 = x0 + Math.cos(a) * L, y1 = y0 + Math.sin(a) * L; line(ctx, x0 - Math.cos(a) * 26, y0 - Math.sin(a) * 26, x1, y1, 9, '#8a5a32'); line(ctx, x0 - Math.cos(a) * 26, y0 - Math.sin(a) * 26, x0 + Math.cos(a) * 34, y0 + Math.sin(a) * 34, 15, '#3a2a1a'); ctx.save(); ctx.translate(x1, y1); ctx.rotate(a - Math.PI / 2); rrect(ctx, -10, -9, 50, 22, 10); fillStroke(ctx, '#6b4024', 5); ctx.restore(); });
+const c69 = camera([[cut(64), { x: 960, y: 560, z: 1.0 }], [T69 + 1.8, { x: 960, y: 590, z: 1.1 }], [cut(65), { x: 960, y: 590, z: 1.14 }]]).hit(tFoot, 12).hit(tGolf, 12);
 shot(cut(64), cut(65), (ctx, lt, t) => {
-  c69.apply(ctx, t); setMedievalStreet(ctx, t); pinTag(ctx, 960, 110, 'SCOTLAND, 1457', 56);
-  const bx = ball69X(t), rolling = t < T69 + 1.5;
-  football(ctx, bx, FLOOR - 36 - (rolling ? Math.abs(Math.sin(t * 7)) * 60 : 0), 36, rolling ? t * 8 : 0);
-  window.__t69 = t; bix69.draw(ctx, t);
-  if (t > T69 + 1.6) stamp(ctx, t, T69 + 1.6, 'BANNED', bx + 60, FLOOR - 120, '#e8413a', 50);
-  if (t > T69 + 3.2) stamp(ctx, t, T69 + 3.2, 'BANNED', 1130, FLOOR - 470, '#e8413a', 50);
+  c69.apply(ctx, t); setLinks(ctx, t); kingS.draw(ctx, t);
+  line(ctx, 1670, FLOOR + 4, 1670, FLOOR - 250, 8, '#fffdf2'); path(ctx, [[1674, FLOOR - 250], [1674 + 84 + 6 * Math.sin(t * 6), FLOOR - 222], [1674, FLOOR - 192]], true); fillStroke(ctx, '#e8413a', 5); ellipse(ctx, 1670, FLOOR + 6, 26, 8); ctx.fillStyle = '#33402a'; ctx.fill();
+  mate69.draw(ctx, t); bix69.draw(ctx, t); const b = ball69(t); football(ctx, b[0], b[1], 34, t < tKc + .7 ? t * 6 : 0);
+  golfer.draw(ctx, t); const g = t < tSw ? [1546, FLOOR - 8] : arcBall(t, tSw, tSw + 1.0, 1546, 2150, 420, FLOOR - 8); circle(ctx, g[0], g[1], 12); fillStroke(ctx, '#fffdf2', 5);
+  pinTag(ctx, 960, 100, 'SCOTLAND, 1457', 56);
+  if (t > T69 + 1.0) { tag(ctx, 525, FLOOR + 74, 'FOOTBALL', 40); tag(ctx, 1380, FLOOR + 74, 'GOLF', 40); }
+  stamp(ctx, t, tFoot, 'BANNED', 525, FLOOR - 90, '#e8413a', 70); stamp(ctx, t, tGolf, 'BANNED', 1390, FLOOR - 90, '#e8413a', 70);
 }, { tr: 'zoom', meta: { change: true } });
-cue(T69 + 1.6, 'stamp', .7); cue(T69 + 2.95, 'swish', .6); cue(T69 + 3.2, 'stamp', .7);
-// 70. archery instead: boys over twelve line up at the targets
-const archers = [0, 1, 2].map(i => person({ x: 420 + i * 260, s: 270, flip: 1, prop(ctx, h) { ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = '#6b4024'; ctx.beginPath(); ctx.arc(h.R[0] - 30, h.R[1], 70, -1.1, 1.1); ctx.stroke(); line(ctx, h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] - 70 * Math.sin(1.1), h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] + 70 * Math.sin(1.1), 3, '#ddd'); ctx.restore(); }, cols: [['#6a8a4a', '#8a6a3a', '#4a6a8a'][i], ['#6a8a4a', '#8a6a3a', '#4a6a8a'][i]], hat: 'hair', hatCol: '#4a2c1a' }));
+cue(tKa, 'hit', .35); cue(tKb, 'hit', .3); cue(tKc, 'hit', .3); cue(tSw - .05, 'swish', .5); cue(tSw, 'click', .8); cue(tFoot, 'stamp', .75); cue(tGolf, 'stamp', .75);
+// 70. archery instead: the same king watches every man over twelve practise
+const archers = [0, 1, 2].map(i => person({ x: 560 + i * 230, s: 290, name: 'archer' + i, flip: 1, prop(ctx, h) { ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = '#6b4024'; ctx.beginPath(); ctx.arc(h.R[0] - 30, h.R[1], 70, -1.1, 1.1); ctx.stroke(); line(ctx, h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] - 70 * Math.sin(1.1), h.R[0] - 30 + 70 * Math.cos(1.1), h.R[1] + 70 * Math.sin(1.1), 3, '#ddd'); ctx.restore(); }, cols: [['#6a8a4a', '#8a6a3a', '#4a6a8a'][i], ['#6a8a4a', '#8a6a3a', '#4a6a8a'][i]], hat: 'hair', hatCol: '#4a2c1a' }));
 archers.forEach((p, i) => p.pose(0, 'point', { hands: { R: [.95, .3], L: [.2, .35] } }).face(0, 'determined'));
 archers[2].pose(L0(65) + 1.0, 'point', { hands: { R: [.95, .3], L: [-.15, .15] }, blend: .5 }).pose(L0(65) + 1.8, 'point', { hands: { R: [.95, .3], L: [.45, .3] }, blend: .06 });
-const c70 = camera([[cut(65), { x: 900, y: 600, z: 1.1 }], [cut(66), { x: 1060, y: 600, z: 1.15 }]]);
+const kingA = king({ x: 250, s: 350, robe: '#2f6a4a', cols: ['#4a8a62', '#4a8a62'], beard: '#c4622a', flip: 1 });
+kingA.pose(0, 'handsHips').face(0, 'determined').pose(L0(65) + .3, 'point', { hands: { L: [-.62, .5], R: [.95, -.05] } }).say(L0(65) + .2, L0(65) + 2).pose(L0(65) + 2.3, 'cheer', { blend: .18 }).face(L0(65) + 2.2, 'proud');
+const c70 = camera([[cut(65), { x: 900, y: 600, z: 1.1 }], [cut(66), { x: 920, y: 600, z: 1.15 }]]);
 shot(cut(65), cut(66), (ctx, lt, t) => {
-  c70.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400);
+  c70.apply(ctx, t); setLinks(ctx, t); kingA.draw(ctx, t);
   target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t));
-  const ax = lerp(1000, 1590, clamp((t - L0(65) - 1.8) / .3)); if (t > L0(65) + 1.8) line(ctx, ax - 90, FLOOR - 330, ax, FLOOR - 320, 8, '#5a3a22');
+  const ax = lerp(1130, 1590, clamp((t - L0(65) - 1.8) / .3)); if (t > L0(65) + 1.8) line(ctx, ax - 90, FLOOR - 330, ax, FLOOR - 320, 8, '#5a3a22');
   if (t > L0(65) + 2.6) tag(ctx, 700, 260, 'EVERY MAN OVER 12', 40);
 }, { meta: { change: true } });
 cue(L0(65) + 2.1, 'thud', .5);
@@ -278,7 +393,7 @@ const c72 = camera([[cut(67), { x: 850, y: 600, z: 1.1 }], [cut(68), { x: 1230, 
 shot(cut(67), cut(68), (ctx, lt, t) => {
   c72.apply(ctx, t); setMedievalStreet(ctx, t);
   [[120, FLOOR - 160, '1314'], [520, FLOOR - 170, '1363'], [1300, FLOOR - 160, '1548'], [1700, FLOOR - 180, '1667']].forEach(([x, y, l], i) => scroll(ctx, x, y, 120, l, (i % 2 ? .06 : -.05)));
-  bixF2.draw(ctx, t); const bx = bixF2.x(t) + 150; football(ctx, bx, FLOOR - 40 - Math.abs(Math.sin(t * 6)) * 110, 36, t * 8);
+  bixF2.draw(ctx, t); const bx = bixF2.x(t) + 150; football(ctx, bx, FLOOR - 36 - Math.abs(Math.sin(t * 6)) * 34, 36, t * 8);
   particles(ctx, t, Object.assign({}, FX.dust, { t0: cut(67), x: bixF2.x(t), y: FLOOR, n: 6, s: .4 }));
 }, { meta: { change: true } });
 
@@ -336,18 +451,23 @@ shot(cut(72), cut(73), (ctx, lt, t) => {
   if (t > L0(72) + 2.8) tag(ctx, 1240, 400, '5 SHILLINGS', 48);
 }, { meta: { change: true } });
 for (let i = 0; i < 5; i++) cue(L0(72) + .6 + i * .44, 'tick', .5);
-// 78. 1660: a crown rises like the sun; the wreath goes back up; Bix cheers
-const bixY = bix({ x: 640, flip: 1, autoTurn: false, turn: .2 });
-bixY.pose(0, 'stand').face(0, 'calm').pose(L0(73) + 2.4, 'cheerJump').face(L0(73) + 2.4, 'laugh').emote(L0(73) + 2.5, 'love', 1.4);
-const c78 = camera([[cut(73), { x: 950, y: 600, z: 1.1 }], [cut(101), { x: 950, y: 480, z: 1.0 }]]);
+// 78. 1660: Christmas comes back with a new king: the wreath goes up, the king walks in waving, the street cheers
+const tKin = L0(73) + 2.5;
+const bixY = bix({ x: 610, flip: 1, autoTurn: false, turn: .2 });
+bixY.pose(0, 'stand').face(0, 'calm').pose(L0(73) + 1.9, 'cheerJump').face(L0(73) + 1.9, 'laugh').emote(L0(73) + 2.0, 'love', 1.4);
+const fansY = [villager(0, { x: 400, name: 'fy0' }), villager(2, { x: 205, name: 'fy1' })];
+fansY.forEach((p, i) => p.pose(0, 'stand').face(0, 'calm').pose(L0(73) + 2.0 + i * .2, 'cheerJump', { rate: .9 + i * .1 }).face(L0(73) + 1.9, 'laugh'));
+const kingC = king({ x: 2250, s: 400, flip: -1, robe: '#a8283a', cols: ['#d8b04a', '#d8b04a'], beard: null, turn: .3 });
+kingC.pose(0, 'walk').face(0, 'happy').move(tKin - .4, tKin + 1.5, 1330, null, 'out').pose(tKin + 1.5, 'cheer', { hands: { L: [-.4, .7], R: [.45, -.88] } }).face(tKin + 1.3, 'grin');
+for (let i = 0; i < 5; i++) kingC.pose(tKin + 1.8 + i * .28, 'cheer', { hands: { L: [-.4, .7], R: [i % 2 ? .3 : .62, -.86] }, blend: .22 });
+const c78 = camera([[cut(73), { x: 900, y: 580, z: 1.1 }], [tKin, { x: 960, y: 580, z: 1.12 }], [cut(101), { x: 940, y: 590, z: 1.16 }]]);
 shot(cut(73), cut(101), (ctx, lt, t) => {
   c78.apply(ctx, t); setSnowStreet(ctx, t);
-  const r = easeOut(clamp((t - L0(73) - .4) / 2)); glow(ctx, 1500, lerp(900, 180, r), 360, '255,220,120', .6 * r); crownNoFace(ctx, 1500, lerp(900, 180, r), .8);
-  const w = clamp((t - L0(73) - 1.8) / .4); if (w > 0) wreath(ctx, 950, lerp(-200, FLOOR - 300, backOut(w)));
-  bixY.draw(ctx, t);
-  if (t > L0(73) + 1.0) tag(ctx, 400, 200, '1660', 48);
+  const w = clamp((t - L0(73) - 1.5) / .4); if (w > 0) wreath(ctx, 950, lerp(-200, FLOOR - 300, backOut(w)));
+  fansY[1].draw(ctx, t); fansY[0].draw(ctx, t); bixY.draw(ctx, t); kingC.draw(ctx, t);
+  pinTag(ctx, 960, 100, '1660', 60);
 }, { meta: { change: true } });
-cue(L0(73) + .4, 'riser', .35); cue(L0(73) + 2.2, 'ding', .5);
+cue(L0(73) + 1.85, 'ding', .5); cue(tKin + .6, 'cheer', .4);
 // 78b. POWER fills the third slot
 const tPower = L0(101) + 1.0, guide3 = boardGuide(cut(101), tPower);
 const c101 = camera([[cut(101), { x: 960, y: 540, z: 1.0 }], [cut(74), { x: 1020, y: 520, z: 1.1 }]]);

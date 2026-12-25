@@ -26,6 +26,11 @@ thumbnails, but not the maker's opinion of the film. They look at every sheet, a
   labels covering things, colour, consistency of characters and props, maps, thumbnail against title.
 - **Both, the two-second test:** ignore every word on screen. Does the picture alone still show what is happening? If only
   labels and boxes are left, the shot needs an object or an action.
+- **Both, who and what:** every person the narrator says acts (a king, a mayor, a guard) must be on screen doing it. A crown,
+  a paper or a stamp on its own is not the person. (Owner's note, 2026-12-25: the kings were floating crowns, the football ban a
+  ball in a cage, and nobody could tell football from golf. Neither reviewer flagged it.)
+- **Both, sound and picture:** name the action on screen, then the sound cue listed for it in `cues.json`. A building going up
+  sounds of hammers and saws, not of thuds.
 - **Both, build order:** things appear in the order the narrator says them, and the last one holds about a second before the cut.
 - **The ending:** a spoken last line and one clear request; no silent card, no empty box.
 

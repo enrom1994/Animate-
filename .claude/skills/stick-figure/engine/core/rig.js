@@ -211,6 +211,13 @@ function drawFigure(ctx, f) {
     else if (f.shoes) { ellipse(ctx, q[2] + fl * .03 * s, q[3], .05 * s, .03 * s); ctx.fillStyle = f.shoes; ctx.fill(); ctx.lineWidth = ol; ctx.strokeStyle = INK; ctx.stroke(); }
   };
   const hand = (q, col, k) => drawHand(ctx, (p.hs && p.hs[k]) || 'fist', q, col, f.style === 'classic' ? .036 * s : lw * .55, f.style === 'classic' ? 0 : ol, fl, f.style === 'classic');
+  // a long robe or cape hanging behind the figure (f.robe = colour), with a fur hem; it swings back when the figure moves
+  if (f.robe && !limbsOnly) {
+    const sw = clamp(-(f.vx || 0) / s * .12, -.16, .16) * s + Math.sin((window.__T || 0) * 2 + (f.seed || 0)) * .008 * s, top = neckY + .0 * s, bot = Math.min(hipY + legL * s * .86, f.y - .03 * s);
+    const cape = (k0) => { const y0 = lerp(top, bot, k0), w0 = lerp(.1, .25, k0) * s; ctx.beginPath(); ctx.moveTo(lerp(neckX, hipX + sw, k0) - w0, y0); ctx.quadraticCurveTo(hipX - .2 * s + sw * .5, lerp(y0, bot, .5), hipX - .26 * s + sw, bot); ctx.quadraticCurveTo(hipX + sw, bot + .035 * s, hipX + .26 * s + sw, bot); ctx.quadraticCurveTo(hipX + .2 * s + sw * .5, lerp(y0, bot, .5), lerp(neckX, hipX + sw, k0) + w0, y0); ctx.closePath(); };
+    ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; cape(0); ctx.fillStyle = f.robe; ctx.fill(); ctx.stroke();
+    if (f.fur !== false) { ctx.save(); cape(0); ctx.clip(); ctx.beginPath(); ctx.moveTo(hipX - .4 * s, bot - .055 * s); ctx.quadraticCurveTo(hipX, bot - .02 * s, hipX + .4 * s, bot - .055 * s); ctx.lineTo(hipX + .4 * s, bot + .1 * s); ctx.lineTo(hipX - .4 * s, bot + .1 * s); ctx.closePath(); ctx.fillStyle = '#f7f1e4'; ctx.fill(); ctx.stroke(); ctx.restore(); }
+  }
   // far side
   foot(limb(hipX - fl * .03 * s, hipY, feet.L, st.leg, -fl, far, lw), far);
   const qa = arm('L', far); hand(qa, far, 'L');
@@ -265,6 +272,12 @@ function drawFigure(ctx, f) {
   // the scarf's wrap round the neck sits over the body, under the head
   if (scarfFront) scarfTail();
   if (f.scarf && !limbsOnly) { const wk = clamp((hr + .012 * s) / (st.headOff * s), 0, 1); ctx.save(); ctx.translate(lerp(headX, neckX, wk), lerp(headY, neckY, wk)); ctx.rotate(p.lean * fl); rrect(ctx, -.115 * s, -.035 * s, .23 * s, .07 * s, .035 * s); ctx.fillStyle = f.scarf; ctx.fill(); ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+  if (f.robe && !limbsOnly) {
+    const wk = clamp((hr + .02 * s) / (st.headOff * s), 0, 1), cxx = lerp(headX, neckX, wk), cyy = lerp(headY, neckY, wk);
+    if (f.chain) { ctx.beginPath(); ctx.moveTo(cxx - .1 * s, cyy); ctx.quadraticCurveTo(cxx, cyy + .26 * s, cxx + .1 * s, cyy); ctx.lineWidth = .03 * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = .016 * s; ctx.strokeStyle = '#f2c230'; ctx.stroke(); circle(ctx, cxx, cyy + .14 * s, .028 * s); ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.lineWidth = st.outline * s * .7; ctx.strokeStyle = INK; ctx.stroke(); }
+    rrect(ctx, cxx - .15 * s, cyy - .035 * s, .3 * s, .085 * s, .042 * s); ctx.fillStyle = f.fur === false ? f.robe : '#f7f1e4'; ctx.fill(); ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; ctx.stroke();
+    if (f.fur !== false) { ctx.lineWidth = .009 * s; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(cxx + i * .052 * s, cyy - .004 * s); ctx.lineTo(cxx + i * .052 * s, cyy + .02 * s); ctx.stroke(); } }
+  }
   // head
   if (!limbsOnly) {
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY);
@@ -272,6 +285,11 @@ function drawFigure(ctx, f) {
   circle(ctx, headX, headY, hr); ctx.fillStyle = RIG_HEAD; ctx.fill();
   if (f.style === 'classic') { ctx.save(); circle(ctx, headX, headY, hr); ctx.clip(); ctx.beginPath(); ctx.arc(headX, headY, hr + 1, 0, TAU); ctx.arc(headX - fl * hr * .24, headY - hr * .22, hr, 0, TAU, true); ctx.fillStyle = RIG_HEAD_SH; ctx.fill(); ctx.restore(); }
   circle(ctx, headX, headY, hr); ctx.lineWidth = st.outline * s; ctx.strokeStyle = f.style === 'trait' ? ink : INK; ctx.stroke();
+  if (f.beard) {   // a full beard along the jaw to a soft point; the mouth is drawn on top of it
+    ctx.beginPath(); ctx.moveTo(headX - hr * .99, headY + hr * .1); ctx.quadraticCurveTo(headX - hr * .98, headY + hr * 1.0, headX + fl * hr * .12, headY + hr * 1.42); ctx.quadraticCurveTo(headX + hr * .98, headY + hr * 1.0, headX + hr * .99, headY + hr * .1);
+    ctx.quadraticCurveTo(headX + hr * .62, headY + hr * .34, headX + fl * hr * .16, headY + hr * .27); ctx.quadraticCurveTo(headX - hr * .62, headY + hr * .34, headX - hr * .99, headY + hr * .1); ctx.closePath();
+    ctx.fillStyle = f.beard; ctx.fill(); ctx.lineWidth = st.outline * s * .8; ctx.strokeStyle = INK; ctx.stroke();
+  }
   if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
   // a single curl of hair on top that lags behind the head's movement and springs back (f.curl = colour)
   if (f.curl) {
@@ -321,6 +339,7 @@ function drawHand(ctx, shape, q, col, u, edge, fl, classic) {
 function drawEmote(ctx, kind, x, y, r, age, dur, side, lift = 0) {
   if (age < 0 || age > dur) return;
   if (lift && ['!', '?', 'idea', 'zzz', 'stars', 'love', 'music'].includes(kind)) y -= lift * r;   // clear a hair curl or a tall hat
+  if (lift && kind === 'anger') x += side * r * .45;
   if (kind !== 'sweat' && kind !== 'shock') r *= 1.35;
   const pop = age < .22 ? EASES_BACK(age / .22) : 1, fade = clamp((dur - age) / .25), T = age;
   ctx.save(); ctx.globalAlpha *= fade; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -401,6 +420,17 @@ function drawHat(ctx, kind, x, y, r, col, fl, lw) {
   else if (kind === 'cap') { ctx.beginPath(); ctx.ellipse(x, y - r * .4, r * 1.0, r * .66, 0, Math.PI, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x + fl * r * .85, y - r * .42, r * .6, r * .12, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
   else if (kind === 'hair') { ctx.beginPath(); ctx.arc(x, y, r * 1.02, Math.PI * 1.05, -Math.PI * .05); ctx.quadraticCurveTo(x + fl * r * .3, y - r * .55, x - fl * r * .2, y - r * .45); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
 
+  else if (kind === 'crown') {   // a gold crown: a band, five points with balls, red and blue stones
+    const w = r * .92, y0 = y - r * .5, y1 = y - r * .82, pk = y - r * 1.5;
+    ctx.beginPath(); ctx.moveTo(x - w, y0); ctx.lineTo(x - w * 1.12, pk + r * .12); ctx.lineTo(x - w * .56, y1); ctx.lineTo(x - w * .02, pk - r * .12); ctx.lineTo(x + w * .56, y1); ctx.lineTo(x + w * 1.12, pk + r * .12); ctx.lineTo(x + w, y0); ctx.quadraticCurveTo(x, y0 + r * .16, x - w, y0); ctx.closePath();
+    ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.stroke();
+    for (const [dx, dy] of [[-1.12, pk + r * .12], [-.02, pk - r * .12], [1.12, pk + r * .12]]) { circle(ctx, x + w * dx, dy, r * .11); ctx.fillStyle = '#fff2b0'; ctx.fill(); ctx.stroke(); }
+    [-.55, 0, .55].forEach((dx, i) => { circle(ctx, x + w * dx, y0 - r * .1 + (i === 1 ? r * .05 : 0), r * .1); ctx.fillStyle = i === 1 ? '#2f6fd8' : '#d6342c'; ctx.fill(); ctx.lineWidth = lw * .6; ctx.stroke(); ctx.lineWidth = lw; });
+  }
+  else if (kind === 'beret') {   // a soft medieval cap that flops to the back, with a feather
+    ctx.beginPath(); ctx.moveTo(x + fl * r * .95, y - r * .5); ctx.quadraticCurveTo(x + fl * r * .85, y - r * 1.25, x - fl * r * .2, y - r * 1.2); ctx.quadraticCurveTo(x - fl * r * 1.5, y - r * 1.1, x - fl * r * 1.35, y - r * .42); ctx.quadraticCurveTo(x - fl * r * .2, y - r * .28, x + fl * r * .95, y - r * .5); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - fl * r * .7, y - r * .7); ctx.quadraticCurveTo(x - fl * r * 1.2, y - r * 1.7, x - fl * r * 1.9, y - r * 1.55); ctx.quadraticCurveTo(x - fl * r * 1.5, y - r * 1.05, x - fl * r * .7, y - r * .7); ctx.closePath(); ctx.fillStyle = '#fffdf2'; ctx.fill(); ctx.lineWidth = lw * .7; ctx.stroke();
+  }
   else if (kind === 'headband') { rrect(ctx, x - r * 1.02, y - r * .62, r * 2.04, r * .26, r * .1); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - fl * r, y - r * .5); ctx.quadraticCurveTo(x - fl * r * 1.5, y - r * .3, x - fl * r * 1.7, y + r * .1); ctx.lineWidth = r * .14; ctx.strokeStyle = col; ctx.stroke(); }
   ctx.restore();
 }

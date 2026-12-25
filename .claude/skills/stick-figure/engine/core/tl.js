@@ -140,7 +140,7 @@ function actor(o) {
       if (v > .07) { const k = Math.min(1, (v - .07) / .1); for (const [dt, al] of [[2 / 60, .16], [1 / 60, .3]]) drawFigure(ctx, Object.assign({}, A.state(t - dt, extra), { name: '_ghost', limbsOnly: true, shadow: false, alpha: (f.alpha ?? 1) * al * k })); }
     }
     const out = drawFigure(ctx, f);
-    if (out && f.name !== '_ghost') for (const [t0, kind, dur] of emotes) drawEmote(ctx, kind, out.head[0], out.head[1], out.head[2], t - t0, dur, f.flip || 1, f.curl || f.hat === 'tophat' || f.hat === 'bun' ? .75 : 0);
+    if (out && f.name !== '_ghost') for (const [t0, kind, dur] of emotes) drawEmote(ctx, kind, out.head[0], out.head[1], out.head[2], t - t0, dur, f.flip || 1, f.curl || f.hat === 'tophat' || f.hat === 'crown' || f.hat === 'beret' || f.hat === 'bun' ? .75 : 0);
     return out;
   };
   return A;

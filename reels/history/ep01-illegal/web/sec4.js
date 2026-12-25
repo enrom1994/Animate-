@@ -113,9 +113,11 @@ for (let i = 0; i < 11; i++) cue(L0(77) + .6 + i * .8, 'thud', i < 2 ? .35 : i <
 const c83 = camera([[cut(78), { x: 820, y: 600, z: 1.2 }], [cut(79), { x: 1080, y: 600, z: 1.35 }]]);
 shot(cut(78), cut(79), (ctx, lt, t) => { c83.apply(ctx, t); londonRoom(ctx, t); pinTag(ctx, 240, 110, 'LONDON', 60); }, { tr: 'whip', dir: 'left', meta: { kind: 'establish', change: true } });
 cue(cut(78) + .3, 'cheer', .3);
-// 84. a royal decree nailed to the door (a crown on the paper, no face)
+// 84. the king slaps his decree on the coffee-house door, then rants at it
 const tDecree = L0(79) + .6, tGossip = L0(79) + 2.6;
 const c84 = camera([[cut(79), { x: 960, y: 500, z: 1.1 }], [tGossip, { x: 960, y: 480, z: 1.25 }]]).hit(tDecree, 14);
+const kingL = king({ x: 1270, s: 400, flip: -1, robe: '#a8283a', cols: ['#d8b04a', '#d8b04a'], beard: null, turn: .5 });
+kingL.pose(0, 'stand').face(0, 'angry').grip(tDecree - .3, tDecree + .35, 'R', t => [lerp(1190, 1100, clamp((t - tDecree + .2) / .2)), 580], .2).pose(tDecree + .5, 'point', { hands: { L: [-.6, .5], R: [.8, .05] } }).say(L0(79), tGossip).face(tDecree + .4, 'shout').emote(tDecree + .5, 'anger', 1.4);
 function londonDoor(ctx, t, open = 0) {
   ctx.fillStyle = '#4a3a30'; ctx.fillRect(-400, -400, 2800, 1900);
   for (let y = -400; y < 1100; y += 80) for (let x = -400 + (y / 80 % 2) * 70; x < 2400; x += 140) { rrect(ctx, x + 3, y + 3, 134, 74, 6); fillStroke(ctx, '#7a4a3a', 4); }
@@ -125,8 +127,7 @@ function londonDoor(ctx, t, open = 0) {
 }
 shot(cut(79), tGossip, (ctx, lt, t) => {
   c84.apply(ctx, t); londonDoor(ctx, t, 0);
-  lawPage(ctx, t, tDecree, 960, 470, 'BY THE KING', '', 300, .03);
-  if (t > tDecree) crownNoFace(ctx, 960, 620, .5);
+  lawPage(ctx, t, tDecree, 960, 470, 'BY THE KING', '', 300, .03); kingL.draw(ctx, t);
 }, { meta: { change: true } });
 cue(tDecree, 'thud', .7);
 // 85. inside: gossip bubbles drift up
@@ -203,17 +204,19 @@ shot(cut(83), tChest, (ctx, lt, t) => {
   if (t > tSlap) stamp(ctx, t, tSlap, 'BANNED', 520, 330, '#e8413a', 80);
 }, { tr: 'whip', dir: 'left', meta: { change: true } });
 cue(tSlap, 'hit', .8);
-// 88b. why: the king's coins (a crown over a chest, no figure) stream out over the border to the coffee cart, until the chest slams shut
+// 88b. why: the king's coins stream out of his chest over the border to the coffee cart, until the chest slams shut
 const COINS = Array.from({ length: 16 }, (_, i) => tChest + .05 + i * .14).filter(x => x + .8 < tShut + .3);
 const HEAP = []; for (let r = 0; r < 5; r++) for (let k = 0; k < 7 - r; k++) HEAP.push([815 + r * 20 + k * 40 + 60, FLOOR + 2 - r * 30]);
-const c88b = camera([[tChest, { x: 1330, y: 560, z: 1.3 }], [tChest + 1.5, { x: 960, y: 570, z: 1.05 }, 'inout'], [tShut, { x: 1000, y: 570, z: 1.08 }], [cut(84), { x: 1160, y: 570, z: 1.25 }]]).hit(tShut, 16);
+const c88b = camera([[tChest, { x: 1330, y: 560, z: 1.3 }], [tChest + 1.5, { x: 1100, y: 570, z: 1.05 }, 'inout'], [tShut, { x: 1110, y: 570, z: 1.07 }], [cut(84), { x: 1190, y: 570, z: 1.2 }]]).hit(tShut, 16);
+const kingP = king({ x: 1830, s: 400, flip: -1, robe: '#2f4a7a', cols: ['#4a6aa0', '#4a6aa0'], beard: null, turn: .4 });
+kingP.pose(0, 'scared').face(0, 'scared').look(0, [.7, .2]).emote(tChest + .3, 'sweat', 1.6).pose(tShut - .3, 'reachUp', { blend: .15 }).pose(tShut - .08, 'push', { hands: { L: [.8, .3], R: [.86, .26] }, blend: .08 }).face(tShut - .3, 'angry');
 bix88.face(tChest, 'scared').look(tChest + .2, [.9, -.2]).face(tShut, 'sad').pose(tShut, 'stand');
 shot(tChest, cut(84), (ctx, lt, t) => {
   c88b.apply(ctx, t); setBorder(ctx, t, 1);
   const got = COINS.filter(x => t > x + .8).length; cartB(ctx, bix88.x(t) - 330); bix88.draw(ctx, t);
   for (let i = 0; i < got; i++) coin(ctx, HEAP[i][0], HEAP[i][1], 24, '');
   const shut = easeIn(clamp((t - tShut + .15) / .15)); chest(ctx, 1560, FLOOR, 1 - shut);
-  const last = COINS.filter(x => t > x).pop() || 0; crownNoFace(ctx, 1600 + Math.sin(t * 50) * 8 * clamp(1 - (t - last) / .12), lerp(FLOOR - 470, FLOOR - 255, shut), .95);
+  kingP.draw(ctx, t);
   COINS.forEach((x, i) => { const u = (t - x) / .8; if (u > 0 && u < 1) coin(ctx, lerp(1560, HEAP[i][0], u), lerp(FLOOR - 170, HEAP[i][1], u) - 330 * Math.sin(u * Math.PI), 34, '', u * 7); });
 }, { meta: { change: true } });
 COINS.forEach((x, i) => { if (i % 2 === 0) cue(x + .8, 'tick', .3); });
@@ -236,8 +239,8 @@ tR.forEach(x => cue(x + .3, 'thud', .7));
 const tCb = [L0(86), L0(86) + 2.35, L0(86) + 4.5];
 const c91a = camera([[cut(86), { x: 960, y: 540, z: 1.1 }], [tCb[1] - .2, { x: 1000, y: 540, z: 1.2 }]]);
 shot(cut(86), tCb[1] - .2, (ctx, lt, t) => { c91a.apply(ctx, t); factoryBelt(ctx, t); salesArrow(ctx, t, cut(86) + .3, 1420, 520); }, { meta: { change: true } });
-const c91b = camera([[tCb[1] - .2, { x: 1000, y: 600, z: 1.1 }], [tCb[2] - .2, { x: 1100, y: 600, z: 1.18 }]]);
-shot(tCb[1] - .2, tCb[2] - .2, (ctx, lt, t) => { c91b.apply(ctx, t); vigSky(ctx, '#9fd0ee', '#e6f1f2'); ctx.fillStyle = '#8ab86a'; ctx.fillRect(-400, FLOOR, 2800, 400); target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t)); crownNoFace(ctx, 700, 330, .8); }, { meta: { change: true } });
+const c91b = camera([[tCb[1] - .2, { x: 900, y: 600, z: 1.1 }], [tCb[2] - .2, { x: 950, y: 600, z: 1.17 }]]);
+shot(tCb[1] - .2, tCb[2] - .2, (ctx, lt, t) => { c91b.apply(ctx, t); setLinks(ctx, t); kingA.draw(ctx, t); target(ctx, 1600, FLOOR - 320); archers.forEach(p => p.draw(ctx, t)); }, { meta: { change: true } });
 const c91c = camera([[tCb[2] - .2, { x: 960, y: 580, z: 1.25 }], [cut(87), { x: 960, y: 580, z: 1.42 }]]);
 shot(tCb[2] - .2, cut(87), (ctx, lt, t) => { c91c.apply(ctx, t); londonRoom(ctx, t, 1); }, { meta: { change: true } });
 // 92. "here's the twist": the stamps start to shake and crack

@@ -135,6 +135,9 @@ REAL = {
   'pop': [('cartoon/hard_pop_click_mixkit2364.mp3', -6, .4), ('cartoon/explainer_video_pops_whoosh_light_pop_mixkit3005.mp3', -6, .5)],
   'click': [('foley/on_or_off_light_switch_tap_mixkit2585.mp3', -4, .4), ('kitchen/electric_switch_mixkit1808.mp3', -4, .4)],
   'tick': [('foley/clinking_coins_mixkit1993.mp3', -8, .5), ('foley/coins_sound_mixkit2003.mp3', -8, .5)],
+  'hammer': [('foley/metal_hammer_hit_mixkit833.mp3', -6, .45), ('foley/wood_hard_hit_stamp_mixkit2182.mp3', -4, .45)],
+  'build': [('ambience/wooden_construction_assembly_ambience_mixkit797.mp3', 3, 5.5, 22.0)],   # hammering on a building site; a 4th value = start here in the file and play from the cue (no peak alignment)
+  'cell': [('foley/prison_metal_door_close_mixkit201.mp3', 0, 1.8)],
   'clank': [('foley/metal_hammer_hit_mixkit833.mp3', -1, 1.0)],
   'boom': [('impact/big_cinematic_impact_mixkit788.mp3', -2, 2.5), ('impact/epic_movie_impact_mixkit2901.mp3', -2, 2.5)],
   'sting': [('impact/suspense_cinematic_impact_mixkit2917.mp3', -4, 2.0)],
@@ -152,14 +155,15 @@ REAL = {
   'door': [('foley/door_hard_shut_mixkit196.mp3', -2, 1.0)],
   'crowd': [('ambience/people_in_fair_ambience_and_laughter_mixkit368.mp3', -6, 4.0)],
 }
-def decode(path, maxs):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+def decode(path, maxs, start=None):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', *(['-ss', str(start)] if start else []), '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     x = np.frombuffer(raw, np.float32).astype(float)
     if not len(x): return None
     e = np.abs(x); th = .02 * e.max(); i0 = max(0, int(np.argmax(e > th)) - int(.005 * SR)); x = x[i0:]   # trim leading silence
     x = x[:int(maxs * SR)]; f = min(len(x) // 4, int(.08 * SR)); x[-f:] *= np.linspace(1, 0, f) ** 2     # cap length with a fade
     w = int(.03 * SR); en = np.sqrt(np.convolve(x ** 2, np.ones(w) / w, 'same'))
     pk = int(np.argmax(en)); loud = np.sqrt(np.mean(x[max(0, pk - w * 3):pk + w * 3] ** 2)) or 1
+    if start: x[:int(.15 * SR)] *= np.linspace(0, 1, int(.15 * SR)); pk = 0
     return x / loud * .17, pk / SR                                                                         # level by the loud part
 
 
@@ -254,14 +258,14 @@ def main():
         return cache[name]
     # real takes: film.json "sfx_files" first, then the kit library; each name keeps a turn counter so takes rotate
     takes, turn, real_cache = {}, {}, {}
-    for name, lst in REAL.items(): takes[name] = [(os.path.join(KIT, f), g, m) for f, g, m in lst if os.path.exists(os.path.join(KIT, f))]
+    for name, lst in REAL.items(): takes[name] = [(os.path.join(KIT, e[0]), *e[1:]) for e in lst if os.path.exists(os.path.join(KIT, e[0]))]
     for name, lst in fj.get('sfx_files', {}).items():
         takes[name] = [(p if os.path.isabs(p) else os.path.join(film, p), 0, 4.0) for p in lst]
     def real(name):
         tk = takes.get(name) or []
         if not tk: return None
-        k = turn.get(name, 0); turn[name] = k + 1; path, g, m = tk[k % len(tk)]
-        if path not in real_cache: real_cache[path] = decode(path, m)
+        k = turn.get(name, 0); turn[name] = k + 1; path, g, m, *st = tk[k % len(tk)]
+        if path not in real_cache: real_cache[path] = decode(path, m, st[0] if st else None)
         r = real_cache[path]
         return None if r is None else (r[0] * 10 ** (g / 20), r[1])
     cues = list(cj.get('cues', []))

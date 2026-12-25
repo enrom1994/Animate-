@@ -178,7 +178,9 @@ function wreath(ctx, x, y, r = 62) {
 }
 function football(ctx, x, y, r = 34, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); circle(ctx, 0, 0, r); fillStroke(ctx, '#c9a06a', 6);
-  line(ctx, -r * .7, 0, r * .7, 0, 4, '#5a3a22'); for (let i = -2; i <= 2; i++) line(ctx, i * r * .25, -6, i * r * .25, 6, 4, '#5a3a22'); ctx.restore();
+  // stitched leather panels (an old hand-sewn ball), not modern laces
+  ctx.save(); circle(ctx, 0, 0, r - 2); ctx.clip(); ctx.lineWidth = Math.max(3, r * .1); ctx.strokeStyle = '#6b4024';
+  ctx.beginPath(); ctx.moveTo(-r, -r * .35); ctx.quadraticCurveTo(0, r * .1, r, -r * .35); ctx.moveTo(-r, r * .55); ctx.quadraticCurveTo(0, r * .2, r, r * .55); ctx.moveTo(-r * .1, -r); ctx.quadraticCurveTo(r * .12, -r * .5, 0, -r * .12); ctx.moveTo(-r * .45, r * .36); ctx.lineTo(-r * .3, r); ctx.moveTo(r * .45, r * .36); ctx.lineTo(r * .3, r); ctx.stroke(); ctx.restore(); ctx.restore();
 }
 function setTodayKitchen(ctx, t) {
   ctx.fillStyle = '#f6efe6'; ctx.fillRect(-1200, -800, 4400, FLOOR + 800);
