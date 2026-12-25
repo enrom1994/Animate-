@@ -167,4 +167,5 @@ python3 /home/user/Animate-/.claude/skills/stick-figure/engine/core/sound.py . -
 - They then reviewed the fixed film. Both: publish, no must-fix points. Their best remaining suggestions were done as well, in the final file:
   butter stays yellow under its stamp, London arms, a candle for the plotters, crowd counter off the temple, chips clear of the cards.
 - New: an "N OF 8" counter at each topic; labels pinned to the screen; end card with a WATCH NEXT box and music to the last second.
+- Final file: 12,699 frames, -14.2 LUFS, true peak -1.1 dBFS; 2D check 0 errors.
 - Timing is unchanged, so `subtitles.srt` and the chapters still fit.
