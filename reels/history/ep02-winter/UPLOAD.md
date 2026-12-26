@@ -1,0 +1,61 @@
+# Everyday Life in History, ep. 2: the winter of 1709: upload sheet
+
+**File:** `ep02_winter_upload.mp4` (1920×1080, 30 fps, 9:25). Not in git. Rebuild: `bash tools/renderall.sh`, then the encode line at the bottom.
+**Subtitles:** `subtitles.srt`, English. **Thumbnail:** made by the owner in ChatGPT from `thumb/PROMPT.md`. It may only show things that are in the film.
+
+## Before you press publish
+1. **Listen once, start to finish.** Voice, music and effects were checked by measurement and speech recognition, not by ear. Listen for the French names: Mâcon, Jeanne, Luc, couvre-feu.
+2. **Keep the music credits in the description.** Two tracks are CC BY 4.0 and require them.
+3. The owner's opinion line (playbook rule 23) is **not in the film yet**: it has to come from the owner.
+4. The film ends by pointing at "8 Everyday Things That Were Once Illegal". That video should be public first, so the end screen can link to it.
+
+## Title
+How People Survived the Coldest Winter in 500 Years
+
+## Description
+```
+France, January 1709. The last log is burning, the bucket by the fire has frozen solid, and six people share one bed with a cow standing beside it. This is one night on one small farm, and the year that came after it. The cold was not the biggest killer. And the seed that saved people was against the law.
+
+The family is invented. The cold, the prices, the banned seed and the numbers come from the sources below.
+
+0:00 Three in the morning
+0:37 Twelve hours earlier
+1:37 One room, one fire, one cow
+2:25 Burn the wood or save it
+3:01 Six people in one bed
+4:15 The palace of Versailles
+4:53 Forty steps to the wood pile
+5:44 Dawn
+6:44 The black wheat
+7:25 The forbidden seed
+8:26 One year later
+
+Sources
+- National Geographic History: Europe's winter of 1709 https://www.nationalgeographic.com/history/history-magazine/article/1709-deep-freeze-europe-winter
+- Météo-France, interview with Emmanuel Le Roy Ladurie (death toll, after Marcel Lachiver) https://meteofrance.com/meteo-a-z/le-grand-hiver-1709
+- Météo-Paris (temperatures) https://www.meteo-paris.com/actualites/le-grand-hiver-de-1709-en-france-et-en-europe
+- Bénet of Mâcon, quoted in "Grand hiver de 1709", French Wikipedia
+- Saint-Simon, Mémoires (the barley ban, the ice in the glasses)
+- Parish register of Colombier-en-Brionnais https://clio-texte.clionautes.org/grand-hyver-1709.html
+- A. Roger Ekirch, At Day's Close (beds, animals and sleep at night)
+- Merriam-Webster, "curfew"
+
+Death tolls for 1709 are estimates. Historians have given figures from about 200,000 to 800,000. The film uses Lachiver's.
+
+Music
+'Awakening' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+'Eidolon' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+J.S. Bach, Goldberg Variations: Aria and Aria da capo, played by Kimiko Ishizaka (Open Goldberg Variations, CC0)
+```
+
+## Tags
+great frost of 1709, winter of 1709, coldest winter in history, how people survived winter, life in the 1700s, everyday life in history, Versailles, Louis XIV, famine, curfew, history explained, animated history
+
+## Settings
+- Altered or synthetic content: **No** [Likely]: plainly drawn, and the narration is a synthetic voice that imitates nobody.
+- Made for kids: No. Category: Education. Over 8 minutes, so mid-roll ads can run. Place them at 3:01 and 6:00, never inside 8:33-8:49.
+- End screen: from **9:13** to the end (about 11 s). Put the video element in the empty sky at the right.
+
+## Rebuild
+`bash tools/renderall.sh`; then
+`ffmpeg -i ep02_winter.mp4 -c:v libx264 -b:v 5000k -maxrate 7000k -bufsize 12000k -preset medium -c:a copy -movflags +faststart ep02_winter_upload.mp4`
