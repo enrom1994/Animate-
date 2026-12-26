@@ -42,5 +42,10 @@ comment-for-a-link funnels, email capture, lead magnets, and "never chase views"
 | 19 | **When one wins big (10 times our usual), make 3 to 5 more like it at once** | Same format, hook and look; new seed or facts | `reels/RESULTS.md` |
 | 20 | **Publish steadily**: he says at least 3 short videos a week and that skill settles near video 50 | Long films cannot reach that pace. Shorts cut from each film could | owner |
 
+## Nine ways to a million views (Kallaway Short, sent in 26 December 2026; his claims, not proven for us)
+Usable for a faceless story channel: **insanely different visuals for the category** (5), **a new visual format** (8), **a one-of-one character** (9), a series built around one big outcome (4),
+a tense moment that takes a while to resolve (3). Not for us now: news the moment it drops (1), reacting to viral videos (2), a one-of-one achievement (6), celebrities (7).
+His order runs from easy to rare. Our bet is on 5, 8 and 9: the colour-is-warmth look, scenes mixed with graphics, and Bix. How he edits: `EDITING.md` section 8.
+
 ## Adding a lesson
 New emails, videos or retention graphs go here as a rule with the source and a way to check it. A lesson that repeats a rule we have is not added.

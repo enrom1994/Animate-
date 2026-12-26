@@ -132,3 +132,26 @@ elements need it, so G3 fails by design there. The rule for them is that the end
 
 Voice, music and sound effects in its pipeline need an ElevenLabs key, and image plates need the Codex CLI; without them it
 builds silent films from code and captured assets. Our own voice and `real-sfx` tools still apply.
+
+## 8. Motion graphics mixed with character scenes (added 26 December 2026)
+
+Source: a Kallaway Short sent in by the owner ("9 ways to get a million views", 115 s), transcribed and watched frame by frame. What we measured: 4.0 spoken words
+a second; he is in every frame; for about 80% of the time he sits in a strip at the bottom with graphics above him, and for about 20% he fills the frame (seven times,
+1.5-5 s each), mostly when he gives a reason or an opinion, not a fact. His view numbers are his own claims. It shows how he edits, not that each trick causes views.
+
+**Which to use.** A person decides, wants, fears or loses something: characters. A number, a place, a date, a cause, a comparison or a word: a graphic. Never a graphic on
+an emotional beat. In a story film about a quarter to a third of the shots, never more than three in a row, and each one leads into or out of a scene (same object, same
+place on screen).
+
+**The moves worth taking**
+1. **The blurred list.** All nine items are on screen from the first second, but the ones to come are blurred. The viewer sees that more is coming and cannot read it. Our version: show the shape of the answer, hide the answer.
+2. **One graphic that keeps coming back.** Before every item the same line of nine dots returns, one more dot red, and the camera pushes in to the new one. The viewer always knows where they are.
+3. **Words appear as they are spoken,** one at a time, a colour box sliding in behind the words that matter. Never a finished text block.
+4. **Slides with weight.** Old thing out and new thing in, in one move of about 0.4 s: fast with motion blur, then a long soft landing. The heading stays where it is, so the eye has an anchor.
+5. **Nothing stands still.** After landing, everything keeps drifting or growing slightly.
+6. **Numbers count up,** about 1.5 s, landing on the spoken number, with one pulse as it lands.
+7. **One thing at a time, one accent colour,** empty dark space around it.
+8. **Change of size as punctuation:** graphic, graphic, then a full-frame face for the point.
+
+**Not to copy:** his small text (much of it is unreadable on a phone; ours is 72 px or more at 1080p), black boxes and red glow (his look, not ours), and 4 words a second (a story needs its silences).
+

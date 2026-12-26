@@ -27,6 +27,14 @@ still (frost ferns grow in from the frame edges); warmth is round and moves. Ind
 
 **Words on screen** use two materials only: **chalk** for people and places, **scratched frost** for dates and numbers. No white pills, no cards. At least 72 px.
 
+## Motion graphics, mixed with the scenes (rules: `EDITING.md` section 8)
+Shots marked **MG** need no character. They are drawn from the film's own materials (embers, frost, wood, ash, seeds) on ink blue, so they belong to the same world and obey the
+colour rule. Scenes carry what people feel; graphics carry numbers, places, causes and words. Words build as they are spoken, numbers count and land, nothing stands still.
+
+**Two graphics keep coming back,** each hiding something:
+- **Six flames in a row** (8, 75, 103, 107): one for each person. "Who will wake up?" is asked over six. At the end the sixth is only smoke.
+- **The three killers** (76, 88, 101, 102): three tall shapes in frost. The first is clear, COLD. The other two are taller and frosted over: we see that they are bigger, not what they are. HUNGER clears in 88, FEVER in 101; in 102 all three stand to scale, 100,000, 200,000, 300,000 (S4).
+
 ## Cast: always in this order in bed, wall to edge (six people, FIVE nightcaps and one curl)
 | Who | Shape | Colour |
 |---|---|---|
@@ -59,10 +67,10 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 2. [2] I The last log, a forked knot in it, a small flame. The pool's edge creeps in.
 3. [3] C The bucket: a drip hangs frozen from the rim. Frost clicks across the wood.
 4. [4] XW Outside, black and still: an oak splits from top to bottom, both halves standing. Shake.
-5. [5] O Up through the roof with the smoke. The farm is one orange dot among hundreds of hearths; frost draws the real outline of France around them. FRANCE, JANUARY 1709 scratched in the frost.
+5. [5] O **MG** Up through the roof with the smoke. The farm is one orange dot among hundreds of hearths; frost draws the real outline of France around them. FRANCE, JANUARY 1709 scratched in the frost.
 6. [6] M Six pairs of eyes are open. Father leans out of bed to the wood basket: empty.
 7. [7] I A hand turns a modern heating dial. Slide sideways: the cow. She looks at us, chewing.
-8. [8] C Slow push along the six faces; eyes close one by one, Jeanne's last. Title.
+8. [8] C Slow push along the six faces; eyes close one by one, Jeanne's last. The fire breaks into **six small flames in a row** on black (MG). Title.
 
 ### Three in the afternoon (L9-22). Sets B, A at 100%. A thin blue line sits on the horizon and is nearer in every outside shot
 9. [9] C **Match cut on the cow's face,** blue to gold; pull back, she is outside, bell ringing. The night runs backwards behind her: ice melts, the oak closes, the log grows whole. 12 HOURS EARLIER.
@@ -78,7 +86,7 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 19. [18] W Crown on. Her first order: she points at Grandfather's knee, and sits there. Everyone bows, Bix lowest.
 20. [19] C The candle leans over. One second of silence. The shutter bangs.
 21. [20] M A man in Mâcon at a desk looks at his clock, writes; the ink trembles as his window blows in.
-22. [21] XW The blue line hits the farm and wipes the colour out left to right; below ground a frost line sinks past the roots. 3 FEET.
+22. [21] XW **MG** The blue line hits the farm and wipes the colour out left to right; below ground a frost line sinks past the roots. 3 FEET.
 
 ### Shrink the house (L22-32). Set A
 23. [22] C Father's breath turns white. He looks at the wood pile, and turns his back on it.
@@ -96,10 +104,10 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 
 ### The fire (L33-41). Pool at 70%
 35. [33-34] C Father holds a log above the flames. The basket behind it holds three.
-36. [34] I The log goes in: the room swells with colour, the basket drops to two. He sees the price.
+36. [34] I **MG** Fire and wood pile as two bars of the same embers: one rises, the other drops. The hand from 35 is still at the edge of the frame.
 37. [35] M His thought in the smoke: a spark, straw, a roof. He waves it away.
-38. [36] C Hands rake the embers and pull ash over them. The pool closes like an eye.
-39. [37-38] M An English arm comes in at the door, takes the glowing word COUVRE-FEU off its hook and hands back CURFEW. Bix looks at the camera.
+38. [36] C Hands rake the embers and pull ash over them. The pool closes like an eye, down to glowing letters.
+39. [37-38] I **MG** The embers spell COUVRE-FEU. The word opens: COUVRE turns into COVER, FEU into FIRE. Then the letters slide, squeeze and drop out until CURFEW is left.
 40. [39] U Inside the ash: one ember, breathing. Outside it, hours pass as moonlight through the door crack.
 41. [40] C Frost ferns climb the wall and stop at Father's fingertips.
 42. [41] W He hangs the ash shovel back up. The fire stays.
@@ -107,18 +115,18 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 ### The bed (L42-51)
 43. [42] M Everyone yawns in a chain; it reaches the cow. She does not yawn.
 44. [43] W The family guards the bed like treasure. Bix leans on it; six fingers point him off.
-45. [44] W Bix heaps up everything else they own. It makes two piles, each just the size of the bed.
+45. [44] W **MG** Everything they own drops in as white shapes, pot, table, tools, clothes, and packs into three equal blocks. One block is the bed, alone. Bix's head pops up behind it.
 46. [45-46] M Fast: one after another they climb in, each making the bed sag; Mother lifts stones out of the fire.
 47. [47-50] O From above: feet first, stones wrapped, caps pop on. Their glows join into one. Grandfather tucks his own blanket edge over Jeanne. Bix's edge is blue.
     - 47a. [48] U Under the blanket: twelve feet find the stones. Toes spread.
 48. [51] W He falls out. He climbs back. Nobody opens an eye.
 
 ### The middle of the night (L52-59)
-49. [52-53] C Moonlight crosses the floor from the door crack; Mother and Father whisper; Jeanne asks something; all sleep.
+49. [52-53] C The night as a band of blue across the frame, two sleeps with a gap of gold between them (**MG**); the gap widens into the room. Moonlight crosses the floor from the door crack; Mother and Father whisper; Jeanne asks something; all sleep.
 50. [54] W **The bang of shot 4.** Six heads up at once. The cow turns one ear. The knotted log is the only one left.
 51. [55-56] XW The oak, split, frost smoking out of it.
 52. [57] C Luc dives under the blanket and hits a cold foot. Beside him Grandfather has not moved.
-53. [58] C His eyes, with fire in them. 1694 scratched in the frost.
+53. [58] C His eyes, with fire in them. In the reflection the years run backwards, 1709 to 1694, scratched in frost.
 54. [58] M 1694, one cold colour: a younger man tips the last of a blue cup into a child's bowl.
 55. [59] C Now: the cup in old hands. Silence, 1.5 s after the line.
 
@@ -148,10 +156,10 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 ### Morning (L80-93)
 73. [80] W White dawn. Frost on the blanket. Nobody moves.
 74. [81] C Mother's hand goes from head to head; the fifth is her own. The edge is empty. Silence, 1.5 s.
-75. [82-83] M Tilt down: Bix asleep against the cow. The bed erupts.
-76. [84] XW Joy through the open door; the camera backs away until the farm is small. The music drops out.
-77. [85-87] XW **One long sideways journey, no hard cuts until 82.** The next house sits in the same place on screen: no smoke. A neighbour takes off a hat at its door. Nothing more. Up: the hearths of shot 5, many hundreds; a small key, 1 LIGHT = 10,000 PEOPLE. Ten go out.
-78. [88] M Down again: Bix cuts a notch in the beam, and the days flick by. 17.
+75. [82-83] M Tilt down: Bix asleep against the cow. The bed erupts. Six flames, all lit, for one second.
+76. [84] XW Joy through the open door; the camera backs away until the farm is small. The music drops out. **MG** Out of the dark: three shapes in frost, COLD readable, two taller ones frosted over.
+77. [85-87] XW **MG after the first house. One long sideways journey, no hard cuts until 82.** The next house sits in the same place on screen: no smoke. A neighbour takes off a hat at its door. Nothing more. Up: the hearths of shot 5, many hundreds; a small key, 1 LIGHT = 10,000 PEOPLE. Ten go out.
+78. [88] I **MG** Down again to a beam: notches cut themselves, days flicker past, the count lands on 17.
 79. [89] M A freezer stands in a frozen Paris street. Bix opens it and warms his hands. -18 °C.
 80. [90] W He leads Duchess over a frozen river; her four legs go four ways. A loaded cart overtakes them.
 81. [91] W The king at a tall door: one foot out, one foot back.
@@ -161,32 +169,32 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 ### The real killer (L94-103). Bright, and still no colour
 84. [94-95] XW Everyone celebrates in front; far behind, Grandfather kneels alone. The laughter thins out.
 85. [96] C His hand opens: a black plant.
-86. [97] U How it happened: green shoots in meltwater; the frost line returns; ice snaps shut; black. Pull out: the whole field.
+86. [97] U **MG** How it happened, as a cut through the ground: green shoots in meltwater; the frost line returns; ice snaps shut; black. Pull out: the whole field.
 87. [98] W Black field and family table in one frame, the field where the bread should be.
-88. [98] C Mother cuts the last loaf in six thin slices. Grandfather slides his to Jeanne and lifts his empty cup as if it were full. Some of his glow goes with the bread.
-89. [99] I Father lays a coin by a sack. The merchant's palm stays open: two, three, up to six. Father walks away without it.
+88. [98] C Mother cuts the last loaf in six thin slices. Grandfather slides his to Jeanne and lifts his empty cup as if it were full. Some of his glow goes with the bread. Behind them the second shape clears: HUNGER.
+89. [99] I **MG** One sack, one coin. The sack stays the same; coins stack beside it, one per beat, to six. Father's hand comes in with one coin, and goes out again.
 90. [100-101] M The priest at his desk; at the farm Mother pulls a fern leaf out of the loaf she is chewing. Luc cracks an acorn.
-91. [102] I The priest's pen runs down his list and strikes every fifth name.
+91. [102] I **MG** Only the list and the pen's nib: names run upward, every fifth is struck, faster than we can read.
 92. [103] W A crowd stops a grain cart. The driver raises his hands. The horse does not care.
 
 ### The forbidden seed (L104-119)
-93. [104-106] C A farmer's thumb pushes a gold dot in between two black plants. Then another farmer's. In the soil the dots glow; spring to summer passes over them.
+93. [104-106] C **MG** A farmer's thumb pushes a gold dot in between two black plants. Then another farmer's. In the soil the dots glow; spring to summer passes over them.
 94. [107-109] M Two king's men. One nails up an order, DO NOT SOW OVER THE WHEAT, a crossed-out barley ear on it; the other holds a painted green field in front of the black one and beams. The one BANNED stamp lands on the seed sack.
 95. [110-111] M Father between the order and Jeanne, whose dress hangs loose. Hold.
 96. [112] XW Night, quiet. Father sows; each seed is a gold dot. Bix keeps watch. Grandfather sits at the edge, holding the light.
-97. [113] O Up: gold dots start in field after field, to the horizon. Below, the king's man takes down his own order.
+97. [113] O **MG** Up: gold dots start in field after field, to the horizon. Below, the king's man takes down his own order.
 98. [114] W Colour comes out of the ground and crosses the whole land. Jeanne runs through barley taller than she is, to Grandfather. He is thinner. He takes the ear.
 99. [115] C A duke at the same kind of desk, one word: SALVATION.
-100. [116] O The view of shot 5 by day: patches of France turn gold, scattered, not all of it.
-101. [117] W The bed again. Three of them are ill in it, Luc, Mother and Grandfather. Jeanne brings water. Nothing says who.
-102. [118] XW The hearths of 77, same frame. Twenty more go out for hunger, thirty for fever. 600,000.
-103. [119] C Barley sways across the lens and hides the house. Hold.
+100. [116] O **MG** The view of shot 5 by day: patches of France turn gold, scattered, not all of it.
+101. [117] W The bed again. Three of them are ill in it, Luc, Mother and Grandfather. Jeanne brings water. Nothing says who. The third shape clears: FEVER.
+102. [118] XW **MG** The hearths of 77, same frame. Twenty more go out for hunger, thirty for fever. They gather into the three shapes, now clear and to scale. The count lands on 600,000.
+103. [119] C Barley sways across the lens and hides the house. Through the stalks, six flames; the wind bends them all. Hold.
 
 ### One year later (L120-129). Set A, dim
 104. [120-121] C **The barley becomes the crust of a barley cake.** JANUARY 1710.
 105. [121-122] O The camera move of 16; fewer hands. The 17 notches are on the beam.
 106. [122] C The slow push of 8 along the faces. One, two, three, four, five.
-107. [123] C The sixth place. The blue cup. No music, no camera move, 3 s.
+107. [123] C The sixth place. The blue cup. Above the table's edge five flames and a thread of smoke. No music, no camera move, 3 s.
 108. [124] M Jeanne finds the bean, takes off her crown, sets the bean by the cup. A small warm light touches it.
 109. [125-126] XW From outside through the door: room, bed, cow; each warms up as it is named.
 110. [127] C The order lies in the mud; barley has grown through it. Two seconds of quiet.
@@ -207,5 +215,5 @@ The fire is the lead instrument and shrinks with the pool; wind; breath; the bel
 
 ## Build order, with a gate
 1. The colour rule in the engine core, the cast line-up in black silhouette, and the cow.
-2. **Three test stills to the owner: shot 1, the line-up, and shot 65 (Bix losing his colour). If they do not look clearly different from ep. 1, the look is fixed before anything else is built.**
+2. **Tests to the owner: shot 1, the line-up, shot 65 (Bix losing his colour), and one moving graphic, 39 (COUVRE-FEU to CURFEW, about 6 s, with the voice). If they do not look clearly different from ep. 1, the look is fixed before anything else is built.**
 3. A rough moving version of the wood run (61-72) against the voice. Then the cold open. Then the rest, set by set. Both reviewers see stills before the full render.
