@@ -1,0 +1,1038 @@
+{
+"tempo": 1.11,
+"duration": 510.347,
+"items": [
+{
+"i": 0,
+"line": 1,
+"text": "Six people lie in one bed. A cow stands beside it.",
+"start": 0.3,
+"end": 4.352,
+"voiced": true
+},
+{
+"i": 1,
+"line": 2,
+"text": "It is three in the morning. The last log is burning.",
+"start": 4.802,
+"end": 8.761,
+"voiced": true
+},
+{
+"i": 2,
+"line": 3,
+"text": "By the fire, the water bucket has frozen solid.",
+"start": 9.302,
+"end": 12.403,
+"voiced": true
+},
+{
+"i": 3,
+"line": 4,
+"text": "Outside, oak trees crack open with a noise like gunfire.",
+"start": 12.763,
+"end": 16.57,
+"voiced": true
+},
+{
+"i": 4,
+"line": 5,
+"text": "This is France, January 1709. The coldest winter in 500 years has just begun.",
+"start": 16.931,
+"end": 23.963,
+"voiced": true
+},
+{
+"i": 5,
+"line": 6,
+"text": "Nobody in this room knows that. They only know the wood is running out.",
+"start": 24.323,
+"end": 28.003,
+"voiced": true
+},
+{
+"i": 6,
+"line": 7,
+"text": "You would turn up the heat. They have a cow.",
+"start": 28.363,
+"end": 31.086,
+"voiced": true
+},
+{
+"i": 7,
+"line": 8,
+"text": "So who will wake up in the morning?",
+"start": 31.447,
+"end": 33.439,
+"voiced": true
+},
+{
+"i": 8,
+"line": 9,
+"text": "To find out, go back twelve hours. The cow is still outside.",
+"start": 34.43,
+"end": 38.883,
+"voiced": true
+},
+{
+"i": 9,
+"line": 10,
+"text": "It has rained for weeks. The air feels soft, almost like spring.",
+"start": 39.243,
+"end": 43.508,
+"voiced": true
+},
+{
+"i": 10,
+"line": 11,
+"text": "This is a small farm near M\u00e2con, beside a wide river.",
+"start": 43.868,
+"end": 47.326,
+"voiced": true
+},
+{
+"i": 11,
+"line": 12,
+"text": "We made this family up. The cold, and what it did, is real.",
+"start": 47.686,
+"end": 51.477,
+"voiced": true
+},
+{
+"i": 12,
+"line": 13,
+"text": "Meet the house. Mother, Father and Grandfather. Little Jeanne and her brother Luc.",
+"start": 51.838,
+"end": 56.906,
+"voiced": true
+},
+{
+"i": 13,
+"line": 14,
+"text": "And Bix, the hired hand.",
+"start": 57.266,
+"end": 59.237,
+"voiced": true
+},
+{
+"i": 14,
+"line": 15,
+"text": "Today is the feast of the Three Kings. That means cake.",
+"start": 59.777,
+"end": 64.36,
+"voiced": true
+},
+{
+"i": 15,
+"line": 16,
+"text": "There is one bean hidden inside. Find it, and you rule the house for a day.",
+"start": 64.72,
+"end": 69.593,
+"voiced": true
+},
+{
+"i": 16,
+"line": 17,
+"text": "Jeanne bites down. Crunch.",
+"start": 70.043,
+"end": 71.987,
+"voiced": true
+},
+{
+"i": 17,
+"line": 18,
+"text": "So today, this house has a queen. She is five years old.",
+"start": 72.528,
+"end": 76.414,
+"voiced": true
+},
+{
+"i": 18,
+"line": 19,
+"text": "Then the wind turns.",
+"start": 76.774,
+"end": 78.074,
+"voiced": true
+},
+{
+"i": 19,
+"line": 20,
+"text": "A man in M\u00e2con wrote down the time. Between three and four, a bitter wind rose.",
+"start": 78.884,
+"end": 84.374,
+"voiced": true
+},
+{
+"i": 20,
+"line": 21,
+"text": "Within a day, he said, the wet ground froze three feet deep.",
+"start": 84.735,
+"end": 88.748,
+"voiced": true
+},
+{
+"i": 21,
+"line": 22,
+"text": "Father feels it first. He does not reach for more wood. He makes the house smaller.",
+"start": 89.739,
+"end": 94.733,
+"voiced": true
+},
+{
+"i": 22,
+"line": 23,
+"text": "The whole family moves into one room, around one fire.",
+"start": 95.093,
+"end": 98.643,
+"voiced": true
+},
+{
+"i": 23,
+"line": 24,
+"text": "Bix stuffs straw under the door. Mother hangs a blanket over the window.",
+"start": 99.004,
+"end": 102.933,
+"voiced": true
+},
+{
+"i": 24,
+"line": 25,
+"text": "But one fire is not enough. So they send for a heater.",
+"start": 103.293,
+"end": 106.771,
+"voiced": true
+},
+{
+"i": 25,
+"line": 26,
+"text": "Her name is Duchess. She weighs as much as four men.",
+"start": 107.266,
+"end": 111.12,
+"voiced": true
+},
+{
+"i": 26,
+"line": 27,
+"text": "Across Europe, poor families brought their animals inside at night.",
+"start": 111.661,
+"end": 115.777,
+"voiced": true
+},
+{
+"i": 27,
+"line": 28,
+"text": "A cow gives off heat all night long, and she never needs a log.",
+"start": 116.137,
+"end": 120.216,
+"voiced": true
+},
+{
+"i": 28,
+"line": 29,
+"text": "She does need other things. Bix gets the bucket.",
+"start": 120.576,
+"end": 124.277,
+"voiced": true
+},
+{
+"i": 29,
+"line": 30,
+"text": "The hens come in next. Then the pig.",
+"start": 124.637,
+"end": 127.517,
+"voiced": true
+},
+{
+"i": 30,
+"line": 31,
+"text": "It stinks. It is loud. But it is warmer.",
+"start": 127.877,
+"end": 131.2,
+"voiced": true
+},
+{
+"i": 31,
+"line": 32,
+"text": "Someone snores all night. Everyone blames the pig.",
+"start": 131.65,
+"end": 135.501,
+"voiced": true
+},
+{
+"i": 32,
+"line": 33,
+"text": "Now comes the hard choice of the night.",
+"start": 136.492,
+"end": 138.67,
+"voiced": true
+},
+{
+"i": 33,
+"line": 34,
+"text": "A big fire keeps you warm. But a big fire eats the wood pile.",
+"start": 139.03,
+"end": 143.326,
+"voiced": true
+},
+{
+"i": 34,
+"line": 35,
+"text": "A fire left alone can also burn the house down.",
+"start": 143.687,
+"end": 146.582,
+"voiced": true
+},
+{
+"i": 35,
+"line": 36,
+"text": "So at bedtime, people raked the embers together and covered them with ash.",
+"start": 146.942,
+"end": 152.159,
+"voiced": true
+},
+{
+"i": 36,
+"line": 37,
+"text": "The French called it couvre-feu. Cover the fire.",
+"start": 152.519,
+"end": 156.184,
+"voiced": true
+},
+{
+"i": 37,
+"line": 38,
+"text": "The English borrowed that word. They turned it into curfew.",
+"start": 156.68,
+"end": 160.344,
+"voiced": true
+},
+{
+"i": 38,
+"line": 39,
+"text": "Covered embers can stay hot until morning. On a normal night.",
+"start": 160.705,
+"end": 164.355,
+"voiced": true
+},
+{
+"i": 39,
+"line": 40,
+"text": "Tonight, Father looks at the frost on the inside of the wall.",
+"start": 164.895,
+"end": 168.215,
+"voiced": true
+},
+{
+"i": 40,
+"line": 41,
+"text": "He leaves the fire burning.",
+"start": 168.576,
+"end": 170.069,
+"voiced": true
+},
+{
+"i": 41,
+"line": 42,
+"text": "But the most dangerous hours are still ahead. They have to sleep.",
+"start": 171.06,
+"end": 175.344,
+"voiced": true
+},
+{
+"i": 42,
+"line": 43,
+"text": "There is one bed. It may be the most costly thing they own.",
+"start": 175.705,
+"end": 179.184,
+"voiced": true
+},
+{
+"i": 43,
+"line": 44,
+"text": "A bed could be worth a third of all they owned.",
+"start": 179.545,
+"end": 182.044,
+"voiced": true
+},
+{
+"i": 44,
+"line": 45,
+"text": "So nobody sleeps alone. Parents, children, servants and even guests all climbed in.",
+"start": 182.404,
+"end": 187.893,
+"voiced": true
+},
+{
+"i": 45,
+"line": 46,
+"text": "Mother pulls hot stones from the fire and wraps them in cloth.",
+"start": 188.254,
+"end": 191.761,
+"voiced": true
+},
+{
+"i": 46,
+"line": 47,
+"text": "It is a hot water bottle, made of rock.",
+"start": 192.121,
+"end": 194.232,
+"voiced": true
+},
+{
+"i": 47,
+"line": 48,
+"text": "They go in by the feet.",
+"start": 194.592,
+"end": 195.775,
+"voiced": true
+},
+{
+"i": 48,
+"line": 49,
+"text": "Everyone wears a nightcap. And all the clothes they have.",
+"start": 196.136,
+"end": 199.686,
+"voiced": true
+},
+{
+"i": 49,
+"line": 50,
+"text": "Children go in the middle. Grandfather takes the wall. Bix gets the edge.",
+"start": 200.047,
+"end": 204.895,
+"voiced": true
+},
+{
+"i": 50,
+"line": 51,
+"text": "Bix always gets the edge.",
+"start": 205.391,
+"end": 207.049,
+"voiced": true
+},
+{
+"i": 51,
+"line": 52,
+"text": "Many people did not sleep straight through back then.",
+"start": 208.04,
+"end": 210.666,
+"voiced": true
+},
+{
+"i": 52,
+"line": 53,
+"text": "They woke in the dark, talked for a while, then slept again.",
+"start": 211.026,
+"end": 214.635,
+"voiced": true
+},
+{
+"i": 53,
+"line": 54,
+"text": "Tonight, a bang wakes them all.",
+"start": 215.266,
+"end": 217.29,
+"voiced": true
+},
+{
+"i": 54,
+"line": 55,
+"text": "It is not a gun. It is a tree.",
+"start": 218.101,
+"end": 220.755,
+"voiced": true
+},
+{
+"i": 55,
+"line": 56,
+"text": "The frost has split an old oak from top to bottom.",
+"start": 221.115,
+"end": 223.83,
+"voiced": true
+},
+{
+"i": 56,
+"line": 57,
+"text": "Luc hides under the blanket. Grandfather does not fear the cold.",
+"start": 224.19,
+"end": 228.006,
+"voiced": true
+},
+{
+"i": 57,
+"line": 58,
+"text": "He remembers a hungry year. 1694. Bad harvests killed over a million people in France.",
+"start": 228.366,
+"end": 235.517,
+"voiced": true
+},
+{
+"i": 58,
+"line": 59,
+"text": "\"Cold takes a night,\" he says. \"Hunger takes its time.\"",
+"start": 235.878,
+"end": 239.186,
+"voiced": true
+},
+{
+"i": 59,
+"line": 60,
+"text": "Surely the rich are warm tonight?",
+"start": 240.268,
+"end": 242.021,
+"voiced": true
+},
+{
+"i": 60,
+"line": 61,
+"text": "This is Versailles, the grandest palace in Europe.",
+"start": 242.561,
+"end": 246.381,
+"voiced": true
+},
+{
+"i": 61,
+"line": 62,
+"text": "It has giant windows, tall rooms and long, windy halls.",
+"start": 246.742,
+"end": 251.08,
+"voiced": true
+},
+{
+"i": 62,
+"line": 63,
+"text": "This is a duchess. Not the cow. The king's own sister-in-law.",
+"start": 251.53,
+"end": 256.048,
+"voiced": true
+},
+{
+"i": 63,
+"line": 64,
+"text": "She sits by a roaring fire. She has fur on her neck and a bearskin on her feet.",
+"start": 256.408,
+"end": 261.507,
+"voiced": true
+},
+{
+"i": 64,
+"line": 65,
+"text": "And she wrote, \"I can barely hold the pen.\"",
+"start": 261.867,
+"end": 264.502,
+"voiced": true
+},
+{
+"i": 65,
+"line": 66,
+"text": "The wine froze in its bottles. At dinner, ice fell into the glasses.",
+"start": 265.133,
+"end": 269.633,
+"voiced": true
+},
+{
+"i": 66,
+"line": 67,
+"text": "So tonight, the farm has one thing the palace does not.",
+"start": 269.994,
+"end": 273.751,
+"voiced": true
+},
+{
+"i": 67,
+"line": 68,
+"text": "A cow.",
+"start": 274.381,
+"end": 275.089,
+"voiced": true
+},
+{
+"i": 68,
+"line": 69,
+"text": "Back at the farm, the last log cracks in two.",
+"start": 276.08,
+"end": 279.084,
+"voiced": true
+},
+{
+"i": 69,
+"line": 70,
+"text": "The rest of the wood is outside. Forty steps away.",
+"start": 279.444,
+"end": 282.736,
+"voiced": true
+},
+{
+"i": 70,
+"line": 71,
+"text": "Someone has to go. They all look at the edge of the bed.",
+"start": 283.096,
+"end": 286.576,
+"voiced": true
+},
+{
+"i": 71,
+"line": 72,
+"text": "Bix goes.",
+"start": 287.206,
+"end": 288.169,
+"voiced": true
+},
+{
+"i": 72,
+"line": 73,
+"text": "The cold hits like a slap. His breath turns white. His lashes freeze.",
+"start": 288.98,
+"end": 293.481,
+"voiced": true
+},
+{
+"i": 73,
+"line": 74,
+"text": "Ten steps. Twenty. He cannot feel his hands.",
+"start": 293.842,
+"end": 298.089,
+"voiced": true
+},
+{
+"i": 74,
+"line": 75,
+"text": "The logs have frozen together. He kicks. Nothing. He kicks again.",
+"start": 298.45,
+"end": 303.047,
+"voiced": true
+},
+{
+"i": 75,
+"line": 76,
+"text": "One comes loose. Then three.",
+"start": 303.497,
+"end": 305.891,
+"voiced": true
+},
+{
+"i": 76,
+"line": 77,
+"text": "Inside, the fire is down to a red dot.",
+"start": 306.612,
+"end": 309.483,
+"voiced": true
+},
+{
+"i": 77,
+"line": 78,
+"text": "Mother blows on it. Jeanne counts. One. Two. Three.",
+"start": 310.023,
+"end": 314.139,
+"voiced": true
+},
+{
+"i": 78,
+"line": 79,
+"text": "The bark catches.",
+"start": 314.769,
+"end": 315.864,
+"voiced": true
+},
+{
+"i": 79,
+"line": 80,
+"text": "Dawn. Frost covers the blanket.",
+"start": 316.945,
+"end": 319.162,
+"voiced": true
+},
+{
+"i": 80,
+"line": 81,
+"text": "Mother touches each head. One, two, three, four, five.",
+"start": 319.522,
+"end": 324.182,
+"voiced": true
+},
+{
+"i": 81,
+"line": 82,
+"text": "And Bix, on the floor, asleep against the cow.",
+"start": 324.902,
+"end": 328.262,
+"voiced": true
+},
+{
+"i": 82,
+"line": 83,
+"text": "All six wake up.",
+"start": 328.803,
+"end": 330.255,
+"voiced": true
+},
+{
+"i": 83,
+"line": 84,
+"text": "But the biggest killer of this winter has not come yet.",
+"start": 331.246,
+"end": 334.079,
+"voiced": true
+},
+{
+"i": 84,
+"line": 85,
+"text": "Not every house was so lucky. People found whole families frozen to death.",
+"start": 334.98,
+"end": 339.208,
+"voiced": true
+},
+{
+"i": 85,
+"line": 86,
+"text": "That winter, the cold killed about 100,000 people in France.",
+"start": 339.568,
+"end": 343.654,
+"voiced": true
+},
+{
+"i": 86,
+"line": 87,
+"text": "And this was only the first night.",
+"start": 344.014,
+"end": 345.891,
+"voiced": true
+},
+{
+"i": 87,
+"line": 88,
+"text": "The hard frost held for more than two weeks.",
+"start": 346.612,
+"end": 349.12,
+"voiced": true
+},
+{
+"i": 88,
+"line": 89,
+"text": "Paris fell to minus 18 degrees Celsius. That is as cold as your freezer.",
+"start": 349.48,
+"end": 355.666,
+"voiced": true
+},
+{
+"i": 89,
+"line": 90,
+"text": "Rivers froze so hard that people drove carts across them.",
+"start": 356.026,
+"end": 359.858,
+"voiced": true
+},
+{
+"i": 90,
+"line": 91,
+"text": "Even King Louis the Fourteenth gave up his daily walk.",
+"start": 360.218,
+"end": 363.224,
+"voiced": true
+},
+{
+"i": 91,
+"line": 92,
+"text": "Then, late in January, the rain came back. The ice broke.",
+"start": 363.585,
+"end": 367.712,
+"voiced": true
+},
+{
+"i": 92,
+"line": 93,
+"text": "The family steps outside. They made it.",
+"start": 368.072,
+"end": 370.647,
+"voiced": true
+},
+{
+"i": 93,
+"line": 94,
+"text": "The story could end here. But something is wrong in the field.",
+"start": 371.368,
+"end": 375.066,
+"voiced": true
+},
+{
+"i": 94,
+"line": 95,
+"text": "Grandfather walks to the field and digs up one small plant.",
+"start": 375.787,
+"end": 379.288,
+"voiced": true
+},
+{
+"i": 95,
+"line": 96,
+"text": "It is wheat. Next summer's bread. It is black.",
+"start": 379.649,
+"end": 383.094,
+"voiced": true
+},
+{
+"i": 96,
+"line": 97,
+"text": "The frost had come back, and killed the grain in the ground.",
+"start": 383.995,
+"end": 387.471,
+"voiced": true
+},
+{
+"i": 97,
+"line": 98,
+"text": "No wheat means no bread. And bread was most of what they ate.",
+"start": 387.831,
+"end": 392.232,
+"voiced": true
+},
+{
+"i": 98,
+"line": 99,
+"text": "The price of wheat rose six times over.",
+"start": 392.592,
+"end": 395.022,
+"voiced": true
+},
+{
+"i": 99,
+"line": 100,
+"text": "Near this very farm, a priest wrote what people ate.",
+"start": 395.382,
+"end": 398.718,
+"voiced": true
+},
+{
+"i": 100,
+"line": 101,
+"text": "Bread made from ferns. Bread made from acorns.",
+"start": 399.078,
+"end": 402.067,
+"voiced": true
+},
+{
+"i": 101,
+"line": 102,
+"text": "He wrote that one in five of his people died.",
+"start": 402.427,
+"end": 405.28,
+"voiced": true
+},
+{
+"i": 102,
+"line": 103,
+"text": "Hungry crowds stopped the grain carts. Riots broke out by the dozen.",
+"start": 406.091,
+"end": 410.495,
+"voiced": true
+},
+{
+"i": 103,
+"line": 104,
+"text": "Then a few farmers had an idea.",
+"start": 411.396,
+"end": 413.334,
+"voiced": true
+},
+{
+"i": 104,
+"line": 105,
+"text": "If the wheat is dead, plant something else on top.",
+"start": 413.695,
+"end": 416.603,
+"voiced": true
+},
+{
+"i": 105,
+"line": 106,
+"text": "Barley. You can sow it in spring, and eat it that summer.",
+"start": 416.964,
+"end": 420.944,
+"voiced": true
+},
+{
+"i": 106,
+"line": 107,
+"text": "There was one problem.",
+"start": 421.664,
+"end": 422.802,
+"voiced": true
+},
+{
+"i": 107,
+"line": 108,
+"text": "The king's men banned it.",
+"start": 423.253,
+"end": 424.729,
+"voiced": true
+},
+{
+"i": 108,
+"line": 109,
+"text": "They still hoped that the wheat would grow back.",
+"start": 425.63,
+"end": 427.662,
+"voiced": true
+},
+{
+"i": 109,
+"line": 110,
+"text": "Father looks at the dead field. He looks at the order.",
+"start": 428.022,
+"end": 430.972,
+"voiced": true
+},
+{
+"i": 110,
+"line": 111,
+"text": "He looks at Jeanne.",
+"start": 431.513,
+"end": 432.612,
+"voiced": true
+},
+{
+"i": 111,
+"line": 112,
+"text": "That night, he sows the barley.",
+"start": 433.333,
+"end": 435.122,
+"voiced": true
+},
+{
+"i": 112,
+"line": 113,
+"text": "Many others did the same. In April, the king's men gave in.",
+"start": 436.113,
+"end": 440.088,
+"voiced": true
+},
+{
+"i": 113,
+"line": 114,
+"text": "And that summer, the barley came up thick and gold.",
+"start": 440.448,
+"end": 443.97,
+"voiced": true
+},
+{
+"i": 114,
+"line": 115,
+"text": "A duke at the court had one word for that crop. \"Salvation.\"",
+"start": 444.331,
+"end": 447.969,
+"voiced": true
+},
+{
+"i": 115,
+"line": 116,
+"text": "In parts of France, people called 1709 the year of the barley.",
+"start": 448.78,
+"end": 452.985,
+"voiced": true
+},
+{
+"i": 116,
+"line": 117,
+"text": "But the hunger had left people weak. Then the fevers came.",
+"start": 453.345,
+"end": 456.79,
+"voiced": true
+},
+{
+"i": 117,
+"line": 118,
+"text": "Cold, hunger and sickness. Together, they killed about 600,000 people.",
+"start": 457.421,
+"end": 462.968,
+"voiced": true
+},
+{
+"i": 118,
+"line": 119,
+"text": "So did the barley come in time for all six?",
+"start": 463.869,
+"end": 466.34,
+"voiced": true
+},
+{
+"i": 119,
+"line": 120,
+"text": "January 1710. The feast of the Three Kings.",
+"start": 467.421,
+"end": 470.766,
+"voiced": true
+},
+{
+"i": 120,
+"line": 121,
+"text": "There is cake again. This one is barley.",
+"start": 471.126,
+"end": 473.935,
+"voiced": true
+},
+{
+"i": 121,
+"line": 122,
+"text": "Last year there were six people at this table. Tonight there are five.",
+"start": 474.386,
+"end": 478.311,
+"voiced": true
+},
+{
+"i": 122,
+"line": 123,
+"text": "Grandfather was right. Hunger takes its time.",
+"start": 479.392,
+"end": 482.146,
+"voiced": true
+},
+{
+"i": 123,
+"line": 124,
+"text": "Jeanne finds the bean. She sets it down by his cup.",
+"start": 482.957,
+"end": 486.326,
+"voiced": true
+},
+{
+"i": 124,
+"line": 125,
+"text": "So how did people survive the coldest winter in 500 years?",
+"start": 487.587,
+"end": 491.628,
+"voiced": true
+},
+{
+"i": 125,
+"line": 126,
+"text": "Not with one clever trick. They shared a room, a bed and a cow.",
+"start": 491.988,
+"end": 496.384,
+"voiced": true
+},
+{
+"i": 126,
+"line": 127,
+"text": "And when the wheat died, they sowed a seed that was against the law.",
+"start": 496.925,
+"end": 500.876,
+"voiced": true
+},
+{
+"i": 127,
+"line": 128,
+"text": "It was not the first strange ban in history. Not even close.",
+"start": 501.776,
+"end": 505.461,
+"voiced": true
+},
+{
+"i": 128,
+"line": 129,
+"text": "Here are eight more. One of them is your morning coffee.",
+"start": 505.821,
+"end": 508.987,
+"voiced": true
+}
+]
+}
