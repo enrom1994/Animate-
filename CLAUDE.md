@@ -34,6 +34,10 @@ A new lesson (a retention curve, a reference, a fault we shipped) goes into SCRO
 - **Super clear:** short, punchy and active. A sentence over 16 words fails. Passive voice fails ("it was thrown", "it can be fed"): say who does it ("kids throw it").
 A line that has to break Simple or Super clear (a foreign name, say) is kept only with a `# keep N: reason` line in `hooks.txt`.
 
+**The plan review, before anything is drawn** (set 2026-12-26, long films): a publisher, an editor and a designer who did not make the plan read the script, the
+sources and `SHOTLIST.md`: is a shot bland, does the picture alone show what the line means, what makes this film unlike the others? Their notes and the answers go in
+`<film>/PLAN_REVIEW.md`, and the shot list is rewritten before the build starts.
+
 **The finished-film review, before any upload** (set 2026-12-25): run the `yt-review` skill (`.claude/skills/yt-review/`), a video editor and a
 graphic designer who did not make the film. Their notes and the answers go in `<film>/EDIT_REVIEW.md`; both must say "publish". Maps are drawn from
 real outline data (Natural Earth, see `reels/history/ep01-illegal/tools/make_maps.py`), never by hand.
