@@ -84,7 +84,7 @@
   const bl = coldBix(960, 1130, 800, { turn: .5 }).pose(40, 'carry').face(40, 'shock').shiver(39, 45, 1.2); bl.flip(40, -1); [0, .16, .32, .46].forEach((q, i) => bl.look(ONE + .55 + q, [i % 2 ? -1 : 1, -.1])); bl.look(C4, [.8, 0]).face(C4, 'determined').pose(C4 + .12, 'run', { lean: .25, hands: { L: [.72, .28], R: [.78, .2] } }).move(C4 + .12, C5 + .1, 420, null, 'in');
   bl.prop(0, 99, (g, h) => { const X = (h.L[0] + h.R[0]) / 2, Y = (h.L[1] + h.R[1]) / 2; [[0, 0], [-70, -6], [-34, -72]].forEach(([p, q]) => logEnd(g, X + p, Y - 30 + q, 46)); });
   const cl = camera([[40, { x: 960, y: 640, z: 1.05 }], [C5, { x: 940, y: 640, z: 1.2 }, 'linear']], { drift: 3 });
-  const lost = (ctx, lt, t) => { cl.apply(ctx, t); outside(ctx, t, { x: 960 }, bl, { r: 0, k: 1, vx: -bl.flipAt(t) * 900 }); wind(ctx, t, 960, 110, 1.3); if (t > C4) { const g = ctx.createLinearGradient(0, 0, 700, 0); g.addColorStop(0, `rgba(255,190,90,${.5 * clamp((t - C4) / .2)})`); g.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = g; ctx.fillRect(-300, -300, 1400, 1700); bellRings(ctx, t, -60, 620, C4 - .1); } };
+  const lost = (ctx, lt, t) => { cl.apply(ctx, t); outside(ctx, t, { x: 960 }, bl, { r: 0, k: 1, vx: bl.flipAt(t) * 900 }); wind(ctx, t, 960, 110, 1.3); if (t > C4) { const g = ctx.createLinearGradient(0, 0, 700, 0); g.addColorStop(0, `rgba(255,190,90,${.5 * clamp((t - C4) / .2)})`); g.addColorStop(1, 'rgba(255,190,90,0)'); ctx.fillStyle = g; ctx.fillRect(-300, -300, 1400, 1700); bellRings(ctx, t, -60, 620, C4 - .1); } };
   add(ONE + .55, C2, lost, { stake: true, change: true });
   add(C2, C3, jn(TWO, 2, .7), { stake: true });
   // the bell
