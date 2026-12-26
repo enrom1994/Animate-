@@ -59,3 +59,7 @@ great frost of 1709, winter of 1709, coldest winter in history, how people survi
 ## Rebuild
 `bash tools/renderall.sh`; then
 `ffmpeg -i ep02_winter.mp4 -c:v libx264 -b:v 5000k -maxrate 7000k -bufsize 12000k -preset medium -c:a copy -movflags +faststart ep02_winter_upload.mp4`
+
+## Final cut, 26 December 2026
+`ep02_winter_upload.mp4`: 9:25.2, 16,956 frames, 369 MB, -14.3 LUFS, peak -1.0 dB. 2D check 0 errors. Editor: publish. Designer: publish once the sowers stand on soil (done and checked on
+the finished frames). Waiting for: the owner's full listen, the owner's opinion line (one new voiced line, so one more cut), the thumbnail, and film 1 being public first.
