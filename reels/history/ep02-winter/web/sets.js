@@ -3,16 +3,16 @@ const FLOOR = 940;
 // dry-brush strokes on wood and plaster
 function brush(ctx, x, y, w, h, n, seed, col, a = .25, lw = 5) { const r = rng(seed); ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const X = x + r() * w, Y = y + r() * h, L = 40 + r() * 130; ctx.lineWidth = lw * (.4 + r()); ctx.beginPath(); ctx.moveTo(X, Y); ctx.quadraticCurveTo(X + L / 2, Y + (r() - .5) * 8, Math.min(X + L, x + w), Y + (r() - .5) * 8); ctx.stroke(); } ctx.restore(); }
 function wallNight(ctx) {
-  ctx.fillStyle = '#a98a66'; ctx.fillRect(-300, -300, 2600, 1700); brush(ctx, -200, -100, 2300, 700, 70, 5, '#8d6f4e', .5, 7); brush(ctx, -200, -100, 2300, 700, 40, 9, '#c9a980', .5, 5);
+  ctx.fillStyle = '#a98a66'; ctx.fillRect(-1000, -900, 4000, 2600); brush(ctx, -200, -100, 2300, 700, 70, 5, '#8d6f4e', .5, 7); brush(ctx, -200, -100, 2300, 700, 40, 9, '#c9a980', .5, 5);
   for (const x of [-60, 470, 1010, 1560, 2050]) { ctx.fillStyle = '#6a472f'; ctx.fillRect(x, -300, 62, 1300); ctx.fillStyle = '#573823'; ctx.fillRect(x + 44, -300, 18, 1300); brush(ctx, x + 4, -100, 50, 600, 9, x + 99, '#8a6243', .5, 4); }
-  ctx.fillStyle = '#6a472f'; ctx.fillRect(-300, 34, 2600, 66); ctx.fillStyle = '#4e3120'; ctx.fillRect(-300, 88, 2600, 14); brush(ctx, -200, 40, 2300, 40, 30, 21, '#8a6243', .5, 4);
+  ctx.fillStyle = '#6a472f'; ctx.fillRect(-1000, 34, 4000, 66); ctx.fillStyle = '#4e3120'; ctx.fillRect(-1000, 88, 4000, 14); brush(ctx, -200, 40, 2300, 40, 30, 21, '#8a6243', .5, 4);
 }
 // the shared bed, seen from its foot: every chin rests on ONE level hem, so the cover reaches everybody alike; it hangs to an even bottom edge above a real floor.
 // P = [{ who, x, d, ... }] wall to edge. HEM = the hem's height
 const PATCH = ['#a5483a', '#b9853e', '#5f7350', '#7d3d3f', '#c49a5a', '#4f6272', '#96603c'], HEM = 640;
 const chinY = d => HEM + 10 - d * .45;
 function floorNight(ctx) {
-  ctx.fillStyle = '#8a6a4a'; ctx.fillRect(-300, 790, 2600, 600); ctx.fillStyle = '#5a3c28'; ctx.fillRect(-300, 782, 2600, 14); brush(ctx, -200, 810, 2300, 260, 60, 61, '#6b4e34', .55, 6); brush(ctx, -200, 810, 2300, 260, 34, 63, '#ab875f', .5, 4);
+  ctx.fillStyle = '#8a6a4a'; ctx.fillRect(-1000, 790, 4000, 900); ctx.fillStyle = '#5a3c28'; ctx.fillRect(-1000, 782, 4000, 14); brush(ctx, -200, 810, 2300, 260, 60, 61, '#6b4e34', .55, 6); brush(ctx, -200, 810, 2300, 260, 34, 63, '#ab875f', .5, 4);
 }
 function straw(ctx, x, y, w, h, n, seed) { const r = rng(seed); ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const u = r() * 2 - 1, X = x + u * w, Y = y - r() * h * (1 - u * u), a = (r() - .5) * 1.1, L = 26 + r() * 46; ctx.lineWidth = 7; ctx.strokeStyle = i % 3 ? '#c99a3f' : '#e2bd62'; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + Math.cos(a) * L, Y + Math.sin(a) * L); ctx.stroke(); } ctx.restore(); }
 function bedNight(ctx, t, P, x0 = 60, x1 = 1140) {

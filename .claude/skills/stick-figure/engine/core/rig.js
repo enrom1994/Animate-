@@ -248,8 +248,7 @@ function drawFigure(ctx, f) {
     const e = pts[n], d = pts[n - 1];
     // the fringe at the end: four short strands carrying on in the tail's direction
     { const ang = Math.atan2(e[1] - d[1], e[0] - d[0]), px = -Math.sin(ang), py = Math.cos(ang);
-      ctx.lineWidth = .014 * s; ctx.strokeStyle = INK;
-      for (let k = 0; k < 4; k++) { const o = (k - 1.5) / 1.5 * SW * .4, ln = .05 * s * (1 + .15 * Math.sin(T * 9 + k)); ctx.beginPath(); ctx.moveTo(e[0] + px * o, e[1] + py * o); ctx.lineTo(e[0] + px * o + Math.cos(ang) * ln, e[1] + py * o + Math.sin(ang) * ln); ctx.stroke(); } }
+      for (const [lw, col] of [[.026 * s, INK], [.012 * s, f.scarf]]) for (let k = 0; k < 6; k++) { ctx.lineWidth = lw; ctx.strokeStyle = col; const o = (k - 2.5) / 2.5 * SW * .46, ln = .042 * s * (1 + .15 * Math.sin(T * 9 + k)); ctx.beginPath(); ctx.moveTo(e[0] + px * o, e[1] + py * o); ctx.lineTo(e[0] + px * o + Math.cos(ang) * ln, e[1] + py * o + Math.sin(ang) * ln); ctx.stroke(); } }
     ctx.beginPath(); ctx.moveTo(lerp(d[0], e[0], .3), lerp(d[1], e[1], .3)); ctx.lineTo(lerp(d[0], e[0], .55), lerp(d[1], e[1], .55)); ctx.strokeStyle = f.scarfStripe || '#ffffff'; ctx.lineWidth = SW; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineCap = 'round';
   };
   if (only) { ctx.globalAlpha = f.alpha == null ? 1 : f.alpha; scarfTail(); ctx.globalAlpha = 0; }
