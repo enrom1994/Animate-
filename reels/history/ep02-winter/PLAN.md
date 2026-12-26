@@ -1,4 +1,4 @@
-# History ep. 2, plan (2026-12-26). Status: waiting for the owner's choice of topic
+# History ep. 2, plan (2026-12-26). Status: topic approved 26 December; script waiting for approval
 
 ## Topic evidence (public YouTube counts, 26 December 2026; data in reels/research/2026-12-26_history_ep02_topics.json)
 "Multiple" = views divided by that channel's own usual video. Upload dates are known only where given.
