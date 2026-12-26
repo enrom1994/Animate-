@@ -48,6 +48,11 @@ function nightField(ctx, t, camX) {
   ctx.fillStyle = '#16233f'; ctx.fillRect(-3000, 700, 9000, 1200);
   for (let i = 0; i < 9; i++) { const y = 716 + i * i * 6.4 + i * 10; ctx.lineWidth = 2 + i * .9; ctx.strokeStyle = '#3f5f93'; ctx.globalAlpha = .75; ctx.beginPath(); for (let x = -800; x < 4200; x += 40) { const Y = y + Math.sin(x * .02 + i) * 3; x === -800 ? ctx.moveTo(x, Y) : ctx.lineTo(x, Y); } ctx.stroke(); } ctx.globalAlpha = 1;
 }
+function deepField(ctx, t) {   // night field seen from higher up: soil from y 490 down, so rows of far people stand on ground
+  nightField(ctx, t, 0); ctx.fillStyle = '#1b2d52'; ctx.beginPath(); ctx.moveTo(-1200, 900); for (let x = -1200; x <= 4200; x += 150) ctx.lineTo(x, 452 + Math.sin(x * .004) * 22 + Math.sin(x * .013) * 8); ctx.lineTo(4200, 900); ctx.fill();
+  ctx.fillStyle = '#16233f'; ctx.fillRect(-3000, 492, 9000, 1500); ctx.strokeStyle = '#3f5f93';
+  for (let i = 0; i < 15; i++) { const y = 498 + i * i * 2.5 + i * 9; ctx.lineWidth = 1.4 + i * .5; ctx.globalAlpha = .7; ctx.beginPath(); for (let x = -800; x < 4200; x += 40) { const Y = y + Math.sin(x * .02 + i) * 3; x === -800 ? ctx.moveTo(x, Y) : ctx.lineTo(x, Y); } ctx.stroke(); } ctx.globalAlpha = 1;
+}
 function farDoor(ctx, t, x, y, s, a = 1) {   // the farm, small, one gold doorway
   ctx.fillStyle = '#0f1a33'; ctx.beginPath(); ctx.moveTo(x - 120 * s, y); ctx.lineTo(x - 120 * s, y - 70 * s); ctx.lineTo(x - 150 * s, y - 66 * s); ctx.lineTo(x - 60 * s, y - 150 * s); ctx.lineTo(x + 80 * s, y - 150 * s); ctx.lineTo(x + 160 * s, y - 66 * s); ctx.lineTo(x + 130 * s, y - 70 * s); ctx.lineTo(x + 130 * s, y); ctx.closePath(); ctx.fill();
   if (a > 0) { ctx.save(); ctx.globalAlpha *= a; ctx.shadowColor = '#ff9a3c'; ctx.shadowBlur = 40; ctx.fillStyle = '#ffd27a'; ctx.fillRect(x - 16 * s, y - 56 * s, 34 * s, 56 * s); ctx.restore(); ctx.save(); ctx.globalAlpha *= a * .5; ctx.fillStyle = '#f08a33'; ctx.beginPath(); ctx.moveTo(x - 16 * s, y); ctx.lineTo(x + 18 * s, y); ctx.lineTo(x + 70 * s, y + 34 * s); ctx.lineTo(x - 40 * s, y + 34 * s); ctx.fill(); ctx.restore(); }

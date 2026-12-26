@@ -29,4 +29,14 @@ the rescue ends with the door shut; Father back in the family group; the window 
 - The count runs 1 5 2 3 4 along the bed: that is the point, Mother counts herself last.
 
 ## Round 2
-Waiting for the new cut.
+**Editor (26 December): PUBLISH.** Notes done: Jeanne's crown and bean redrawn with a clean cut; the day count starts at 1; night sowers' ground; the smoking candle is not
+seen before "five"; Mother's breath puffs; "12 HOURS EARLIER" off the cow's horn. Left: pace at 0:37-1:23 and 2:36-2:54 (needs new voice timing); hunger or fever as the
+biggest killer (script: 7:05 and 8:17), a comment reply will cover it.
+
+**Designer, first look: don't publish**, two faults: Jeanne's stick arm, seeds across the sowers' faces. Both fixed, plus Luc's coats, the blank slab at 7:05, Mother's resting arm,
+Bix's scarf by the logs, the loaf, the silhouettes.
+**Designer, second look: don't publish**, one new fault made by the fix: four sowers stood in the sky at 7:50.6-7:52.2. Verdict becomes PUBLISH once every foot is on soil, no need
+to send it back. Fixed: the horizon is higher, all feet and seeds are on soil. Also done: Father himself holds the knife at 6:17 (no lone arm), Jeanne's hand
+sinks behind the table at 8:48.
+Left, none blocks: Bix's fall 3:37, Grandfather's arm 7:04.5, the king's door 6:32.9, the shovel 2:59, the end-card sign (the end-screen video goes over it).
+Nobody in the review can hear the mix; the owner listens once before publishing.
