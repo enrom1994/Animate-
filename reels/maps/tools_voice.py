@@ -1,6 +1,6 @@
 # Voices lines.json with Chatterbox (the approved voice: George as reference), one wav per item, resumable.
 # A sentence that the speech check fails gets its own 'seed' in lines.json, and its wav is deleted to re-voice it.
-# Run with the Chatterbox venv:  <venv>/bin/python tools_voice.py <film dir> <ref.wav> [k/n]   (k/n: voice every n-th line from k, so n runs share the work)
+# Run with the Chatterbox venv:  <venv>/bin/python tools_voice.py <film dir> <ref.wav> [k/n]   (k/n: every n-th line from k, to share work between machines; two runs on one 4-core machine are slower than one)
 import json, os, sys, torch, torchaudio as ta
 from chatterbox.tts import ChatterboxTTS
 D = os.path.abspath(sys.argv[1]); ref = sys.argv[2]; os.makedirs(D + '/audio/lines', exist_ok=True)
