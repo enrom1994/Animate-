@@ -54,7 +54,7 @@ great frost of 1709, winter of 1709, coldest winter in history, how people survi
 ## Settings
 - Altered or synthetic content: **No** [Likely]: plainly drawn, and the narration is a synthetic voice that imitates nobody.
 - Made for kids: No. Category: Education. Over 8 minutes, so mid-roll ads can run. Place them at 3:01 and 6:00, never inside 8:33-8:49.
-- End screen: from **9:13** to the end (about 11 s). Put the video element in the empty sky at the right.
+- End screen: from **9:13** to the end (about 11 s). Place the video element exactly over the ONCE ILLEGAL sign (x 1084-1756, y 138-520).
 
 ## Rebuild
 `bash tools/renderall.sh`; then

@@ -71,5 +71,5 @@
   add(T0, PART_END, (ctx, lt, t) => { const q = k(t); cam.apply(ctx, t); dayFarm(ctx, t, q); farmhouse(ctx, t, 330, 740, .82); oak(ctx, 1700, 800, 420, 1 - ease(clamp((q - .25) / .5)), {}); ctx.fillStyle = 'rgba(70,40,30,.35)'; ellipse(ctx, 1160, 972, 520, 34); ctx.fill(); cow(ctx, 1150, 965, 900, { look: [lerp(0, -.5, q), .1], chew: q < 1 && q > 0 ? -2 : 1 });
     if (q < 1) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 1 - q; ctx.fillStyle = '#3f5fae'; ctx.fillRect(-600, -500, 3400, 2300); ctx.restore(); }
     ctx.setTransform(1, 0, 0, 1, 0, 0); if (q < 1) cornerFrost(ctx, 1 - q);
-    chalk(ctx, '12 HOURS EARLIER', 800, 130, 112, clamp((t - w(9, '12')) / .15) * clamp((w(9, 'outside') + 1.1 - t) / .3), '#3a2030'); }, { stake: true, change: true }); }
+    chalk(ctx, '12 HOURS EARLIER', 700, 110, 112, clamp((t - w(9, '12') - .35) / .15) * clamp((w(9, 'outside') + 1.1 - t) / .3), '#3a2030'); }, { stake: true, change: true }); }
 SHOTS.sort((a, b) => a.start - b.start);
