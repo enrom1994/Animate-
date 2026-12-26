@@ -42,6 +42,7 @@ for p in ORDER:
         L = w[k]; words = L['text'].split(); tot = sum(len(x) + 1 for x in words); cur, c0, c = [], 0, 0; n_ch = max(1, -(-len(L['text']) // 46)); lim = tot / n_ch
         for i, x in enumerate(words):
             cur.append(x); c += len(x) + 1
+            if i == len(words) - 1 and len(cur) == 1 and c0: out[-1][1] = AT[p] + L['e']; out[-1][2] += ' ' + x; continue
             if i == len(words) - 1 or c - c0 >= lim - 3:
                 d = L['e'] - L['s']; out.append([AT[p] + L['s'] + d * c0 / tot, AT[p] + L['s'] + d * c / tot, ' '.join(cur)]); cur, c0 = [], c
 open('subtitles.srt', 'w').write('\n'.join(f'{i + 1}\n{S(a)} --> {S(b)}\n{x}\n' for i, (a, b, x) in enumerate(out))); print(len(out), 'captions, film', round(TOTAL, 2), 's')

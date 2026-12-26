@@ -14,7 +14,7 @@ How People Survived the Coldest Winter in 500 Years
 
 ## Description
 ```
-France, January 1709. The last log is burning, the bucket by the fire has frozen solid, and six people share one bed with a cow standing beside it. This is one night on one small farm, and the year that came after it. The cold was not the biggest killer. And the seed that saved people was against the law.
+France, January 1709. The last log is burning, the bucket by the fire has frozen solid, and six people share one bed with a cow standing beside it. This is one night on one small farm, and the year that came after it.
 
 The family is invented. The cold, the prices, the banned seed and the numbers come from the sources below.
 

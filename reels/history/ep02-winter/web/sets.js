@@ -20,7 +20,7 @@ function bedNight(ctx, t, P, x0 = 60, x1 = 1140) {
   for (const x of [x0 + 6, x1 - 44]) { ctx.beginPath(); ctx.rect(x, 860, 38, 118); fillStroke(ctx, '#5b3a26', 8); }
   rrect(ctx, x0 - 14, 396, x1 - x0 + 28, 330, 22); fillStroke(ctx, '#7b5237', 8); for (const y of [452, 508]) line(ctx, x0 - 4, y, x1 + 4, y, 5, '#4e3120'); brush(ctx, x0, 408, x1 - x0, 210, 34, 31, '#a4754f', .55, 5);
   rrect(ctx, x0 + 16, 524, x1 - x0 - 32, 170, 70); fillStroke(ctx, '#e9dcc0', 8); brush(ctx, x0 + 60, 540, x1 - x0 - 160, 60, 16, 41, '#c5b390', .7, 4);
-  for (const p of P) bust(ctx, p.who, p.x + (p.jx || 0), chinY(p.d), p.d, p);
+  for (const p of P) if (p.draw) p.draw(ctx); else bust(ctx, p.who, p.x + (p.jx || 0), chinY(p.d), p.d, p);
   const br = i => Math.sin(t * 1.5 + i * .9) * 2;
   const shape = () => { ctx.beginPath(); ctx.moveTo(x0 - 16, HEM + 16); ctx.quadraticCurveTo(x0 - 14, HEM, x0 + 14, HEM); P.forEach((p, i) => { const l = i ? (P[i - 1].x + p.x) / 2 : x0 + 14, q = i < P.length - 1 ? (P[i + 1].x + p.x) / 2 : x1 - 14; ctx.quadraticCurveTo((l + p.x) / 2, HEM - 3 + br(i), p.x, HEM - 3 + br(i)); ctx.quadraticCurveTo((p.x + q) / 2, HEM - 3 + br(i), q, HEM); }); ctx.quadraticCurveTo(x1 + 14, HEM, x1 + 16, HEM + 16); ctx.lineTo(x1 + 24, bot - 6); const n = 10; for (let i = 0; i < n; i++) { const X = lerp(x1 + 24, x0 - 24, (i + 1) / n), M = lerp(x1 + 24, x0 - 24, (i + .5) / n); ctx.quadraticCurveTo(M, bot + (i % 2 ? 10 : -8), X, bot); } ctx.closePath(); };
   shape(); ctx.fillStyle = '#96603c'; ctx.fill(); ctx.save(); shape(); ctx.clip();
