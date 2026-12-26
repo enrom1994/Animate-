@@ -1,0 +1,86 @@
+{
+ "retell": "The seed that saved them from the frost was against the law.",
+ "loops": [
+  {
+   "q": "Who will wake up in the morning?",
+   "open": "So who will wake up",
+   "close": "All six wake up.",
+   "big": true
+  },
+  {
+   "q": "How do you keep warm when one fire is not enough?",
+   "open": "But one fire is not enough",
+   "close": "It stinks."
+  },
+  {
+   "q": "Burn the wood or save it?",
+   "open": "Now comes the hard choice",
+   "close": "He leaves the fire burning."
+  },
+  {
+   "q": "What was the bang?",
+   "open": "Tonight, a bang wakes them",
+   "close": "The frost has split"
+  },
+  {
+   "q": "Are the rich warm?",
+   "open": "Surely the rich",
+   "close": "So tonight, the farm has"
+  },
+  {
+   "q": "Will Bix get back with the wood in time?",
+   "open": "Back at the farm, the last log",
+   "close": "The bark catches."
+  },
+  {
+   "q": "What is the biggest killer?",
+   "open": "But the biggest killer",
+   "close": "No wheat means no bread."
+  },
+  {
+   "q": "What will they eat, and will it hold?",
+   "open": "No wheat means no bread.",
+   "close": "And that summer, the barley"
+  },
+  {
+   "q": "Will Father break the king's order?",
+   "open": "The king's men banned it.",
+   "close": "That night, he sows"
+  },
+  {
+   "q": "Did the barley come in time for all six?",
+   "open": "So did the barley",
+   "close": "Last year there were six"
+  },
+  {
+   "q": "Is Grandfather right about hunger?",
+   "open": "\"Cold takes a night,\"",
+   "close": "Grandfather was right.",
+   "big": true
+  },
+  {
+   "q": "How did people survive this winter? (the title)",
+   "big": true,
+   "open": "This is France, January 1709.",
+   "close": "Not with one clever trick."
+  },
+  {
+   "q": "Why does the cow end up indoors?",
+   "open": "To find out, go back",
+   "close": "Her name is Duchess."
+  },
+  {
+   "q": "How do six people get through the night asleep?",
+   "open": "But the most dangerous hours",
+   "close": "Children go in the middle."
+  }
+ ],
+ "peaks": [
+  "Then the wind turns.",
+  "Tonight, a bang wakes them",
+  "Bix goes.",
+  "It is wheat.",
+  "The king's men banned it.",
+  "Last year there were six"
+ ]
+}

@@ -1,9 +1,9 @@
 # How People Survived the Coldest Winter in 500 Years
-History ep. 2. Draft 1, for the owner's approval. [S#] = the source in SOURCES.md. [story] = the invented family.
+History ep. 2. Draft 2 (checked against `reels/STORY_PLAYBOOK.md`), for the owner's approval. [S#] = the source in SOURCES.md. [story] = the invented family.
 
 ## Cold open: three in the morning
-It is three in the morning. The last log is burning. [story]
 Six people lie in one bed. A cow stands beside it. [story]
+It is three in the morning. The last log is burning. [story]
 By the fire, the water bucket has frozen solid. [S7]
 Outside, oak trees crack open with a noise like gunfire. [S2 S3]
 This is France, January 1709. The coldest winter in 500 years has just begun. [S1]
@@ -11,7 +11,7 @@ Nobody in this room knows that. They only know the wood is running out. [story]
 So who will wake up in the morning?
 
 ## Three in the afternoon
-To find out, go back twelve hours.
+To find out, go back twelve hours. The cow is still outside. [story]
 It has rained for weeks. The air feels soft, almost like spring. [S3 S7]
 This is a small farm near Mâcon, beside a wide river. [story]
 We made this family up. The cold, and what it did, is real.
@@ -49,6 +49,7 @@ Tonight, Father looks at the frost on the inside of the wall. [S9]
 He leaves the fire burning. [story]
 
 ## The bed
+But the most dangerous hours are still ahead. They have to sleep. [story]
 There is one bed. It may be the most costly thing they own. [S5]
 A bed could be worth a third of all they owned. [S5]
 So nobody sleeps alone. Parents, children, servants and even guests all climbed in. [S5 S6]
@@ -97,6 +98,7 @@ Dawn. Frost covers the blanket. [S9]
 Mother touches each head. One, two, three, four, five. [story]
 And Bix, on the floor, asleep against the cow. [story]
 All six wake up. [story]
+But the biggest killer of this winter has not come yet. [S4]
 Not every house was so lucky. People found whole families frozen to death. [S4]
 That winter, the cold killed about 100,000 people in France. [S4]
 And this was only the first night.
@@ -106,7 +108,7 @@ Rivers froze so hard that people drove carts across them. [S4 S7]
 Even King Louis the Fourteenth gave up his daily walk. [S2]
 Then, late in January, the rain came back. The ice broke. [S2 S4]
 The family steps outside. They made it. [story]
-And this is where most people think the story ends.
+The story could end here. But something is wrong in the field.
 
 ## The real killer
 Grandfather walks to the field and digs up one small plant. [story]
@@ -135,8 +137,9 @@ A duke at the court had one word for that crop. "Salvation." [S4b]
 In parts of France, people called 1709 the year of the barley. [S14]
 
 ## The feast, one year later
-But the hunger had left people weak, and then came the fevers. [S4]
+But the hunger had left people weak. Then the fevers came. [S4]
 Cold, hunger and sickness. Together, they killed about 600,000 people. [S4]
+So did the barley come in time for all six?
 January 1710. The feast of the Three Kings. [story]
 There is cake again. This one is barley. [story]
 Last year there were six people at this table. Tonight there are five. [story]
@@ -144,6 +147,6 @@ Grandfather was right. Hunger takes its time. [story]
 Jeanne finds the bean. She sets it down by his cup. [story]
 So how did people survive the coldest winter in 500 years?
 Not with one clever trick. They shared a room, a bed and a cow. [S5]
-And when the wheat died, they planted the seed that the king's men had banned. [S4b]
+And when the wheat died, they sowed a seed that was against the law. [S4b]
 It was not the first strange ban in history. Not even close.
 Here are eight more. One of them is your morning coffee.
