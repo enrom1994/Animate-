@@ -37,3 +37,7 @@ Wine freezing, bread cut with an axe, church bells cracking, exploding trees. Bo
 - Name objects by what they do on screen; no symbols where a scene will do.
 - Both reviewers see the stills before the render, not after it.
 - Voice every line on screen, including the ending; end with a call to action.
+
+## Draft 2 (2026-12-26)
+Rewritten against `reels/STORY_PLAYBOOK.md`: line 1 is the strange bed, not the hour; rehooks added at the jump back, the bed, the morning and the
+barley harvest. `storycheck.py`: draft 1 had 6 warnings, draft 2 has none. Waiting for the owner's approval.

@@ -32,6 +32,9 @@ thumbnails, but not the maker's opinion of the film. They look at every sheet, a
 - **Both, sound and picture:** name the action on screen, then the sound cue listed for it in `cues.json`. A building going up
   sounds of hammers and saws, not of thuds.
 - **Both, build order:** things appear in the order the narrator says them, and the last one holds about a second before the cut.
+- **Editor, the open question** (long films): stop every 30 seconds and write down what a viewer is waiting to find out. No answer means the
+  stretch needs a rehook or a cut. Compare with `<film>/loops.json`; a question the writer declared but you did not feel is a finding.
+- **Both, the hook says one thing:** at 0-10 s, do the picture, the voice, the text and the sound all point at the same idea?
 - **The ending:** a spoken last line and one clear request; no silent card, no empty box.
 
 ## 3. What each one returns

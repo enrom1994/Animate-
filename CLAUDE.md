@@ -7,6 +7,8 @@ the film against its section 5 before a full render.
 inside the moment of highest tension, told as a scene, and never give away the outcome in line 1 or the title. The title raises
 the question; the film earns the answer. Write `<film>/OPENING.md` before any voice: the opening's first 30 seconds, the question
 it leaves the viewer with, and where in the film that question is answered (the later the better).
+Then write `<film>/loops.json` (the open questions and the peaks, see `reels/STORY_PLAYBOOK.md`) and run `python3 reels/storycheck.py <film>`: it must
+pass before any voice, and every warning is fixed or answered in `OPENING.md`.
 
 **The hook gate, for every new Short, on every channel.** Before any voice is recorded, write at least five
 candidate hooks against the 21 formulas in `.claude/skills/yt-script/hooks.json` into `<film>/hooks.txt`, put the chosen one as

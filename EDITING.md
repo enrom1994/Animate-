@@ -23,6 +23,9 @@ can measure, so a film can be audited before it is rendered in full.
 - **Every Short also follows `reels/SCROLL_STOP.md`** (frame 0, the first 3 and 10 seconds, pace, sound, the loop) and passes
   `python3 reels/scrollstop.py <film>` on the finished video.
 
+- **Every script follows `reels/STORY_PLAYBOOK.md`** (what and why first, but/therefore, rehooks, peaks, a villain, one line a friend can
+  repeat). Long films also pass `python3 reels/storycheck.py <film>` before any voice.
+
 - **The hook gate comes first.** Five or more candidate hooks against the 21 formulas (`.claude/skills/yt-script/hooks.json`),
   scored by `python3 reels/hookgate.py <film>` before the voice is recorded; the chosen line needs 60+. A flat fact scores about
   35: it gives the viewer nothing to stay for. The first line says *you*, names what it costs, and leaves a question open.
