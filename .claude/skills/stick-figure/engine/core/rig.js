@@ -190,6 +190,8 @@ function drawFigure(ctx, f) {
   const limbsOnly = !!f.limbsOnly;   // a smear copy: arms and legs only
   const ink = f.style === 'trait' ? TRAIT_COL(f) : INK;
   const far = f.style === 'trait' ? TRAIT_DARK(f) : INK;
+  const only = f.only === 'scarf';   // draw nothing but the scarf (to lay it over a recoloured figure)
+  if (only) ctx.globalAlpha = 0;
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const lw = st.limbW * s, ol = st.limbLine * s;
   const path = (ax, ay, q, k) => { ctx.beginPath(); ctx.moveTo(ax, ay); if (k > 0) { const mx = (ax + q[2]) / 2, my = (ay + q[3]) / 2; ctx.quadraticCurveTo(q[0] + k * (q[0] - mx), q[1] + k * (q[1] - my), q[2], q[3]); } else { ctx.lineTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); } };
@@ -249,7 +251,8 @@ function drawFigure(ctx, f) {
       for (let k = 0; k < 4; k++) { const o = (k - 1.5) / 1.5 * SW * .4, ln = .05 * s * (1 + .15 * Math.sin(T * 9 + k)); ctx.beginPath(); ctx.moveTo(e[0] + px * o, e[1] + py * o); ctx.lineTo(e[0] + px * o + Math.cos(ang) * ln, e[1] + py * o + Math.sin(ang) * ln); ctx.stroke(); } }
     ctx.beginPath(); ctx.moveTo(lerp(d[0], e[0], .3), lerp(d[1], e[1], .3)); ctx.lineTo(lerp(d[0], e[0], .55), lerp(d[1], e[1], .55)); ctx.strokeStyle = f.scarfStripe || '#ffffff'; ctx.lineWidth = SW; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineCap = 'round';
   };
-  if (f.scarf && !limbsOnly && !scarfFront) scarfTail();
+  if (only) { ctx.globalAlpha = f.alpha == null ? 1 : f.alpha; scarfTail(); ctx.globalAlpha = 0; }
+  else if (f.scarf && !limbsOnly && !scarfFront) scarfTail();
   // body
   if (limbsOnly) { /* no body */ }
   else if (f.style === 'classic') drawBean(ctx, hipX, hipY, neckX, neckY, s, f, fl);
@@ -270,8 +273,10 @@ function drawFigure(ctx, f) {
   }
   if (!dressed) nearLeg();
   // the scarf's wrap round the neck sits over the body, under the head
-  if (scarfFront) scarfTail();
+  if (only) ctx.globalAlpha = f.alpha == null ? 1 : f.alpha;
+  else if (scarfFront) scarfTail();
   if (f.scarf && !limbsOnly) { const wk = clamp((hr + .012 * s) / (st.headOff * s), 0, 1); ctx.save(); ctx.translate(lerp(headX, neckX, wk), lerp(headY, neckY, wk)); ctx.rotate(p.lean * fl); rrect(ctx, -.115 * s, -.035 * s, .23 * s, .07 * s, .035 * s); ctx.fillStyle = f.scarf; ctx.fill(); ctx.lineWidth = st.outline * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+  if (only) { if (f.frost) { ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY); drawFrost(ctx, headX, headY, hr, f.face, fl, f); } ctx.restore(); return null; }
   if (f.robe && !limbsOnly) {
     const wk = clamp((hr + .02 * s) / (st.headOff * s), 0, 1), cxx = lerp(headX, neckX, wk), cyy = lerp(headY, neckY, wk);
     if (f.chain) { ctx.beginPath(); ctx.moveTo(cxx - .1 * s, cyy); ctx.quadraticCurveTo(cxx, cyy + .26 * s, cxx + .1 * s, cyy); ctx.lineWidth = .03 * s; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = .016 * s; ctx.strokeStyle = '#f2c230'; ctx.stroke(); circle(ctx, cxx, cyy + .14 * s, .028 * s); ctx.fillStyle = '#f2c230'; ctx.fill(); ctx.lineWidth = st.outline * s * .7; ctx.strokeStyle = INK; ctx.stroke(); }
@@ -281,6 +286,7 @@ function drawFigure(ctx, f) {
   // head
   if (!limbsOnly) {
   ctx.save(); ctx.translate(headX, headY); ctx.rotate(ha * fl * .6); ctx.translate(-headX, -headY);
+  if (f.wearBack) f.wearBack(ctx, headX, headY, hr, fl);   // a film's own headwear: the part behind the head
   if (f.hat) drawHairBack(ctx, f.hat, headX, headY, hr, f.hatCol || '#3a2a20', fl, st.outline * s, f.seed || 0);
   circle(ctx, headX, headY, hr); ctx.fillStyle = RIG_HEAD; ctx.fill();
   if (f.style === 'classic') { ctx.save(); circle(ctx, headX, headY, hr); ctx.clip(); ctx.beginPath(); ctx.arc(headX, headY, hr + 1, 0, TAU); ctx.arc(headX - fl * hr * .24, headY - hr * .22, hr, 0, TAU, true); ctx.fillStyle = RIG_HEAD_SH; ctx.fill(); ctx.restore(); }
@@ -291,6 +297,7 @@ function drawFigure(ctx, f) {
     ctx.fillStyle = f.beard; ctx.fill(); ctx.lineWidth = st.outline * s * .8; ctx.strokeStyle = INK; ctx.stroke();
   }
   if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
+  if (f.wear) f.wear(ctx, headX, headY, hr, fl);   // and the part in front (beards, caps), under the face
   // a single curl of hair on top that lags behind the head's movement and springs back (f.curl = colour)
   if (f.curl) {
     const sway = clamp(-vx / s * .35, -.7, .7) + Math.sin(T * 11) * .12 * clamp(spd) + clamp(vy / s * .2, -.3, .3) * fl, bx = headX - fl * hr * .1, by = headY - hr * .96;
@@ -442,6 +449,20 @@ function drawHat(ctx, kind, x, y, r, col, fl, lw) {
   ctx.restore();
 }
 // turn: 0 faces the camera, .35 three-quarter (default), 1 full side view (one eye, a nose on the edge, the mouth at the front)
+// frost on the lashes, brows and curl (f.frost = 0..1); drawn with only: 'scarf', over a recoloured figure, so it stays white
+function drawFrost(ctx, x, y, r, fc, fl, f) {
+  const turn = f.turn != null ? f.turn : .35, lk = f.look || [0, 0], prof = clamp((Math.abs(turn) - .55) / .35), dirF = fl * (turn < 0 ? -1 : 1), k = f.frost;
+  const cx = x + lerp(fl * turn * r * .32, dirF * r * .3, prof) + lk[0] * r * .12, cy = y - r * .06 + lk[1] * r * .1, sp = r * .33 * (1 - Math.abs(turn) * .18), er = r * .13, eye = Math.max(.3, Math.min((fc.eye || 1) * (1 - (f.blink || 0)), 1.4));
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#ffffff';
+  for (const sd of [-1, 1]) {
+    const back = sd !== dirF; if (back && prof > .6) continue;
+    const ex = cx + sd * sp * (1 - prof * (back ? .55 : .35)), top = cy - er * 1.25 * eye, by = cy - er * 2.2 - (fc.browUp || 0) * er * 1.4, tilt = (fc.brow || 0) * er * 1.1;
+    ctx.lineWidth = r * .042; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(ex + i * er * .42, top + i * i * er * .1); ctx.lineTo(ex + i * er * .74, top + i * i * er * .1 - er * (.38 + .22 * Math.abs(Math.sin(i * 7 + sd))) * k); ctx.stroke(); }
+    ctx.globalAlpha = k; ctx.lineWidth = r * .06; ctx.beginPath(); ctx.moveTo(ex - sd * er * 1.3, by + tilt - r * .035); ctx.lineTo(ex + sd * er * 1.25, by - tilt * .55 - r * .035); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  const q = rng(3); ctx.fillStyle = '#ffffff'; for (let i = 0; i < 26; i++) { const a = -1.2 + q() * 2.3, d = r * (.72 + q() * .22); ctx.globalAlpha = k * (.35 + .5 * q()); circle(ctx, x + dirF * Math.cos(a) * d, y + Math.sin(a) * d, r * (.012 + q() * .026)); ctx.fill(); }
+  ctx.restore();
+}
 function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
   if (!fc) fc = MOODS.calm;
   const turn = f.turn != null ? f.turn : .35, lk = f.look || [0, 0];

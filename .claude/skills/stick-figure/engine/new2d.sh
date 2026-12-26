@@ -10,9 +10,9 @@ REL=$(python3 -c 'import os,sys; print(os.path.relpath(sys.argv[1], sys.argv[2])
 [ -f "$WEB/words.js" ] || echo "const WORDS = [];" > "$WEB/words.js"
 cat > "$WEB/index.html" <<HTML
 <!doctype html><html><head><meta charset="utf-8">
-<style>@font-face{font-family:Poppins;font-weight:700;src:url($REL/fonts/Poppins-Bold.ttf)} body{margin:0;background:#000}</style></head><body>
+<style>@font-face{font-family:Poppins;font-weight:700;src:url($REL/fonts/Poppins-Bold.ttf)} @font-face{font-family:Lora;font-weight:400 700;src:url($REL/fonts/Lora-Variable.ttf)} body{margin:0;background:#000}</style></head><body>
 <canvas id="c"></canvas>
-<script src="format.js"></script><script src="$REL/lib.js"></script><script src="$REL/rig.js"></script><script src="$REL/tl.js"></script><script src="$REL/fx.js"></script>
+<script src="format.js"></script><script src="$REL/lib.js"></script><script src="$REL/rig.js"></script><script src="$REL/tl.js"></script><script src="$REL/fx.js"></script><script src="$REL/warmth.js"></script>
 <script src="words.js"></script><!-- film set files go here --><script src="shots.js"></script>
 <script src="$REL/main.js"></script><script src="$REL/probe2d.js"></script>
 </body></html>

@@ -98,3 +98,7 @@ Royals and period clothes (all on any actor): `hat: 'crown'` or `'beret'` (a sof
 
 Re-rendering one shot: re-render the shot after it too. Shot times are rounded to frames, so a shot's first frame can still show the one before it
 (history ep. 1 kept one frame of an old scene at two joins this way, 2026-12-25).
+
+## warmth.js: colour lives only where there is warmth
+`warmth(ctx, t, { pools: [{ x, y, r, ry }], keep, dim, mul, bands, draw(g) })` draws the scene once in colour and once in cold blue; hard-edged, wobbling pools show the colour. Draw frost, breath and anything that keeps its own colour after the call. Also `rimmed`, `silhouette`, `frostFern`, `hearthFlame`.
+On an actor: `wear` / `wearBack(ctx, x, y, r, fl)` for a film's own headwear, `frost: 0..1`, `only: 'scarf'` to redraw just the scarf and frost over a recoloured figure.

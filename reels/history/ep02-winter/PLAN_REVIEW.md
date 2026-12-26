@@ -27,3 +27,10 @@ Three independent reviewers read the script, sources and plan: a publisher, an e
 
 ## Script
 No reviewer asked for a changed line, so the voice recording goes on.
+
+## Look tests (2026-12-26), before anything else is built
+Four tests in `tests/` (code in `web/`): shot 1, the cast as black shapes, shot 65, shot 39 with the recorded voice (lines 37-38).
+- The colour-is-warmth rule is now shared code: `core/warmth.js` (`warmth`, `rimmed`, `silhouette`, `frostFern`, `hearthFlame`). A film gives its own headwear to the rig with `wear` / `wearBack`; `frost` and `only: 'scarf'` keep frost and the scarf in their own colours over a recoloured figure.
+- Beside ep. 1 at 320 px wide the two films do not look alike, and the seven shapes stay apart.
+- 2D check on the tests: 0 errors.
+- Shot 39 runs 9.3 s, not 6: two spoken lines need it.
