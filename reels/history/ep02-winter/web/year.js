@@ -17,7 +17,7 @@ const smoke = (ctx, t, x, y) => { ctx.lineCap = 'round'; for (const [q, a] of [[
 { const T0 = WT[122].s - .2, FV = w(122, 'five'), T1 = FV + .75, cam = camera([[T0, { x: 1500, y: 590, z: 2.0 }], [w(122, 'tonight'), { x: 960, y: 590, z: 2.0 }, 'inout'], [FV, { x: 660, y: 595, z: 2.0 }, 'inout'], [T1, { x: 640, y: 596, z: 2.02 }, 'linear']], { drift: .2 });
   add(T0, T1, (ctx, lt, t) => { cam.apply(ctx, t); tableNow(ctx, t, i => ({ mood: 'sad', look: [-.8, .3], turn: -.25 })); }, { stake: true, change: true }); }
 // 107 -- the sixth place. No music, no camera move
-{ const T0 = w(122, 'five') + .75, T1 = WT[124].s - .3, cam = camera([[T0, { x: 945, y: 560, z: 1.06 }], [T1, { x: 945, y: 560, z: 1.06 }]], { drift: 0 });
+{ const T0 = w(122, 'five') + .75, T1 = WT[124].s - .3, cam = camera([[T0, { x: 945, y: 560, z: 1.06 }], [T1, { x: 760, y: 600, z: 1.34 }, 'inout']], { drift: .2 });
   add(T0, T1, (ctx, lt, t) => { cam.apply(ctx, t); tableNow(ctx, t, i => ({ mood: 'sad', look: [-.9, .4], turn: -.3 })); }, { stake: true, change: true }); }
 // 108 -- she finds the bean; it goes by his cup
 { const T0 = WT[124].s - .3, FD = w(124, 'bean') - .1, ST = w(124, 'sets') - .1, DN = w(124, 'cup') - .15, T1 = WT[125].s - .5, cam = camera([[T0, { x: 830, y: 620, z: 1.9 }], [ST, { x: 830, y: 615, z: 1.96 }, 'linear'], [DN, { x: 470, y: 640, z: 1.8 }, 'inout'], [T1, { x: 400, y: 660, z: 2.2 }, 'inout']], { drift: .2 });
