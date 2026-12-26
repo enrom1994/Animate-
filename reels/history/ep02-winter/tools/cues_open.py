@@ -8,7 +8,7 @@ put(LB + 'whoosh/deep_air_woosh_mixkit2604.mp3', 17.7, .4, 2.5, .8)
 for x, g in (('france', .3), ('january', .2), ('500', .4)): put(LB + 'foley/impact_of_a_blow_thud_mixkit2150.mp3', w(5, x) + .05, g)
 put(LB + 'foley/wood_hard_hit_stamp_mixkit2182.mp3', w(6, 'running') + .12, .35)
 put(LB + 'whoosh/quick_air_woosh_mixkit2605.mp3', w(7, 'they') - .2, .4)
-put(None, w(7, 'cow') + .55, .3, 1.6, .02, b2)
+pass
 put(LB + 'whoosh/deep_air_woosh_mixkit2604.mp3', 36.45, .3, 2, .5); put(LB + 'impact/deep_heartbeat_impact_mixkit498.mp3', 35.4, .3, 1.2)
 put(LB + 'whoosh/cinematic_tunnel_reverb_whoosh_mixkit1486.mp3', GO + 1.1, .4, 2.6, 1.1)
-put(None, w(9, 'cow') + .1, .28, 1.6, .02, b2); put(None, w(9, 'outside') + .9, .34, 1.6, .02, b2)
+pass

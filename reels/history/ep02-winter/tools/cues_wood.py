@@ -14,7 +14,7 @@ put(LB + 'foley/body_punch_quick_hit_thud_mixkit2153.mp3', w(75, 'kicks') + .58,
 put(F + 'crack_443293.mp3', FR + .03, .85); put(F + 'glass_566446.mp3', FR + .1, .22, 2.4); put(LB + 'foley/wood_hard_hit_stamp_mixkit2182.mp3', T3 + .1, .35)
 put(LB + 'whoosh/cinematic_whoosh_fast_transition_mixkit1492.mp3', 34.12, .35)
 for t in (34.6, 36.0, 37.4, 39.0): put(LB + 'impact/deep_heartbeat_impact_mixkit498.mp3', t, .3, 1.2)
-put(None, C3 + .04, .5, 1.6, .02, b2); put(None, C4 + .1, .16, 1.6, .02, b2)
+put(None, C3 + .04, .5, 1.6, .02, b2)
 put(LB + 'foley/door_hard_shut_mixkit196.mp3', C5 + .05, .8); put(LB + 'foley/wood_hard_hit_stamp_mixkit2182.mp3', C5 + .78, .45)
 fx[int(44.2 * SR):int(44.28 * SR)] *= np.linspace(1, 0, int(44.28 * SR) - int(44.2 * SR)); fx[int(44.28 * SR):int((CA - .1) * SR)] = 0
 put(LB + 'fire/fast_ignition_fire_mixkit1349.mp3', CA + .05, .4, 2.2, .1)

@@ -6,7 +6,7 @@ WD = LB + 'foley/wood_hard_hit_stamp_mixkit2182.mp3'; TH = LB + 'foley/impact_of
 put(WD, H + .1, .5); put(WD, SM + .2, .7)
 for x, g in ((w(24, 'straw'), .22), (w(24, 'straw') + .45, .22), (w(24, 'hangs') + .3, .3)): put(TH, x, g)
 put(WD, D + .5, .9); put(TH, D + .55, .6); put(LB + 'whoosh/deep_air_woosh_mixkit2604.mp3', D + .4, .35, 2, .7)
-for x in (D + .9, w(26, 'duchess') + .3, w(31, 'but') + .2): put(None, x, .3, 1.6, .02, b2)
+put(None, w(26, 'duchess') + .3, .24, 1.6, .02, bell)   # she is introduced: the only bell before the storm
 put(TH, ST + .15, .9); put(TH, ST + .51, .3); put(TH, ST + .86, .2); put(TH, ST + 1.2, .12)
 put(TH, w(29, 'bucket') + .05, .25)
 put(LB + 'fire/fire_explosion_mixkit1343.mp3', w(34, 'eats'), .22, 1.5); put(LB + 'fire/fire_explosion_mixkit1343.mp3', w(35, 'burn'), .22, 1.5)

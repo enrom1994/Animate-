@@ -63,3 +63,5 @@ great frost of 1709, winter of 1709, coldest winter in history, how people survi
 ## Final cut, 26 December 2026
 `ep02_winter_upload.mp4`: 9:25.2, 16,956 frames, 369 MB, -14.3 LUFS, peak -1.0 dB. 2D check 0 errors. Editor: publish. Designer: publish once the sowers stand on soil (done and checked on
 the finished frames). Waiting for: the owner's full listen, the owner's opinion line (one new voiced line, so one more cut), the thumbnail, and film 1 being public first.
+**Sound fix, 26 December (owner's note: the bell rings for no reason):** 19 bell cues cut to 2: when the cow is introduced (1:56) and when her bell guides Bix home in the storm (5:35).
+The glassy ting on each price step (6:57 on) is now a soft thud. Checked with `tools/bellfind.py` on the finished file. Picture identical. Now -14.3 LUFS, peak -1.4 dB.

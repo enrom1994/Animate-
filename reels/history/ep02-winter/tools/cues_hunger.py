@@ -4,7 +4,7 @@ amb = bed(wind, [(0, .25), (w(94, 'something'), .6), (U0, .7), (U0 + .1, .2), (w
 put(TH, w(95, 'up') + .05, .35); put(TH, w(96, 'black'), .5)
 put(F + 'crack_443293.mp3', IC + .02, .8); put(F + 'glass_566446.mp3', IC + .1, .28, 1.0)
 put(TH, w(98, 'no', 1), .3)
-for i in range(6): put(F + 'glass_566446.mp3', (M0 + .3) if i == 0 else P0 + (SX - P0) * i / 5 + .1, .16, .5)
+for i in range(6): put(TH, (M0 + .3) if i == 0 else P0 + (SX - P0) * i / 5 + .1, .2)
 put(F + 'snap_546121.mp3', w(101, 'acorns'), .5)
 for i in range(4): put(F + 'snap_322411.mp3', w(102, 'one') + i * .36, .16)
 for i in range(5): put(WD, C0 + .1 + i * .2, .2)

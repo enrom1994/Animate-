@@ -11,5 +11,5 @@ put(LB + 'foley/wood_hard_hit_stamp_mixkit2182.mp3', T20 - .4, .8)
 put(LB + 'foley/wood_hard_hit_stamp_mixkit2182.mp3', BL + .1, .7); put(LB + 'whoosh/deep_air_woosh_mixkit2604.mp3', BL + .15, .4, 2, .6)
 put(LB + 'whoosh/cinematic_tunnel_reverb_whoosh_mixkit1486.mp3', F21 + .4, .45, 2.4, .9)
 put(F + 'crack_443293.mp3', w(21, 'froze') + .05, .5)
-put(None, .9, .16, 1.6, .02, b2); put(None, J[2] + 1.1, .2, 1.6, .02, b2)
+pass
 SILENCE = []

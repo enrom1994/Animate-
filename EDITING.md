@@ -88,6 +88,9 @@ can measure, so a film can be audited before it is rendered in full.
 - Target: 8–13 cues in the first 20 s, then at least one cue per cut or reveal. Every cut that moves gets a whoosh;
   every number that lands gets a hit.
 - Real recorded sounds only (see the `real-sfx` skill). The cue list is written with the shot list.
+- **A sound that stands out (bell, chime, sting) needs a cause on screen and rings only when the story needs it:** at most twice in a film, never over the end
+  card. The winter film rang the cow's bell 19 times, four of them over the end card; the owner heard it "unnecessarily" (26 December 2026). Before the mix, list every
+  such sound with its line and its reason; no reason, no sound.
 - Narration: trim silences; let the next line's sound start under the end of the previous picture (J-cut) and the
   picture change before the line ends (L-cut) so cuts never sit on dead air. No gap over 0.6 s inside the hook.
 

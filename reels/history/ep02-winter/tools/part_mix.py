@@ -21,8 +21,8 @@ exec(open(f'tools/cues_{PART}.py').read())
 env = np.convolve(np.abs(vo), np.ones(4800) / 4800, 'same'); duck = 1 - .35 * np.clip(env / .05, 0, 1)
 mix = vo + fx * duck + amb * (1 - .3 * np.clip(env / .05, 0, 1)); 
 for a, b in SILENCE: mix[int(a * SR):int(b * SR)] = 0
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'aresample=192000,alimiter=limit=0.8:level=false,aresample=48000', 'audio/tmp/mx.wav'], input=mix.astype(np.float32).tobytes(), check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'aresample=192000,alimiter=limit=0.8:level=false,aresample=48000', f'audio/tmp/mx_{PART}.wav'], input=mix.astype(np.float32).tobytes(), check=True)
 def lufs(p): e = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', e)[-1])
-g = -14 - lufs('audio/tmp/mx.wav')[0]
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/tmp/mx.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.79:level=false,aresample=48000', f'audio/{PART}_mix.wav'], check=True)
+g = -14 - lufs(f'audio/tmp/mx_{PART}.wav')[0]
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'audio/tmp/mx_{PART}.wav', '-af', f'volume={g}dB,aresample=192000,alimiter=limit=0.79:level=false,aresample=48000', f'audio/{PART}_mix.wav'], check=True)
 print('LUFS, peak', lufs(f'audio/{PART}_mix.wav'))
