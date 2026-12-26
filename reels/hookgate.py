@@ -66,6 +66,10 @@ if not any(w in first for w in subj): fail(f"Subject: the hook's first sentence 
 decl = lambda k: next((l.split(':', 1)[1].strip() for l in why if l.lower().startswith(f'# {k}:')), '')
 if len(decl('through-line').split()) < 4: fail("no '# through-line: ...' line in hooks.txt: one sentence every beat answers (a price list, a countdown, a ranking); a list of facts with no through-line loses the middle")
 if len(decl('frame0').split()) < 4: fail("no '# frame0: ...' line in hooks.txt: what is on screen at 0.0 s (a face and the thing at stake); a hook is a line and a frame")
+text = decl('text')   # the words on screen at frame 0: read before the voice is heard, so they must name the same thing (Kallaway, hooks email)
+if not text: fail("no '# text: ...' line in hooks.txt: the words on screen at 0.0 s (7 at most)")
+if len(text.split()) > 7: fail(f"Text hook: {len(text.split())} words on screen (7 at most): \"{text}\"")
+if not any(w in text.lower() for w in subj): fail(f"Text hook: \"{text}\" never names the subject ({', '.join(subj)}); text, picture and voice must say the same thing")
 if mine['properties'].get('STAKES', 100) < 40: fail(f"Stakes: the hook's stakes score is {mine['properties']['STAKES']} (needs 40): give the viewer an outcome they want or a pain they have")
 PASSIVE = re.compile(r"\b(?:is|are|was|were|be|been|being|get|gets|got|it's|they're)\s+(?:\w+ly\s+)?(\w+(?:ed|en)|made|told|sold|paid|held|kept|left|lost|caught|brought|bought|built|found|fed|thrown|known|seen|done|eaten|given|taken|written|born)\b", re.I)
 NOT_PASSIVE = {'need', 'seed', 'feed', 'speed', 'red', 'bed', 'shed', 'often', 'ten', 'then', 'when', 'even', 'seven', 'open', 'golden', 'hidden', 'garden', 'kitchen', 'chicken', 'children', 'women', 'men', 'happen', 'listen', 'eleven', 'heaven', 'oven', 'sudden', 'wooden', 'dozen', 'citizen', 'linen', 'kitten', 'mitten', 'broken'}

@@ -26,5 +26,21 @@ Write `<film>/loops.json`, then run `python3 reels/storycheck.py <film>` before 
 question and the line that answers it. Mark a question that runs under most of the film `"big": true`: it cannot hide a slow stretch. The tool measures times from the word count, so it finds gaps, not quality: a boring question still passes.
 A person has to judge whether each question is worth asking.
 
+## Choosing, testing and repeating (Kallaway's email series, welcome to Day 6, sent in by the owner 2026-12-26)
+
+Written for business owners making short videos to win clients. Ours is an ad-paid channel (his games 1 and 2), so these parts are **left out**:
+comment-for-a-link funnels, email capture, lead magnets, and "never chase views". Also left out: "85% watch without sound" (no source, and not about YouTube).
+
+| # | Rule | In practice | Checked by |
+|---|---|---|---|
+| 13 | **Remix, don't invent**: a video is 11 parts (format; topic, seed, substance; text, visual and spoken hook; structure; request; layout; editing). Keep most of what works, change one to three | A `## Parts` table in `PLAN.md`: kept or changed, and from which reference. Structure only, never their words, pictures or story | writer |
+| 14 | **The seed**: one line with a take most people have not heard | If the seed is only the topic ("winter in history"), there is no video yet | writer, yt-review |
+| 15 | **Where ideas come from, best first**: our own winners; rivals' winners; winners in long video, podcasts and articles; news; rivals' good ideas done badly; our own hunches | A winner beats its channel's usual views 5 times or more | `tools_research.py`, `yt-viral` |
+| 16 | **Text, picture, voice**, in that order: people read before they hear. All three say one thing | Shorts: `# text:` in hooks.txt. Long films: title, thumbnail and first shot agree | `hookgate.py`, yt-review |
+| 17 | **Each video tests one thing**, written down before it is made | A row in `reels/RESULTS.md` | writer |
+| 18 | **Judge in batches of 10**, not the day after. Change one thing for the next batch | Compare the best and worst with the 11 parts | `reels/RESULTS.md` |
+| 19 | **When one wins big (10 times our usual), make 3 to 5 more like it at once** | Same format, hook and look; new seed or facts | `reels/RESULTS.md` |
+| 20 | **Publish steadily**: he says at least 3 short videos a week and that skill settles near video 50 | Long films cannot reach that pace. Shorts cut from each film could | owner |
+
 ## Adding a lesson
 New emails, videos or retention graphs go here as a rule with the source and a way to check it. A lesson that repeats a rule we have is not added.

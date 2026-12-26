@@ -41,3 +41,15 @@ Wine freezing, bread cut with an axe, church bells cracking, exploding trees. Bo
 ## Draft 2 (2026-12-26)
 Rewritten against `reels/STORY_PLAYBOOK.md`: line 1 is the strange bed, not the hour; rehooks added at the jump back, the bed, the morning and the
 barley harvest. `storycheck.py`: draft 1 had 6 warnings, draft 2 has none. Waiting for the owner's approval.
+
+## Parts (playbook rule 13)
+| Part | Kept or changed | Why |
+|---|---|---|
+| Topic: surviving winter | kept | proven: 3.9M, 815K (137x), 613K (91x) |
+| Title shape: "How People Survived..." | kept | the shape most winter winners use |
+| Layout: Bix, our sets, one narrator | kept from ep. 1 | the channel's look |
+| Format: one family, one night, one year | **changed** | from their titles the rivals look like general guides (not watched) |
+| Seed: the cold was not the worst killer, and the seed that saved people was banned | **changed** | not in any title we found |
+| Structure: rehooks and six peaks | **changed** | the thing this film tests |
+
+**First shot, title and thumbnail must agree:** six people and a cow in one room, frost on the wall. The cow is the strange thing, so it is in all three pictures.

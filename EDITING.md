@@ -47,7 +47,8 @@ can measure, so a film can be audited before it is rendered in full.
   a price list, a countdown, a ranking, a before-and-after). Every item pays something new toward it; a beat that does not is cut
   or moved. No detour that only sets up a later fact: tell it there, once. (The tooth film was nine countries joined by nothing,
   with a 1894 detour in the middle; the reviewer swiped at 18 s.)
-- **The hook is a line and a frame:** `# frame0:` in hooks.txt says what is on screen at 0.0 s.
+- **The hook is a line, a frame and a text:** `# frame0:` in hooks.txt says what is on screen at 0.0 s, `# text:` the words on it (7 at most,
+  naming the subject). All three say the same thing; `hookgate.py` checks the text.
 - **Pace: 3.3 words a second or more** across the voiced span (references 3.6 to 4.6); set the tempo in `film.json`.
 - **The mute test:** every line names something the camera can show on its word, and the shot list says what that is.
 - **The last line loops:** it reuses the hook's key words and asks a question the viewer answers in a comment.
