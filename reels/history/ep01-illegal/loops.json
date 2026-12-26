@@ -1,0 +1,45 @@
+{
+ "retell": "Everyday things were banned for money, war, power or fear, and most bans lost.",
+ "loops": [
+  {
+   "q": "Why was a cup of coffee worth killing for?",
+   "open": "In 1633, this cup",
+   "close": "Murad the Fourth saw",
+   "big": true
+  },
+  {
+   "q": "Why ban normal things?",
+   "open": "So why would anyone",
+   "close": "Butter makers guarding",
+   "big": true
+  },
+  {
+   "q": "Did any ban work?",
+   "open": "And did any of those",
+   "close": "And here's the twist",
+   "big": true
+  },
+  {
+   "q": "How did the makers get round the butter law?",
+   "open": "So the makers got clever",
+   "close": "You took it home"
+  },
+  {
+   "q": "Will he prove pinball is skill?",
+   "open": "He had to prove",
+   "close": "And then the ball"
+  },
+  {
+   "q": "What came through the gap in the cotton law?",
+   "open": "But the law left one gap",
+   "close": "That gap became"
+  }
+ ],
+ "peaks": [
+  "In 1633, this cup",
+  "And then the ball",
+  "The ban built the very",
+  "So what did the crowds do",
+  "And here's the twist"
+ ]
+}
