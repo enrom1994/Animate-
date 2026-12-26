@@ -45,7 +45,7 @@ function bust(ctx, who, x, y, d, o = {}) {
   circle(ctx, x, y, r); ctx.lineWidth = ln(r); ctx.strokeStyle = INK; ctx.stroke();
   WEAR[who].front(ctx, x, y, r, o.capDir || fl);
   if (who === 'bix') { ctx.save(); ctx.translate(x - r * .1, y - r * .95); ctx.rotate(Math.sin(t * 2) * .05); for (const [w, c] of [[r * .3, INK], [r * .17, '#3a2618']]) { ctx.beginPath(); ctx.moveTo(0, r * .12); ctx.bezierCurveTo(-r * .1, -r * .8, r * .8, -r, r * .62, -r * .48); ctx.quadraticCurveTo(r * .45, -r * .22, r * .22, -r * .42); ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(); } ctx.restore(); }
-  drawFace(ctx, x, y + (who === 'father' ? r * .02 : r * .08), r, m, 1, { turn: o.turn ?? .3, look: o.look || [0, 0], blink: o.blink || 0, talk: o.talk || 0 }, ln(r), INK);
+  drawFace(ctx, x, y + (who === 'father' ? r * .02 : r * .08), r, m, 1, { turn: o.turn ?? .3, look: o.look || [0, 0], blink: o.blink || 0, talk: o.talk || 0, chatter: o.chatter || 0 }, ln(r), INK);
   if (who === 'father') { ctx.lineWidth = r * .17; ctx.strokeStyle = C.fbeard; ctx.lineCap = 'round'; for (const q of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + r * .1 + q * r * .13, y - r * .3); ctx.lineTo(x + r * .1 + q * r * .55, y - r * .38); ctx.stroke(); } }
   ctx.restore();
   if (window.markFace) window.markFace(ctx, x, y, r, who);
@@ -87,5 +87,5 @@ function cow(ctx, x, y, s, o = {}) {
   body(); ctx.fillStyle = C.cow; ctx.fill(); ctx.save(); body(); ctx.clip(); ellipse(ctx, s * .16, top + s * .1, s * .17, s * .15, .3); ctx.fillStyle = C.patch; ctx.fill(); ellipse(ctx, s * .47, top + s * .3, s * .12, s * .12); ctx.fill(); ellipse(ctx, -s * .12, top + s * .4, s * .1, s * .07); ctx.fill(); ctx.fillStyle = 'rgba(40,20,50,.13)'; ctx.fillRect(-s, y - s * .19, s * 2, s * .2); ctx.restore(); body(); ctx.lineWidth = l; ctx.strokeStyle = INK; ctx.stroke();
   ellipse(ctx, s * .27, y - s * .1, s * .055, s * .035); st_(ctx, C.muzzle, l * .8);
   ctx.restore();
-  const hx = x + dir * s * .47, hy = top + s * .1; cowBell(ctx, x + dir * s * .4, top + s * .3, s * .13, Math.sin(t * 1.7) * .06); cowHead(ctx, hx, hy, s * .36, o);
+  const hx = x + dir * s * .47, hy = top + s * .1; cowBell(ctx, x + dir * s * .425, top + s * .3, s * .13, Math.sin(t * 1.7) * .06); cowHead(ctx, hx, hy, s * .36, o);
 }

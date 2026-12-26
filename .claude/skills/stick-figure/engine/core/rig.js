@@ -178,7 +178,8 @@ function drawFigure(ctx, f) {
     const clear = (q) => Math.min(segDist(headX, headY, q[0], q[1], q[2], q[3]), segDist(headX, headY, shX, shY, q[0], q[1]) + hr * .25);
     let best = null;
     const tryIt = (hh, b) => { const q = ik2(shX, shY, hh[0], hh[1], l1, l2, b); const c = clear(q); if (!best || c > best.c + 1e-6) best = { q, c, h: hh }; return c >= need; };
-    let ok = tryIt(hands[k], fl) || tryIt(hands[k], -fl);
+    const fixed = f.elbow && f.elbow[k];   // elbow: { L: 1 | -1, R } holds the bend, so a shaking arm never flips
+    let ok = fixed ? (tryIt(hands[k], fixed * fl), true) : tryIt(hands[k], fl) || tryIt(hands[k], -fl);
     if (!ok && !gripped) {
       const h = hands[k], a0 = Math.atan2(h[1] - shY, h[0] - shX), r = Math.hypot(h[0] - shX, h[1] - shY);
       const side = Math.sign(h[0] - headX) || (k === 'L' ? -fl : fl);
@@ -457,7 +458,7 @@ function drawFrost(ctx, x, y, r, fc, fl, f) {
   for (const sd of [-1, 1]) {
     const back = sd !== dirF; if (back && prof > .6) continue;
     const ex = cx + sd * sp * (1 - prof * (back ? .55 : .35)), top = cy - er * 1.25 * eye, by = cy - er * 2.2 - (fc.browUp || 0) * er * 1.4, tilt = (fc.brow || 0) * er * 1.1;
-    ctx.lineWidth = r * .042; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(ex + i * er * .42, top + i * i * er * .1); ctx.lineTo(ex + i * er * .74, top + i * i * er * .1 - er * (.38 + .22 * Math.abs(Math.sin(i * 7 + sd))) * k); ctx.stroke(); }
+    ctx.lineWidth = r * .06; ctx.globalAlpha = Math.min(1, k * 1.4); ctx.beginPath(); ctx.moveTo(ex - er * 1.05, top + er * .75); ctx.quadraticCurveTo(ex, top - er * .75, ex + er * 1.05, top + er * .75); ctx.stroke(); for (const [i, l] of [[-.7, .5], [.1, .3], [.75, .62]]) { ctx.lineWidth = r * .03; ctx.beginPath(); ctx.moveTo(ex + i * er, top + er * .3); ctx.lineTo(ex + i * er, top + er * (.3 + l * 1.3 * k)); ctx.stroke(); }   // a rim of ice on the lid with three small icicles
     ctx.globalAlpha = k; ctx.lineWidth = r * .06; ctx.beginPath(); ctx.moveTo(ex - sd * er * 1.3, by + tilt - r * .035); ctx.lineTo(ex + sd * er * 1.25, by - tilt * .55 - r * .035); ctx.stroke(); ctx.globalAlpha = 1;
   }
   const q = rng(3); ctx.fillStyle = '#ffffff'; for (let i = 0; i < 26; i++) { const a = -1.2 + q() * 2.3, d = r * (.72 + q() * .22); ctx.globalAlpha = k * (.35 + .5 * q()); circle(ctx, x + dirF * Math.cos(a) * d, y + Math.sin(a) * d, r * (.012 + q() * .026)); ctx.fill(); }
@@ -500,7 +501,13 @@ function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
   // mouth
   const mx = lerp(cx, x + dirF * r * .58, prof) + (fc.asym ? fl * r * .06 : 0), my = y + r * .4, mw = r * .3 * (1 - prof * .45), open = clamp((fc.open || 0) + (f.talk || 0) * .55, 0, 1.2), cv = fc.curve || 0;
   ctx.lineWidth = r * .11;
-  if (open > .12) {
+  if (f.chatter > .15) {   // teeth knocking together: a wide mouth, two rows that open and shut
+    const cw = mw * 1.12, gap = r * .1 * f.chatter * (.5 + .5 * Math.sin(t * TAU * 8.7)), ch = r * .13 + gap / 2, wob = i => Math.sin(i * 2.4 + t * 40) * r * .016;
+    const box = () => { ctx.beginPath(); ctx.moveTo(mx - cw, my - ch + wob(0)); for (let i = 1; i <= 4; i++) ctx.lineTo(mx - cw + i * cw / 2, my - ch + wob(i)); for (let i = 4; i >= 0; i--) ctx.lineTo(mx - cw + i * cw / 2, my + ch + wob(i + 5)); ctx.closePath(); };
+    box(); ctx.fillStyle = '#5a1e24'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#fffdf6'; ctx.fillRect(mx - cw, my - ch - r * .03, cw * 2, ch + r * .03 - gap / 2); ctx.fillRect(mx - cw, my + gap / 2, cw * 2, ch + r * .03);
+    ctx.lineWidth = r * .035; ctx.beginPath(); for (let i = 1; i < 6; i++) { const X = mx - cw + i * cw / 3; ctx.moveTo(X, my - ch - r * .03); ctx.lineTo(X, my - gap / 2); ctx.moveTo(X, my + gap / 2); ctx.lineTo(X, my + ch + r * .03); } ctx.moveTo(mx - cw, my - gap / 2); ctx.lineTo(mx + cw, my - gap / 2); if (gap > r * .02) { ctx.moveTo(mx - cw, my + gap / 2); ctx.lineTo(mx + cw, my + gap / 2); } ctx.stroke(); ctx.restore();
+    ctx.lineWidth = r * .075; ctx.lineJoin = 'round'; box(); ctx.stroke();
+  } else if (open > .12) {
     const mouth = () => {
       ctx.beginPath();
       if (fc.round) ellipse(ctx, mx, my + r * .02, mw * .55 * open, r * .2 * open);

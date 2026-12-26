@@ -46,10 +46,13 @@ function actor(o) {
   A.flip = (t, v) => { flips.push([t, v]); flips.sort((a, b) => a[0] - b[0]); return A; };
   A.look = (t, v, e) => { looks.add(t, v, e); return A; };
   A.turn = (t, v, e) => { turns.add(t, v, e); return A; };
-  const emotes = [];
+  const emotes = [], shivers = [];
   A.emote = (t, kind, dur = 1.3) => { emotes.push([t, kind, dur]); return A; };   // a reaction symbol by the head (see drawEmote)
   A.alpha = (t, v, e) => { alphas.add(t, v, e); return A; };
   A.say = (t0, t1) => { says.push([t0, t1]); return A; };
+  // shaking with cold: the whole body jitters in bursts, the head harder, the teeth chatter. amt 1 = badly cold
+  A.shiver = (t0, t1, amt = 1, ramp = .5) => { shivers.push([t0, t1, amt, ramp]); return A; };
+  A.shiverAt = t => { let k = 0; for (const [a, b, m, q] of shivers) if (t >= a && t <= b) k = Math.max(k, m * Math.min(1, (t - a) / q, (b - t) / Math.min(q, .2))); return k * (.62 + .38 * Math.pow(Math.abs(Math.sin(t * 2.6 + seed)), .6)); };
   A.grip = (t0, t1, k, fn, blend = .15) => { grips.push({ t0, t1, k, fn, blend }); return A; };
   A.squash = (t, amt = .82, dur = .28) => { squashes.push([t, amt, dur]); return A; };
   A.prop = (t0, t1, fn) => { props.push([t0, t1, fn]); return A; };
@@ -102,7 +105,7 @@ function actor(o) {
     return 0;
   };
   A.state = (t, extra = {}) => {
-    const p = A.poseAt(t), fl = A.flipAt(t);
+    const p = Object.assign({}, A.poseAt(t)), fl = A.flipAt(t);
     // stopping tips the body forward, starting leans back
     const dv = (vel(t - .1) - vel(t)) * fl / A.o.s;
     p.lean += clamp(dv * .09, -.16, .16);
@@ -119,7 +122,9 @@ function actor(o) {
     // moving across the frame turns the face to a side view, and back to three-quarter on stopping (autoTurn: false keeps the typed turn)
     let turn = turns.at(t);
     if (A.o.autoTurn !== false) { const sp = Math.abs(X.at(t + .12) - X.at(t - .12)) / .24 / A.o.s, w = EASES.inout(clamp((sp - .25) / .55)); turn = lerp(turn, turn < 0 ? -1 : 1, w); }
-    const f = Object.assign({}, A.o, { x: A.x(t), y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn, alpha: alphas.at(t), vx: vel(t), vy: (A.y(t + .02) - A.y(t - .02)) / .04,
+    const sv = A.shiverAt(t), J = (n, hz) => Math.sin(t * TAU * hz + n * 2.1 + seed) * sv;
+    if (sv > 0) { p.head += J(1, 9.3) * .085; p.lean += J(2, 7.7) * .022; const h2 = {}; for (const k of ['L', 'R']) h2[k] = [p.hands[k][0] + J(k === 'L' ? 3 : 4, 9.7) * .035, p.hands[k][1] + J(k === 'L' ? 5 : 6, 8.3) * .035]; p.hands = h2; }
+    const f = Object.assign({}, A.o, { x: A.x(t) + J(7, 8.9) * .0075 * A.o.s, chatter: sv > .3 ? sv : 0, y: A.y(t), ground: Y.at(t), flip: fl, pose: p, face, look: looks.at(t), turn, alpha: alphas.at(t), vx: vel(t), vy: (A.y(t + .02) - A.y(t - .02)) / .04,
       blink: face.eye > .15 ? A.blinkAt(t) : 0, talk, squash: sq, seed }, offGround ? { shadow: false } : {}, extra);
     // a grip pulls the hand target toward a world point, blended in and out
     if (Object.keys(grip).length) {

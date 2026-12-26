@@ -7,23 +7,29 @@ function wallNight(ctx) {
   for (const x of [-60, 470, 1010, 1560, 2050]) { ctx.fillStyle = '#6a472f'; ctx.fillRect(x, -300, 62, 1300); ctx.fillStyle = '#573823'; ctx.fillRect(x + 44, -300, 18, 1300); brush(ctx, x + 4, -100, 50, 600, 9, x + 99, '#8a6243', .5, 4); }
   ctx.fillStyle = '#6a472f'; ctx.fillRect(-300, 34, 2600, 66); ctx.fillStyle = '#4e3120'; ctx.fillRect(-300, 88, 2600, 14); brush(ctx, -200, 40, 2300, 40, 30, 21, '#8a6243', .5, 4);
 }
-// the shared bed, seen from its foot. P = [{ who, x, y, d, ... }] wall to edge; returns nothing, draws bed, heads, blanket
-const PATCH = ['#a5483a', '#b9853e', '#5f7350', '#7d3d3f', '#c49a5a', '#4f6272', '#96603c'];
-function bedNight(ctx, t, P, x0 = 70, x1 = 1372) {
-  ctx.fillStyle = '#7b5237'; rrect(ctx, x0 - 34, 372, x1 - x0 + 68, 420, 26); fillStroke(ctx, '#7b5237', 8); for (let y = 470; y < 760; y += 96) line(ctx, x0 - 24, y, x1 + 24, y, 5, '#4e3120'); brush(ctx, x0, 385, x1 - x0, 300, 40, 31, '#a4754f', .55, 5);
-  for (const x of [x0 - 34]) { rrect(ctx, x - 12, 322, 52, 700, 16); fillStroke(ctx, '#6a452d', 8); circle(ctx, x + 14, 312, 32); fillStroke(ctx, '#7b5237', 8); }
-  rrect(ctx, x0 + 14, 508, x1 - x0 - 34, 190, 84); fillStroke(ctx, '#e9dcc0', 8); brush(ctx, x0 + 60, 530, x1 - x0 - 160, 70, 18, 41, '#c5b390', .7, 4);
-  for (const p of P) bust(ctx, p.who, p.x, p.y, p.d, p);
-  // one blanket, six lumps: its edge follows each chin
-  const edge = () => { ctx.beginPath(); ctx.moveTo(x0 - 6, 1200); ctx.lineTo(x0 - 6, 720); let px = x0 - 6, py = 700; ctx.lineTo(px, py); for (const p of P) { const y = p.y + p.d * .36 + Math.sin(t * 1.5 + p.x) * 2.5, w = p.d * .62; const dip = Math.max(py, y) + 26, a = p.x - w * .92; ctx.quadraticCurveTo((px + a) / 2 - 8, dip, a, lerp(dip, y, .45)); ctx.quadraticCurveTo(p.x - w * .62, y, p.x, y); ctx.quadraticCurveTo(p.x + w * .62, y, p.x + w * .92, y + 20); px = p.x + w * .92; py = y + 20; } ctx.lineTo(x1 + 2, py + 60); ctx.lineTo(x1 + 2, 1200); ctx.closePath(); };
-  edge(); ctx.fillStyle = '#96603c'; ctx.fill(); ctx.save(); edge(); ctx.clip();
-  const r = rng(12); for (let j = 0; j < 5; j++) for (let i = 0; i < 11; i++) { const X = x0 - 30 + i * 128 + (j % 2) * 40 - 40, Y = 560 + j * 118; ctx.fillStyle = PATCH[Math.floor(r() * 997) % 7]; ctx.fillRect(X, Y, 128, 118); ctx.setLineDash([13, 11]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(245,225,185,.65)'; ctx.strokeRect(X + 9, Y + 9, 110, 100); ctx.setLineDash([]); }
-  // folds: each sleeper's body runs down under the cloth
-  P.forEach((p, i) => { const y = p.y + p.d * .5; ctx.fillStyle = 'rgba(45,18,40,.3)'; ctx.beginPath(); ctx.moveTo(p.x - p.d * .5, y + 20); ctx.quadraticCurveTo(p.x - p.d * .95, 900, p.x - p.d * .7, 1200); ctx.lineTo(p.x - p.d * .25, 1200); ctx.quadraticCurveTo(p.x - p.d * .55, 850, p.x - p.d * .5, y + 20); ctx.fill(); ctx.fillStyle = 'rgba(255,214,140,.16)'; ellipse(ctx, p.x + p.d * .16, y + 170, p.d * .3, 190); ctx.fill(); });
-  { const q = ctx.createLinearGradient(0, 700, 0, 1080); q.addColorStop(0, 'rgba(35,12,34,0)'); q.addColorStop(1, 'rgba(35,12,34,.72)'); ctx.fillStyle = q; ctx.fillRect(x0 - 40, 600, x1, 600); }
-  brush(ctx, x0, 660, x1 - x0, 480, 60, 77, '#2d1626', .22, 4); ctx.restore(); edge(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
-  // the turned-down hem
-  ctx.save(); edge(); ctx.clip(); edge(); ctx.lineWidth = 40; ctx.strokeStyle = 'rgba(238,222,190,.95)'; ctx.stroke(); ctx.restore(); edge(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+// the shared bed, seen from its foot: every chin rests on ONE level hem, so the cover reaches everybody alike; it hangs to an even bottom edge above a real floor.
+// P = [{ who, x, d, ... }] wall to edge. HEM = the hem's height
+const PATCH = ['#a5483a', '#b9853e', '#5f7350', '#7d3d3f', '#c49a5a', '#4f6272', '#96603c'], HEM = 640;
+const chinY = d => HEM + 10 - d * .45;
+function floorNight(ctx) {
+  ctx.fillStyle = '#8a6a4a'; ctx.fillRect(-300, 790, 2600, 600); ctx.fillStyle = '#5a3c28'; ctx.fillRect(-300, 782, 2600, 14); brush(ctx, -200, 810, 2300, 260, 60, 61, '#6b4e34', .55, 6); brush(ctx, -200, 810, 2300, 260, 34, 63, '#ab875f', .5, 4);
+}
+function straw(ctx, x, y, w, h, n, seed) { const r = rng(seed); ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const u = r() * 2 - 1, X = x + u * w, Y = y - r() * h * (1 - u * u), a = (r() - .5) * 1.1, L = 26 + r() * 46; ctx.lineWidth = 7; ctx.strokeStyle = i % 3 ? '#c99a3f' : '#e2bd62'; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + Math.cos(a) * L, Y + Math.sin(a) * L); ctx.stroke(); } ctx.restore(); }
+function bedNight(ctx, t, P, x0 = 60, x1 = 1140) {
+  const bot = 900;
+  for (const x of [x0 + 6, x1 - 44]) { ctx.beginPath(); ctx.rect(x, 860, 38, 118); fillStroke(ctx, '#5b3a26', 8); }
+  rrect(ctx, x0 - 14, 396, x1 - x0 + 28, 330, 22); fillStroke(ctx, '#7b5237', 8); for (const y of [452, 508]) line(ctx, x0 - 4, y, x1 + 4, y, 5, '#4e3120'); brush(ctx, x0, 408, x1 - x0, 210, 34, 31, '#a4754f', .55, 5);
+  rrect(ctx, x0 + 16, 524, x1 - x0 - 32, 170, 70); fillStroke(ctx, '#e9dcc0', 8); brush(ctx, x0 + 60, 540, x1 - x0 - 160, 60, 16, 41, '#c5b390', .7, 4);
+  for (const p of P) bust(ctx, p.who, p.x + (p.jx || 0), chinY(p.d), p.d, p);
+  const br = i => Math.sin(t * 1.5 + i * .9) * 2;
+  const shape = () => { ctx.beginPath(); ctx.moveTo(x0 - 16, HEM + 16); ctx.quadraticCurveTo(x0 - 14, HEM, x0 + 14, HEM); P.forEach((p, i) => { const l = i ? (P[i - 1].x + p.x) / 2 : x0 + 14, q = i < P.length - 1 ? (P[i + 1].x + p.x) / 2 : x1 - 14; ctx.quadraticCurveTo((l + p.x) / 2, HEM - 3 + br(i), p.x, HEM - 3 + br(i)); ctx.quadraticCurveTo((p.x + q) / 2, HEM - 3 + br(i), q, HEM); }); ctx.quadraticCurveTo(x1 + 14, HEM, x1 + 16, HEM + 16); ctx.lineTo(x1 + 24, bot - 6); const n = 10; for (let i = 0; i < n; i++) { const X = lerp(x1 + 24, x0 - 24, (i + 1) / n), M = lerp(x1 + 24, x0 - 24, (i + .5) / n); ctx.quadraticCurveTo(M, bot + (i % 2 ? 10 : -8), X, bot); } ctx.closePath(); };
+  shape(); ctx.fillStyle = '#96603c'; ctx.fill(); ctx.save(); shape(); ctx.clip();
+  const r = rng(12), pw = (x1 - x0 + 60) / 9; for (let j = 0; j < 3; j++) for (let i = 0; i < 10; i++) { const X = x0 - 30 + i * pw - (j % 2) * 40, Y = HEM + 40 + j * 92; ctx.fillStyle = PATCH[Math.floor(r() * 997) % 7]; ctx.fillRect(X, Y, pw + 1, 93); ctx.setLineDash([12, 10]); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(245,225,185,.6)'; ctx.strokeRect(X + 9, Y + 9, pw - 18, 75); ctx.setLineDash([]); }
+  // the sleepers under it: a soft light ridge down each body, a shadow between two
+  P.forEach((p, i) => { ctx.fillStyle = 'rgba(255,214,140,.15)'; ellipse(ctx, p.x, HEM + 140, p.d * .3, 128); ctx.fill(); if (i) { const m = (P[i - 1].x + p.x) / 2; ctx.fillStyle = 'rgba(45,18,40,.3)'; ctx.beginPath(); ctx.moveTo(m, HEM + 30); ctx.quadraticCurveTo(m - 26, 800, m - 18, bot + 20); ctx.lineTo(m + 18, bot + 20); ctx.quadraticCurveTo(m + 26, 800, m, HEM + 30); ctx.fill(); } });
+  { const q = ctx.createLinearGradient(0, 700, 0, bot); q.addColorStop(0, 'rgba(35,12,34,0)'); q.addColorStop(1, 'rgba(35,12,34,.5)'); ctx.fillStyle = q; ctx.fillRect(x0 - 60, 600, x1, 400); } brush(ctx, x0, 690, x1 - x0, 200, 34, 77, '#2d1626', .2, 4);
+  // the turned-down hem: one even band from the wall to the edge
+  ctx.fillStyle = '#eedebe'; ctx.fillRect(x0 - 60, HEM - 20, x1, 62); ctx.fillRect(x1 - 80, HEM - 20, 140, 62); line(ctx, x0 - 60, HEM + 42, x1 + 60, HEM + 42, 6, INK); ctx.restore(); shape(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
 }
 function lastLog(ctx, t, x, y, s = 1) {   // the log with the forked knot, on two stones
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);

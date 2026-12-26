@@ -34,3 +34,8 @@ Four tests in `tests/` (code in `web/`): shot 1, the cast as black shapes, shot 
 - Beside ep. 1 at 320 px wide the two films do not look alike, and the seven shapes stay apart.
 - 2D check on the tests: 0 errors.
 - Shot 39 runs 9.3 s, not 6: two spoken lines need it.
+
+**Owner's notes on the tests (2026-12-26), fixed, and rules for the whole film:**
+- The cow is always a whole animal standing on a floor when she shares a frame with people; never a giant head on a blank body.
+- The bed cover has ONE level hem (`HEM` in `web/sets.js`): it reaches every sleeper to the same height and hangs to one even bottom edge.
+- Anyone in the cold shakes: `A.shiver(t0, t1, amt)` (body jitter in bursts, chattering teeth), arms wrapped round the chest, stopped and shoved back by gusts. Nobody walks calmly outside in this film.

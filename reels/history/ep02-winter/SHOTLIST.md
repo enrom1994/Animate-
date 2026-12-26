@@ -63,7 +63,7 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 ## Shots
 
 ### Cold open (L1-8). Set A at 45%. No music until 5
-1. [1] W **Frame 0 is the finished picture and the thumbnail:** six people in one bed, the cow's huge head over them, her horned shadow on the wall, one low flame, frost. She breathes out; all six lean into it. Hold 1 s, then push in.
+1. [1] W **Frame 0 is the finished picture and the thumbnail:** six people in one bed, the whole cow standing at the bed's edge on straw, her head level with Bix, her horned shadow on the wall, one low flame on the floor hearth, frost. The cold ones shiver until she breathes. She breathes out; all six lean into it. Hold 1 s, then push in.
 2. [2] I The last log, a forked knot in it, a small flame. The pool's edge creeps in.
 3. [3] C The bucket: a drip hangs frozen from the rim. Frost clicks across the wood.
 4. [4] XW Outside, black and still: an oak splits from top to bottom, both halves standing. Shake.

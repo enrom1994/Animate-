@@ -1,26 +1,26 @@
 // look test (26 December 2026): shot 1, the line-up, shot 65, shot 39. The film's real shot list replaces this file.
 const SHOTS = [];
-// ---- 1: six people, one bed, one cow
-const BED = [['grandpa', 276, 560, 170], ['mother', 490, 540, 158], ['jeanne', 672, 622, 104], ['luc', 822, 592, 126], ['father', 1010, 540, 178], ['bix', 1222, 572, 164]];
-const cam1 = camera([[0, { x: 960, y: 540, z: 1 }], [1, { x: 960, y: 540, z: 1 }], [5, { x: 1010, y: 560, z: 1.13 }, 'inout']], { drift: .5 });
+// ---- 1: six people, one bed, one cow. The whole cow, standing at the bed's edge; the fire is on the hearth in front of her
+const BED = [['grandpa', 178, 160], ['mother', 372, 148], ['jeanne', 538, 104], ['luc', 684, 124], ['father', 856, 168], ['bix', 1040, 156]];
+const cam1 = camera([[0, { x: 960, y: 540, z: 1 }], [1, { x: 960, y: 540, z: 1 }], [5, { x: 1000, y: 580, z: 1.12 }, 'inout']], { drift: .5 });
 SHOTS.push({ start: 0, end: 5, tr: 'cut', meta: { stake: true, kind: 'wide' }, draw(ctx, lt, t) {
   cam1.apply(ctx, t); const br = clamp(1 - Math.abs(t - 1.5) / .9), lean = ease(clamp((t - .9) / .7)) * (1 - ease(clamp((t - 3) / 1)));
-  warmth(ctx, t, { pools: [{ x: 1600, y: 700, r: 1120, ry: 700 }], bands: [[1.24, .3], [1, .5], [.74, 1]], draw(g) {
-    wallNight(g);
-    // her shadow on the wall, horns and all, far bigger than she is
-    g.save(); g.globalAlpha = .62; silhouette(g, q => cowHead(q, 760 + Math.sin(t * 5) * 5, 372, 470 + Math.sin(t * 7) * 6, { rot: -.05 }), '#3a1c22'); g.restore();
-    bedNight(g, t, BED.map(([who, x, y, d], i) => ({ who, x: x + lean * (10 + i * 2), y, d, capDir: who === 'grandpa' ? 1 : 1, rot: lean * .09, turn: .42, look: [.8, -.25], mood: ['sleep', 'tired', 'calm', 'calm', 'tired', 'scared'][i], blink: 0 })));
+  // the cold ones tremble; her breath stills them for a moment
+  const cold = [.5, .5, 1, .9, .3, 1.25], shk = i => cold[i] * (1 - .85 * lean) * (.55 + .45 * Math.abs(Math.sin(t * 2.3 + i * 1.7))), jig = (i, hz) => Math.sin(t * TAU * hz + i * 2.1) * shk(i);
+  warmth(ctx, t, { pools: [{ x: 1560, y: 860, r: 1100, ry: 800 }], bands: [[1.24, .3], [1, .5], [.76, 1]], draw(g) {
+    wallNight(g); floorNight(g);
+    // her shadow on the wall, horns and all, bigger than she is
+    g.save(); g.globalAlpha = .6; silhouette(g, q => { cowHead(q, 560 + Math.sin(t * 5) * 5, 372, 300 + Math.sin(t * 7) * 5, { rot: -.05 }); }, '#3a1c22'); g.restore();
+    bedNight(g, t, BED.map(([who, x, d], i) => ({ who, x: x + lean * (8 + i * 2), jx: jig(i, 9.1) * 3.2, d, rot: lean * .07 + jig(i, 8.3) * .022, chatter: i === 5 || i === 2 ? shk(i) * .8 : 0, turn: .42, look: [.8, .1], mood: ['sleep', 'tired', 'calm', 'calm', 'tired', 'scared'][i] })));
     // Bix's scarf lies over the hem
-    g.lineCap = 'round'; for (const [w, c] of [[50, INK], [34, '#ffc21a']]) { g.beginPath(); g.moveTo(1158, 650); g.quadraticCurveTo(1222, 690, 1290, 652); g.moveTo(1262, 672); g.quadraticCurveTo(1300, 740, 1276, 812); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } line(g, 1262, 782, 1294, 786, 15, '#ff5a3c');
-    // her body, then the head over it
-    rrect(g, 1452, 330, 900, 1000, 190); fillStroke(g, C.cow, 9); g.save(); rrect(g, 1452, 330, 900, 1000, 190); g.clip(); ellipse(g, 1900, 470, 150, 190, .3); g.fillStyle = C.patch; g.fill(); g.fillStyle = 'rgba(40,20,50,.14)'; g.fillRect(1440, 560, 120, 700); { const q = g.createRadialGradient(1730, 930, 60, 1730, 930, 380); q.addColorStop(0, 'rgba(255,190,90,.75)'); q.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = q; g.fillRect(1300, 500, 900, 700); } g.restore();
-    cowBell(g, 1530, 690, 96, Math.sin(t * 1.7) * .06); cowHead(g, 1545, 452 - br * 6, 384, { rot: -.07, look: [-.5, .5], light: 1, ear: Math.sin(t * .9) * .05 });
-    lastLog(g, t, 1730, 962, 1);
+    g.lineCap = 'round'; for (const [w, c] of [[46, INK], [31, '#ffc21a']]) { g.beginPath(); g.moveTo(982, HEM + 2); g.quadraticCurveTo(1040, HEM + 30, 1098, HEM + 2); g.moveTo(1066, HEM + 20); g.quadraticCurveTo(1094, HEM + 80, 1074, HEM + 142); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } line(g, 1062, HEM + 116, 1089, HEM + 120, 14, '#ff5a3c');
+    straw(g, 1590, 968, 420, 46, 90, 14); cow(g, 1664, 944 - br * 3, 720, { rot: -.04, look: [-.6, .3], light: 1, ear: Math.sin(t * .9) * .05 }); straw(g, 1560, 984, 400, 22, 46, 17);
+    lastLog(g, t, 1330, 1000, .62);
   } });
   // cold and breath keep their own colours
-  const gr = .82 + .18 * clamp(t / 5); for (const [x, y, l, a] of [[-10, 300, 300, .12], [-10, -10, 430, .72], [330, -10, 270, 1.3], [580, -10, 190, 1.55], [-10, 1090, 330, -.8], [-10, 860, 190, -.12]]) frostFern(ctx, x, y, l, a, gr);
-  if (t > .7) { const u = (t - .7) / 2.4; puff(ctx, 1440 - u * 300, 640 - u * 60, 34 + u * 90, .55 * clamp(1 - u), '#fff0d2'); }
-  BED.slice(0, 5).forEach(([w, x, y, d], i) => { const u = ((t * .42 + i * .23) % 1); puff(ctx, x + d * .35 + u * 24, y + d * .12 - u * 70, 6 + u * 15, .5 * (1 - u), '#cfe4fb'); });
+  const gr = .82 + .18 * clamp(t / 5); for (const [x, y, l, a] of [[-10, 270, 250, .12], [-10, -10, 400, .72], [300, -10, 230, 1.3], [530, -10, 170, 1.55], [-10, 1090, 260, -.8], [-10, 900, 130, -.12]]) frostFern(ctx, x, y, l, a, gr);
+  if (t > .7) { const u = (t - .7) / 2.4; puff(ctx, 1190 - u * 300, 660 - u * 90, 28 + u * 74, .5 * clamp(1 - u), '#fff0d2'); }
+  BED.slice(0, 5).forEach(([w, x, d], i) => { const u = ((t * .42 + i * .23) % 1); puff(ctx, x + d * .4 + u * 24, chinY(d) + d * .16 - u * 70, 6 + u * 13, .45 * (1 - u), '#cfe4fb'); });
 } });
 // ---- the line-up: colour above, black shapes below
 const LINE = [['grandpa', 170], ['mother', 405], ['jeanne', 602], ['luc', 785], ['father', 1000], ['bix', 1240]];
@@ -30,10 +30,15 @@ SHOTS.push({ start: 5, end: 7, tr: 'cut', meta: {}, draw(ctx, lt, t) {
   row(ctx, 512); silhouette(ctx, g => row(g, 1040));
 } });
 // ---- 65: out in the dark, every breath takes a colour from him
-const bixN = person('bix', 700, 1290, 1060, { shadow: false });
-bixN.pose(7, 'walk', { lean: .2, hands: { L: [.3, .45], R: [.42, .5] } }).move(7, 11, 1060, null, 'linear').face(7, 'determined').face(8.6, 'scared', { blend: .8 }).turn(7, .55);
+const bixN = person('bix', 740, 1250, 960, { elbow: { R: -1, L: 1 }, shadow: false, autoTurn: false });
+// bent into the wind, hugging himself; he makes ground, a gust stops him and shoves him back, he goes again
+const HUG = { hands: { L: [0, .82], R: [-.46, 0] } };
+bixN.pose(7, 'walk', { lean: .3, head: .1, ...HUG }).move(7, 8.35, 900, null, 'linear').move(8.35, 8.75, 858, null, 'out').move(8.95, 10.2, 1050, null, 'linear').move(10.2, 10.55, 1016, null, 'out').move(10.7, 11.2, 1070, null, 'linear')
+  .pose(8.35, 'walk', { lean: .1, head: -.12, ...HUG, blend: .16 }).pose(8.9, 'walk', { lean: .4, head: .2, ...HUG, blend: .3 }).pose(10.2, 'walk', { lean: .16, head: -.1, ...HUG, blend: .16 }).pose(10.65, 'walk', { lean: .44, head: .22, ...HUG, blend: .3 })
+  .face(7, 'determined').face(7.8, 'scared', { blend: .8, set: { eye: .8 } }).face(8.35, 'scared', { set: { eye: .3 } }).face(8.9, 'scared', { set: { eye: .75 } }).face(10.2, 'scared', { set: { eye: .25 } }).face(10.65, 'scared', { set: { eye: .8 } }).turn(7, .55).shiver(6, 7.9, .75).shiver(7.4, 12, 1.35, 1.6);
+const cam3 = camera([[7, { x: 880, y: 640, z: 1 }], [11, { x: 1150, y: 600, z: 1.16 }, 'linear']], { drift: 1.6 }).hit(8.35, 14, .4).hit(10.2, 18, .45);
+const gust = t => Math.max(clamp(1 - Math.abs(t - 8.5) / .45), clamp(1 - Math.abs(t - 10.35) / .45));
 const WIND = loss => ({ vx: 1250, frost: clamp((loss - .25) / .6), smear: false });
-const cam3 = camera([[7, { x: 860, y: 640, z: 1 }], [11, { x: 1200, y: 610, z: 1.12 }, 'linear']], { drift: 1 });
 SHOTS.push({ start: 7, end: 11, tr: 'cut', meta: { stake: true }, draw(ctx, lt, t) {
   const c = cam3.at(t); cam3.apply(ctx, t); const loss = clamp(lt / 3.2), step = (Math.floor(loss * 4) + ease(clamp((loss * 4 % 1) / .45))) / 4, X = bixN.x(t);
   const h = drawFigure(ctx, Object.assign({}, bixN.state(t), { dry: true })).head;
@@ -46,8 +51,10 @@ SHOTS.push({ start: 7, end: 11, tr: 'cut', meta: { stake: true }, draw(ctx, lt, 
   bixN.draw(ctx, t, { ...WIND(loss), only: 'scarf' });
   const [hx, hy, r] = h;
   { const u = (lt * .8) % 1; puff(ctx, hx + r * (.95 + .5 * Math.sin(u * 3)) + u * r * .1, hy + r * .46 - u * r * .5, r * (.07 + u * .2), .75 * Math.pow(1 - u, 1.4), '#dcecff'); }
-  const rr = rng(6); ctx.lineCap = 'round'; for (let i = 0; i < 46; i++) { const y = 60 + rr() * 1000, sp = 2300 + rr() * 1700, L = 90 + rr() * 260, x = c.x + 1200 - ((lt * sp + rr() * 3000) % 3000); ctx.globalAlpha = .16 + .4 * rr(); line(ctx, x, y, x + L, y - L * .05, 1.5 + rr() * 3, '#dcecff'); } ctx.globalAlpha = 1;
-  post(ctx, lerp(2350, -900, inv(0, 4, lt)), 1240, 560, 120);
+  const rr = rng(6); ctx.lineCap = 'round'; for (let i = 0; i < 46 + Math.round(gust(t) * 44); i++) { const y = 60 + rr() * 1000, sp = 2300 + rr() * 1700, L = 90 + rr() * 260, x = c.x + 1200 - ((lt * sp + rr() * 3000) % 3000); ctx.globalAlpha = .16 + .4 * rr(); line(ctx, x, y, x + L, y - L * .05, 1.5 + rr() * 3, '#dcecff'); } ctx.globalAlpha = 1;
+  // shiver marks either side of him, redrawn every other frame
+  { const n = Math.floor(t * 15), k = clamp(bixN.shiverAt(t)); ctx.save(); ctx.strokeStyle = '#E8F4FF'; ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.globalAlpha = .85 * k; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const x0 = hx + sd * r * (1.24 + .16 * (i % 2)) + ((n + i) % 2 ? 6 : -6), y0 = hy - r * .55 + i * r * .42; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + sd * r * .09, y0 + r * .07); ctx.lineTo(x0 - sd * r * .02, y0 + r * .15); ctx.lineTo(x0 + sd * r * .08, y0 + r * .23); ctx.stroke(); } ctx.restore(); }
+  post(ctx, lerp(2350, -900, inv(.1, 1.15, lt)), 1240, 560, 120);
 } });
 // ---- 39 (MG): COUVRE-FEU, cover the fire, CURFEW. g = local time, words timed to the voice
 const mW = {}; const G0 = 11, FULL = 'COUVRE-FEU', END = 'CURFEW', MAP = { 0: 0, 2: 1, 4: 2, 7: 3, 8: 4, 3: 5, 9: 5 };

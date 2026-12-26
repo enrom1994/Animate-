@@ -102,3 +102,4 @@ Re-rendering one shot: re-render the shot after it too. Shot times are rounded t
 ## warmth.js: colour lives only where there is warmth
 `warmth(ctx, t, { pools: [{ x, y, r, ry }], keep, dim, mul, bands, draw(g) })` draws the scene once in colour and once in cold blue; hard-edged, wobbling pools show the colour. Draw frost, breath and anything that keeps its own colour after the call. Also `rimmed`, `silhouette`, `frostFern`, `hearthFlame`.
 On an actor: `wear` / `wearBack(ctx, x, y, r, fl)` for a film's own headwear, `frost: 0..1`, `only: 'scarf'` to redraw just the scarf and frost over a recoloured figure.
+Cold acting: `A.shiver(t0, t1, amt = 1, ramp = .5)` shakes the body and head in bursts and makes the teeth chatter; `elbow: { L: 1 | -1, R }` holds an arm's bend so it never flips while it shakes.
