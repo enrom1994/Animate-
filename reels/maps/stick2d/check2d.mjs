@@ -11,7 +11,7 @@ const wide = fs.existsSync(path.join(film, 'web/format.js')) && /16:9/.test(fs.r
 const br = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
 const pg = await br.newPage({ viewport: { width: W, height: H } });
 const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
-await pg.goto('file://' + path.join(film, 'web/index.html')); await pg.waitForFunction(() => window.TOTAL_FRAMES > 0 && window.SHOTMETA, null, { timeout: 30000 });
+await pg.goto('file://' + path.join(film, 'web/index.html') + (process.env.PART ? '?part=' + process.env.PART : '')); await pg.waitForFunction(() => window.TOTAL_FRAMES > 0 && window.SHOTMETA, null, { timeout: 30000 });
 const info = await pg.evaluate(() => ({ spans: window.SHOT_SPANS, meta: window.SHOTMETA, tr: window.SHOTTR, dur: window.DUR, fps: window.FPS || 30 }));
 if (!SPOT) fs.writeFileSync(path.join(film, 'shots.json'), JSON.stringify({ shots: info.spans, meta: info.meta }, null, 1));
 const out = []; const add = (lvl, code, t, msg) => out.push({ lvl, code, t: +t.toFixed(2), msg });

@@ -47,5 +47,20 @@ Usable for a faceless story channel: **insanely different visuals for the catego
 a tense moment that takes a while to resolve (3). Not for us now: news the moment it drops (1), reacting to viral videos (2), a one-of-one achievement (6), celebrities (7).
 His order runs from easy to rare. Our bet is on 5, 8 and 9: the colour-is-warmth look, scenes mixed with graphics, and Bix. How he edits: `EDITING.md` section 8.
 
+## Staying a real channel (owner's decision, 26 December 2026)
+Checked against YouTube's own pages: [monetization policies](https://support.google.com/youtube/answer/1311392?hl=en) and
+[AI disclosure](https://support.google.com/youtube/answer/14328491?hl=en). YouTube reviews the **whole channel** and does not pay for videos that feel
+"interchangeable", or that put a character "in the same situation over and over again with the same outcome". That is the trap for Bix.
+
+| # | Rule | In practice | Checked by |
+|---|---|---|---|
+| 21 | **No two videos in a row share a structure, an opening or an ending** | `PLAN.md` names all three next to the previous video's. Bix does not always suffer a rule and win | writer, yt-review |
+| 22 | **Every description is written fresh** | Only the credit lines may repeat | writer |
+| 23 | **One real opinion from the owner in each script** | Ask the owner before the script is locked. Never invent one or write it for them | owner |
+| 24 | **The owner answers the comments** | Never automated | owner |
+| 25 | **Disclosure:** clearly drawn films do not need the AI label. Realistic AI pictures or footage do | Settings in `UPLOAD.md` | yt-review |
+
+Left out from the post that started this (author unknown): "never more than one upload a day", "change the upload hour" and "voices under 50,000 uses". None is in YouTube's policy.
+
 ## Adding a lesson
 New emails, videos or retention graphs go here as a rule with the source and a way to check it. A lesson that repeats a rule we have is not added.

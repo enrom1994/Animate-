@@ -38,6 +38,9 @@ A line that has to break Simple or Super clear (a foreign name, say) is kept onl
 sources and `SHOTLIST.md`: is a shot bland, does the picture alone show what the line means, what makes this film unlike the others? Their notes and the answers go in
 `<film>/PLAN_REVIEW.md`, and the shot list is rewritten before the build starts.
 
+**Staying a real channel** (set 2026-12-26, `reels/STORY_PLAYBOOK.md` rules 21-25): no two videos in a row share a structure, an opening or an ending; every
+description is written fresh; each script carries one real opinion from the owner (ask for it, never invent it); the owner answers the comments.
+
 **The finished-film review, before any upload** (set 2026-12-25): run the `yt-review` skill (`.claude/skills/yt-review/`), a video editor and a
 graphic designer who did not make the film. Their notes and the answers go in `<film>/EDIT_REVIEW.md`; both must say "publish". Maps are drawn from
 real outline data (Natural Earth, see `reels/history/ep01-illegal/tools/make_maps.py`), never by hand.

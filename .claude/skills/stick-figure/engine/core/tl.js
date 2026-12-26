@@ -70,10 +70,11 @@ function actor(o) {
     else if (CYCLES[k.name]) {
       const r = k.rate ?? CYCLE_RATE[k.name], S = A.o.s, fl = A.flipAt(t);
       let ph;
-      if (r === 'dist') ph = X.at(t) * fl / (strideOf(k.name, A.o.style) * S);
+      if (r === 'dist') ph = X.at(t) * fl / (strideOf(k.name, A.o.style) * S * (k.stride || 1));
       else if (r === 'climb') ph = -Y.at(t) / (STRIDE.climb * S);
       else ph = (t - k.t) * r;
       base = CYCLES[k.name](ph + (k.ph || 0), t);
+      if (k.stride) { const f = base.feet, h = k.stride, z = q => [q[0] * h, q[1] + (.96 - q[1]) * (1 - h) * .6]; base = Object.assign({}, base, { feet: { L: z(f.L), R: z(f.R) } }); }
     } else base = POSES.stand;
     if (k.hands || k.feet || k.root || k.hand || k.lean != null || k.head != null || k.rot != null) {
       base = Object.assign({}, base, { hands: Object.assign({}, base.hands, k.hands || {}), feet: Object.assign({}, base.feet, k.feet || {}), hs: Object.assign({}, base.hs || {}, k.hand || {}) });

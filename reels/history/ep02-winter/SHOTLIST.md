@@ -60,6 +60,10 @@ Others: a pig, three hens; the king's sister-in-law, the king, two king's men, a
 | The frost line in the ground | 22 | 86 |
 | Notches on the beam | 77 (17 of them) | 105 still there a year later |
 
+## How it is built
+In parts, each with its own clock and voice silences (`tools/parts.json`): `python3 tools/part_audio.py <part>`, `PART=<part> node <engine>/tools/render.js segments ...`,
+`python3 tools/part_mix.py <part>`. Done so far: `open` (shots 1-9), `wood` (shots 61-72). `web/night.js` holds what the parts share.
+
 ## Shots
 
 ### Cold open (L1-8). Set A at 45%. No music until 5

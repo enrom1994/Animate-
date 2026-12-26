@@ -20,3 +20,7 @@
 - "Salvation" translates "ce fut le salut".
 - Snow: Bénet says little fell until three or four days later, so the first night has frost and wind, **no snow**.
 - Left out: church bells cracking (one source, no witness), wolves eating people, -25 C in Paris (disputed), the volcanoes (a theory).
+
+## Pictures that need a note
+- **The map of France (shot 5)** is today's outline from Natural Earth, without Corsica (French from 1768). The eastern border of 1709 ran a little differently.
+  The map shows where, not the frontier. The orange hearths are an illustration, not a count.
