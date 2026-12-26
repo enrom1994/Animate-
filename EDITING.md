@@ -140,7 +140,7 @@ a second; he is in every frame; for about 80% of the time he sits in a strip at 
 1.5-5 s each), mostly when he gives a reason or an opinion, not a fact. His view numbers are his own claims. It shows how he edits, not that each trick causes views.
 
 **Which to use.** A person decides, wants, fears or loses something: characters. A number, a place, a date, a cause, a comparison or a word: a graphic. Never a graphic on
-an emotional beat. In a story film about a quarter to a third of the shots, never more than three in a row, and each one leads into or out of a scene (same object, same
+an emotional beat. In a story film up to about a quarter of the shots (winter film: 17 of 114), never more than three in a row, and each one leads into or out of a scene (same object, same
 place on screen).
 
 **The moves worth taking**
