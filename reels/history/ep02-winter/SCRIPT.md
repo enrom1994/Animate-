@@ -1,5 +1,5 @@
 # How People Survived the Coldest Winter in 500 Years
-History ep. 2. Draft 2 (checked against `reels/STORY_PLAYBOOK.md`), for the owner's approval. [S#] = the source in SOURCES.md. [story] = the invented family.
+History ep. 2. Draft 3 (playbook, plus lessons from two reference videos), for the owner's approval. [S#] = the source in SOURCES.md. [story] = the invented family.
 
 ## Cold open: three in the morning
 Six people lie in one bed. A cow stands beside it. [story]
@@ -8,6 +8,7 @@ By the fire, the water bucket has frozen solid. [S7]
 Outside, oak trees crack open with a noise like gunfire. [S2 S3]
 This is France, January 1709. The coldest winter in 500 years has just begun. [S1]
 Nobody in this room knows that. They only know the wood is running out. [story]
+You would turn up the heat. They have a cow. [story]
 So who will wake up in the morning?
 
 ## Three in the afternoon
@@ -36,6 +37,7 @@ A cow gives off heat all night long, and she never needs a log.
 She does need other things. Bix gets the bucket. [story]
 The hens come in next. Then the pig. [S5]
 It stinks. It is loud. But it is warmer. [story]
+Someone snores all night. Everyone blames the pig. [story]
 
 ## The fire
 Now comes the hard choice of the night.
@@ -54,6 +56,7 @@ There is one bed. It may be the most costly thing they own. [S5]
 A bed could be worth a third of all they owned. [S5]
 So nobody sleeps alone. Parents, children, servants and even guests all climbed in. [S5 S6]
 Mother pulls hot stones from the fire and wraps them in cloth. [S8]
+It is a hot water bottle, made of rock. [S8]
 They go in by the feet. [S8]
 Everyone wears a nightcap. And all the clothes they have. [S8]
 Children go in the middle. Grandfather takes the wall. Bix gets the edge. [story]
