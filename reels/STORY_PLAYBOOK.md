@@ -26,7 +26,7 @@ Write `<film>/loops.json`, then run `python3 reels/storycheck.py <film>` before 
 question and the line that answers it. Mark a question that runs under most of the film `"big": true`: it cannot hide a slow stretch. The tool measures times from the word count, so it finds gaps, not quality: a boring question still passes.
 A person has to judge whether each question is worth asking.
 
-## Choosing, testing and repeating (Kallaway's email series, welcome to Day 6, sent in by the owner 2026-12-26)
+## Choosing, testing and repeating (Kallaway's email series, welcome to Day 7, sent in by the owner 2026-12-26)
 
 Written for business owners making short videos to win clients. Ours is an ad-paid channel (his games 1 and 2), so these parts are **left out**:
 comment-for-a-link funnels, email capture, lead magnets, and "never chase views". Also left out: "85% watch without sound" (no source, and not about YouTube).
@@ -41,6 +41,12 @@ comment-for-a-link funnels, email capture, lead magnets, and "never chase views"
 | 18 | **Judge in batches of 10**, not the day after. Change one thing for the next batch | Compare the best and worst with the 11 parts | `reels/RESULTS.md` |
 | 19 | **When one wins big (10 times our usual), make 3 to 5 more like it at once** | Same format, hook and look; new seed or facts | `reels/RESULTS.md` |
 | 20 | **Publish steadily**: he says at least 3 short videos a week and that skill settles near video 50 | Long films cannot reach that pace. Shorts cut from each film could | owner |
+
+**His timeline (Day 7; for short videos by business owners, his claims, not our forecast):** at 4-5 videos a week, months 1-3 (about 50 videos) are for learning,
+5,000-10,000 views each by video 50; months 4-6 (50 more) are for finding 2-3 formulas that win and repeating them, 10,000-20,000 each; months 7-12
+(about 100 more) compound, 25,000-50,000 and up. At 2 a week the first six months take about 16. What we take from it: **do not judge the channel, or change its
+direction, on the first few videos**, and feedback on each video is what shortens the road (our `yt-review` before upload, `RESULTS.md` after).
+Left out: his coaching (USD 1,500 a month), which by his own list is for people selling an offer where "leads = revenue".
 
 ## Nine ways to a million views (Kallaway Short, sent in 26 December 2026; his claims, not proven for us)
 Usable for a faceless story channel: **insanely different visuals for the category** (5), **a new visual format** (8), **a one-of-one character** (9), a series built around one big outcome (4),
