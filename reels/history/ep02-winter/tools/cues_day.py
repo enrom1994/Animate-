@@ -1,5 +1,5 @@
 # the afternoon's sounds; run by part_mix.py
-J = [w(10, 'rained') - .1, w(10, 'weeks') + .15, w(10, 'soft') - .25]; LD = w(15, 'three') - .1; CR = w(17, 'crunch'); T20 = WT[20]['s'] - .15; BL = w(20, 'bitter') - .05; F21 = w(21, 'within') + .35; F = K + 'freesound/'
+J = [w(10, 'rained') - .1, w(10, 'weeks') + .15, w(10, 'soft') - .25]; LD = w(15, 'three') - .1; CR = w(17, 'crunch'); T20 = w(20, 'a') - .15; BL = w(20, 'bitter') - .05; F21 = w(21, 'within') + .35; F = K + 'freesound/'
 amb = bed(wind, [(0, .12), (w(19, 'then') - .2, .12), (w(19, 'wind') + .4, .7), (T20 - .4, 1.4), (T20, .15), (BL - .02, .15), (BL + .1, 1.5), (F21, 1.4), (F21 + 1.5, .8), (END, .6)], .045)
 SP = LB + 'foley/impact_of_a_blow_thud_mixkit2150.mp3'
 for i, x in enumerate(J): put(SP, x + .5, .25 + .1 * i)
