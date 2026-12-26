@@ -6,8 +6,8 @@
 ## Before you press publish
 1. **Listen once, start to finish.** Voice, music and effects were checked by measurement and speech recognition, not by ear. Listen for the French names: Mâcon, Jeanne, Luc, couvre-feu.
 2. **Keep the music credits in the description.** Two tracks are CC BY 4.0 and require them.
-3. The owner's opinion line (playbook rule 23) is **not in the film yet**: it has to come from the owner.
-4. The film ends by pointing at "8 Everyday Things That Were Once Illegal". That video should be public first, so the end screen can link to it.
+3. The owner's opinion line (playbook rule 23) is **not in the film yet**: the owner will give it after watching the finished cut (2026-12-26).
+4. The film ends by pointing at "8 Everyday Things That Were Once Illegal". It is not uploaded yet (2026-12-26). It must be public first, so the end screen can link to it.
 
 ## Title
 How People Survived the Coldest Winter in 500 Years
