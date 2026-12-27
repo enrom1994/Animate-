@@ -149,3 +149,9 @@ Count: 88 shots after the merges, about 4.9 s each; the split lines (41, 42, 55,
 
 ## Look tests before the build
 1. The Stamp Man in every hat beside Bix, also as black shapes at 320 px. 2. The football ban turning to red ink. 3. One kept shot after the lift pass.
+
+
+## Build notes, 27 Dec 2026 (shots 48-66 built)
+- The wheeled-in machine carries a hanging BANNED sign (readable), not a full red-ink block; the red ink stays on the arcade machine (49) and the called shot (57-58).
+- The Stamp Man's sack (tags 1-8, "It splits in 86") is not drawn in any built section. Decide before the ending: draw it in the ending only if line 86 needs it.
+- Sounds: no bells or chimes; mechanical clicks from Mixkit (`kit/sfx/mixkit.csv`).

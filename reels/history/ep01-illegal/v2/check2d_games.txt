@@ -1,0 +1,8 @@
+check2d _chk_games: 0 errors, 7 warnings
+WARN  FACE-CUT           1.00-1.25 s  tn1's face is 53% off the frame
+WARN  FACE-CUT           4.50-7.25 s  t631's face is 36% off the frame
+WARN  FACE-CUT           9.25-9.75 s  k644's face is 66% off the frame
+WARN  FACE-CUT           10.00-10.00 s  k640's face is 31% off the frame
+WARN  FACE-CUT           14.50-14.50 s  stampman's face is 78% off the frame
+WARN  FACE-CUT           18.50-18.75 s  l661's face is 35% off the frame
+WARN  FACE-CUT           27.50-27.75 s  judge's face is 34% off the frame
