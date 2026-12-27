@@ -5,17 +5,20 @@ const duck = t => t < tKill - .16 ? 0 : t < tKill ? easeIn((t - tKill + .16) / .
 const bx1 = bix({ x: TX, flip: 1, autoTurn: false, turn: .5, shadow: false, smear: false });
 bx1.pose(-1, 'stand', { hands: { R: [.3, -.5], L: [.3, .5] } }).face(-1, 'calm').look(.4, [.9, -.1]).face(tCup + .5, 'calm', { set: { eye: 1.15, browUp: .4 } }).face(tKill - .16, 'shock').pose(tKill - .1, 'scared', { blend: .1 }).turn(tWhy, 0).face(tWhy, 'scared').look(tWhy, [0, -.2]);
 bx1.prop(-9, tKill - .14, (ctx, h) => cupToLips(ctx, h, 1));
-function clothTable(ctx, x = TX, half = 230) {
-  path(ctx, [[x - half, TT], [x + half, TT], [x + half + 26, FLOOR + 40], [x - half - 26, FLOOR + 40]], true); fillStroke(ctx, '#8f2b2b', 7);
-  for (let i = 0; i < 9; i++) { const u = (i + .5) / 9 * 2 - 1; path(ctx, [[x + u * half, TT + 66], [x + u * half + 17, TT + 90], [x + u * half, TT + 114], [x + u * half - 17, TT + 90]], true); ctx.fillStyle = '#e8b04a'; ctx.fill(); }
-  rrect(ctx, x - half - 14, TT - 14, half * 2 + 28, 30, 10); fillStroke(ctx, '#b8433a', 7); line(ctx, x - half, TT + 38, x + half, TT + 38, 5, '#e8b04a');
-}
-function room(ctx, t, o = {}) { setCoffeeHouse(ctx, t, o); glow(ctx, TX + 80, FLOOR - 340, 780, '255,196,120', .6); }
+function clothTable(ctx, x = TX, half = 250) { counter(ctx, x, half, TT); }
+// the keeper at his fire and two regulars on the bench: happy, then frozen (eyes on the door) once the stamp has hit
+const guests = [[118, 'turban', '#3f7a5a', '#f1e6cf', 1], [1425, 'hair', '#8a4a6a', '#2a1a12', 1], [1700, 'turban', '#4a6a9a', '#d9a441', -1]].map(([x, h, c, hc, f], i) => { const seat = i > 0, a = person({ name: 'z' + i, x, y: seat ? FLOOR - 96 : FLOOR + 6, s: seat ? 350 : 385, flip: f, cols: [c, c], pants: '#4a3a4a', hat: h, hatCol: hc, autoTurn: false, turn: .45, shadow: !seat });
+  a.pose(0, seat ? 'sit' : 'stand', { hands: { L: [-.3, .7], R: seat ? [.55, .05] : [.62, .42] } }).face(0, i === 1 ? 'laugh' : 'happy').face(tKill, 'shock').look(tKill + .1, [.9 * f, -.1]).look(c3 - .1, [-.9 * f * (seat ? 1 : 1), 0]);
+  if (seat) for (let k = 0; k < 3; k++) a.pose(.5 + k * 1.1 + i * .3, 'sit', { hands: { L: [-.3, .7], R: k % 2 ? [.55, .05] : [.5, -.12] }, blend: .3 });
+  a.prop(0, 1e9, (ctx, h) => { const [x, y] = h.R; if (seat) smallCup(ctx, x + 4 * f, y - 2, 17); else { line(ctx, x - 6, y, x + 54, y - 10, 12, INK); line(ctx, x - 6, y, x + 54, y - 10, 6, '#7a4524'); path(ctx, [[x + 50, y - 32], [x + 92, y - 32], [x + 100, y + 12], [x + 42, y + 12]], true); fillStroke(ctx, COP, 5); } }); return a; });
+function trayTable(ctx, x) { rrect(ctx, x - 80, FLOOR - 60, 160, 20, 8); fillStroke(ctx, '#e0a04a', 6); for (const d of [-58, 58]) line(ctx, x + d, FLOOR - 40, x + d * .8, FLOOR + 16, 9); brassPot(ctx, x - 14, FLOOR - 60, .6); smallCup(ctx, x + 46, FLOOR - 60, 15); }
+function room(ctx, t, o = {}) { setCoffeeHouse(ctx, t, o); guests.forEach(g => g.draw(ctx, t)); trayTable(ctx, 1562); glow(ctx, TX + 80, FLOOR - 340, 780, '255,206,140', .35); }
 const cupLoose = [TX - 118, TT - 24];
-function table1(ctx, t) { clothTable(ctx); brassPot(ctx, TX - 196, TT - 14); if (t > tKill - .14) { cup(ctx, cupLoose[0], cupLoose[1] - 6, 26); steam(ctx, t, cupLoose[0], cupLoose[1] - 34, .8); } }
+function counterTop(ctx) { brassPot(ctx, TX - 190, TT - 14, .95); for (let k = 0; k < 3; k++) smallCup(ctx, TX + 168 + k * 34 - (k === 2 ? 51 : 0), TT - 14 - (k === 2 ? 23 : 0), 16); }
+function table1(ctx, t) { clothTable(ctx); counterTop(ctx); if (t > tKill - .14) { cup(ctx, cupLoose[0], cupLoose[1] - 6, 26); steam(ctx, t, cupLoose[0], cupLoose[1] - 34, .8); } }
 // 1. frame 0: he sips, and the Stamp Man's shadow grows on the wall behind him
-const cm1 = camera([[0, { x: TX + 60, y: FLOOR - 300, z: 2.25 }], [tCup, { x: TX + 60, y: FLOOR - 296, z: 2.5 }]]);
-const smShade = (ctx, t) => { const k = clamp(t / tKill), sc = lerp(480, 640, easeOut(k)); shadowOf(ctx, .55, '#150903', g => stampMan(g, 0, { x: lerp(1160, 1055, easeOut(k)), y: FLOOR + 120, s: sc, hat: 'felt', fl: -1, only: 'black', shade: 1 })); };
+const cm1 = camera([[0, { x: TX - 55, y: FLOOR - 340, z: 1.28 }], [tCup, { x: TX + 40, y: FLOOR - 310, z: 1.95 }, 'inout']]);
+const smShade = (ctx, t) => { const k = clamp(t / tKill), sc = lerp(480, 640, easeOut(k)); shadowOf(ctx, .62, '#150903', g => stampMan(g, 0, { x: lerp(1160, 1055, easeOut(k)), y: FLOOR + 120, s: sc, hat: 'felt', fl: -1, only: 'black', shade: 1 })); };
 function sip(ctx, t) { room(ctx, t); smShade(ctx, t); bx1.draw(ctx, t); table1(ctx, t); }
 shot(0, tCup, (ctx, l, t) => { ctx.save(); cm1.apply(ctx, t); sip(ctx, t); steam(ctx, t, TX + 62, FLOOR - 395, .9); ctx.restore(); placeLine(ctx, 'Istanbul', 1633, true); }, { meta: { stake: true } });
 // 1b. in on the cup
@@ -38,11 +41,7 @@ const DX = [560, 1120, 1680], tShut = [w(2, 'shut') + .1, w(2, 'coffee') - .12, 
 function nightStreet(ctx, t) {
   vigSky(ctx, '#101c40', '#3a4a7c'); const R = rng(8); for (let i = 0; i < 60; i++) { circle(ctx, -300 + R() * 2700, R() * 420 - 80, 1.5 + R() * 2.2); ctx.fillStyle = 'rgba(255,250,225,.8)'; ctx.fill(); }
   ctx.fillStyle = '#0d1734'; for (const [x, r, m] of [[250, 170, 90], [1400, 230, 1150], [2050, 150, 1900]]) { ellipse(ctx, x, 420, r, r * .85); ctx.fill(); ctx.fillRect(x - r, 415, r * 2, 500); ctx.fillRect(m, 120, 30, 700); path(ctx, [[m - 8, 125], [m + 15, 30], [m + 38, 125]], true); ctx.fill(); }
-  DX.forEach((x, i) => { const k = easeIn(clamp((t - tShut[i] + .16) / .16)), col = ['#a88a64', '#96785a', '#a0805c'][i], h = [620, 700, 640][i];
-    ctx.fillStyle = col; ctx.fillRect(x - 270, FLOOR - h, 540, h); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.strokeRect(x - 270, FLOOR - h, 540, h); for (let j = 0; j < 9; j++) { ctx.fillStyle = j % 2 ? '#2f6f8f' : '#e8b04a'; ctx.fillRect(x - 267 + j * 59.4, FLOOR - h + 24, 59.4, 22); }
-    archPath(ctx, x, FLOOR, 250, 450); ctx.fillStyle = '#ffcf86'; ctx.fill(); ctx.save(); ctx.clip(); cup(ctx, x, FLOOR - 300, 44); const q = 125 * k; ctx.fillStyle = '#4f2d1a'; for (const a of [x - 125, x + 125 - q]) { ctx.fillRect(a, FLOOR - 460, q, 460); ctx.lineWidth = 6; ctx.strokeRect(a, FLOOR - 460, q, 460); } ctx.restore();
-    archPath(ctx, x, FLOOR, 250, 450); ctx.lineWidth = 12; ctx.strokeStyle = '#3c2416'; ctx.stroke(); if (k < 1) glow(ctx, x, FLOOR - 200, 420, '255,190,100', .5 * (1 - k));
-    for (const dx of [195]) { rrect(ctx, x + dx - 34, FLOOR - 400, 68, 110, 30); fillStroke(ctx, k < 1 ? '#ffcf86' : '#2a2436', 6); } });
+  DX.forEach((x, i) => shopFront(ctx, t, x, [650, 720, 670][i], ['#a88a64', '#96785a', '#a0805c'][i], easeIn(clamp((t - tShut[i] + .16) / .16)), i));
   ctx.fillStyle = '#4a4258'; ctx.fillRect(-600, FLOOR, 3400, 600); line(ctx, -600, FLOOR, 2800, FLOOR, 7); const Q = rng(5); for (let i = 0; i < 50; i++) { ellipse(ctx, -400 + Q() * 3000, FLOOR + 24 + Q() * 220, 30, 9); ctx.fillStyle = 'rgba(20,14,34,.28)'; ctx.fill(); }
 }
 // one guard for the whole street: he slams a door, runs to the next, slams that one
@@ -57,15 +56,13 @@ shot(c2, c3, (ctx, l, t) => { ctx.save(); cm3.apply(ctx, t); nightStreet(ctx, t)
 const tTake = w(3, 'broke') + .1, tGone = L1(3) + .15, HAND = [TX + 106, FLOOR - 262];
 const bx4 = bix({ x: TX - 20, flip: 1, autoTurn: false, turn: .15, shadow: false, smear: false });
 bx4.pose(0, 'stand').face(0, 'shock').look(0, [-.9, 0]).look(tTake - .5, [.9, -.3]).turn(tTake - .5, .55).face(tTake - .5, 'scared').grip(0, tGone + 5, 'R', () => HAND, .01).look(tGone, [.4, .5]).look(tGone + .55, [.9, -.3]).face(tGone + .5, 'sad').emote(tGone + .3, 'sweat', .9);
-const froze = [[250, 'turban', '#3f7a5a', '#f1e6cf', 1], [1370, 'hair', '#8a4a6a', '#2a1a12', -1], [1610, 'turban', '#4a6a9a', '#d9a441', -1]].map(([x, h, c, hc, f], i) => person({ name: 'z' + i, x, y: FLOOR - 40, s: 370, flip: f, cols: [c, c], pants: '#4a3a4a', hat: h, hatCol: hc, autoTurn: false, turn: .4, shadow: false }).pose(0, 'sit', { hands: { L: [-.3, .7], R: [.4, .6] } }).face(0, 'shock').look(0, [f > 0 ? -.9 : .9, 0]));
 const gd4 = [soldier({ x: -285, s: 470, flip: 1, name: 'gd0' }), soldier({ x: -110, y: FLOOR + 20, s: 480, flip: 1, name: 'gd1' })]; gd4.forEach((p, i) => p.pose(0, 'stand', { hands: { L: [-.28, .93], R: [.45, .4] } }).face(0, 'angry').prop(0, 1e9, (ctx, h) => halberd(ctx, h.R[0], h.R[1])));
 const smX = track([[c3, 1290, 'linear'], [tTake - .5, 1075, 'out'], [tGone + .35, 1075, 'linear'], [tGone + 1.0, 1150, 'inout'], [c4, 1190, 'linear']]);
 function cupPos(t) { const hip = [smX.at(t) - 108, FLOOR + 10 - 108]; if (t < tTake) return HAND; const a = clamp((t - tTake) / (tGone - tTake)), up = [HAND[0] + 52, HAND[1] - 60]; if (a < 1) return lerp2(HAND, up, easeOut(a)); return lerp2(up, hip, EASES.inout(clamp((t - tGone) / .5))); }
 const cm4 = camera([[c3, { x: 640, y: 585, z: 1.02 }], [w(3, 'death') + .2, { x: 760, y: 590, z: 1.22 }, 'inout'], [tTake - .4, { x: 900, y: 610, z: 1.6 }, 'inout'], [c4, { x: 930, y: 610, z: 1.82 }]]);
 shot(c3, c4, (ctx, l, t) => {
   ctx.save(); cm4.apply(ctx, t); room(ctx, t, { door: 1 }); printWall(ctx); gd4.forEach(p => p.draw(ctx, t));
-  froze.forEach((p, i) => { p.draw(ctx, t); }); for (const x of [420, 1490]) { rrect(ctx, x - 90, FLOOR - 106, 180, 24, 8); fillStroke(ctx, '#c8842f', 6); for (const d of [-70, 70]) line(ctx, x + d, FLOOR - 82, x + d, FLOOR + 8, 9); cup(ctx, x - 26, FLOOR - 122, 20); cup(ctx, x + 30, FLOOR - 122, 20); }
-  bx4.draw(ctx, t); clothTable(ctx); brassPot(ctx, TX - 150, TT - 14);
+  bx4.draw(ctx, t); clothTable(ctx); counterTop(ctx);
   const cp = cupPos(t), hold = t > tTake - .45 && t < tGone + .55, hop = smX.at(t + .05) - smX.at(t - .05); 
   stampMan(ctx, t, { x: smX.at(t), y: FLOOR + 12, s: 540, hat: 'felt', fl: -1, cup: false, hop: Math.abs(hop) > 1.2 ? 3 : 0, reach: hold ? [cp[0] + 26, cp[1] + 6] : null, reachSide: -1, tilt: hold ? -.06 : 0 });
   cup(ctx, cp[0], cp[1], 30); if (t < tGone) steam(ctx, t, cp[0], cp[1] - 26, .8); if (t < tTake + .06) { circle(ctx, HAND[0] - 22, HAND[1] + 10, 15); ctx.fillStyle = INK; ctx.fill(); }

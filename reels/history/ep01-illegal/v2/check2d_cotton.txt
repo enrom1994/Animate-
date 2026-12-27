@@ -1,0 +1,30 @@
+check2d _chk_cotton: 0 errors, 29 warnings
+WARN  FACE-CUT           2.50-3.50 s  r395's face is 30% off the frame
+WARN  FACE-CUT           3.00-4.25 s  r394's face is 39% off the frame
+WARN  LIMB-ON-BODY       14.75-16.00 s  c413's hand is on c412's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       14.75-16.00 s  c411's hand is on c410's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           15.00-16.00 s  c413's face is 87% off the frame
+WARN  FACE-CUT           16.25-16.25 s  nell2's face is 49% off the frame
+WARN  FACE-CUT           17.25-17.25 s  cb1's face is 50% off the frame
+WARN  FACE-CUT           18.00-18.00 s  sl1's face is 49% off the frame
+WARN  FACE-CUT           18.75-21.50 s  sl4's face is 85% off the frame
+WARN  FACE-CUT           24.50-25.00 s  mc42's face is 32% off the frame
+WARN  FACE-CUT           26.25-26.75 s  mc42's face is 38% off the frame
+WARN  FACE-CUT           32.25-32.25 s  ct0's face is 44% off the frame
+WARN  HEADS-OVERLAP      32.75-32.75 s  ct0's and mc44's heads overlap
+WARN  FACE-CUT           33.25-33.25 s  ct1's face is 33% off the frame
+WARN  HEADS-OVERLAP      33.50-33.75 s  ct1's and mc44's heads overlap
+WARN  LIMB-ON-BODY       34.25-34.50 s  ct2's hand is on mc44's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      34.25-34.50 s  ct2's and mc44's heads overlap
+WARN  FACE-CUT           35.00-35.00 s  ct3's face is 49% off the frame
+WARN  LIMB-ON-BODY       35.25-35.25 s  ct3's hand is on mc44's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      35.25-35.50 s  ct3's and mc44's heads overlap
+WARN  FACE-CUT           35.50-35.50 s  ct0's face is 37% off the frame
+WARN  FACE-CUT           37.00-37.25 s  sp1's face is 69% off the frame
+WARN  FACE-CUT           37.00-40.50 s  sp2's face is 67% off the frame
+WARN  LIMB-ON-BODY       38.75-38.75 s  sp3's hand is on sp7's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           39.25-40.50 s  sp3's face is 75% off the frame
+WARN  LIMB-ON-BODY       39.50-39.50 s  sp2's hand is on sp6's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       39.50-40.25 s  sp3's hand is on sp7's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       40.25-40.50 s  sp2's hand is on sp6's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           49.50-49.50 s  bd0's face is 61% off the frame

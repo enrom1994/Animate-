@@ -1,0 +1,19 @@
+check2d _chk_butter: 0 errors, 18 warnings
+WARN  HEADS-OVERLAP      0.00-0.25 s  dairy0's and shp2's heads overlap
+WARN  FACE-CUT           0.00-0.00 s  shp1's face is 68% off the frame
+WARN  FACE-CUT           1.00-1.00 s  shp2's face is 79% off the frame
+WARN  FACE-CUT           2.25-2.25 s  shp0's face is 67% off the frame
+WARN  HEADS-OVERLAP      2.50-2.75 s  dairy1's and dairy2's heads overlap
+WARN  LIMB-ON-BODY       2.75-2.75 s  dairy2's hand is on dairy1's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           3.25-3.25 s  dairy1's face is 44% off the frame
+WARN  FACE-CUT           4.50-4.50 s  shp0's face is 42% off the frame
+WARN  FACE-CUT           5.75-5.75 s  shp1's face is 83% off the frame
+WARN  FACE-CUT           5.75-5.75 s  dairy1's face is 30% off the frame
+WARN  FACE-CUT           15.00-15.00 s  d310's face is 92% off the frame
+WARN  FACE-CUT           41.50-42.00 s  s373's face is 86% off the frame
+WARN  FACE-CUT           43.75-45.25 s  s372's face is 36% off the frame
+WARN  FACE-CUT           46.00-46.00 s  s373's face is 51% off the frame
+WARN  FACE-CUT           46.50-47.25 s  s372's face is 45% off the frame
+WARN  FACE-CUT           47.75-49.50 s  dg's face is 52% off the frame
+WARN  FACE-CUT           47.75-47.75 s  s371's face is 91% off the frame
+WARN  FACE-CUT           48.25-49.75 s  s370's face is 57% off the frame

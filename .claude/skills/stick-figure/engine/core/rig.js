@@ -396,10 +396,11 @@ function drawBean(ctx, hx, hy, nx, ny, s, f, fl) {
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
   const w = .25 * s, top = -len - .08 * s, bot = .04 * s;
   const dress = f.outfit === 'dress', skirt = f.outfit === 'skirt';
-  const shape = () => { ctx.beginPath(); if (dress) { const r0 = .1 * s, b2 = bot + .1 * s; ctx.moveTo(-w / 2, top + r0); ctx.quadraticCurveTo(-w / 2, top, -w / 2 + r0, top); ctx.lineTo(w / 2 - r0, top); ctx.quadraticCurveTo(w / 2, top, w / 2, top + r0); ctx.lineTo(w / 2, top + (bot - top) * .45); ctx.lineTo(w * .95, b2); ctx.quadraticCurveTo(0, b2 + .03 * s, -w * .95, b2); ctx.lineTo(-w / 2, top + (bot - top) * .45); ctx.closePath(); } else ctx.roundRect(-w / 2, top, w, bot - top, [.1 * s, .1 * s, .12 * s, .12 * s]); };
+  const shape = () => { ctx.beginPath(); if (dress) { const r0 = .1 * s, b2 = bot + (f.gown || .1) * s; ctx.moveTo(-w / 2, top + r0); ctx.quadraticCurveTo(-w / 2, top, -w / 2 + r0, top); ctx.lineTo(w / 2 - r0, top); ctx.quadraticCurveTo(w / 2, top, w / 2, top + r0); ctx.lineTo(w / 2, top + (bot - top) * .45); ctx.lineTo(w * .95, b2); ctx.quadraticCurveTo(0, b2 + .03 * s, -w * .95, b2); ctx.lineTo(-w / 2, top + (bot - top) * .45); ctx.closePath(); } else ctx.roundRect(-w / 2, top, w, bot - top, [.1 * s, .1 * s, .12 * s, .12 * s]); };
   const cols = f.cols || ['#e0392f', '#e0392f'];
   shape(); ctx.fillStyle = cols[0]; ctx.fill();
   if (cols[1] && cols[1] !== cols[0]) { ctx.save(); shape(); ctx.clip(); ctx.fillStyle = cols[1]; for (let i = 0; i < 6; i++) ctx.fillRect(-w, top + .035 * s + i * .07 * s, w * 2, .035 * s); ctx.restore(); }
+  if (f.pattern) { ctx.save(); shape(); ctx.clip(); f.pattern(ctx, s, w, top, bot); ctx.restore(); }   // printed cloth: draw it over the box -w..w, top..hem
   ctx.save(); shape(); ctx.clip(); ctx.fillStyle = 'rgba(30,10,40,.16)'; ctx.fillRect(fl > 0 ? w * .12 : -w, top, w, bot - top + 1); ctx.restore();
   shape(); ctx.lineWidth = .017 * s; ctx.strokeStyle = INK; ctx.stroke();
   if (skirt) { const b2 = bot + .08 * s; ctx.beginPath(); ctx.moveTo(-w * .5, bot - .07 * s); ctx.lineTo(w * .5, bot - .07 * s); ctx.lineTo(w * .85, b2); ctx.quadraticCurveTo(0, b2 + .03 * s, -w * .85, b2); ctx.closePath(); ctx.fillStyle = f.dressCol || '#2f3a5a'; ctx.fill(); ctx.lineWidth = .017 * s; ctx.stroke(); }

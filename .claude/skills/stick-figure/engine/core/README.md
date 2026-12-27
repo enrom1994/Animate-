@@ -108,3 +108,4 @@ Cold acting: `A.shiver(t0, t1, amt = 1, ramp = .5)` shakes the body and head in 
 - `A.pose(t, 'walk', { stride: .5 })` takes steps half as long with no foot slide (someone cold, tired or creeping).
 - A long film can be built in parts, each with its own clock: `PART=<name>` makes `render.js` and `check2d.mjs` open `web/index.html?part=<name>`,
   and segments go to `seg/<name>/`. See `reels/history/ep02-winter/web/index.html`.
+- `outfit: 'dress', gown: .42` makes a floor-length gown; `pattern: (ctx, s, w, top, bot) => {}` prints cloth on any classic body or dress.
