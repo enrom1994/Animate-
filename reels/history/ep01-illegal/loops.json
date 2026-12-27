@@ -1,16 +1,10 @@
 {
- "retell": "Everyday things were banned for money, war, power or fear, and most bans lost.",
+ "retell": "Every everyday ban had one of four reasons, and people almost always won.",
  "loops": [
   {
-   "q": "Why was a cup of coffee worth killing for?",
-   "open": "In 1633, this cup",
-   "close": "Murad the Fourth saw",
-   "big": true
-  },
-  {
-   "q": "Why ban normal things?",
-   "open": "So why would anyone",
-   "close": "Butter makers guarding",
+   "q": "What are the four reasons, and which one kills?",
+   "open": "It comes down to four",
+   "close": "Reason number four",
    "big": true
   },
   {
@@ -20,26 +14,63 @@
    "big": true
   },
   {
-   "q": "How did the makers get round the butter law?",
-   "open": "So the makers got clever",
+   "q": "Why would a king care about a ball?",
+   "open": "But why would a king",
+   "close": "Reason number one"
+  },
+  {
+   "q": "Why ban toast?",
+   "open": "Centuries later, war",
+   "close": "It was wartime"
+  },
+  {
+   "q": "Will the bread ban hold?",
+   "open": "Families had to cut",
+   "close": "It had not saved"
+  },
+  {
+   "q": "How do you beat the butter makers?",
+   "open": "Kings and wars, fine",
    "close": "You took it home"
   },
   {
-   "q": "Will he prove pinball is skill?",
-   "open": "He had to prove",
+   "q": "Why attack someone for a dress?",
+   "open": "And in England, money",
+   "close": "It took sales"
+  },
+  {
+   "q": "What did the gap in the law do?",
+   "open": "But the law left one gap",
+   "close": "The ban built"
+  },
+  {
+   "q": "Can one man save pinball?",
+   "open": "The next ban came with",
    "close": "And then the ball"
   },
   {
-   "q": "What came through the gap in the cotton law?",
-   "open": "But the law left one gap",
-   "close": "That gap became"
+   "q": "Did we learn?",
+   "open": "So we learned our lesson",
+   "close": "Greece finally"
+  },
+  {
+   "q": "Which reason kills?",
+   "open": "One reason is left",
+   "close": "Reason number four"
+  },
+  {
+   "q": "What happened to Istanbul's coffee?",
+   "open": "And the sultan who killed",
+   "close": "It took years"
   }
  ],
  "peaks": [
   "In 1633, this cup",
+  "In 1363, King Edward",
+  "He joined police raids",
   "And then the ball",
-  "The ban built the very",
   "So what did the crowds do",
-  "And here's the twist"
+  "It was never about",
+  "It took years"
  ]
 }

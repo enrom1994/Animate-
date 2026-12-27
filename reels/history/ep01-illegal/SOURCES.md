@@ -45,3 +45,13 @@ Real people (Murad IV, Edward II and III, James II, La Guardia, Roger Sharpe, Ch
 Also left out: Singapore's chewing-gum ban (still in force, so not "used to be"); Paris's trouser ordinance (no source read).
 
 Cut 23 December 2026: ancient Rome's purple stripe (a dress rule, not a ban). The ban scrolls show only years a source names: 1314, 1363, 1548 (Edward VI) and 1667 (the end of the range); the rest carry no year.
+
+## Added for script draft 2 (27 December 2026)
+| # | Claim | Source | Quote |
+|---|---|---|---|
+| 36 | The 1314 football ban was about noise | Wikipedia, Attempts to ban football games | "there is great noise in the city caused by hustling over large balls" |
+| 37 | People were attacked for wearing cotton; wool makers protested | Wikipedia, Calico Acts | "the EIC offices stormed by a mob, the fashion conscious assaulted for wearing imported cloth" |
+| 38 | An official threatened bakeries that kept slicing | Wikipedia, Sliced bread | "we are prepared to take stern measures if necessary" |
+| 39 | The bread ban saved less than hoped | Wikipedia, Sliced bread | "the savings are not as much as we expected" |
+| 40 | People gambled on pinball; the city raided it | https://www.history.com/articles/that-time-america-outlawed-pinball | "Players gambled on games"; police arrested an owner for "unlawful possession of a gambling machine"; the council approved the ban on 21 January 1942 |
+| 41 | Boston's Christmas ban ran 1659-1681 | Wikipedia, Christmas in Puritan New England (citing The New York Times) | "From 1659 to 1681, anyone caught celebrating Christmas in the colony would be fined five shillings" |

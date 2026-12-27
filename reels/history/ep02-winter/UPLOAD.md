@@ -65,3 +65,5 @@ great frost of 1709, winter of 1709, coldest winter in history, how people survi
 the finished frames). Waiting for: the owner's full listen, the owner's opinion line (one new voiced line, so one more cut), the thumbnail, and film 1 being public first.
 **Sound fix, 26 December (owner's note: the bell rings for no reason):** 19 bell cues cut to 2: when the cow is introduced (1:56) and when her bell guides Bix home in the storm (5:35).
 The glassy ting on each price step (6:57 on) is now a soft thud. Checked with `tools/bellfind.py` on the finished file. Picture identical. Now -14.3 LUFS, peak -1.4 dB.
+
+**Approved by the owner, 27 December 2026** ("good in my opinion... basically ready for uploading"). It waits for film 1 to be public. No opinion line was given, so none is in the film.

@@ -43,3 +43,5 @@ He finishes it in the last shot.
 4. Check, render, same two reviewers.
 
 Length stays near 7 minutes. Mid-roll ads need 8, but padding to reach it would make the film worse.
+
+**27 December:** script draft 2 written (`SCRIPT_V2.md`), `storycheck.py` passes with 0 errors. Waiting for the owner's approval; nothing recorded. Gambling behind the pinball ban is confirmed (SOURCES.md 40).
