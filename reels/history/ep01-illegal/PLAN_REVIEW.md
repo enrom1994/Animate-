@@ -32,3 +32,7 @@ No reviewer found a false line. Line 90 waits for the owner; nobody fills it in.
 
 ## Before the build
 Test pictures: the Stamp Man in every hat beside Bix at phone size; the football ban turning to red ink; one kept shot after the lift pass.
+
+## Voice check (27 December 2026)
+All 26 new lines are recognised as written, apart from "ban/bans", written down as "band/bands". A control (`tools/control_ban.py`) shows the recogniser does that for other voices too, so it cannot judge this word.
+Three extra takes of five lines gave the same result; the first recordings stay unless the owner hears "band".
