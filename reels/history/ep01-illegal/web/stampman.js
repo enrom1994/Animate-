@@ -28,23 +28,25 @@ function stampMan(ctx, t, o) {
   // a broad belt with a plain buckle
   ctx.save(); ctx.beginPath(); ctx.moveTo(-sh * 1.14, -s * .335); ctx.lineTo(sh * 1.14, -s * .335); ctx.lineTo(sh * 1.24, -s * .28); ctx.lineTo(-sh * 1.24, -s * .28); ctx.closePath(); fillStroke(ctx, '#2c231c', lw * .7); rrect(ctx, -s * .032, -s * .34, s * .064, s * .066, s * .01); ctx.lineWidth = lw * .9; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore();
   // the cup in its ring on his hip, always the same side
-  if (o.cup !== false) { const cx = fl * s * .2, cy = -s * .2, cr = s * .058; line(ctx, fl * s * .13, -s * .3, cx, cy, lw * .8, '#2c231c'); ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.sin(t * 5) * (o.hop ? .16 : .02)); cup(ctx, 0, 0, cr); ctx.beginPath(); ctx.ellipse(0, -cr * .1, cr * 1.12, cr * .36, 0, 0, Math.PI); ctx.lineWidth = lw * .8; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore(); }
+  if (o.cup !== false) { const cs = o.cupSide || fl, sw = o.swing || 0, cx = cs * s * .2 + Math.sin(sw) * s * .16, cy = -s * .2 - (1 - Math.cos(sw)) * s * .2, cr = s * .058; line(ctx, cs * s * .13, -s * .3, cx, cy, lw * .8, '#2c231c'); ctx.save(); ctx.translate(cx, cy); ctx.rotate(-sw + Math.sin(t * 5) * (o.hop ? .16 : .02)); cup(ctx, 0, 0, cr); ctx.beginPath(); ctx.ellipse(0, -cr * .1, cr * 1.12, cr * .36, 0, 0, Math.PI); ctx.lineWidth = lw * .8; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore(); }
   // the stamp, hugged to the chest, or driven down beside him
   const w = s * .24, px = fl * (press ? s * .3 : s * .01), py = lerp(-s * .385, o.pressY !== undefined ? o.pressY : -s * .1, press);
-  ctx.save(); ctx.translate(press ? lerp(fl * s * .01, px, press) : px, py); stampCube(ctx, w); ctx.restore();
+  if (!o.back) { ctx.save(); ctx.translate(press ? lerp(fl * s * .01, px, press) : px, py); stampCube(ctx, w); ctx.restore(); }
   // sleeves in front of it, ending in mittens on the block
   const hx = press ? lerp(fl * s * .01, px, press) : px;
-  for (const d of [-1, 1]) { const sx = d * sh * .92, sy = top + s * .07, ex = hx + d * w * .47, ey = py - w * .42, mx = (sx + ex) / 2 + d * s * .05, my = (sy + ey) / 2 + s * .03; ctx.lineCap = 'round'; for (const [q, c2] of [[s * .075, SMC.ink], [s * .052, col]]) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.lineWidth = q; ctx.strokeStyle = c2; ctx.stroke(); } circle(ctx, ex, ey, s * .032); fillStroke(ctx, '#fff', lw * .8); }
+  for (const d of [-1, 1]) { const rch = o.reach && d === (o.reachSide || fl), sx = d * sh * .92, sy = top + s * .07, ex = o.back ? d * s * .19 : rch ? o.reach[0] - o.x : hx + d * w * .47, ey = o.back ? -s * (.93 + .05 * Math.sin(t * 16 + d)) : rch ? o.reach[1] - o.y : py - w * .42, mx = (sx + ex) / 2 + d * s * .05, my = (sy + ey) / 2 + s * .03; ctx.lineCap = 'round'; for (const [q, c2] of [[s * .075, SMC.ink], [s * .052, col]]) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.lineWidth = q; ctx.strokeStyle = c2; ctx.stroke(); } circle(ctx, ex, ey, s * .032); fillStroke(ctx, '#fff', lw * .8); }
   // collar, head, face
   path(ctx, [[-sh * .85, top + s * .02], [0, top + s * .085], [sh * .85, top + s * .02], [sh * .5, top - s * .03], [-sh * .5, top - s * .03]]); fillStroke(ctx, SMC.collar, lw * .8);
   ctx.translate(0, top - r * .92); ctx.rotate(o.tilt || 0);
   if (o.hat !== 'coif') { for (const d of [-1, 1]) { circle(ctx, d * r * .98, r * .08, r * .18); fillStroke(ctx, '#fff', lw * .8); } }
   circle(ctx, 0, 0, r); fillStroke(ctx, '#fff', lw * 1.1);
+  if (o.back) { if (SM_HATS[o.hat]) { ctx.scale(1.02, 1); SM_HATS[o.hat](ctx, r); if (o.hat === 'coif') { circle(ctx, 0, 0, r * 1.04); fillStroke(ctx, '#fbf7ee', r * .1); line(ctx, 0, -r * .9, 0, r * .8, r * .05, '#d9cfba'); } } ctx.restore(); return; }
   const f = fl * r * .12, blink = (t * .37 % 1) > .965 ? .1 : 1; 
   for (const d of [-1, 1]) { const ex = f + d * r * .34; ctx.save(); ctx.translate(ex, r * .06); ctx.scale(1, blink); circle(ctx, 0, 0, r * .19); fillStroke(ctx, '#fff', lw * .55); circle(ctx, (o.lookX === undefined ? fl * .06 : o.lookX) * r, r * .06, r * .095); ctx.fillStyle = SMC.ink; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, r * .2, Math.PI, 0); ctx.closePath(); ctx.fillStyle = '#d9d2dd'; ctx.fill(); line(ctx, -r * .21, 0, r * .21, 0, lw * .6, SMC.ink); ctx.restore(); }
   line(ctx, f - r * .62, -r * .25, f + r * .62, -r * .25, r * .15, SMC.ink); line(ctx, f - r * .24, r * .56, f + r * .24, r * .56, r * .09, SMC.ink);
   ctx.save(); ctx.translate(f - fl * r * .62, r * .42); ctx.rotate(-.4); ellipse(ctx, 0, 0, r * .14, r * .19); ctx.fillStyle = '#d3202acc'; ctx.fill(); for (const q of [.4, .75]) { ellipse(ctx, 0, 0, r * .14 * q, r * .19 * q); ctx.lineWidth = r * .025; ctx.strokeStyle = '#fff9'; ctx.stroke(); } ctx.restore();
   if (SM_HATS[o.hat]) SM_HATS[o.hat](ctx, r);
+  if (window.markFace && !o.shade) markFace(ctx, 0, 0, r, 'stampman');
   ctx.restore();
 }
 // The film's rule. Whatever is already drawn inside the box becomes a red and cream print.
@@ -68,7 +70,7 @@ function redInk(ctx, o) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); D.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](p[0], p[1])); ctx.closePath(); ctx.clip(); ctx.drawImage(C, 0, 0); ctx.restore();
 }
 // Place and year: block print, no box, always upper left.
-function placeLine(ctx, place, year, dark = false) { ctx.save(); ctx.setTransform(ctx.canvas.width / 1920, 0, 0, ctx.canvas.height / 1080, 0, 0); ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.lineJoin = 'round'; for (const [f, str, x, y] of [[92, place.toUpperCase(), 90, 64], [150, String(year), 86, 146]]) { ctx.font = `700 ${f}px Poppins`; ctx.lineWidth = f * .2; ctx.strokeStyle = dark ? '#1b1020' : '#F4E6CC'; ctx.strokeText(str, x, y); ctx.fillStyle = dark ? '#F4E6CC' : INK; ctx.fillText(str, x, y); } ctx.restore(); }
+function placeLine(ctx, place, year, dark = false) { if (window.__BOX) { ctx.font = '700 92px Poppins'; const a = ctx.measureText(place.toUpperCase()).width; ctx.font = '700 150px Poppins'; __BOX.push({ type: 'label', name: place, x0: 90, x1: 90 + Math.max(a, ctx.measureText(String(year)).width), y0: 70, y1: 290, k: 1 }); } ctx.save(); ctx.setTransform(ctx.canvas.width / 1920, 0, 0, ctx.canvas.height / 1080, 0, 0); ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.lineJoin = 'round'; for (const [f, str, x, y] of [[92, place.toUpperCase(), 90, 64], [150, String(year), 86, 146]]) { ctx.font = `700 ${f}px Poppins`; ctx.lineWidth = f * .2; ctx.strokeStyle = dark ? '#1b1020' : '#F4E6CC'; ctx.strokeText(str, x, y); ctx.fillStyle = dark ? '#F4E6CC' : INK; ctx.fillText(str, x, y); } ctx.restore(); }
 // The lift pass for kept shots: grain, a dark foreground edge.
 let LIFT_G = null; function liftPass(ctx, o = {}) { if (!LIFT_G) { LIFT_G = document.createElement('canvas'); LIFT_G.width = 1920; LIFT_G.height = 1080; const g = LIFT_G.getContext('2d'), R = rng(77); for (let i = 0; i < 1500; i++) { g.fillStyle = R() < .5 ? 'rgba(60,30,10,.05)' : 'rgba(255,250,235,.035)'; g.save(); g.translate(R() * 1920, R() * 1080); g.rotate(-.12 + R() * .24); g.fillRect(0, 0, 14 + R() * 70, 1.5 + R() * 2.5); g.restore(); } }
   ctx.save(); ctx.setTransform(ctx.canvas.width / 1920, 0, 0, ctx.canvas.height / 1080, 0, 0); ctx.drawImage(LIFT_G, 0, 0); const v = ctx.createRadialGradient(960, 520, 520, 960, 540, 1180); v.addColorStop(0, 'rgba(30,12,20,0)'); v.addColorStop(1, 'rgba(30,12,20,.42)'); ctx.fillStyle = v; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }

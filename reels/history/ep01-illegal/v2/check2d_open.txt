@@ -1,0 +1,43 @@
+check2d _chk_open: 0 errors, 42 warnings
+WARN  LIMB-ON-BODY       7.40-8.00 s  sultan's hand is on guard3's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      8.00-9.00 s  f31's and f32's heads overlap
+WARN  LIMB-ON-BODY       8.20-8.20 s  f32's hand is on f31's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       8.20-8.20 s  f32's hand is on f30's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           8.40-8.40 s  f30's face is 79% off the frame
+WARN  FACE-CUT           8.60-8.80 s  f32's face is 46% off the frame
+WARN  LIMB-ON-BODY       8.80-8.80 s  f30's hand is on f32's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       8.80-8.80 s  f32's hand is on f30's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       8.80-8.80 s  f34's hand is on f31's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       8.80-8.80 s  f34's hand is on f30's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      8.80-8.80 s  f30's and f32's heads overlap
+WARN  HEADS-OVERLAP      8.80-9.00 s  f30's and f34's heads overlap
+WARN  HEADS-OVERLAP      8.80-9.00 s  f31's and f34's heads overlap
+WARN  HEADS-OVERLAP      8.80-9.60 s  f32's and f34's heads overlap
+WARN  FACE-CUT           8.80-9.00 s  f34's face is 36% off the frame
+WARN  LIMB-ON-BODY       9.00-9.60 s  f31's hand is on f30's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.00-9.20 s  f33's hand is on f31's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.00-9.00 s  f34's hand is on f32's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      9.00-9.60 s  f30's and f31's heads overlap
+WARN  FACE-CUT           9.00-9.00 s  f30's face is 36% off the frame
+WARN  FACE-CUT           9.00-9.00 s  f31's face is 54% off the frame
+WARN  FACE-CUT           9.00-9.60 s  sultan's face is 41% off the frame
+WARN  LIMB-ON-BODY       9.20-9.20 s  f30's hand is on f33's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.20-9.20 s  f30's hand is on f35's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.20-9.20 s  f31's hand is on f35's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.20-9.20 s  f32's hand is on f34's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.20-9.20 s  f33's hand is on f30's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.20-9.20 s  f35's hand is on f31's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       9.20-9.40 s  f35's hand is on f33's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      9.20-9.20 s  f30's and f33's heads overlap
+WARN  HEADS-OVERLAP      9.20-9.20 s  f30's and f35's heads overlap
+WARN  HEADS-OVERLAP      9.20-9.20 s  f31's and f33's heads overlap
+WARN  HEADS-OVERLAP      9.20-9.20 s  f31's and f35's heads overlap
+WARN  HEADS-OVERLAP      9.20-9.60 s  f33's and f35's heads overlap
+WARN  LIMB-ON-BODY       9.40-9.60 s  f34's hand is on f32's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           9.40-9.40 s  f33's face is 89% off the frame
+WARN  FACE-CUT           9.40-9.40 s  f35's face is 56% off the frame
+WARN  LIMB-ON-BODY       9.60-9.60 s  f32's hand is on f34's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           9.80-10.20 s  gd0's face is 40% off the frame
+WARN  FACE-CUT           9.80-10.40 s  z2's face is 76% off the frame
+WARN  FACE-CUT           10.40-10.60 s  gd1's face is 57% off the frame
+WARN  FACE-CUT           11.60-12.40 s  z0's face is 83% off the frame

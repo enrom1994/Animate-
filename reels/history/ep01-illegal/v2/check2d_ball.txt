@@ -1,0 +1,44 @@
+check2d _chk_ball: 0 errors, 43 warnings
+WARN  LIMB-ON-BODY       0.00-0.20 s  mob3's hand is on bix's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       0.00-0.00 s  bix's hand is on mob3's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      0.00-0.20 s  bix's and mob3's heads overlap
+WARN  FACE-CUT           0.40-0.40 s  opp1's face is 59% off the frame
+WARN  FACE-CUT           1.00-1.00 s  opp2's face is 46% off the frame
+WARN  FACE-CUT           2.20-3.00 s  m1's face is 30% off the frame
+WARN  FACE-CUT           8.80-9.60 s  ld1's face is 48% off the frame
+WARN  HEADS-OVERLAP      24.80-25.40 s  king's and lad1's heads overlap
+WARN  HEADS-OVERLAP      25.40-26.20 s  king's and lad2's heads overlap
+WARN  LIMB-ON-BODY       25.60-25.60 s  king's hand is on lad1's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       25.80-25.80 s  lad2's hand is on king's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      26.20-27.00 s  bix's and king's heads overlap
+WARN  LIMB-ON-BODY       26.40-26.80 s  bix's hand is on king's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       26.40-26.40 s  king's hand is on lad2's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           26.80-26.80 s  lad0's face is 59% off the frame
+WARN  HEADS-OVERLAP      27.00-27.80 s  king's and lad4's heads overlap
+WARN  LIMB-ON-BODY       27.20-27.60 s  lad4's hand is on king's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       27.20-27.20 s  king's hand is on bix's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           27.60-27.80 s  lad1's face is 58% off the frame
+WARN  HEADS-OVERLAP      27.80-28.80 s  king's and lad5's heads overlap
+WARN  LIMB-ON-BODY       28.00-28.40 s  lad5's hand is on king's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       28.00-28.00 s  king's hand is on lad4's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           28.40-28.60 s  lad2's face is 49% off the frame
+WARN  FACE-CUT           29.20-29.40 s  bix's face is 37% off the frame
+WARN  FACE-CUT           32.60-32.60 s  pl0's face is 72% off the frame
+WARN  FACE-CUT           32.60-32.60 s  bix's face is 67% off the frame
+WARN  FACE-CUT           32.60-32.60 s  pl2's face is 80% off the frame
+WARN  FACE-CUT           32.60-32.60 s  pl3's face is 90% off the frame
+WARN  FACE-CUT           35.60-35.60 s  pl2's face is 35% off the frame
+WARN  FACE-CUT           35.60-35.60 s  pl3's face is 44% off the frame
+WARN  FACE-CUT           37.20-37.80 s  bix's face is 38% off the frame
+WARN  FACE-CUT           37.20-37.80 s  pl2's face is 49% off the frame
+WARN  FACE-CUT           38.40-39.40 s  gm4's face is 87% off the frame
+WARN  LIMB-ON-BODY       44.60-44.60 s  bix's hand is on fan3's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           44.60-44.60 s  fan1's face is 92% off the frame
+WARN  FACE-CUT           46.20-46.40 s  fan3's face is 71% off the frame
+WARN  FACE-CUT           47.60-47.60 s  fan3's face is 50% off the frame
+WARN  FACE-CUT           48.00-48.00 s  fan2's face is 38% off the frame
+WARN  FACE-CUT           48.00-48.00 s  stampman's face is 74% off the frame
+WARN  FACE-CUT           48.20-48.20 s  fan1's face is 90% off the frame
+WARN  HEADS-OVERLAP      48.40-48.60 s  bix's and fan3's heads overlap
+WARN  LIMB-ON-BODY       48.60-48.60 s  fan3's hand is on bix's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           48.60-48.60 s  fan0's face is 75% off the frame
