@@ -15,4 +15,4 @@ for i in range(3): put(TH, v84 + .1 + i * .26, .25, .3, .03)
 STAMP(pin, .7); put(PP, pin - .15, .4, .5, .06)
 put(LB + 'ambience/audience_light_applause_mixkit354.mp3', v86 + .2, .1, 1.6, .3)
 put(TH, cupT, .5, .5, .03); put(LB + 'water/water_splash_mixkit1311.mp3', cupT + .02, .1, .4, .05)
-SILENCE = [(cut + .75, v83 - .1)]
+SILENCE = []

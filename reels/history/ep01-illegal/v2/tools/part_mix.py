@@ -20,8 +20,11 @@ SILENCE = []
 exec(open(f'tools/cues_{PART}.py').read())
 env = np.convolve(np.abs(vo), np.ones(4800) / 4800, 'same'); duck = 1 - .35 * np.clip(env / .05, 0, 1)
 mix = vo + fx * duck + amb * (1 - .3 * np.clip(env / .05, 0, 1)); 
-for a, b in SILENCE:   # a true silence, with short fades so it does not click
-    i, j, f = int(a * SR), int(b * SR), int(.05 * SR); mix[i:i + f] *= np.linspace(1, 0, f); mix[i + f:j - f] = 0; mix[j - f:j] *= np.linspace(0, 1, f)
+tone = np.convolve(np.random.default_rng(3).standard_normal(N), np.ones(60) / 60, 'same'); tone *= .0011 / np.sqrt((tone ** 2).mean())   # a breath of room, so a silence is never a dropout
+for a, b in SILENCE:
+    if b - a < .15: continue
+    # a true silence, with short fades so it does not click
+    i, j, f = int(a * SR), int(b * SR), int(.05 * SR); mix[i:i + f] *= np.linspace(1, 0, f); mix[i + f:j - f] = tone[i + f:j - f]; mix[j - f:j] *= np.linspace(0, 1, f)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'aresample=192000,alimiter=limit=0.8:level=false,aresample=48000', f'audio/tmp/mx_{PART}.wav'], input=mix.astype(np.float32).tobytes(), check=True)
 def lufs(p): e = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', e)[-1])
 g = -14 - lufs(f'audio/tmp/mx_{PART}.wav')[0]

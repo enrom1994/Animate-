@@ -42,7 +42,7 @@ function setCoffeeHouse(ctx, t, o = {}) {
   // the door on the left
   const dx = -220, dw = 300, dh = 560, op = o.door || 0; rrect(ctx, dx - dw / 2 - 16, FLOOR - dh - 16, dw + 32, dh + 16, 6); fillStroke(ctx, '#4a2a18', 7); ctx.fillStyle = op ? '#1a2850' : '#6b3f26'; ctx.fillRect(dx - dw / 2, FLOOR - dh, dw, dh); if (!op) for (let i = 1; i < 4; i++) line(ctx, dx - dw / 2 + i * dw / 4, FLOOR - dh, dx - dw / 2 + i * dw / 4, FLOOR, 4, '#4a2a18');
   shelf(ctx, 560, 1330, FLOOR - 580, 1); hearth(ctx, t, 330); if (!o.plain) bench(ctx, 1210, 2200);
-  for (const [x, y, k] of [[560, 215, 1], [1240, 190, 1.05], [1840, 220, 1]]) hangLamp(ctx, t, x, y, k);
+  for (const [x, y, k] of [[560, 215, 1], [1240, 190, 1.05], [1840, 220, 1]]) if (!o.oneLamp || x < 600) hangLamp(ctx, t, x, y, k);
   ctx.fillStyle = '#6b4128'; ctx.fillRect(-1200, FLOOR, 4400, 600); for (let i = 0; i < 5; i++) line(ctx, -1200, FLOOR + 26 + i * 48, 3200, FLOOR + 26 + i * 48, 4, 'rgba(40,18,8,.35)'); line(ctx, -1200, FLOOR, 3200, FLOOR, 6);
   path(ctx, [[520, FLOOR + 24], [1400, FLOOR + 24], [1480, FLOOR + 150], [440, FLOOR + 150]], true); fillStroke(ctx, '#9c2f2a', 6); path(ctx, [[560, FLOOR + 42], [1366, FLOOR + 42], [1424, FLOOR + 130], [500, FLOOR + 130]], true); ctx.strokeStyle = '#e8b04a'; ctx.lineWidth = 5; ctx.stroke();
   beanSack(ctx, 500, FLOOR + 30, 1.05);
@@ -54,7 +54,7 @@ function counter(ctx, x, half, top) {
   rrect(ctx, x - half - 20, top - 16, half * 2 + 40, 32, 8); fillStroke(ctx, '#c98a50', 7);
 }
 // one coffee house front on the night street. k 0 = open, 1 = shuttered
-function shopFront(ctx, t, x, h, col, k, i) {
+function shopFront(ctx, t, x, h, col, k, i, noSign = 0) {
   const lit = 1 - k, W = 540, fy = FLOOR - 440, ow = 400;
   if (lit > .2) for (let j = 0; j < 5; j++) { const u = (t * .3 + j / 5) % 1; circle(ctx, x - 150 + Math.sin(u * 5 + j) * 14 + u * 30, FLOOR - h - 90 - u * 190, 18 + u * 34); ctx.fillStyle = `rgba(236,222,205,${.42 * (1 - u) * lit})`; ctx.fill(); }
   rrect(ctx, x - 180, FLOOR - h - 90, 60, 110, 4); fillStroke(ctx, '#8a5438', 6);
@@ -67,5 +67,6 @@ function shopFront(ctx, t, x, h, col, k, i) {
   // striped awning
   for (let j = 0; j < 10; j++) { const a = x - 250 + j * 50; path(ctx, [[a + (x - a) * .1, fy - 62], [a + 50 + (x - a - 50) * .1, fy - 62], [a + 50, fy + 16], [a + 25, fy + 40], [a, fy + 16]], true); ctx.fillStyle = j % 2 ? '#f0e2c4' : '#b8382f'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); }
   // the sign: a giant copper coffee pot on a bracket and a cup pouring steam
+  if (noSign) return;
   const sw = Math.sin(t * 1.6 + i) * .03 + (k > 0 && k < 1 ? .1 : 0); ctx.save(); ctx.translate(x, fy - 74); rrect(ctx, -132, -128, 264, 122, 14); fillStroke(ctx, lit > .5 ? '#3f2416' : '#2a1a18', 8); rrect(ctx, -120, -116, 240, 98, 9); ctx.lineWidth = 4; ctx.strokeStyle = '#e8b04a'; ctx.stroke(); ctx.save(); ctx.translate(-52, -24); ctx.rotate(sw); brassPot(ctx, 0, 0, .72); ctx.restore(); cup(ctx, 62, -48, 28); if (lit > .5) steam(ctx, t, 62, -84, .55, i + 2); ctx.restore();
 }

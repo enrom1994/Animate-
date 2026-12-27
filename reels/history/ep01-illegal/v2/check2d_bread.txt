@@ -1,10 +1,18 @@
-check2d _chk_bread: 0 errors, 9 warnings
-WARN  LIMB-ON-BODY       21.67-21.67 s  k1's hand is on k3's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       21.67-21.67 s  k3's hand is on k1's body (fine if meant: a push, a hug)
-WARN  HEADS-OVERLAP      21.67-22.00 s  k1's and k3's heads overlap
-WARN  HEADS-OVERLAP      21.67-22.33 s  k2's and k4's heads overlap
-WARN  HEADS-OVERLAP      22.33-22.33 s  dad's and mum's heads overlap
+check2d _chk_bread: 0 errors, 17 warnings
+WARN  LIMB-ON-BODY       21.75-21.75 s  k1's hand is on k3's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       21.75-21.75 s  k3's hand is on k1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      21.75-22.00 s  k1's and k3's heads overlap
+WARN  HEADS-OVERLAP      21.75-22.25 s  k2's and k4's heads overlap
+WARN  FACE-CUT           21.75-21.75 s  dad's face is 43% off the frame
+WARN  LIMB-ON-BODY       22.25-22.25 s  dad's hand is on mum's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       22.25-22.25 s  mum's hand is on dad's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      22.25-22.25 s  dad's and mum's heads overlap
+WARN  LIMB-ON-BODY       22.50-22.50 s  k4's hand is on k2's body (fine if meant: a push, a hug)
 WARN  FACE-CUT           23.00-23.00 s  dad's face is 52% off the frame
-WARN  LIMB-ON-BODY       24.67-24.67 s  k1's hand is on k3's body (fine if meant: a push, a hug)
-WARN  HEADS-OVERLAP      24.67-25.00 s  k1's and k3's heads overlap
-WARN  FACE-CUT           31.33-31.33 s  stampman's face is 83% off the frame
+WARN  LIMB-ON-BODY       23.50-23.50 s  k1's hand is on k4's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       23.50-23.50 s  k4's hand is on k1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      23.50-23.50 s  k1's and k4's heads overlap
+WARN  HEADS-OVERLAP      23.50-23.50 s  k2's and k3's heads overlap
+WARN  FACE-CUT           23.50-23.50 s  k1's face is 59% off the frame
+WARN  LIMB-ON-BODY       24.75-24.75 s  k3's hand is on k1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      24.75-25.00 s  k1's and k3's heads overlap

@@ -71,3 +71,21 @@ Second pass, editor (25 December): the rebuilt scenes work; two must-fix leftove
 a rebuilt one had not been re-rendered. Fixed: every following shot re-rendered; release and hit sounds added to the second volley (6:16).
 Final check on the upload copy (25 December): **editor: publish** (no must-fix, no should-fix). **Designer: publish.** Left: one-frame pose change at 3:37.4, before a cut.
 Nobody in the review can hear the mix; the owner listens once before publishing.
+
+## Version 2, first pass (27 December 2026): both say DON'T PUBLISH YET
+(The first prep pack stopped at 6:37 by mistake, a key clash in parts_at.json; both reviewers pulled the ending themselves. Fixed.)
+**Must fix.** 4:04 the gamblers dump the machines, not the mayor and police, heads cut (both). 5:49 "a new king" and no king, tag late (both). 6:14 "leaders in Mecca" and no
+leader, 9.8 s (both). 4:13-4:17 the pinball table vanishes (editor). 2:09 dye can floats off the hand, extra fist (designer).
+**Should fix.** 0:04 customers in the sultan's turban. 0:10 "death" lands on a cup, not the blades. 0:20 Bix smiles on "banned". 0:23 arm out of the table. 0:57 stamp hides the golfer.
+0:58 archers never shoot. 1:03 no bowmen on "archers". 1:56 SAVED box opens away from us. 2:18 Wisconsin label and farmers. 2:25, 2:40 slow starts, no floor. 3:05 door in the sky.
+3:30 mills do not say cotton; no 1774 tag. 3:49 pinball cabinets look like slot machines. 4:13 no name tag for Sharpe. 4:18, 4:34 committee of five becomes one scowling man.
+5:07 the court never touches the LAW. 5:37 wreath on the wrong states, route over land. 6:07 talk clouds. 6:58 throne room is European. 7:24 end card long.
+**Script (owner decides):** the film never says why the Puritans banned Christmas.
+**Works, keep:** the shadow opening, hats through the centuries, balls for bows, the called shot, tiny villain among the mills, the ring stain, the empty throne.
+**Added when the complete pack arrived (6:37-7:38).** Must: 6:56 a big cup sits on Bix's chest (both). 7:08 the villain already holds a full cup before coffee is back (editor).
+Should: 6:40 the crowd walks on the spot, its cup out of frame. 6:46 bread and butter flash by, no cotton. 6:58 wrong turban, no seat, European hall. 7:17 the cup hovers over the stamp. End card 17 s, make it about 12.
+
+**Fixes after the first pass (27 December 2026).** All the must-fixes are redrawn: the mayor and a policeman dump the machines; King Charles hangs the wreath, with BOSTON and ENGLAND labels; two leaders give the order in Mecca, now two shots; the pinball table stays beside Bix; the dye can is in the worker's hand; Bix's cup is in his hand; the villain holds out an empty cup and the keeper fills it.
+Should-fixes done: plain cloths instead of jewelled turbans, guards in frame on "death", no peeling on "banned", arm in front of the table, golf stamps on the grass, archer and target, bowmen on the near hill, two cents, Wisconsin label, dye sooner, factory floor, a real house front, sloped pinball cabinets, committee faces, name tag, gavel on the stamp sound, Boston wreath and route, solid talk bubbles, the crowd pushes him out of frame, flowered cloth, Istanbul hall with a seat, cup on the pad, end card shortened to about 12.5 s, room tone in the silences.
+Not changed, with the reason: the cup sliding out of the snow (5:58) is the match cut from the snow burst; the bales at 3:30 (the mills line is about building); small stray fists behind tables; the "all in a rush" newspaper line (the narrator says it); the round cup badge (YouTube's own subscribe button covers it).
+Open for the owner: the film never says why the Puritans banned Christmas.

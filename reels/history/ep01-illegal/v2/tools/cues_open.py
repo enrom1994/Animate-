@@ -8,7 +8,6 @@ for x in (w(2, 'shut') + .1, w(2, 'coffee') - .12, s1(2) - .08): put(DR, x, .6, 
 put(TH, w(3, 'death') + .05, .3)
 beats = [w(4, x) + .24 for x in ('coffee', 'football', 'pinball', 'yellow', 'christmas')]
 for b in beats: STAMP(b, .8)
-put(PEEL, peel + .1, .5, 1.3, .3)
 STAMP(c7 + .8, .75)
 for i in range(4): put(LB + 'foley/heavy_grass_step_mixkit1922.mp3', c8 + .25 + i * .55, .12, .4, .1)
 put(LB + 'foley/cloth_slide_out_mixkit1898.mp3', cube + .3, .25, 1.0, .3)

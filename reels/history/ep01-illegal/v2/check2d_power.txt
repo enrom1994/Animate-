@@ -1,16 +1,37 @@
-check2d _chk_power: 0 errors, 15 warnings
-WARN  FACE-CUT           0.00-0.67 s  bix's face is 81% off the frame
-WARN  FACE-CUT           8.00-8.33 s  sultan's face is 68% off the frame
-WARN  FACE-CUT           9.67-9.67 s  tk4's face is 52% off the frame
-WARN  FACE-CUT           10.33-10.33 s  tk5's face is 36% off the frame
-WARN  FACE-CUT           17.00-17.00 s  cu5's face is 39% off the frame
-WARN  FACE-CUT           18.67-19.00 s  cu5's face is 30% off the frame
-WARN  FACE-CUT           21.33-21.33 s  cu5's face is 82% off the frame
-WARN  FACE-CUT           22.00-22.33 s  cu5's face is 79% off the frame
-WARN  FACE-CUT           23.33-24.33 s  cu5's face is 34% off the frame
-WARN  FACE-CUT           25.00-25.33 s  cu0's face is 34% off the frame
-WARN  FACE-CUT           30.67-31.00 s  l853's face is 93% off the frame
-WARN  FACE-CUT           34.00-34.67 s  l850's face is 43% off the frame
-WARN  FACE-CUT           34.00-35.33 s  l853's face is 46% off the frame
-WARN  FACE-CUT           38.00-38.33 s  l860's face is 34% off the frame
-WARN  FACE-CUT           38.00-38.33 s  l861's face is 38% off the frame
+check2d _chk_power: 0 errors, 36 warnings
+WARN  FACE-CUT           0.00-0.75 s  bix's face is 81% off the frame
+WARN  FACE-CUT           8.00-8.50 s  sultan's face is 68% off the frame
+WARN  FACE-CUT           10.25-10.25 s  tk5's face is 46% off the frame
+WARN  LIMB-ON-BODY       15.75-19.25 s  cu3's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       15.75-18.50 s  ld0's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      15.75-25.50 s  cu3's and ld1's heads overlap
+WARN  FACE-CUT           18.75-19.00 s  cu5's face is 90% off the frame
+WARN  HEADS-OVERLAP      19.25-20.00 s  cu1's and ld0's heads overlap
+WARN  LIMB-ON-BODY       19.50-19.75 s  cu1's hand is on ld0's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       19.50-20.25 s  ld0's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           20.25-20.25 s  cu5's face is 73% off the frame
+WARN  LIMB-ON-BODY       20.50-20.75 s  cu3's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           20.50-21.50 s  cu3's face is 93% off the frame
+WARN  FACE-CUT           20.50-21.00 s  ld1's face is 35% off the frame
+WARN  LIMB-ON-BODY       21.00-21.00 s  ld0's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      21.00-21.00 s  cu1's and ld0's heads overlap
+WARN  LIMB-ON-BODY       21.25-21.50 s  ld0's hand is on cu1's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       21.75-21.75 s  cu3's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       21.75-22.75 s  ld0's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      21.75-22.25 s  cu1's and ld0's heads overlap
+WARN  LIMB-ON-BODY       22.00-22.25 s  cu1's hand is on ld0's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           22.50-23.00 s  cu3's face is 72% off the frame
+WARN  LIMB-ON-BODY       22.75-23.25 s  cu3's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      23.25-25.50 s  cu1's and ld0's heads overlap
+WARN  LIMB-ON-BODY       23.50-25.50 s  cu1's hand is on ld0's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       23.50-23.75 s  ld0's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       24.00-24.00 s  cu3's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       24.25-24.25 s  ld0's hand is on cu1's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           24.25-24.50 s  cu0's face is 45% off the frame
+WARN  FACE-CUT           24.25-24.25 s  cu5's face is 57% off the frame
+WARN  LIMB-ON-BODY       24.50-25.50 s  ld0's hand is on ld1's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           30.75-31.00 s  l853's face is 86% off the frame
+WARN  FACE-CUT           34.00-34.75 s  l850's face is 43% off the frame
+WARN  FACE-CUT           34.00-35.50 s  l853's face is 46% off the frame
+WARN  FACE-CUT           37.75-38.50 s  l861's face is 31% off the frame
+WARN  FACE-CUT           38.00-38.50 s  l860's face is 34% off the frame

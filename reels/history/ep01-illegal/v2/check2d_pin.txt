@@ -1,4 +1,4 @@
-check2d _chk_pin: 0 errors, 23 warnings
+check2d _chk_pin: 0 errors, 21 warnings
 WARN  FACE-CUT           0.00-1.00 s  cop2's face is 69% off the frame
 WARN  FACE-CUT           1.75-2.25 s  cop2's face is 62% off the frame
 WARN  FACE-CUT           17.50-17.50 s  c510's face is 36% off the frame
@@ -9,8 +9,6 @@ WARN  FACE-CUT           19.75-19.75 s  c522's face is 58% off the frame
 WARN  FACE-CUT           21.75-21.75 s  c522's face is 65% off the frame
 WARN  FACE-CUT           22.00-22.25 s  c521's face is 44% off the frame
 WARN  LIMB-ON-BODY       25.75-26.00 s  pier0's hand is on pier1's body (fine if meant: a push, a hug)
-WARN  FACE-CUT           26.50-26.50 s  pier0's face is 92% off the frame
-WARN  FACE-CUT           26.50-26.50 s  pier1's face is 81% off the frame
 WARN  FACE-CUT           32.00-32.00 s  bix's face is 72% off the frame
 WARN  FACE-CUT           49.00-49.00 s  gl0's face is 66% off the frame
 WARN  FACE-CUT           49.00-49.00 s  gl2's face is 63% off the frame
@@ -21,4 +19,4 @@ WARN  FACE-CUT           49.75-50.00 s  gl4's face is 70% off the frame
 WARN  FACE-CUT           50.25-50.75 s  gl1's face is 71% off the frame
 WARN  FACE-CUT           50.25-50.75 s  gl3's face is 71% off the frame
 WARN  FACE-CUT           55.00-55.25 s  stampman's face is 52% off the frame
-WARN  LIMB-ON-BODY       55.75-55.75 s  b59's hand is on ca2's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       55.75-55.75 s  b59's hand is on cw2's body (fine if meant: a push, a hug)
