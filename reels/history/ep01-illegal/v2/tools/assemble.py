@@ -43,14 +43,14 @@ def ff(inp, out, af, raw=None): subprocess.run(['ffmpeg', '-v', 'error', '-y'] +
 def meas(p): e = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+)', e)[-1])
 ff(None, 'audio/tmp/f.wav', 'aresample=48000', mix.astype(np.float32).tobytes()); g = -14 - meas('audio/tmp/f.wav')[0]; ff('audio/tmp/f.wav', 'audio/film.wav', f'volume={g}dB,aresample=192000,alimiter=limit=0.78:level=false,aresample=48000'); print('LUFS, peak', meas('audio/film.wav'))
 # captions: the script's own words, timed by line, split at about 42 characters on the spoken words
-SCRIPT = json.load(open('../script_v2.json')); norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+SCRIPT = json.load(open('../script_v2.json')); EXTRA = json.load(open('tools/extra_lines.json')); words_of = lambda k: EXTRA[k]['text'] if k in EXTRA else SCRIPT[int(k) - 1]['text']; norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
 def snap(L, word, t):   # the time the word is really spoken, when the recognizer heard it near where we expect it
     c = [y for x, y in L['w'] if norm(x) == norm(word) and abs(y - t) < 1.6]; return min(c, key=lambda y: abs(y - t)) if c else t
 S = lambda t: f'{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{int(t % 60):02d},{int(round(t % 1 * 1000)) % 1000:03d}'; out = []
 for p in ORDER:
     w, _ = tm(p)
-    for k in sorted(w, key=int):
-        L = w[k]; words = SCRIPT[int(k) - 1]['text'].split(); tot = sum(len(x) + 1 for x in words); cur, c0, c = [], 0, 0; n_ch = max(1, -(-len(SCRIPT[int(k) - 1]['text']) // 46)); lim = tot / n_ch
+    for k in sorted(w, key=lambda k: w[k]['s']):
+        L = w[k]; words = words_of(k).split(); tot = sum(len(x) + 1 for x in words); cur, c0, c = [], 0, 0; n_ch = max(1, -(-len(words_of(k)) // 46)); lim = tot / n_ch
         for i, x in enumerate(words):
             cur.append(x); c += len(x) + 1
             if i == len(words) - 1 and len(cur) == 1 and c0: out[-1][1] = AT[p] + L['e']; out[-1][2] += ' ' + x; continue
