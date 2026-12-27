@@ -12,7 +12,7 @@ for p in ORDER:   # sound can be made while the picture still renders: a part's 
     k = round(tm(p)[1] * FPS)
     if 'video' in sys.argv: seg = sorted(glob.glob(f'seg/{p}/shot_??.mp4')); f = sum(frames(x) for x in seg); print(p, len(seg), 'segments', f, 'frames'); assert abs(f - k) <= 2, f'{p}: {f} frames, expected {k}'; k = f
     AT[p] = n / FPS; n += k
-TOTAL = n / FPS; N = int(TOTAL * SR); json.dump({**AT, 'end': TOTAL}, open('parts_at.json', 'w'), indent=1)
+TOTAL = n / FPS; N = int(TOTAL * SR); json.dump({**AT, 'film_end': TOTAL}, open('parts_at.json', 'w'), indent=1)
 base = np.zeros(N); voice = np.zeros(N)
 for p in ORDER:
     i = int(AT[p] * SR)

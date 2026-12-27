@@ -1,3 +1,67 @@
+# Everyday Life in History, ep. 1: 8 Everyday Things That Were Once Illegal: upload sheet (version 2, 27 December 2026)
+
+**File:** `v2/illegal_v2_upload.mp4` (1920x1080, 30 fps, 7:38, 124 shots, -14.1 LUFS, peak -2.0 dBFS). Not in git. **Not final until both reviewers say publish.**
+If a fix changes the length, update the chapter times (part starts: `v2/parts_at.json`).
+**Subtitles:** `v2/subtitles.srt`, English. **Thumbnail:** `thumb_A_banned.jpg` or `thumb_B_title.jpg`; both were made for the old cut and are with the reviewers.
+
+## Before you press publish
+1. **Listen once, start to finish.** Voice, music and effects were checked by measurement and speech recognition, not by ear.
+2. **Keep the music credits.** Two tracks are CC BY 4.0 and require them. If YouTube raises a claim, dispute it with that credit.
+3. It is under 8 minutes, so YouTube allows no mid-roll ads.
+4. Publish this film before the winter film, whose last line points here.
+
+## Title
+8 Everyday Things That Were Once Illegal
+
+## Description
+```
+Coffee, pinball, football, even Christmas: these everyday things were once illegal. In Istanbul in 1633, a cup of coffee could get you killed.
+
+A king once banned football because it kept men from their bows. A mayor took a sledgehammer to pinball machines. One country banned computer games so broadly that people went to court over online chess. The rules look mad today, but each one had a reason, and the same four reasons keep coming back. Which one do you think costs people their lives?
+
+0:00 The cup of coffee that could kill you
+0:33 Football
+1:22 Sliced bread
+1:58 Yellow margarine
+2:49 Cotton dresses
+3:39 Pinball
+4:43 Video games
+5:11 Christmas
+5:58 Coffee
+6:36 Did any of these bans work?
+
+What's real and what isn't: the laws, dates and quoted reasons come from the sources below. Bix and the man with the stamp are made up. The sultan, the kings and the mayors are simple cartoon figures, not portraits. The courtroom pinball shot is told the way the story is usually told, and the player himself later said luck helped.
+
+Sources
+- Coffee in Istanbul: TRT World, "Of coffee, conspiracies, and the Sufis"; Popular Science, "4 times drinking coffee was illegal"; https://en.wikipedia.org/wiki/Murad_IV
+- Coffee in Mecca and England: https://en.wikipedia.org/wiki/Coffeehouse
+- Football: https://en.wikipedia.org/wiki/Medieval_football and https://en.wikipedia.org/wiki/Attempts_to_ban_football_games
+- Sliced bread: https://en.wikipedia.org/wiki/Sliced_bread
+- Margarine: https://en.wikipedia.org/wiki/Margarine
+- Cotton: https://en.wikipedia.org/wiki/Calico_Acts
+- Pinball: https://en.wikipedia.org/wiki/Pinball and https://www.history.com/articles/that-time-america-outlawed-pinball
+- Video games in Greece: https://en.wikipedia.org/wiki/Law_3037/2002
+- Christmas: https://en.wikipedia.org/wiki/Christmas_in_Puritan_New_England
+
+Music
+'Awakening' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+'Eidolon' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+J.S. Bach, Goldberg Variations: Aria and Aria da capo, played by Kimiko Ishizaka (Open Goldberg Variations, CC0)
+```
+
+## Tags
+things that used to be illegal, banned things in history, why was coffee banned, coffee ban Istanbul, Murad IV, pinball ban New York, sliced bread ban 1943, margarine ban, football ban, Christmas ban, Calico Acts, everyday life in history, animated history
+
+## Settings
+- Altered or synthetic content: **No** [Likely]: plainly drawn, real events, and a synthetic narrator that imitates nobody.
+- Made for kids: No. Category: Education.
+- End screen: from **7:24** to the end (about 14 s). Put the next-video element over the dark NEXT STORY board on the right.
+- Pinned comment (post it yourself): "What will they ban next?" Then answer the replies.
+
+---
+
+# Version 1 (old cut, never uploaded; kept for the record)
+
 # Everyday Life in History, ep. 1: 8 Everyday Things That Were Once Illegal: upload sheet
 
 **File:** `ep01_illegal_upload.mp4` (1920×1080, 30 fps, 7:03, 12,699 frames, -14.2 LUFS, true peak -1.3 dBFS; a 6.3 Mbps
