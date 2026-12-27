@@ -86,8 +86,8 @@ shot(a15, a16, (ctx, lt, t) => {
   line(ctx, 1670, FLOOR + 4, 1670, FLOOR - 250, 8, '#fffdf2'); path(ctx, [[1674, FLOOR - 250], [1674 + 84 + 6 * Math.sin(t * 6), FLOOR - 222], [1674, FLOOR - 192]], true); fillStroke(ctx, '#e8413a', 5); ellipse(ctx, 1670, FLOOR + 6, 26, 8); ctx.fillStyle = '#33402a'; ctx.fill();
   mate69.draw(ctx, t); bix69.draw(ctx, t); const b = ball69(t); football(ctx, b[0], b[1], 34, t < tKc + .7 ? t * 6 : 0);
   golfer.draw(ctx, t); const g = t < tSw ? [1546, FLOOR - 8] : arcBall(t, tSw, tSw + 1.0, 1546, 2150, 420, FLOOR - 8); circle(ctx, g[0], g[1], 12); fillStroke(ctx, '#fffdf2', 5);
-  if (t >= tFoot) { redInk(ctx, { x: 525, y: FLOOR + 105, w: 470, h: 150, rot: -.03, seed: 6, wordY: .5, wordS: .5 }); }
-  if (t >= tGolf) redInk(ctx, { x: 1395, y: FLOOR + 105, w: 470, h: 150, rot: .03, seed: 7, wordY: .5, wordS: .5 });
+  if (t >= tFoot) { redInk(ctx, { x: 525, y: FLOOR + 58, w: 470, h: 150, rot: -.03, seed: 6, wordY: .5, wordS: .5 }); }
+  if (t >= tGolf) redInk(ctx, { x: 1395, y: FLOOR + 58, w: 470, h: 150, rot: .03, seed: 7, wordY: .5, wordS: .5 });
   for (const [h, x] of [[tFoot, 525], [tGolf, 1395]]) { const d = t < h ? (h - t) / .14 : (t - h - .05) / .16; if (d < 1 && t > h - .14) { ctx.save(); ctx.translate(x, FLOOR + 170 - Math.max(0, d) * 1300); stampCube(ctx, 620); ctx.restore(); } }
   ctx.restore(); placeLine(ctx, 'Scotland', 1457);
 }, { tr: 'cut', meta: { change: true } });
@@ -118,7 +118,7 @@ const ballW = t => { const u = ((t - a17) % 1.3) / 1.3, k = Math.floor((t - a17)
 function warWord(ctx, t) { ctx.save(); ctx.translate(960, FLOOR + 40); ctx.transform(1, 0, 0, .62, 0, 0); ctx.font = '700 430px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.fillStyle = '#B3141B'; rrect(ctx, -640, -270, 1280, 540, 20); ctx.fill(); ctx.lineWidth = 14; ctx.strokeStyle = '#F4E6CC'; ctx.strokeRect(-608, -238, 1216, 476); ctx.fillStyle = '#F4E6CC'; ctx.fillText('WAR', 0, 26); ctx.restore(); }
 pl.forEach((p, i) => { p.pose(tWar - .5, 'run').face(tWar - .5, 'shock').move(tWar - .55, tWar + .1, [-260, 90, 1830, 2160][i], null, 'in').pose(tWar + .12, 'scared', { blend: .1 }); });
 function warShot(ctx, l, t) { ctx.save(); cW.apply(ctx, t); field(ctx, t); if (t < tWar - .3) { const b = ballW(t); football(ctx, b[0], b[1], 40, t * 7); } if (t >= tWar) warWord(ctx, t); pl.forEach(p => p.draw(ctx, t));
-  const lift = t < tWar ? easeIn(clamp((t - tWar + .28) / .28)) : 1 - easeOut(clamp((t - tWar - .12) / .35)); if (t > tWar - .28 && lift > 0) { ctx.save(); ctx.translate(960, FLOOR + 190 - (1 - lift) * 1700); ctx.scale(1, .8); stampCube(ctx, 1290); ctx.restore(); } if (t > tWar) for (const x of [330, 960, 1590]) FX.dust(ctx, t, x, FLOOR + 150, tWar, 2.4, '#8a6a48'); ctx.restore(); }
+  const lift = t < tWar ? easeIn(clamp((t - tWar + .28) / .28)) : 1 - easeOut(clamp((t - tWar - .12) / .35)); if (t > tWar - .28 && lift > 0) { ctx.save(); ctx.translate(960, FLOOR + 190 - (1 - lift) * 1700); ctx.scale(1, .8); stampCube(ctx, 1290); ctx.restore(); } if (t > tWar) for (const x of [180, 1740]) FX.dust(ctx, t, x, FLOOR + 150, tWar, 2.4, '#8a6a48'); ctx.restore(); }
 shot(a17, a19, warShot, { meta: { stake: true, kind: 'wide', change: true } });
 // ---- 19. he papers a wall with bans; below him the game goes on
 const NB = 32, bT = i => a19 + .2 + i * (a20 - a19 - .75) / 32, BAN_LBL = { 0: '1314', 4: '1363', 20: '1548', 31: '1667' }, COLX = c => 170 + c * 196, bXY = i => [COLX(Math.floor(i / 4)) + ((i * 37) % 17 - 8), 130 + (i % 4) * 128 + ((i * 53) % 13 - 6)];

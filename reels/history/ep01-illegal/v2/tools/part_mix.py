@@ -21,6 +21,7 @@ exec(open(f'tools/cues_{PART}.py').read())
 env = np.convolve(np.abs(vo), np.ones(4800) / 4800, 'same'); duck = 1 - .35 * np.clip(env / .05, 0, 1)
 mix = vo + fx * duck + amb * (1 - .3 * np.clip(env / .05, 0, 1)); 
 tone = np.convolve(np.random.default_rng(3).standard_normal(N), np.ones(60) / 60, 'same'); tone *= .0011 / np.sqrt((tone ** 2).mean())   # a breath of room, so a silence is never a dropout
+mix = mix + tone
 for a, b in SILENCE:
     if b - a < .15: continue
     # a true silence, with short fades so it does not click

@@ -89,3 +89,9 @@ Should: 6:40 the crowd walks on the spot, its cup out of frame. 6:46 bread and b
 Should-fixes done: plain cloths instead of jewelled turbans, guards in frame on "death", no peeling on "banned", arm in front of the table, golf stamps on the grass, archer and target, bowmen on the near hill, two cents, Wisconsin label, dye sooner, factory floor, a real house front, sloped pinball cabinets, committee faces, name tag, gavel on the stamp sound, Boston wreath and route, solid talk bubbles, the crowd pushes him out of frame, flowered cloth, Istanbul hall with a seat, cup on the pad, end card shortened to about 12.5 s, room tone in the silences.
 Not changed, with the reason: the cup sliding out of the snow (5:58) is the match cut from the snow burst; the bales at 3:30 (the mills line is about building); small stray fists behind tables; the "all in a rush" newspaper line (the narrator says it); the round cup badge (YouTube's own subscribe button covers it).
 Open for the owner: the film never says why the Puritans banned Christmas.
+
+**Second pass (27 December 2026): designer PUBLISH; editor DON'T PUBLISH YET, for two faults, both fixed after this pass.**
+- 7:10 pour: the pot now faces the cup and a stream runs from the spout into it. 6:47 pinball and games: 0.85 s instead of 13 frames, with the sounds moved to the new break frames.
+- Also fixed: the sultan sits on the cushion, golf stamps whole in frame, WAR clear of dust, DYE readable, MECCA tag from the first frame, no papers left on the empty bench, room tone under every gap.
+- Left, with the reason: parade props bobbing over neighbours, the crowded Mecca street, the guard in front of the keeper, the fist on the toast, the page-turn sound under the broom (no recorded broom in our library yet). Both reviewers call these nice-to-have.
+- Upload step: a video element must go on the NEXT STORY board and the subscribe button on the round cup badge.
