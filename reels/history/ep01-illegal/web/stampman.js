@@ -34,7 +34,7 @@ function stampMan(ctx, t, o) {
   if (o.cup !== false) { const cs = o.cupSide || fl, sw = o.swing || 0, cx = cs * s * .2 + Math.sin(sw) * s * .16, cy = -s * .2 - (1 - Math.cos(sw)) * s * .2, cr = s * .058; line(ctx, cs * s * .13, -s * .3, cx, cy, lw * .8, '#2c231c'); ctx.save(); ctx.translate(cx, cy); ctx.rotate(-sw + Math.sin(t * 5) * (o.hop ? .16 : .02)); cup(ctx, 0, 0, cr); ctx.beginPath(); ctx.ellipse(0, -cr * .1, cr * 1.12, cr * .36, 0, 0, Math.PI); ctx.lineWidth = lw * .8; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore(); }
   // the stamp, hugged to the chest, or driven down beside him
   const w = s * .24, px = fl * (press ? s * .3 : s * .01), py = lerp(-s * .385, o.pressY !== undefined ? o.pressY : -s * .1, press);
-  if (!o.back) { ctx.save(); ctx.translate(press ? lerp(fl * s * .01, px, press) : px, py); stampCube(ctx, w); ctx.restore(); }
+  if (!o.back && !o.noStamp) { ctx.save(); ctx.translate(press ? lerp(fl * s * .01, px, press) : px, py); stampCube(ctx, w); ctx.restore(); }
   // sleeves in front of it, ending in mittens on the block
   const hx = press ? lerp(fl * s * .01, px, press) : px;
   for (const d of [-1, 1]) { const rch = o.reach && d === (o.reachSide || fl), sx = d * sh * .92, sy = top + s * .07, ex = o.back ? d * s * .19 : rch ? o.reach[0] - o.x : hx + d * w * .47, ey = o.back ? -s * (.93 + .05 * Math.sin(t * 16 + d)) : rch ? o.reach[1] - o.y : py - w * .42, mx = (sx + ex) / 2 + d * s * .05, my = (sy + ey) / 2 + s * .03; ctx.lineCap = 'round'; for (const [q, c2] of [[s * .075, SMC.ink], [s * .052, col]]) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.lineWidth = q; ctx.strokeStyle = c2; ctx.stroke(); } circle(ctx, ex, ey, s * .032); fillStroke(ctx, '#fff', lw * .8); }

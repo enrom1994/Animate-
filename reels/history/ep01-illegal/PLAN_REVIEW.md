@@ -28,7 +28,7 @@ A publisher, an editor and a designer who did not make the plan read the script,
 - **"It is the one that kills", then Christmas:** solved in the picture (he pockets the stamp: not yet). The approved line stays.
 
 ## Script
-No reviewer found a false line. Line 90 waits for the owner; nobody fills it in.
+No reviewer found a false line. Line 90: the owner gave their opinion on 27 December 2026 (coffee).
 
 ## Before the build
 Test pictures: the Stamp Man in every hat beside Bix at phone size; the football ban turning to red ink; one kept shot after the lift pass.

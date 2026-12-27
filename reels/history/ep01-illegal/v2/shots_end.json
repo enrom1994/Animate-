@@ -1,0 +1,126 @@
+{
+ "shots": [
+  [
+   0,
+   2.92
+  ],
+  [
+   2.92,
+   8.66
+  ],
+  [
+   8.66,
+   9.639999999999999
+  ],
+  [
+   9.639999999999999,
+   10.23
+  ],
+  [
+   10.23,
+   11.030000000000001
+  ],
+  [
+   11.030000000000001,
+   12.5
+  ],
+  [
+   12.5,
+   14.05
+  ],
+  [
+   14.05,
+   16.88
+  ],
+  [
+   16.88,
+   21.45
+  ],
+  [
+   21.45,
+   26.400000000000002
+  ],
+  [
+   26.400000000000002,
+   30.7
+  ],
+  [
+   30.7,
+   34.33
+  ],
+  [
+   34.33,
+   40.29
+  ],
+  [
+   40.29,
+   43.980000000000004
+  ],
+  [
+   43.980000000000004,
+   60.93
+  ]
+ ],
+ "meta": [
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "change": true
+  }
+ ]
+}

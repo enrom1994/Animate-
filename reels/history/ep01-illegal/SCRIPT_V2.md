@@ -1,6 +1,6 @@
 # Script draft 2 (27 December 2026): four reasons, two things each
 
-**NEW** = to be recorded. The rest keeps its recording. Approved by the owner on 27 December 2026. Line 90 waits for the owner.
+**NEW** = to be recorded. The rest keeps its recording. Approved by the owner on 27 December 2026. Line 90 is the owner's own opinion (27 December 2026), in their words; one swear word became "stuff" for the ad rules.
 
 ## OPENING
 
@@ -108,7 +108,7 @@
 87. **NEW** So did any of these bans work?
 88. And here's the twist. Almost every one of these bans lost.
 89. It turns out the things people love are very hard to ban.
-90. **NEW** [OWNER'S OPINION, one line]
+90. **NEW** To me, the coffee ban was ridiculous. I mean, how can you stop coffee? People need that stuff.
 91. **NEW** And the sultan who killed for coffee? He died in 1640.
 92. **NEW** His coffee houses stayed shut for more than ten years after that.
 93. It took years. But the coffee came back.
