@@ -1,93 +1,287 @@
 [
- "In 1633, this cup of coffee could get you killed. Why?",
- "The sultan, Murad the Fourth, shut Istanbul's coffee houses.",
- "And he ordered death for anyone who broke his ban.",
- "Coffee. Football. Pinball. Yellow butter. Christmas.",
- "Every one of them, banned.",
- "So why would anyone ban the most normal things in life?",
- "And did any of those bans ever work?",
- "Start with butter. Or the stuff that looks like butter.",
- "Margarine starts out white. Plain, pale white.",
- "In the late 1880s, makers began to dye it yellow. It looked like butter, and it sold more.",
- "Butter makers, mostly in Wisconsin, saw a threat to their business.",
- "By 1902, they had laws that made yellow margarine a crime.",
- "So the makers got clever. They sold white margarine with a little packet of yellow dye.",
- "You took it home and mixed the color in yourself, at the kitchen table.",
- "If you didn't mix it well, dinner came out striped.",
- "Some states went further. They made makers dye margarine pink, so nobody would want it.",
- "Wisconsin, the last state to hold out, dropped its rules in 1967.",
- "And in Canada, margarine itself was against the law from 1886 to 1948.",
- "Reason number one for a ban: money.",
- "Next, sliced bread.",
- "On January 18, 1943, the United States banned it.",
- "It was wartime, and the country wanted to save what it could.",
- "Families had to cut every loaf by hand again.",
- "One mother wrote to The New York Times. Her husband and four kids were all in a rush at breakfast.",
- "Seven weeks later, on March 8, the government gave up.",
- "Reason number two: war.",
- "Now, pinball.",
- "In the early 1940s, New York City banned it.",
- "The mayor, Fiorello La Guardia, said it robbed school kids of their nickels and dimes.",
- "He joined police raids, swinging a heavy hammer.",
- "They smashed the machines and dumped the pieces in the city's rivers.",
- "Chicago, Los Angeles and Philadelphia banned it too.",
- "New York's ban lasted more than thirty years.",
- "Then came April 1976. A man named Roger Sharpe stood in a Manhattan courtroom, next to a pinball machine.",
- "He had to prove that pinball took skill, not luck.",
- "So he called his shot. He said exactly where the ball would go.",
- "And then the ball went there.",
- "The stunned committee voted to end the ban. At least, that's how the story goes.",
- "Sharpe has since said the shot was partly luck.",
- "And pinball wasn't the last game a government tried to ban.",
- "In 2002, Greece passed a law to fight illegal gambling.",
- "It banned every computer and video game in public places.",
- "Police raided internet cafés. Owners went to court for letting customers play chess online.",
- "A court in Thessaloniki ruled the law broke the country's highest law.",
- "More than 300 people gathered outside to back the café owners.",
- "Greece finally dropped the law in 2011.",
- "Here's one you might be wearing right now. Cotton.",
- "Three hundred years ago, ships brought cotton cloth from India into England by the bale.",
- "It took sales from English wool and linen makers. So in 1700, England banned most cotton cloth from coming in.",
- "In 1721, it banned selling most cotton at all.",
- "But the law left one gap. Raw cotton could still come in.",
- "So people in England began to spin and weave their own.",
- "That gap became the start of a whole new trade.",
- "When the ban ended in 1774, cotton mills took off.",
- "The ban built the very thing it tried to stop.",
- "Football had it even worse.",
- "In 1314, the mayor of London banned it, in the name of King Edward the Second.",
- "In 1363, King Edward the Third made it a crime. Play, and you could go to prison.",
- "In 1457, the king of Scotland banned football, and golf too.",
- "He wanted every man over twelve to practice archery instead.",
- "Between 1314 and 1667, England banned football more than thirty times.",
- "Thirty bans. Which tells you people kept on playing.",
- "Now, the biggest one of all. Christmas.",
- "In 1647, England's Puritan rulers banned it.",
- "So what did the crowds do? They brought out footballs, just to break the rules.",
- "Across the ocean, Boston banned Christmas in 1659.",
- "Celebrate, and you paid a fine of five shillings.",
- "In England, Christmas came back in 1660, with a new king.",
- "Reason number three: power.",
- "Which brings us back to that cup of coffee.",
- "Murad the Fourth saw coffee houses as places where plots against him began.",
- "He wasn't the only one who feared coffee.",
- "A century before him, leaders in Mecca banned coffee houses again and again. That was 1512 to 1524.",
- "In England, King Charles the Second tried to shut them down too.",
- "He said idle, unhappy people met there and spread lies about his government.",
- "The coffee houses stayed open anyway.",
- "Reason number four: fear.",
- "In Europe, some people called it a Muslim drink and wanted it gone.",
- "Then, in 1600, Pope Clement the Eighth called it a Christian drink instead.",
- "Later, King Frederick the Great banned it in Prussia. He hated paying other lands for coffee beans.",
- "So look at every ban again.",
- "Money. War. Power. Fear.",
- "Butter makers guarding their sales. Kings who wanted men with bows. Rulers afraid of a room full of talk.",
- "And here's the twist. Almost every one of these bans lost.",
- "Yellow margarine came back. Sliced bread came back in seven weeks. Pinball and video games came back.",
- "Football outlived more than thirty bans. Christmas came back in thirteen years.",
- "It turns out the things people love are very hard to ban.",
- "So next time you sip your coffee, think of that cup in Istanbul.",
- "It took years. But the coffee came back.",
- "So, what will they ban next? Tell me in the comments.",
- "And subscribe, so you don't miss the next story."
+ {
+  "text": "In 1633, this cup of coffee could get you killed. Why?"
+ },
+ {
+  "text": "The sultan, Murad the Fourth, shut Istanbul's coffee houses."
+ },
+ {
+  "text": "And he ordered death for anyone who broke his ban."
+ },
+ {
+  "text": "Coffee. Football. Pinball. Yellow butter. Christmas."
+ },
+ {
+  "text": "Every one of them, banned."
+ },
+ {
+  "text": "So why would anyone ban the most normal things in life?"
+ },
+ {
+  "text": "And did any of those bans ever work?"
+ },
+ {
+  "text": "It comes down to four reasons. And the last one can cost you your life."
+ },
+ {
+  "text": "Start with football."
+ },
+ {
+  "text": "In 1314, the mayor of London banned it, in the name of King Edward the Second."
+ },
+ {
+  "text": "The mayor said it made too much noise."
+ },
+ {
+  "text": "In 1363, King Edward the Third made it a crime. Play, and you could go to prison."
+ },
+ {
+  "text": "But why would a king care about a ball?"
+ },
+ {
+  "text": "In 1457, the king of Scotland banned football, and golf too."
+ },
+ {
+  "text": "He wanted every man over twelve to practice archery instead."
+ },
+ {
+  "text": "An hour of football was an hour without a bow. And kings needed archers."
+ },
+ {
+  "text": "Reason number one: war."
+ },
+ {
+  "text": "Between 1314 and 1667, England banned football more than thirty times."
+ },
+ {
+  "text": "Thirty bans. Which tells you people kept on playing."
+ },
+ {
+  "text": "Centuries later, war came for something even stranger. Sliced bread."
+ },
+ {
+  "text": "On January 18, 1943, the United States banned it."
+ },
+ {
+  "text": "It was wartime, and the country wanted to save what it could."
+ },
+ {
+  "text": "Families had to cut every loaf by hand again."
+ },
+ {
+  "text": "One mother wrote to The New York Times. Her husband and four kids were all in a rush at breakfast."
+ },
+ {
+  "text": "One official even threatened bakers who kept on slicing."
+ },
+ {
+  "text": "Seven weeks later, on March 8, the government gave up."
+ },
+ {
+  "text": "It had not saved as much as they hoped."
+ },
+ {
+  "text": "Kings and wars, fine. But the next ban came from people who sold butter."
+ },
+ {
+  "text": "Margarine starts out white. Plain, pale white."
+ },
+ {
+  "text": "In the late 1880s, makers began to dye it yellow. It looked like butter, and it sold more."
+ },
+ {
+  "text": "Butter makers, mostly in Wisconsin, saw a threat to their business."
+ },
+ {
+  "text": "By 1902, they had laws that made yellow margarine a crime."
+ },
+ {
+  "text": "So the makers got clever. They sold white margarine with a little packet of yellow dye."
+ },
+ {
+  "text": "You took it home and mixed the color in yourself, at the kitchen table."
+ },
+ {
+  "text": "If you didn't mix it well, dinner came out striped."
+ },
+ {
+  "text": "Some states went further. They made makers dye margarine pink, so nobody would want it."
+ },
+ {
+  "text": "Reason number two: money."
+ },
+ {
+  "text": "And in England, money made people cruel. The wrong dress could get you attacked."
+ },
+ {
+  "text": "Three hundred years ago, ships brought cotton cloth from India into England by the bale."
+ },
+ {
+  "text": "Wool makers were furious. Crowds attacked people just for wearing cotton."
+ },
+ {
+  "text": "It took sales from English wool and linen makers. So in 1700, England banned most cotton cloth from coming in."
+ },
+ {
+  "text": "In 1721, it banned selling most cotton at all."
+ },
+ {
+  "text": "But the law left one gap. Raw cotton could still come in."
+ },
+ {
+  "text": "So people in England began to spin and weave their own."
+ },
+ {
+  "text": "When the ban ended in 1774, cotton mills took off."
+ },
+ {
+  "text": "The ban built the very thing it tried to stop."
+ },
+ {
+  "text": "The next ban came with a hammer."
+ },
+ {
+  "text": "Now, pinball."
+ },
+ {
+  "text": "In the early 1940s, New York City banned it."
+ },
+ {
+  "text": "The mayor, Fiorello La Guardia, said it robbed school kids of their nickels and dimes."
+ },
+ {
+  "text": "And on some machines, people played for money. The city feared gambling."
+ },
+ {
+  "text": "He joined police raids, swinging a heavy hammer."
+ },
+ {
+  "text": "They smashed the machines and dumped the pieces in the city's rivers."
+ },
+ {
+  "text": "New York's ban lasted more than thirty years."
+ },
+ {
+  "text": "Then came April 1976. A man named Roger Sharpe stood in a Manhattan courtroom, next to a pinball machine."
+ },
+ {
+  "text": "He had to prove that pinball took skill, not luck."
+ },
+ {
+  "text": "So he called his shot. He said exactly where the ball would go."
+ },
+ {
+  "text": "And then the ball went there."
+ },
+ {
+  "text": "The stunned committee voted to end the ban. At least, that's how the story goes."
+ },
+ {
+  "text": "Sharpe has since said the shot was partly luck."
+ },
+ {
+  "text": "Reason number three: fear."
+ },
+ {
+  "text": "So we learned our lesson, right? Not in Greece."
+ },
+ {
+  "text": "In 2002, Greece passed a law to fight illegal gambling."
+ },
+ {
+  "text": "It banned every computer and video game in public places."
+ },
+ {
+  "text": "Even chess, if you played it on a computer."
+ },
+ {
+  "text": "Police raided internet cafés. Owners went to court for letting customers play chess online."
+ },
+ {
+  "text": "A court in Thessaloniki ruled the law broke the country's highest law."
+ },
+ {
+  "text": "More than 300 people gathered outside to back the café owners."
+ },
+ {
+  "text": "Greece finally dropped the law in 2011."
+ },
+ {
+  "text": "One reason is left. It is the one that kills."
+ },
+ {
+  "text": "Now, the biggest one of all. Christmas."
+ },
+ {
+  "text": "In 1647, England's Puritan rulers banned it."
+ },
+ {
+  "text": "So what did the crowds do? They brought out footballs, just to break the rules."
+ },
+ {
+  "text": "Across the ocean, Boston banned Christmas in 1659."
+ },
+ {
+  "text": "Celebrate, and you paid a fine of five shillings."
+ },
+ {
+  "text": "In Boston, that lasted twenty-two years."
+ },
+ {
+  "text": "In England, Christmas came back in 1660, with a new king."
+ },
+ {
+  "text": "They could ban the day. They could not ban the party."
+ },
+ {
+  "text": "Which brings us back to that cup of coffee."
+ },
+ {
+  "text": "Murad the Fourth saw coffee houses as places where plots against him began."
+ },
+ {
+  "text": "It was never about the coffee. It was about the talk."
+ },
+ {
+  "text": "Reason number four: power."
+ },
+ {
+  "text": "A century before him, leaders in Mecca banned coffee houses again and again. That was 1512 to 1524."
+ },
+ {
+  "text": "In England, King Charles the Second tried to shut them down too."
+ },
+ {
+  "text": "He said idle, unhappy people met there and spread lies about his government."
+ },
+ {
+  "text": "The coffee houses stayed open anyway."
+ },
+ {
+  "text": "So did any of these bans work?"
+ },
+ {
+  "text": "And here's the twist. Almost every one of these bans lost."
+ },
+ {
+  "text": "It turns out the things people love are very hard to ban."
+ },
+ {
+  "text": "And the sultan who killed for coffee? He died in 1640."
+ },
+ {
+  "text": "His coffee houses stayed shut for more than ten years after that."
+ },
+ {
+  "text": "It took years. But the coffee came back."
+ },
+ {
+  "text": "So next time you sip your coffee, think of that cup in Istanbul."
+ },
+ {
+  "text": "So, what will they ban next? Tell me in the comments."
+ },
+ {
+  "text": "And subscribe, so you don't miss the next story."
+ }
 ]

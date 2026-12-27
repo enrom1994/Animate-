@@ -1,6 +1,6 @@
 # Script draft 2 (27 December 2026): four reasons, two things each
 
-**NEW** = to be recorded. The rest keeps its recording. Not approved yet.
+**NEW** = to be recorded. The rest keeps its recording. Approved by the owner on 27 December 2026. Line 90 waits for the owner.
 
 ## OPENING
 

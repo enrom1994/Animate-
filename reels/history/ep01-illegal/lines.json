@@ -45,10 +45,131 @@
   "pause": 0.8
  },
  {
-  "line": 9,
-  "text": "Start with butter. Or the stuff that looks like butter.",
-  "voice": "Start with butter. Or the stuff that looks like butter.",
+  "line": 201,
+  "text": "It comes down to four reasons. And the last one can cost you your life.",
+  "voice": "It comes down to four reasons. And the last one can cost you your life.",
+  "pause": 0.45
+ },
+ {
+  "line": 202,
+  "text": "Start with football.",
+  "voice": "Start with football.",
+  "pause": 0.45
+ },
+ {
+  "line": 62,
+  "text": "In 1314, the mayor of London banned it, in the name of King Edward the Second.",
+  "voice": "In thirteen fourteen, the mayor of London banned it, in the name of King Edward the Second.",
   "pause": 0.4
+ },
+ {
+  "line": 203,
+  "text": "The mayor said it made too much noise.",
+  "voice": "The mayor said it made too much noise.",
+  "pause": 0.45
+ },
+ {
+  "line": 63,
+  "text": "In 1363, King Edward the Third made it a crime. Play, and you could go to prison.",
+  "voice": "In thirteen sixty-three, King Edward the Third made it a crime. Play, and you could go to prison.",
+  "pause": 0.4
+ },
+ {
+  "line": 204,
+  "text": "But why would a king care about a ball?",
+  "voice": "But why would a king care about a ball?",
+  "pause": 0.45
+ },
+ {
+  "line": 64,
+  "text": "In 1457, the king of Scotland banned football, and golf too.",
+  "voice": "In fourteen fifty-seven, the king of Scotland banned football, and golf too.",
+  "pause": 0.4
+ },
+ {
+  "line": 65,
+  "text": "He wanted every man over twelve to practice archery instead.",
+  "voice": "He wanted every man over twelve to practice archery instead.",
+  "pause": 0.4
+ },
+ {
+  "line": 205,
+  "text": "An hour of football was an hour without a bow. And kings needed archers.",
+  "voice": "An hour of football was an hour without a bow. And kings needed archers.",
+  "pause": 0.45
+ },
+ {
+  "line": 206,
+  "text": "Reason number one: war.",
+  "voice": "Reason number one: war.",
+  "pause": 0.9
+ },
+ {
+  "line": 66,
+  "text": "Between 1314 and 1667, England banned football more than thirty times.",
+  "voice": "Between thirteen fourteen and sixteen sixty-seven, England banned football more than thirty times.",
+  "pause": 0.4
+ },
+ {
+  "line": 67,
+  "text": "Thirty bans. Which tells you people kept on playing.",
+  "voice": "Thirty bans. Which tells you people kept on playing.",
+  "pause": 1.1,
+  "seed": 11
+ },
+ {
+  "line": 207,
+  "text": "Centuries later, war came for something even stranger. Sliced bread.",
+  "voice": "Centuries later, war came for something even stranger. Sliced bread.",
+  "pause": 0.45
+ },
+ {
+  "line": 22,
+  "text": "On January 18, 1943, the United States banned it.",
+  "voice": "On January eighteenth, nineteen forty-three, the United States banned it.",
+  "pause": 0.4
+ },
+ {
+  "line": 23,
+  "text": "It was wartime, and the country wanted to save what it could.",
+  "voice": "It was wartime, and the country wanted to save what it could.",
+  "pause": 0.4
+ },
+ {
+  "line": 24,
+  "text": "Families had to cut every loaf by hand again.",
+  "voice": "Families had to cut every loaf by hand again.",
+  "pause": 0.4
+ },
+ {
+  "line": 25,
+  "text": "One mother wrote to The New York Times. Her husband and four kids were all in a rush at breakfast.",
+  "voice": "One mother wrote to The New York Times. Her husband and four kids were all in a rush at breakfast.",
+  "pause": 0.4
+ },
+ {
+  "line": 208,
+  "text": "One official even threatened bakers who kept on slicing.",
+  "voice": "One official even threatened bakers who kept on slicing.",
+  "pause": 0.45
+ },
+ {
+  "line": 26,
+  "text": "Seven weeks later, on March 8, the government gave up.",
+  "voice": "Seven weeks later, on March eighth, the government gave up.",
+  "pause": 0.4
+ },
+ {
+  "line": 209,
+  "text": "It had not saved as much as they hoped.",
+  "voice": "It had not saved as much as they hoped.",
+  "pause": 0.45
+ },
+ {
+  "line": 210,
+  "text": "Kings and wars, fine. But the next ban came from people who sold butter.",
+  "voice": "Kings and wars, fine. But the next ban came from people who sold butter.",
+  "pause": 0.45
  },
  {
   "line": 10,
@@ -99,64 +220,70 @@
   "pause": 0.4
  },
  {
-  "line": 18,
-  "text": "Wisconsin, the last state to hold out, dropped its rules in 1967.",
-  "voice": "Wisconsin, the last state to hold out, dropped its rules in nineteen sixty-seven.",
+  "line": 211,
+  "text": "Reason number two: money.",
+  "voice": "Reason number two: money.",
+  "pause": 0.9
+ },
+ {
+  "line": 212,
+  "text": "And in England, money made people cruel. The wrong dress could get you attacked.",
+  "voice": "And in England, money made people cruel. The wrong dress could get you attacked.",
+  "pause": 0.45
+ },
+ {
+  "line": 49,
+  "text": "Three hundred years ago, ships brought cotton cloth from India into England by the bale.",
+  "voice": "Three hundred years ago, ships brought cotton cloth from India into England by the bale.",
   "pause": 0.4
  },
  {
-  "line": 19,
-  "text": "And in Canada, margarine itself was against the law from 1886 to 1948.",
-  "voice": "And in Canada, margarine itself was against the law from eighteen eighty-six to nineteen forty-eight.",
+  "line": 213,
+  "text": "Wool makers were furious. Crowds attacked people just for wearing cotton.",
+  "voice": "Wool makers were furious. Crowds attacked people just for wearing cotton.",
+  "pause": 0.45
+ },
+ {
+  "line": 50,
+  "text": "It took sales from English wool and linen makers. So in 1700, England banned most cotton cloth from coming in.",
+  "voice": "It took sales from English wool and linen makers. So in seventeen hundred, England banned most cotton cloth from coming in.",
   "pause": 0.4
  },
  {
-  "line": 20,
-  "text": "Reason number one for a ban: money.",
-  "voice": "Reason number one for a ban: money.",
+  "line": 51,
+  "text": "In 1721, it banned selling most cotton at all.",
+  "voice": "In seventeen twenty-one, it banned selling most cotton at all.",
+  "pause": 0.4
+ },
+ {
+  "line": 52,
+  "text": "But the law left one gap. Raw cotton could still come in.",
+  "voice": "But the law left one gap. Raw cotton could still come in.",
+  "pause": 0.4
+ },
+ {
+  "line": 53,
+  "text": "So people in England began to spin and weave their own.",
+  "voice": "So people in England began to spin and weave their own.",
+  "pause": 0.4
+ },
+ {
+  "line": 55,
+  "text": "When the ban ended in 1774, cotton mills took off.",
+  "voice": "When the ban ended in seventeen seventy-four, cotton mills took off.",
+  "pause": 0.4
+ },
+ {
+  "line": 56,
+  "text": "The ban built the very thing it tried to stop.",
+  "voice": "The ban built the very thing it tried to stop.",
   "pause": 1.1
  },
  {
-  "line": 21,
-  "text": "Next, sliced bread.",
-  "voice": "Next, sliced bread.",
-  "pause": 0.4
- },
- {
-  "line": 22,
-  "text": "On January 18, 1943, the United States banned it.",
-  "voice": "On January eighteenth, nineteen forty-three, the United States banned it.",
-  "pause": 0.4
- },
- {
-  "line": 23,
-  "text": "It was wartime, and the country wanted to save what it could.",
-  "voice": "It was wartime, and the country wanted to save what it could.",
-  "pause": 0.4
- },
- {
-  "line": 24,
-  "text": "Families had to cut every loaf by hand again.",
-  "voice": "Families had to cut every loaf by hand again.",
-  "pause": 0.4
- },
- {
-  "line": 25,
-  "text": "One mother wrote to The New York Times. Her husband and four kids were all in a rush at breakfast.",
-  "voice": "One mother wrote to The New York Times. Her husband and four kids were all in a rush at breakfast.",
-  "pause": 0.4
- },
- {
-  "line": 26,
-  "text": "Seven weeks later, on March 8, the government gave up.",
-  "voice": "Seven weeks later, on March eighth, the government gave up.",
-  "pause": 0.4
- },
- {
-  "line": 27,
-  "text": "Reason number two: war.",
-  "voice": "Reason number two: war.",
-  "pause": 1.1
+  "line": 214,
+  "text": "The next ban came with a hammer.",
+  "voice": "The next ban came with a hammer.",
+  "pause": 0.45
  },
  {
   "line": 28,
@@ -178,6 +305,12 @@
   "pause": 0.4
  },
  {
+  "line": 215,
+  "text": "And on some machines, people played for money. The city feared gambling.",
+  "voice": "And on some machines, people played for money. The city feared gambling.",
+  "pause": 0.45
+ },
+ {
   "line": 31,
   "text": "He joined police raids, swinging a heavy hammer.",
   "voice": "He joined police raids, swinging a heavy hammer.",
@@ -188,13 +321,6 @@
   "text": "They smashed the machines and dumped the pieces in the city's rivers.",
   "voice": "They smashed the machines and dumped the pieces in the city's rivers.",
   "pause": 0.4
- },
- {
-  "line": 33,
-  "text": "Chicago, Los Angeles and Philadelphia banned it too.",
-  "voice": "Chicago, Los Angeles and Philadelphia banned it too.",
-  "pause": 0.4,
-  "seed": 11
  },
  {
   "line": 34,
@@ -239,10 +365,16 @@
   "pause": 1.1
  },
  {
-  "line": 41,
-  "text": "And pinball wasn't the last game a government tried to ban.",
-  "voice": "And pinball wasn't the last game a government tried to ban.",
-  "pause": 0.4
+  "line": 216,
+  "text": "Reason number three: fear.",
+  "voice": "Reason number three: fear.",
+  "pause": 0.9
+ },
+ {
+  "line": 217,
+  "text": "So we learned our lesson, right? Not in Greece.",
+  "voice": "So we learned our lesson, right? Not in Greece.",
+  "pause": 0.45
  },
  {
   "line": 42,
@@ -255,6 +387,12 @@
   "text": "It banned every computer and video game in public places.",
   "voice": "It banned every computer and video game in public places.",
   "pause": 0.4
+ },
+ {
+  "line": 218,
+  "text": "Even chess, if you played it on a computer.",
+  "voice": "Even chess, if you played it on a computer.",
+  "pause": 0.45
  },
  {
   "line": 44,
@@ -281,101 +419,10 @@
   "pause": 1.1
  },
  {
-  "line": 48,
-  "text": "Here's one you might be wearing right now. Cotton.",
-  "voice": "Here's one you might be wearing right now. Cotton.",
-  "pause": 0.4
- },
- {
-  "line": 49,
-  "text": "Three hundred years ago, ships brought cotton cloth from India into England by the bale.",
-  "voice": "Three hundred years ago, ships brought cotton cloth from India into England by the bale.",
-  "pause": 0.4
- },
- {
-  "line": 50,
-  "text": "It took sales from English wool and linen makers. So in 1700, England banned most cotton cloth from coming in.",
-  "voice": "It took sales from English wool and linen makers. So in seventeen hundred, England banned most cotton cloth from coming in.",
-  "pause": 0.4
- },
- {
-  "line": 51,
-  "text": "In 1721, it banned selling most cotton at all.",
-  "voice": "In seventeen twenty-one, it banned selling most cotton at all.",
-  "pause": 0.4
- },
- {
-  "line": 52,
-  "text": "But the law left one gap. Raw cotton could still come in.",
-  "voice": "But the law left one gap. Raw cotton could still come in.",
-  "pause": 0.4
- },
- {
-  "line": 53,
-  "text": "So people in England began to spin and weave their own.",
-  "voice": "So people in England began to spin and weave their own.",
-  "pause": 0.4
- },
- {
-  "line": 54,
-  "text": "That gap became the start of a whole new trade.",
-  "voice": "That gap became the start of a whole new trade.",
-  "pause": 0.4
- },
- {
-  "line": 55,
-  "text": "When the ban ended in 1774, cotton mills took off.",
-  "voice": "When the ban ended in seventeen seventy-four, cotton mills took off.",
-  "pause": 0.4
- },
- {
-  "line": 56,
-  "text": "The ban built the very thing it tried to stop.",
-  "voice": "The ban built the very thing it tried to stop.",
-  "pause": 1.1
- },
- {
-  "line": 61,
-  "text": "Football had it even worse.",
-  "voice": "Football had it even worse.",
-  "pause": 0.4
- },
- {
-  "line": 62,
-  "text": "In 1314, the mayor of London banned it, in the name of King Edward the Second.",
-  "voice": "In thirteen fourteen, the mayor of London banned it, in the name of King Edward the Second.",
-  "pause": 0.4
- },
- {
-  "line": 63,
-  "text": "In 1363, King Edward the Third made it a crime. Play, and you could go to prison.",
-  "voice": "In thirteen sixty-three, King Edward the Third made it a crime. Play, and you could go to prison.",
-  "pause": 0.4
- },
- {
-  "line": 64,
-  "text": "In 1457, the king of Scotland banned football, and golf too.",
-  "voice": "In fourteen fifty-seven, the king of Scotland banned football, and golf too.",
-  "pause": 0.4
- },
- {
-  "line": 65,
-  "text": "He wanted every man over twelve to practice archery instead.",
-  "voice": "He wanted every man over twelve to practice archery instead.",
-  "pause": 0.4
- },
- {
-  "line": 66,
-  "text": "Between 1314 and 1667, England banned football more than thirty times.",
-  "voice": "Between thirteen fourteen and sixteen sixty-seven, England banned football more than thirty times.",
-  "pause": 0.4
- },
- {
-  "line": 67,
-  "text": "Thirty bans. Which tells you people kept on playing.",
-  "voice": "Thirty bans. Which tells you people kept on playing.",
-  "pause": 1.1,
-  "seed": 11
+  "line": 219,
+  "text": "One reason is left. It is the one that kills.",
+  "voice": "One reason is left. It is the one that kills.",
+  "pause": 0.45
  },
  {
   "line": 68,
@@ -408,16 +455,22 @@
   "pause": 0.4
  },
  {
+  "line": 220,
+  "text": "In Boston, that lasted twenty-two years.",
+  "voice": "In Boston, that lasted twenty-two years.",
+  "pause": 0.45
+ },
+ {
   "line": 73,
   "text": "In England, Christmas came back in 1660, with a new king.",
   "voice": "In England, Christmas came back in sixteen sixty, with a new king.",
   "pause": 1.1
  },
  {
-  "line": 101,
-  "text": "Reason number three: power.",
-  "voice": "Reason number three: power.",
-  "pause": 1.1
+  "line": 221,
+  "text": "They could ban the day. They could not ban the party.",
+  "voice": "They could ban the day. They could not ban the party.",
+  "pause": 0.45
  },
  {
   "line": 74,
@@ -432,10 +485,16 @@
   "pause": 0.4
  },
  {
-  "line": 76,
-  "text": "He wasn't the only one who feared coffee.",
-  "voice": "He wasn't the only one who feared coffee.",
-  "pause": 0.4
+  "line": 222,
+  "text": "It was never about the coffee. It was about the talk.",
+  "voice": "It was never about the coffee. It was about the talk.",
+  "pause": 0.45
+ },
+ {
+  "line": 223,
+  "text": "Reason number four: power.",
+  "voice": "Reason number four: power.",
+  "pause": 0.9
  },
  {
   "line": 77,
@@ -462,64 +521,15 @@
   "pause": 0.4
  },
  {
-  "line": 102,
-  "text": "Reason number four: fear.",
-  "voice": "Reason number four: fear.",
-  "pause": 0.8
- },
- {
-  "line": 81,
-  "text": "In Europe, some people called it a Muslim drink and wanted it gone.",
-  "voice": "In Europe, some people called it a Muslim drink and wanted it gone.",
-  "pause": 0.4
- },
- {
-  "line": 82,
-  "text": "Then, in 1600, Pope Clement the Eighth called it a Christian drink instead.",
-  "voice": "Then, in sixteen hundred, Pope Clement the Eighth called it a Christian drink instead.",
-  "pause": 0.4
- },
- {
-  "line": 83,
-  "text": "Later, King Frederick the Great banned it in Prussia. He hated paying other lands for coffee beans.",
-  "voice": "Later, King Frederick the Great banned it in Prussia. He hated paying other lands for coffee beans.",
-  "pause": 1.1
- },
- {
-  "line": 84,
-  "text": "So look at every ban again.",
-  "voice": "So look at every ban again.",
-  "pause": 0.4
- },
- {
-  "line": 85,
-  "text": "Money. War. Power. Fear.",
-  "voice": "Money. War. Power. Fear.",
-  "pause": 0.4
- },
- {
-  "line": 86,
-  "text": "Butter makers guarding their sales. Kings who wanted men with bows. Rulers afraid of a room full of talk.",
-  "voice": "Butter makers guarding their sales. Kings who wanted men with bows. Rulers afraid of a room full of talk.",
-  "pause": 0.4
+  "line": 224,
+  "text": "So did any of these bans work?",
+  "voice": "So did any of these bans work?",
+  "pause": 0.45
  },
  {
   "line": 87,
   "text": "And here's the twist. Almost every one of these bans lost.",
   "voice": "And here's the twist. Almost every one of these bans lost.",
-  "pause": 0.4,
-  "seed": 11
- },
- {
-  "line": 88,
-  "text": "Yellow margarine came back. Sliced bread came back in seven weeks. Pinball and video games came back.",
-  "voice": "Yellow margarine came back. Sliced bread came back in seven weeks. Pinball and video games came back.",
-  "pause": 0.4
- },
- {
-  "line": 89,
-  "text": "Football outlived more than thirty bans. Christmas came back in thirteen years.",
-  "voice": "Football outlived more than thirty bans. Christmas came back in thirteen years.",
   "pause": 0.4,
   "seed": 11
  },
@@ -530,16 +540,28 @@
   "pause": 0.4
  },
  {
-  "line": 91,
-  "text": "So next time you sip your coffee, think of that cup in Istanbul.",
-  "voice": "So next time you sip your coffee, think of that cup in Istanbul.",
-  "pause": 0.4
+  "line": 225,
+  "text": "And the sultan who killed for coffee? He died in 1640.",
+  "voice": "And the sultan who killed for coffee? He died in sixteen forty.",
+  "pause": 0.45
+ },
+ {
+  "line": 226,
+  "text": "His coffee houses stayed shut for more than ten years after that.",
+  "voice": "His coffee houses stayed shut for more than ten years after that.",
+  "pause": 0.45
  },
  {
   "line": 92,
   "text": "It took years. But the coffee came back.",
   "voice": "It took years. But the coffee came back.",
   "pause": 1.05
+ },
+ {
+  "line": 91,
+  "text": "So next time you sip your coffee, think of that cup in Istanbul.",
+  "voice": "So next time you sip your coffee, think of that cup in Istanbul.",
+  "pause": 0.4
  },
  {
   "line": 93,

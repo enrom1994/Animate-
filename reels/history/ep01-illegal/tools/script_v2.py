@@ -7,7 +7,7 @@ P=[("OPENING",[2,3,4,5,6,7,8,"It comes down to four reasons. And the last one ca
 ("FEAR: pinball, video games",["The next ban came with a hammer.",28,29,30,"And on some machines, people played for money. The city feared gambling.",31,32,34,35,36,37,38,39,40,"Reason number three: fear.","So we learned our lesson, right? Not in Greece.",42,43,"Even chess, if you played it on a computer.",44,45,46,47]),
 ("POWER: Christmas, coffee",["One reason is left. It is the one that kills.",68,69,70,71,72,"In Boston, that lasted twenty-two years.",73,"They could ban the day. They could not ban the party.",74,75,"It was never about the coffee. It was about the talk.","Reason number four: power.",77,78,79,80]),
 ("ENDING",["So did any of these bans work?",87,90,"[OWNER'S OPINION, one line]","And the sultan who killed for coffee? He died in 1640.","His coffee houses stayed shut for more than ten years after that.",92,91,93,94])]
-out=[];md=["# Script draft 2 (27 December 2026): four reasons, two things each","","**NEW** = to be recorded. The rest keeps its recording. Not approved yet.",""];new=0
+out=[];md=["# Script draft 2 (27 December 2026): four reasons, two things each","","**NEW** = to be recorded. The rest keeps its recording. Approved by the owner on 27 December 2026. Line 90 waits for the owner.",""];new=0
 for h,L in P:
     md+=[f"## {h}",""]
     for x in L:
