@@ -41,7 +41,7 @@ Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json
 | 35 | Murad IV ordered execution for breaking his ban | Murad IV | "He ordered execution for breaking this ban" |
 
 Left out (no source read): coffee banned in Mecca in 1511; Murad IV patrolling in disguise; any "you could be executed for eating a mince pie" claim.
-Real people (Murad IV, Edward II and III, James II, La Guardia, Roger Sharpe, Charles II, Clement VIII, Frederick the Great) are named in the voice and never drawn: the screen shows their decree, crown, hammer or hand, never a figure standing in for them.
+Real people (Murad IV, Edward II and III, James II, La Guardia, Roger Sharpe, Charles II, Clement VIII, Frederick the Great) are named in the voice. Since 25 December 2026 (owner's note) rulers and mayors are drawn as whole, generic cartoon figures who act: no likeness, no real crown, badge or seal. The Stamp Man is invented and stands for no person or office.
 Also left out: Singapore's chewing-gum ban (still in force, so not "used to be"); Paris's trouser ordinance (no source read).
 
 Cut 23 December 2026: ancient Rome's purple stripe (a dress rule, not a ban). The ban scrolls show only years a source names: 1314, 1363, 1548 (Edward VI) and 1667 (the end of the range); the rest carry no year.

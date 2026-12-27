@@ -1,0 +1,3 @@
+check2d looktest: 0 errors, 2 warnings
+WARN  FACE-CUT           2.50-2.50 s  bix's face is 37% off the frame
+WARN  FACE-CUT           4.17-5.83 s  c0's face is 31% off the frame
