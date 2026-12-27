@@ -155,3 +155,6 @@ Count: 88 shots after the merges, about 4.9 s each; the split lines (41, 42, 55,
 - The wheeled-in machine carries a hanging BANNED sign (readable), not a full red-ink block; the red ink stays on the arcade machine (49) and the called shot (57-58).
 - The Stamp Man's sack (tags 1-8, "It splits in 86") is not drawn in any built section. Decide before the ending: draw it in the ending only if line 86 needs it.
 - Sounds: no bells or chimes; mechanical clicks from Mixkit (`kit/sfx/mixkit.csv`).
+
+## Build notes, 2026-12-27
+All ten parts are built (7:38). Shot 88 plays the owner's own line: "To me, the coffee ban was ridiculous. I mean, how can you stop coffee? People need that stuff." Still to do: music, captions, the EDITING.md section 5 audit, the pace check, the upload sheet and the two finished-film reviewers.

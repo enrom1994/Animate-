@@ -12,5 +12,5 @@ WARN  FACE-CUT           25.00-25.33 s  cu0's face is 34% off the frame
 WARN  FACE-CUT           30.67-31.00 s  l853's face is 93% off the frame
 WARN  FACE-CUT           34.00-34.67 s  l850's face is 43% off the frame
 WARN  FACE-CUT           34.00-35.33 s  l853's face is 46% off the frame
-WARN  FACE-CUT           38.00-38.33 s  l860's face is 31% off the frame
-WARN  FACE-CUT           38.00-38.33 s  l861's face is 34% off the frame
+WARN  FACE-CUT           38.00-38.33 s  l860's face is 34% off the frame
+WARN  FACE-CUT           38.00-38.33 s  l861's face is 38% off the frame

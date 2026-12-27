@@ -1,8 +1,5 @@
-check2d _chk_end: 0 errors, 7 warnings
+check2d _chk_end: 0 errors, 4 warnings
 WARN  FACE-CUT           4.67-8.33 s  cz4's face is 92% off the frame
 WARN  FACE-CUT           18.33-19.33 s  mz0's face is 37% off the frame
 WARN  FACE-CUT           21.67-22.33 s  sg0's face is 57% off the frame
 WARN  FACE-CUT           21.67-22.33 s  sg1's face is 58% off the frame
-WARN  FACE-CUT           40.33-45.00 s  kpE's face is 40% off the frame
-WARN  FACE-CUT           49.00-49.67 s  kpE's face is 30% off the frame
-WARN  FACE-CUT           52.67-60.67 s  kpE's face is 31% off the frame
