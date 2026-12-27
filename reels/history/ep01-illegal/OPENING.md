@@ -11,7 +11,7 @@ the thief passing behind the window. Bix runs after him. The stamp has four side
 
 **Story check warnings, answered**
 - *Line 1 opens with when or where:* kept. The year is two words, and the line's subject and stake (this cup, killed) come within 3.5 s. Without the year the threat sounds like a joke.
-- *"And then the ball went there."* (4:21): kept. It is the payoff of a called shot: he points at the lane first, so "then" is the proof, not a new item in a list.
+- *"And then the ball went there."* (4:21): kept. It is the payoff of a called shot: he says where the ball will go first, so "then" is the proof, not a new item in a list.
 
 ---
 
