@@ -56,7 +56,7 @@ Cut 23 December 2026: ancient Rome's purple stripe (a dress rule, not a ban). Th
 | 40 | People gambled on pinball; the city raided it | https://www.history.com/articles/that-time-america-outlawed-pinball | "Players gambled on games"; police arrested an owner for "unlawful possession of a gambling machine"; the council approved the ban on 21 January 1942 |
 | 41 | Boston's Christmas ban ran 1659-1681 | Wikipedia, Christmas in Puritan New England (citing The New York Times) | "From 1659 to 1681, anyone caught celebrating Christmas in the colony would be fined five shillings" |
 
-## Proposed line 72b: why the Puritans banned Christmas (27 December 2026)
+## Line 72b (owner approved): why the Puritans banned Christmas (27 December 2026)
 "They said the Bible never mentions it, and they hated the wild parties."
 - History.com, "When Massachusetts Banned Christmas" (https://www.history.com/articles/when-massachusetts-banned-christmas), quoting historian Stephen Nissenbaum: the reason was "partly because of theology and partly because of the rowdy celebrations"; "nowhere in the Bible is there a mention of celebrating the Nativity".
 - Limit: that article is about the Puritans in general and Massachusetts. For England, Wikipedia (Christmas, citing Chris Durston, History Today, 1985) says they condemned it as "a Catholic invention". The line gives the shared reasons and leaves the Catholic point out.

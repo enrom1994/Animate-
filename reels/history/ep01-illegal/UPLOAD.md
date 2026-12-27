@@ -1,6 +1,6 @@
 # Everyday Life in History, ep. 1: 8 Everyday Things That Were Once Illegal: upload sheet (version 2, 27 December 2026)
 
-**File:** `v2/illegal_v2_upload.mp4` (1920x1080, 30 fps, 7:33, 125 shots, -14.1 LUFS, peak -2.0 dBFS). Not in git. **Not final until both reviewers say publish.**
+**File:** `v2/illegal_v2_upload.mp4` (1920x1080, 30 fps, 7:38, 126 shots, -14.1 LUFS, peak -1.8 dBFS). Not in git. **Not final until both reviewers say publish.**
 If a fix changes the length, update the chapter times (part starts: `v2/parts_at.json`).
 **Subtitles:** `v2/subtitles.srt`, English. **Thumbnail:** `thumb_A_banned.jpg` or `thumb_B_title.jpg`; both were made for the old cut and are with the reviewers.
 
@@ -27,8 +27,8 @@ A king once banned football because it kept men from their bows. A mayor took a 
 3:39 Pinball
 4:43 Video games
 5:11 Christmas
-5:58 Coffee
-6:36 Did any of these bans work?
+6:03 Coffee
+6:41 Did any of these bans work?
 
 What's real and what isn't: the laws, dates and quoted reasons come from the sources below. Bix and the man with the stamp are made up. The sultan, the kings and the mayors are simple cartoon figures, not portraits. The courtroom pinball shot is told the way the story is usually told, and the player himself later said luck helped.
 
@@ -41,7 +41,7 @@ Sources
 - Cotton: https://en.wikipedia.org/wiki/Calico_Acts
 - Pinball: https://en.wikipedia.org/wiki/Pinball and https://www.history.com/articles/that-time-america-outlawed-pinball
 - Video games in Greece: https://en.wikipedia.org/wiki/Law_3037/2002
-- Christmas: https://en.wikipedia.org/wiki/Christmas_in_Puritan_New_England
+- Christmas: https://en.wikipedia.org/wiki/Christmas_in_Puritan_New_England and https://www.history.com/articles/when-massachusetts-banned-christmas
 
 Music
 'Awakening' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
@@ -55,7 +55,7 @@ things that used to be illegal, banned things in history, why was coffee banned,
 ## Settings
 - Altered or synthetic content: **No** [Likely]: plainly drawn, real events, and a synthetic narrator that imitates nobody.
 - Made for kids: No. Category: Education.
-- End screen: from **7:21** to the end (about 12 s). Put the next-video element over the dark NEXT STORY board on the right.
+- End screen: from **7:26** to the end (about 12 s). Put the next-video element over the dark NEXT STORY board on the right.
 - Pinned comment (post it yourself): "What will they ban next?" Then answer the replies.
 
 ---

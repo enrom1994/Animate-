@@ -88,7 +88,7 @@
 70. **NEW** One reason is left. It is the one that kills.
 71. Now, the biggest one of all. Christmas.
 72. In 1647, England's Puritan rulers banned it.
-72b. **PROPOSED, waiting for the owner's OK, not recorded:** They said the Bible never mentions it, and they hated the wild parties.
+72b. **NEW (owner approved 27 December 2026):** They said the Bible never mentions it, and they hated the wild parties.
 73. So what did the crowds do? They brought out footballs, just to break the rules.
 74. Across the ocean, Boston banned Christmas in 1659.
 75. Celebrate, and you paid a fine of five shillings.
