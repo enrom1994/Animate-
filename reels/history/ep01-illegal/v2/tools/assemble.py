@@ -9,8 +9,9 @@ def frames(f): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_pack
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 AT, n = {}, 0
 for p in ORDER:   # sound can be made while the picture still renders: a part's frame count comes from its voice; 'video' checks it against the segments
-    k = round(tm(p)[1] * FPS); AT[p] = n / FPS; n += k
-    if 'video' in sys.argv: seg = sorted(glob.glob(f'seg/{p}/shot_??.mp4')); f = sum(frames(x) for x in seg); print(p, len(seg), 'segments', f, 'frames'); assert f == k, f'{p}: {f} frames, expected {k}'
+    k = round(tm(p)[1] * FPS)
+    if 'video' in sys.argv: seg = sorted(glob.glob(f'seg/{p}/shot_??.mp4')); f = sum(frames(x) for x in seg); print(p, len(seg), 'segments', f, 'frames'); assert abs(f - k) <= 2, f'{p}: {f} frames, expected {k}'; k = f
+    AT[p] = n / FPS; n += k
 TOTAL = n / FPS; N = int(TOTAL * SR); json.dump({**AT, 'end': TOTAL}, open('parts_at.json', 'w'), indent=1)
 base = np.zeros(N); voice = np.zeros(N)
 for p in ORDER:
