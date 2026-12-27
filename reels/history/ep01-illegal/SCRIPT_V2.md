@@ -26,7 +26,7 @@
 17. **NEW** Reason number one: war.
 18. Between 1314 and 1667, England banned football more than thirty times.
 19. Thirty bans. Which tells you people kept on playing.
-20. **NEW** Centuries later, war came for something even stranger. Your toast.
+20. **NEW** Centuries later, war came for something even stranger. Sliced bread.
 21. On January 18, 1943, the United States banned it.
 22. It was wartime, and the country wanted to save what it could.
 23. Families had to cut every loaf by hand again.
