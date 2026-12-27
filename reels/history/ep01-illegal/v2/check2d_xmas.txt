@@ -1,47 +1,26 @@
-check2d _chk_xmas: 0 errors, 46 warnings
-WARN  HEADS-OVERLAP      0.00-4.83 s  crowd_0's and crowd_13's heads overlap
-WARN  HEADS-OVERLAP      0.00-4.83 s  crowd_5's and crowd_6's heads overlap
-WARN  HEADS-OVERLAP      0.00-4.83 s  crowd_15's and o670's heads overlap
-WARN  HEADS-OVERLAP      0.00-4.83 s  crowd_16's and o671's heads overlap
-WARN  HEADS-OVERLAP      0.00-4.83 s  crowd_17's and crowd_5's heads overlap
+check2d _chk_xmas: 0 errors, 25 warnings
+WARN  HEADS-OVERLAP      0.00-4.67 s  crowd_0's and crowd_13's heads overlap
+WARN  HEADS-OVERLAP      0.00-4.67 s  crowd_5's and crowd_6's heads overlap
+WARN  HEADS-OVERLAP      0.00-4.67 s  crowd_15's and o670's heads overlap
+WARN  HEADS-OVERLAP      0.00-4.67 s  crowd_16's and o671's heads overlap
+WARN  HEADS-OVERLAP      0.00-4.67 s  crowd_17's and crowd_5's heads overlap
 WARN  FACE-CUT           0.33-1.00 s  crowd_29's face is 93% off the frame
-WARN  FACE-CUT           0.83-1.17 s  crowd_22's face is 85% off the frame
-WARN  HEADS-OVERLAP      1.33-1.83 s  crowd_11's and crowd_23's heads overlap
-WARN  HEADS-OVERLAP      4.00-4.50 s  crowd_11's and crowd_23's heads overlap
+WARN  FACE-CUT           1.00-1.00 s  crowd_22's face is 64% off the frame
+WARN  HEADS-OVERLAP      1.33-1.67 s  crowd_11's and crowd_23's heads overlap
+WARN  HEADS-OVERLAP      4.00-4.33 s  crowd_11's and crowd_23's heads overlap
 WARN  FACE-CUT           6.00-6.00 s  tn4's face is 46% off the frame
-WARN  FACE-CUT           6.33-7.83 s  tn0's face is 36% off the frame
-WARN  LIMB-ON-BODY       20.33-20.50 s  m720's hand is on m722's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           6.33-7.67 s  tn0's face is 36% off the frame
+WARN  LIMB-ON-BODY       20.33-20.33 s  m720's hand is on m722's body (fine if meant: a push, a hug)
 WARN  LIMB-ON-BODY       20.33-20.33 s  m721's hand is on m723's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       20.33-20.50 s  m722's hand is on m720's body (fine if meant: a push, a hug)
-WARN  HEADS-OVERLAP      20.33-20.83 s  m720's and m722's heads overlap
-WARN  HEADS-OVERLAP      20.33-20.83 s  m721's and m723's heads overlap
-WARN  FACE-CUT           20.33-20.50 s  m720's face is 77% off the frame
+WARN  LIMB-ON-BODY       20.33-20.33 s  m722's hand is on m720's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      20.33-20.67 s  m720's and m722's heads overlap
+WARN  HEADS-OVERLAP      20.33-20.67 s  m721's and m723's heads overlap
+WARN  FACE-CUT           20.33-20.33 s  m720's face is 77% off the frame
 WARN  FACE-CUT           20.33-20.33 s  m722's face is 75% off the frame
 WARN  FACE-CUT           20.33-20.33 s  m723's face is 84% off the frame
-WARN  FACE-CUT           20.50-20.50 s  m721's face is 43% off the frame
-WARN  FACE-CUT           21.00-25.50 s  m725's face is 80% off the frame
-WARN  FACE-CUT           21.17-22.83 s  m724's face is 79% off the frame
-WARN  FACE-CUT           23.00-24.17 s  m720's face is 43% off the frame
-WARN  FACE-CUT           24.83-25.50 s  m724's face is 89% off the frame
+WARN  FACE-CUT           21.00-25.33 s  m725's face is 80% off the frame
+WARN  FACE-CUT           21.33-22.67 s  m724's face is 66% off the frame
+WARN  FACE-CUT           23.00-24.00 s  m720's face is 43% off the frame
+WARN  FACE-CUT           25.00-25.33 s  m724's face is 58% off the frame
 WARN  FACE-CUT           31.67-31.67 s  stampman's face is 73% off the frame
-WARN  FACE-CUT           33.17-33.33 s  p74b's face is 33% off the frame
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt1's hand is on pt0's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt1's hand is on pt2's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt2's hand is on pt0's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt2's hand is on pt1's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt2's hand is on pt3's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt2's hand is on pt4's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt3's hand is on pt0's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt3's hand is on pt1's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt3's hand is on pt2's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt3's hand is on pt4's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt4's hand is on pt0's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt4's hand is on pt2's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt4's hand is on pt1's body (fine if meant: a push, a hug)
-WARN  LIMB-ON-BODY       45.83-45.83 s  pt4's hand is on pt3's body (fine if meant: a push, a hug)
-WARN  HEADS-OVERLAP      45.83-45.83 s  pt0's and pt2's heads overlap
-WARN  HEADS-OVERLAP      45.83-45.83 s  pt0's and pt4's heads overlap
-WARN  HEADS-OVERLAP      45.83-45.83 s  pt1's and pt3's heads overlap
-WARN  HEADS-OVERLAP      45.83-45.83 s  pt1's and pt4's heads overlap
-WARN  HEADS-OVERLAP      45.83-45.83 s  pt2's and pt4's heads overlap
-WARN  HEADS-OVERLAP      45.83-45.83 s  pt3's and pt4's heads overlap
+WARN  FACE-CUT           33.33-33.33 s  p74b's face is 70% off the frame

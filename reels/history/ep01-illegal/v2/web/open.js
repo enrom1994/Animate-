@@ -58,14 +58,14 @@ const bx4 = bix({ x: TX - 20, flip: 1, autoTurn: false, turn: .15, shadow: false
 bx4.pose(0, 'stand').face(0, 'shock').look(0, [-.9, 0]).look(tTake - .5, [.9, -.3]).turn(tTake - .5, .55).face(tTake - .5, 'scared').grip(0, tGone + 5, 'R', () => HAND, .01).look(tGone, [.4, .5]).look(tGone + .55, [.9, -.3]).face(tGone + .5, 'sad').emote(tGone + .3, 'sweat', .9);
 const gd4 = [soldier({ x: -285, s: 470, flip: 1, name: 'gd0' }), soldier({ x: -110, y: FLOOR + 20, s: 480, flip: 1, name: 'gd1' })]; gd4.forEach((p, i) => p.pose(0, 'stand', { hands: { L: [-.28, .93], R: [.45, .4] } }).face(0, 'angry').prop(0, 1e9, (ctx, h) => halberd(ctx, h.R[0], h.R[1])));
 const smX = track([[c3, 1290, 'linear'], [tTake - .5, 1075, 'out'], [tGone + .35, 1075, 'linear'], [tGone + 1.0, 1150, 'inout'], [c4, 1190, 'linear']]);
-function cupPos(t) { const hip = [smX.at(t) - 108, FLOOR + 10 - 108]; if (t < tTake) return HAND; const a = clamp((t - tTake) / (tGone - tTake)), up = [HAND[0] + 52, HAND[1] - 60]; if (a < 1) return lerp2(HAND, up, easeOut(a)); return lerp2(up, hip, EASES.inout(clamp((t - tGone) / .5))); }
+function cupPos(t) { const hip = [smX.at(t) - 172, FLOOR - 292]; if (t < tTake) return HAND; const a = clamp((t - tTake) / (tGone - tTake)), up = [HAND[0] + 52, HAND[1] - 60]; if (a < 1) return lerp2(HAND, up, easeOut(a)); return lerp2(up, hip, EASES.inout(clamp((t - tGone) / .5))); }
 const cm4 = camera([[c3, { x: 640, y: 585, z: 1.02 }], [w(3, 'death') + .2, { x: 760, y: 590, z: 1.22 }, 'inout'], [tTake - .4, { x: 900, y: 610, z: 1.6 }, 'inout'], [c4, { x: 930, y: 610, z: 1.82 }]]);
 shot(c3, c4, (ctx, l, t) => {
   ctx.save(); cm4.apply(ctx, t); room(ctx, t, { door: 1 }); printWall(ctx); gd4.forEach(p => p.draw(ctx, t));
   bx4.draw(ctx, t); clothTable(ctx); counterTop(ctx);
-  const cp = cupPos(t), hold = t > tTake - .45 && t < tGone + .55, hop = smX.at(t + .05) - smX.at(t - .05); 
+  const cp = cupPos(t), hold = t > tTake - .45, hop = smX.at(t + .05) - smX.at(t - .05); 
   stampMan(ctx, t, { x: smX.at(t), y: FLOOR + 12, s: 540, hat: 'felt', fl: -1, cup: false, hop: Math.abs(hop) > 1.2 ? 3 : 0, reach: hold ? [cp[0] + 26, cp[1] + 6] : null, reachSide: -1, tilt: hold ? -.06 : 0 });
-  cup(ctx, cp[0], cp[1], 30); if (t < tGone) steam(ctx, t, cp[0], cp[1] - 26, .8); if (t < tTake + .06) { circle(ctx, HAND[0] - 22, HAND[1] + 10, 15); ctx.fillStyle = INK; ctx.fill(); }
+  cup(ctx, cp[0], cp[1], 30); if (t < c4) steam(ctx, t, cp[0], cp[1] - 26, .8); if (t < tTake + .06) { circle(ctx, HAND[0] - 22, HAND[1] + 10, 15); ctx.fillStyle = INK; ctx.fill(); }
   ctx.restore();
 }, { meta: { stake: true, change: true } });
 
@@ -136,7 +136,7 @@ function ages(ctx, t, x0) { ctx.fillStyle = grad(ctx, 0, 0, 0, 900, [[0, '#f0c98
   ctx.fillStyle = '#9a6a48'; ctx.fillRect(-500, 900, 3000, 500); line(ctx, -500, 900, 2500, 900, 8); for (let i = 0; i < 26; i++) { const q = far(i * 118, 1); ellipse(ctx, q, 940 + (i * 53) % 130, 40, 10); ctx.fillStyle = 'rgba(60,30,14,.3)'; ctx.fill(); } }
 const bx9 = bix({ x: 0, y: 905, s: 430, flip: 1 }); bx9.pose(0, 'run').face(0, 'determined').move(c8 - 1, c8 + 6, 6300, null, 'linear');
 shot(c8, tCube, (ctx, l, t) => { const bx = bx9.x(t); ctx.save(); const z = lerp(1.04, 1.16, clamp(l / 2.4)); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560); ages(ctx, t, -bx); const lead = 720 - 90 * clamp(l / 2.4);
-  ctx.save(); ctx.translate(520 - bx, 0); bx9.draw(ctx, t); ctx.restore(); stampMan(ctx, t, { x: 520 + lead, y: 910, s: 500, hat: ['felt', 'coif', 'tricorn', 'fedora'][Math.floor(l / .62) % 4], fl: 1, hop: 3.4, cupSide: -1, lean: .07, swing: Math.sin(t * 7) * .5 });
+  ctx.save(); ctx.translate(520 - bx, 0); bx9.draw(ctx, t); ctx.restore(); const cq = [520 + lead - 178, 640 + Math.sin(t * 14) * 9]; stampMan(ctx, t, { x: 520 + lead, y: 910, s: 500, reach: [cq[0] + 24, cq[1] + 14], reachSide: -1, hat: ['felt', 'coif', 'tricorn', 'fedora'][Math.floor(l / .62) % 4], fl: 1, hop: 3.4, lean: .07 }); cup(ctx, cq[0], cq[1], 36); steam(ctx, t, cq[0] - 16, cq[1] - 34, .8);
   ctx.restore(); }, { tr: 'cut', meta: { stake: true, change: true } });
 function cubeSide(ctx, x, wd, h, k, drip) { if (wd < 4) return; const R = rng(50 + k); ctx.save(); ctx.translate(x, 0); ctx.beginPath(); ctx.rect(0, -h / 2, wd, h); ctx.clip(); ctx.fillStyle = '#b87a45'; ctx.fillRect(0, -h / 2, wd, h); const sx = wd / h; ctx.scale(sx, 1); for (let i = 0; i < 7; i++) line(ctx, 0, -h / 2 + 30 + i * h / 7, h, -h / 2 + 22 + i * h / 7, 5, 'rgba(90,50,20,.35)');
   ctx.fillStyle = k === 3 ? '#d3202a' : '#7d1218'; ctx.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * TAU, r = h * (.36 + R() * .07); ctx[i ? 'lineTo' : 'moveTo'](h / 2 + Math.cos(a) * r, Math.sin(a) * r * .92); } ctx.closePath(); ctx.fill(); for (let i = 0; i < 12; i++) line(ctx, h * (.2 + R() * .5), (R() - .5) * h * .6, h * (.3 + R() * .5), (R() - .5) * h * .6, 5, k === 3 ? '#b3141b' : '#5d0c12');

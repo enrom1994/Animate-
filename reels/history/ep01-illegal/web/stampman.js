@@ -30,8 +30,8 @@ function stampMan(ctx, t, o) {
   line(ctx, 0, -s * .6, 0, -s * .2, lw * .7, SMC.ink);
   // a broad belt with a plain buckle
   ctx.save(); ctx.beginPath(); ctx.moveTo(-sh * 1.14, -s * .335); ctx.lineTo(sh * 1.14, -s * .335); ctx.lineTo(sh * 1.24, -s * .28); ctx.lineTo(-sh * 1.24, -s * .28); ctx.closePath(); fillStroke(ctx, '#2c231c', lw * .7); rrect(ctx, -s * .032, -s * .34, s * .064, s * .066, s * .01); ctx.lineWidth = lw * .9; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore();
-  // the cup in its ring on his hip, always the same side
-  if (o.cup !== false) { const cs = o.cupSide || fl, sw = o.swing || 0, cx = cs * s * .2 + Math.sin(sw) * s * .16, cy = -s * .2 - (1 - Math.cos(sw)) * s * .2, cr = s * .058; line(ctx, cs * s * .13, -s * .3, cx, cy, lw * .8, '#2c231c'); ctx.save(); ctx.translate(cx, cy); ctx.rotate(-sw + Math.sin(t * 5) * (o.hop ? .16 : .02)); cup(ctx, 0, 0, cr); ctx.beginPath(); ctx.ellipse(0, -cr * .1, cr * 1.12, cr * .36, 0, 0, Math.PI); ctx.lineWidth = lw * .8; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore(); }
+  // a cup in a ring on his hip: off unless a shot asks for it (the owner read it as a mistake, 2026-12-27)
+  if (o.cup === true) { const cs = o.cupSide || fl, sw = o.swing || 0, cx = cs * s * .2 + Math.sin(sw) * s * .16, cy = -s * .2 - (1 - Math.cos(sw)) * s * .2, cr = s * .058; line(ctx, cs * s * .13, -s * .3, cx, cy, lw * .8, '#2c231c'); ctx.save(); ctx.translate(cx, cy); ctx.rotate(-sw + Math.sin(t * 5) * (o.hop ? .16 : .02)); cup(ctx, 0, 0, cr); ctx.beginPath(); ctx.ellipse(0, -cr * .1, cr * 1.12, cr * .36, 0, 0, Math.PI); ctx.lineWidth = lw * .8; ctx.strokeStyle = '#d8b04a'; ctx.stroke(); ctx.restore(); }
   // the stamp, hugged to the chest, or driven down beside him
   const w = s * .24, px = fl * (press ? s * .3 : s * .01), py = lerp(-s * .385, o.pressY !== undefined ? o.pressY : -s * .1, press);
   if (!o.back && !o.noStamp) { ctx.save(); ctx.translate(press ? lerp(fl * s * .01, px, press) : px, py); stampCube(ctx, w); ctx.restore(); }

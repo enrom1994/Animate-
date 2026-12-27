@@ -1,0 +1,5 @@
+# Re-render some shots of some parts, 4 at a time, then rejoin those parts. From v2/: bash tools/rendersome.sh open:0,1,5 ball:all
+export CHROME=/opt/pw-browsers/chromium NODE_PATH=$(cd ../../../..; pwd)/.claude/kit/node_modules E=$(cd ../../../..; pwd)/.claude/skills/stick-figure/engine
+for a in "$@"; do p=${a%%:*}; k=${a#*:}; [ $k = all ] && k=$(python3 -c "import json;print(','.join(str(i) for i in range(len(json.load(open('shots_$p.json'))['shots']))))"); for i in ${k//,/ }; do rm -f seg/$p/shot_$(printf %02d $i).mp4; echo $p $i; done; done | xargs -P 4 -L 1 bash -c 'PART=$0 node $E/tools/render.js segments $1 > /dev/null 2>&1 || echo FAILED $0 $1'
+for a in "$@"; do p=${a%%:*}; ls seg/$p/shot_??.mp4 | sed "s#.*/#file '#; s#\$#'#" > seg/$p/list.txt; ffmpeg -v error -y -f concat -safe 0 -i seg/$p/list.txt -i audio/${p}_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k seg/$p.mp4 && echo $p $(ffprobe -v error -show_entries format=duration -of csv=p=0 seg/$p.mp4); done
+echo RENDERED
