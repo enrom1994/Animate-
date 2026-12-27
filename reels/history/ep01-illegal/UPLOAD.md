@@ -1,8 +1,8 @@
 # Everyday Life in History, ep. 1: 8 Everyday Things That Were Once Illegal: upload sheet (version 2, 27 December 2026)
 
-**File:** `v2/illegal_v2_upload.mp4` (1920x1080, 30 fps, 7:38, 126 shots, -14.1 LUFS, peak -1.8 dBFS). Not in git. **Not final until both reviewers say publish.**
+**File:** `v2/illegal_v2_upload.mp4` (1920x1080, 30 fps, 7:38, 126 shots, -14.1 LUFS, peak -1.8 dBFS). Not in git. Final: both reviewers said publish on 27 December 2026.
 If a fix changes the length, update the chapter times (part starts: `v2/parts_at.json`).
-**Subtitles:** `v2/subtitles.srt`, English. **Thumbnail:** `thumb_A_banned.jpg` or `thumb_B_title.jpg`; both were made for the old cut and are with the reviewers.
+**Subtitles:** `v2/subtitles.srt`, English. **Thumbnail:** `thumb_A_banned.jpg` or `thumb_B_title.jpg`; the designer picked A as the main one and B for the test.
 
 ## Before you press publish
 1. **Listen once, start to finish.** Voice, music and effects were checked by measurement and speech recognition, not by ear.
