@@ -95,3 +95,16 @@ Open for the owner: the film never says why the Puritans banned Christmas.
 - Also fixed: the sultan sits on the cushion, golf stamps whole in frame, WAR clear of dust, DYE readable, MECCA tag from the first frame, no papers left on the empty bench, room tone under every gap.
 - Left, with the reason: parade props bobbing over neighbours, the crowded Mecca street, the guard in front of the keeper, the fist on the toast, the page-turn sound under the broom (no recorded broom in our library yet). Both reviewers call these nice-to-have.
 - Upload step: a video element must go on the NEXT STORY board and the subscribe button on the round cup badge.
+
+## Third pass (2026-12-27), on the 7:38 cut with the Puritan line
+
+- **Editor: PUBLISH.** Both must-fixes confirmed fixed (the coffee pour, the pinball and games shot). The new shot is in sync.
+- **Designer: PUBLISH** (the earlier verdict still stands). No must-fixes.
+
+Changed after their verdicts, from their nice-to-have notes (checked by us, not seen again by them):
+- **5:31 Puritan shot:** the arm stub is gone, he wears a cloak with sleeves that reach his hands, the turning page is a real page, the mug starts at the man on the table, and it loses its foam when it spills.
+- **4:37 empty bench:** the second pass said the papers were gone, but that shot had not been re-rendered. It is now.
+
+Left as they are: holly without a string, the cup near the woman's eye (4:35), the BANNED plate cut by the frame for 0.2 s (6:50-6:53), page-turn sounds under the broom (no broom recording).
+
+At upload: a video on the NEXT STORY board, the subscribe button on the round cup badge. Someone must listen to the whole film once.
