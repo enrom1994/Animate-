@@ -16,3 +16,5 @@ before it goes any further. 3. No Shorts from it until that review is done.
 None yet.
 
 **Upload order (2026-12-26):** neither history film is public yet. "8 Everyday Things" goes up first, after its new review; the winter film follows, because its last line points there.
+
+**Channel name (proposed 2026-12-28, waiting for the owner):** Bix Back Then, @BixBackThen (no channel or handle with it found on YouTube that day; "Everyday Life in History" has five or more tiny look-alikes). Art, texts and tools: `reels/history/channel/`.
