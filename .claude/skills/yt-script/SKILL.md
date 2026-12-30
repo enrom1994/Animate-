@@ -48,6 +48,10 @@ click the title promised, open a question the viewer cannot close, and prove the
    it: "that is the prompt, it is in the description".
 6. **The close.** One ask. Not three. Reuse the hook's key words, so the end loops into the start.
 
+## Which rules apply
+
+Under 3 minutes: the 4 S's below. Over 3 minutes: **the story voice** in `reels/STORY_PLAYBOOK.md` (rules 26-33), checked by `reels/storycheck.py`. The 16-word limit is for Shorts only.
+
 ## The 4 S's
 
 Every hook, and every line after it, passes four checks. `reels/hookgate.py` runs them in this repo.

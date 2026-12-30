@@ -27,7 +27,20 @@ scroll (frame 0, the first 3 and 10 seconds, pace, sound, the loop), each with i
 `python3 reels/scrollstop.py <film>` must report PASS on the finished video before it is delivered. Its `scroll_report.txt` stays with the film.
 A new lesson (a retention curve, a reference, a fault we shipped) goes into SCROLL_STOP.md with its source, and into the check when it can be measured.
 
-**The 4 S's, for every hook and every spoken line** (Subject, Stakes, Simple, Super clear). `hookgate.py` checks all four before any voice:
+**Two ways of writing, by length (owner's decision, 30 December 2026).** Pick by the film's length, never mix them:
+
+| | Shorts (under 3 minutes) | Long films (over 3 minutes) |
+|---|---|---|
+| Voice | the 4 S's below: short, punchy | **the story voice**: a person telling you a story |
+| Sentences | 16 words at most | 10 to 15 words on average, 32 at most; long builds, then a short hit |
+| Joined by | cuts | "but", "so", "because": each line follows from the last |
+| Who it is about | the subject | **you**: the viewer is in the story (3 or more "you" per 100 words) |
+| Shape | hook, turns, loop | one question for the whole film, tries that fail, a turn halfway, planted things that come back, a last scene |
+| Checked by | `hookgate.py` | `storycheck.py` |
+
+Simple words and active voice hold for both. The long-film rules and their evidence are in `reels/STORY_PLAYBOOK.md`, "The story voice".
+
+**The 4 S's, for every hook and every spoken line of a Short** (Subject, Stakes, Simple, Super clear). `hookgate.py` checks all four before any voice:
 - **Subject:** the hook's first sentence names what the video is about. `hooks.txt` declares it in a `# subject: word, word` line.
 - **Stakes:** the hook gives a reason to keep watching: an outcome the viewer wants, or a pain they have. The STAKES score must be 40 or more.
 - **Simple:** third-grade words. A word of four or more syllables fails, except names and numbers.

@@ -56,6 +56,21 @@ while i < len(S):
     while j + 1 < len(S) and S[j + 1][0] == S[i][0]: j += 1
     if j - i >= 3 and S[i][0] > 2: warns.append(f'FLAT RHYTHM at {clock(S[i][1])}: {j - i + 1} sentences of {S[i][0]} words')
     i = j + 1
+# the story voice (STORY_PLAYBOOK.md rules 26-33). "voice": "story" in loops.json turns it on; films written before 30 December 2026 leave it out
+if P.get('voice') == 'story':
+    N = sum(x[0] for x in S); avg = N / len(S); text = ' '.join(lines).lower().replace('\u2019', "'")
+    you = 100 * len(re.findall(r"\byou(?:r|rs|rself|'re|'ve|'d|'ll)?\b", text)) / N; join = 60 * len(re.findall(r'\b(?:but|so|because|then|unfortunately|except|until)\b', text)) / total
+    print(f'Story voice: {avg:.1f} words a sentence (10-15), "you" {you:.1f} per 100 words (3+), joining words {join:.1f} a minute (4+)')
+    if not 10 <= avg <= 15: errors.append(f'VOICE: {avg:.1f} words a sentence on average, wants 10 to 15')
+    if you < 3: errors.append(f'VOICE: "you" only {you:.1f} times per 100 words, wants 3 or more')
+    if join < 4: errors.append(f'VOICE: {join:.1f} joining words a minute, wants 4 or more')
+    for n, a, q in S:
+        if n > 32: errors.append(f'VOICE: {n} words in one sentence at {clock(a)}: "{q}"')
+    if not any(n <= 6 for n, _, _ in S): warns.append('VOICE: no short hit (6 words or fewer) anywhere')
+    if len(P.get('plants', [])) < 3: errors.append('PLANTS: loops.json needs 3 things that are planted early and come back')
+    for p in P.get('plants', []):
+        a, b = find(p['plant']), find(p['back'])
+        if a is not None and b is not None and start[b] - start[a] < 60: warns.append(f'PLANT "{p["thing"]}" comes back after only {start[b] - start[a]:.0f} s')
 print(f'{len(lines)} lines, {sum(map(nw, lines))} words, about {clock(total)}')
 [print('ERROR', e) for e in errors]; [print('warn ', w) for w in warns]
 print('PASS' if not errors else 'FAIL', f'({len(errors)} errors, {len(warns)} warnings)'); sys.exit(bool(errors))

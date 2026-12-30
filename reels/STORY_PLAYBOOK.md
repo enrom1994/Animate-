@@ -68,5 +68,21 @@ Checked against YouTube's own pages: [monetization policies](https://support.goo
 
 Left out from the post that started this (author unknown): "never more than one upload a day", "change the upload hour" and "voices under 50,000 uses". None is in YouTube's policy.
 
+## The story voice (long films only, 30 December 2026)
+Source: two films by "ends", measured beside ours (`reels/research/2026-12-30_ENDS_CHANNEL.md`). Theirs: 13 to 14 words a sentence, "you" 5 to 7 times per 100 words,
+5 to 6 joining words a minute. Ours: 8 words, 1.5 and 2.4, which sounds choppy. Two films from one channel are an example, not proof; our own retention graphs decide.
+Take the method, never their topics, lines, jokes or look.
+
+| # | Rule | Checked by |
+|---|---|---|
+| 26 | **One question carries the whole film.** Asked in the first 20 seconds, answered in the last minute | writer, `loops.json` |
+| 27 | **The viewer is the main character.** "You" want something, try, fail for a reason, and try again. 3 or more "you" per 100 words | `storycheck.py` |
+| 28 | **Real history is what happens to you or proves you wrong**, never a list of facts. Invented parts must be obvious; every real claim keeps its source | writer, `SOURCES.md` |
+| 29 | **Each section breaks the last answer** ("unfortunately", "but", "so") | `storycheck.py` counts joining words |
+| 30 | **A turn halfway**: the viewer changes sides or finds the question was wrong | writer, plan review |
+| 31 | **Plant and return.** Three small things from the first half come back changed | `loops.json` `plants` |
+| 32 | **Talk, don't announce.** 10 to 15 words a sentence on average, 32 at most, and a short hit after a long build. The joke sits on the last words | `storycheck.py` |
+| 33 | **End on a small scene, not a summary** | writer |
+
 ## Adding a lesson
 New emails, videos or retention graphs go here as a rule with the source and a way to check it. A lesson that repeats a rule we have is not added.
