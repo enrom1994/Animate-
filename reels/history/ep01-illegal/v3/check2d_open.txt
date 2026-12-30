@@ -1,7 +1,7 @@
 check2d _chk_open: 0 errors, 6 warnings
-WARN  FACE-CUT           1.50-2.00 s  a2's face is 47% off the frame
-WARN  FACE-CUT           3.25-5.25 s  shade's face is 31% off the frame
-WARN  FACE-CUT           3.25-5.25 s  a0's face is 38% off the frame
-WARN  FACE-CUT           3.50-5.25 s  a1's face is 31% off the frame
-WARN  FACE-CUT           8.00-8.25 s  d0's face is 36% off the frame
-WARN  FACE-CUT           8.00-8.50 s  d1's face is 54% off the frame
+WARN  FACE-CUT           1.33-2.00 s  a2's face is 31% off the frame
+WARN  FACE-CUT           3.33-5.33 s  shade's face is 31% off the frame
+WARN  FACE-CUT           3.33-5.33 s  a0's face is 38% off the frame
+WARN  FACE-CUT           3.67-5.33 s  a1's face is 32% off the frame
+WARN  FACE-CUT           8.00-8.33 s  d0's face is 36% off the frame
+WARN  FACE-CUT           8.00-8.33 s  d1's face is 54% off the frame

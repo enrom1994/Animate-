@@ -176,3 +176,10 @@ No bells or chimes. The touch has one sound of its own. Silence at 2, 39, 42, 60
 
 ## The shadow, trimmed (owner's question, 2026-12-30)
 The shadow of the Stamp Man stays in shots 1, 2 and 6 (the danger) and in shot 74 (it is Bix's own). It is cut from 46, 50, 51, 54, 65 and 73: those shots play without it.
+
+## The Stamp Man in person, and the bread scenes restaged (owner's notes, 2026-12-30)
+- The owner asked why the one who stamps is "only a shadow". From now on **every ban is stamped by the Stamp Man himself, on screen**: `official()` in `web/base.js` (long coat, red tie, moustache, the hat, violet stamp). A print never appears without him bringing the stamp down.
+- The shadow is only his arrival in shot 1, and Bix's own shadow near the end. He steps into the light in shot 3a.
+- Shot 4 is no longer a table from above: he walks along one long table and stamps coffee, bread, ball and wreath.
+- Bread: he stamps the bag; he and the baker hold the sheet by its corners; Bix catches the loaf; the knife goes into the loaf; the saw goes across the loaf, not along it.
+- Things are held with `holds()` / `holdStamp()` (drawn in the real hand). People stand behind `clothTable()`, never a thin bar. Arms over a table: `armsOver()`.

@@ -32,6 +32,7 @@ for (let t = SPOT ? T0 : 0; t < (SPOT ? Math.min(T1, info.dur) : info.dur); t +=
   // limbs: an arm through another figure's head (or its own face), heads on top of each other, a hand on another body
   const segD = (px, py, x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l)); return Math.hypot(px - x1 - u * dx, py - y1 - u * dy); };
   const segSeg = (a, b) => Math.min(segD(a[0], a[1], b[0], b[1], b[2], b[3]), segD(a[2], a[3], b[0], b[1], b[2], b[3]), segD(b[0], b[1], a[0], a[1], a[2], a[3]), segD(b[2], b[3], a[0], a[1], a[2], a[3]));
+  for (const Q of B) if (Q.type === 'reach' && Q.x > 0 && Q.x < W && Q.y > 0 && Q.y < H) add('error', 'HAND-OFF', t, `${Q.name}'s ${Q.k === 'R' ? 'near' : 'far'} hand stops short of what it holds`);
   const LB = B.filter(b => b.type === 'limbs');
   // a packed crowd (actors named crowd_…): the arm of someone drawn behind a head is simply hidden by it, so only arms drawn over a face count
   for (const A of LB) for (const arm of A.arms) {

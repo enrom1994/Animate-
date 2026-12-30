@@ -22,4 +22,6 @@ window.markLimbs = (ctx, name, L) => {
   window.__BOX.push({ type: 'limbs', name, head: [h[0], h[1], L.head[2] * sc], torso: [...P(L.torso[0], L.torso[1]), ...P(L.torso[2], L.torso[3])],
     arms: L.arms.map(a => [...P(a[0], a[1]), ...P(a[2], a[3]), ...P(a[4], a[5])]), w: L.w * sc });
 };
+// a hand that stops short of the thing it is meant to hold (HAND-OFF)
+window.markReach = (ctx, name, k, x, y, miss) => { const p = ctx.getTransform().transformPoint(new DOMPoint(x, y)); window.__BOX.push({ type: 'reach', name, k, x: p.x, y: p.y, miss }); };
 window.FORMAT_WH = [W, H];

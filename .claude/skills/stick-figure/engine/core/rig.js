@@ -185,6 +185,7 @@ function drawFigure(ctx, f) {
       const side = Math.sign(h[0] - headX) || (k === 'L' ? -fl : fl);
       for (let i = 1; i <= 26 && !ok; i++) { const a = a0 + side * .06 * i, hh = [shX + Math.cos(a) * r, shY + Math.sin(a) * r]; ok = tryIt(hh, fl) || tryIt(hh, -fl); }
     }
+    if (gripped && !f.dry && f.name !== '_ghost' && f.alpha !== 0 && window.markReach) { const g = f.grip[k], miss = Math.hypot(g[0] - best.q[2], g[1] - best.q[3]) / s; if (miss > .05) window.markReach(ctx, f.name || 'person', k, best.q[2], best.q[3], miss); }
     armQ[k] = best.q; hands[k] = [best.q[2], best.q[3]];
   }
   if (f.dry) { ctx.restore(); return { hands, feet, head: [headX, headY, hr], hip: [hipX, hipY] }; }
@@ -222,12 +223,12 @@ function drawFigure(ctx, f) {
     if (f.fur !== false) { ctx.save(); cape(0); ctx.clip(); ctx.beginPath(); ctx.moveTo(hipX - .4 * s, bot - .055 * s); ctx.quadraticCurveTo(hipX, bot - .02 * s, hipX + .4 * s, bot - .055 * s); ctx.lineTo(hipX + .4 * s, bot + .1 * s); ctx.lineTo(hipX - .4 * s, bot + .1 * s); ctx.closePath(); ctx.fillStyle = '#f7f1e4'; ctx.fill(); ctx.stroke(); ctx.restore(); }
   }
   // far side
-  foot(limb(hipX - fl * .03 * s, hipY, feet.L, st.leg, -fl, far, lw), far);
+  if (!f.noLegs) foot(limb(hipX - fl * .03 * s, hipY, feet.L, st.leg, -fl, far, lw), far);
   const qa = arm('L', far); hand(qa, far, 'L');
   if (f.propBehind) f.propBehind(ctx, hands, fl);
   // a dress or skirt hides the top of both legs: the near leg goes under it
   const dressed = f.outfit === 'dress' || f.outfit === 'skirt';
-  const nearLeg = () => foot(limb(hipX + fl * .03 * s, hipY, feet.R, st.leg, -fl, ink, lw), ink);
+  const nearLeg = () => f.noLegs || foot(limb(hipX + fl * .03 * s, hipY, feet.R, st.leg, -fl, ink, lw), ink);
   if (dressed) nearLeg();
   // a scarf: the tail streams behind when the figure moves, hangs when it stands (f.scarf = colour)
   const T = window.__T || 0, vx = f.vx || 0, vy = f.vy || 0, spd = Math.hypot(vx, vy) / s;
