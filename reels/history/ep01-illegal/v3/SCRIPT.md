@@ -1,4 +1,4 @@
-# Script v3, draft 2: one normal day (30 December 2026)
+# Script v3, final draft: one normal day (30 December 2026)
 
 Voice: the story voice (`reels/STORY_PLAYBOOK.md`, rules 26-33). Facts: `../SOURCES.md`.
 
@@ -16,7 +16,7 @@ Voice: the story voice (`reels/STORY_PLAYBOOK.md`, rules 26-33). Facts: `../SOUR
 
 7. You reach for the sliced bread, and it's January 18, 1943, the day America bans it.
 8. There's a war on and the country needs to save what it can, so from now on you cut your own.
-9. That sounds fine until you have a hungry family.
+9. That sounds fine until you have to feed a hungry family.
 10. One mother told The New York Times that her husband and four children were all in a rush at breakfast, and now somebody had to stand there with a knife.
 11. When some bakers kept slicing, an official warned them that he was ready to take stern measures. Over toast.
 12. But people complained so loudly that America got its slices back after seven weeks.
@@ -33,7 +33,7 @@ Voice: the story voice (`reels/STORY_PLAYBOOK.md`, rules 26-33). Facts: `../SOUR
 20. You pull on a cotton shirt, you step outside, and it's London, three hundred years ago.
 21. Somebody points at you. Somebody shouts. And then the whole street is coming for your shirt.
 22. It's cotton from India, everybody wants it, and the people who make wool are losing their customers.
-23. That part is real. People were attacked for wearing it, and in 1721 the law took the crowd's side and banned selling most of it.
+23. That part is real. People were attacked for wearing it, and in 1721 the law took the crowd's side and banned the sale of most cotton.
 24. But somebody left a hole in that law.
 25. You couldn't bring in the cloth, but you could still bring in raw cotton, so people built mills and started making their own.
 26. Then the mill owners leaned on Parliament until the ban was gone.
@@ -79,7 +79,7 @@ Voice: the story voice (`reels/STORY_PLAYBOOK.md`, rules 26-33). Facts: `../SOUR
 
 ## THE CUP AGAIN: Istanbul
 
-57. There's only one place left to get one.
+57. And there's only one place left to get a cup.
 58. It's the same coffee house, the same table and the same cup, but this time you've held the stamp, so you see what the sultan sees.
 59. Nobody in here is fighting or gambling. They're just talking. And some of them are talking about you.
 60. That's what Murad the Fourth was afraid of, because he believed that plots against him grew in rooms like this one.
@@ -93,8 +93,8 @@ Voice: the story voice (`reels/STORY_PLAYBOOK.md`, rules 26-33). Facts: `../SOUR
 
 66. So that was your normal day. You lost a shirt, you went to prison, and you banned chess.
 67. Could you have done it without breaking the law? Only if you'd stayed in bed.
-68. But none of those bans outlasted the people who wanted their bread, their ball and their coffee back.
-69. It's morning again. The bread is sliced, the margarine is yellow, and nobody wants your shirt.
+68. But every one of those bans is gone, and people still want their bread, their ball and their coffee.
+69. It's morning again. The bread is sliced, the margarine is yellow, nobody wants your shirt, and you finally have your coffee.
 70. The stamp is still on the table, where you left it.
 71. And it turns out to be exactly the right size for a cup.
 72. So what will they ban next? Tell me in the comments.
