@@ -9,7 +9,7 @@
   "line": 2,
   "text": "The sultan has banned it, and the punishment is death, so maybe put it down.",
   "voice": "The sultan has banned it, and the punishment is death, so maybe put it down.",
-  "pause": 0.35
+  "pause": 0.5
  },
  {
   "line": 3,
@@ -201,13 +201,13 @@
   "line": 33,
   "text": "He opens the door, and he hands it to you.",
   "voice": "He opens the door, and he hands it to you.",
-  "pause": 0.5
+  "pause": 1.5
  },
  {
   "line": 34,
   "text": "Now you're the king.",
   "voice": "Now you're the king.",
-  "pause": 0.7
+  "pause": 1.5
  },
  {
   "line": 35,
@@ -291,7 +291,7 @@
   "line": 47,
   "text": "He lets go.",
   "voice": "He lets go.",
-  "pause": 0.55
+  "pause": 1.5
  },
  {
   "line": 47,
@@ -363,7 +363,7 @@
   "line": 58,
   "text": "It's the same coffee house, the same table and the same cup, but this time you've held the stamp, so you see what the sultan sees.",
   "voice": "It's the same coffee house, the same table and the same cup, but this time you've held the stamp, so you see what the sultan sees.",
-  "pause": 0.35
+  "pause": 1.2
  },
  {
   "line": 59,
@@ -447,7 +447,7 @@
   "line": 69,
   "text": "It's morning again. The bread is sliced, the margarine is yellow, nobody wants your shirt, and you finally have your coffee.",
   "voice": "It's morning again. The bread is sliced, the margarine is yellow, nobody wants your shirt, and you finally have your coffee.",
-  "pause": 0.35
+  "pause": 1.0
  },
  {
   "line": 70,
