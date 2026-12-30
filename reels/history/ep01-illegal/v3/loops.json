@@ -1,21 +1,120 @@
-{"voice":"story","retell":"You try to live one normal day, and every bit of it is illegal.",
-"loops":[
-{"q":"Could you get through one normal day?","open":"So could you get through one normal day without breaking it","close":"Not even close","big":true},
-{"q":"Will you ever drink the coffee?","open":"The sultan has banned it","close":"So you pour him one","big":true},
-{"q":"Can you get your toast?","open":"Let's start with","close":"So you've got your toast"},
-{"q":"How do you get yellow margarine?","open":"You reach for the margarine","close":"So your margarine comes"},
-{"q":"Why are they staring at the shirt?","open":"Except outside","close":"It's Indian cotton"},
-{"q":"What did the hole in the law do?","open":"But somebody left a hole","close":"They banned cotton"},
-{"q":"Why ban a ball?","open":"Unfortunately, the mayor","close":"But when you look"},
-{"q":"What does the stamp do to you?","open":"The trouble is","close":"By now you've had enough"},
-{"q":"Can one man save pinball?","open":"So for more than thirty","close":"He lets go"},
-{"q":"Did anybody learn?","open":"You'd think everybody","close":"It takes Greece"},
-{"q":"How do the crowds answer?","open":"Unfortunately, it's 1647","close":"So the crowds go"},
-{"q":"What was he afraid of?","open":"But this time you've held","close":"That's what Murad"},
-{"q":"Did the sultan win?","open":"But he tried","close":"Then somebody lit"}],
-"peaks":["In 1633","It's Indian cotton","Now you're the king","Some people even play","He lets go","Nobody in here","So you pour him one"],
-"plants":[
-{"thing":"the cup you never drink","plant":"In 1633","back":"So you go back to that"},
-{"thing":"the stripes","plant":"If you rush it","back":"You make your toast"},
-{"thing":"the ball","plant":"You've made it to the afternoon","back":"So the crowds go"},
-{"thing":"the stamp","plant":"But behind every one","back":"The man with the stamp sits"}]}
+{
+ "voice": "story",
+ "retell": "You try to live one normal day, and every bit of it is illegal.",
+ "loops": [
+  {
+   "q": "Could you get through one normal day?",
+   "open": "So could you get",
+   "close": "Could you have done it",
+   "big": true
+  },
+  {
+   "q": "Will you ever get the coffee?",
+   "open": "The sultan has banned it",
+   "close": "And it turns out",
+   "big": true
+  },
+  {
+   "q": "Can you get your toast?",
+   "open": "You'd like to start",
+   "close": "But people complained"
+  },
+  {
+   "q": "How do you get yellow margarine?",
+   "open": "You reach for the margarine",
+   "close": "But nobody banned the dye"
+  },
+  {
+   "q": "Why are they after your shirt?",
+   "open": "Somebody points",
+   "close": "It's cotton from India"
+  },
+  {
+   "q": "What did the hole in the law do?",
+   "open": "But somebody left a hole",
+   "close": "The law had made"
+  },
+  {
+   "q": "How do you get out of prison?",
+   "open": "Unfortunately, the mayor",
+   "close": "He opens the door"
+  },
+  {
+   "q": "What does the stamp do to you?",
+   "open": "He opens the door",
+   "close": "The police raid"
+  },
+  {
+   "q": "Will the ban on football hold?",
+   "open": "So you pick up the stamp",
+   "close": "Over three hundred"
+  },
+  {
+   "q": "Is pinball luck?",
+   "open": "You keep that ban",
+   "close": "He lets go"
+  },
+  {
+   "q": "How do the crowds answer?",
+   "open": "Unfortunately, it's 1647",
+   "close": "So crowds go"
+  },
+  {
+   "q": "Where do you get a coffee now?",
+   "open": "That's a whole day",
+   "close": "It's the same coffee house"
+  },
+  {
+   "q": "What was he afraid of?",
+   "open": "It's the same coffee house",
+   "close": "It was never really"
+  },
+  {
+   "q": "Did the sultan win?",
+   "open": "But the sultan meant it",
+   "close": "Then somebody lit"
+  },
+  {
+   "q": "What happens to the stamp?",
+   "open": "The stamp is still",
+   "close": "And it turns out"
+  }
+ ],
+ "peaks": [
+  "In 1633",
+  "Somebody points",
+  "Which is where",
+  "Now you're the king",
+  "Some people even play",
+  "He lets go",
+  "Nobody in here",
+  "And it turns out"
+ ],
+ "plants": [
+  {
+   "thing": "the coffee",
+   "plant": "In 1633",
+   "back": "It's the same coffee house"
+  },
+  {
+   "thing": "the ball",
+   "plant": "You find another one",
+   "back": "So crowds go"
+  },
+  {
+   "thing": "the yellow margarine",
+   "plant": "You reach for the margarine",
+   "back": "It's morning again"
+  },
+  {
+   "thing": "the stamp",
+   "plant": "But behind every one",
+   "back": "The stamp is still"
+  },
+  {
+   "thing": "the shirt",
+   "plant": "You pull on a cotton",
+   "back": "It's morning again"
+  }
+ ]
+}

@@ -60,3 +60,12 @@ Cut 23 December 2026: ancient Rome's purple stripe (a dress rule, not a ban). Th
 "They said the Bible never mentions it, and they hated the wild parties."
 - History.com, "When Massachusetts Banned Christmas" (https://www.history.com/articles/when-massachusetts-banned-christmas), quoting historian Stephen Nissenbaum: the reason was "partly because of theology and partly because of the rowdy celebrations"; "nowhere in the Bible is there a mention of celebrating the Nativity".
 - Limit: that article is about the Puritans in general and Massachusetts. For England, Wikipedia (Christmas, citing Chris Durston, History Today, 1985) says they condemned it as "a Catholic invention". The line gives the shared reasons and leaves the Catholic point out.
+
+## Added for script v3 (30 December 2026)
+| # | Claim | Source | Quote |
+|---|---|---|---|
+| 42 | Complaints ended the sliced bread ban | Wikipedia, Sliced bread | "public outcry is generally credited for the reversal" (the official's own reason: the savings "are not as much as we expected") |
+| 43 | The new mill owners pressed Parliament to end the cotton ban | Wikipedia, Calico Acts | "pressure was put on Parliament, by the new mill owners, to remove the prohibition" |
+| 44 | Sharpe on his shot | Wikipedia, Pinball | "his courtroom shot was by sheer luck although there was admittedly skill involved" |
+
+**Invented on purpose, and obvious:** "you" travelling through the day, the crowd taking the shirt, the prison door, the Stamp Man handing over the stamp, "you" as king and mayor, the fire lit again, the stamp under the cup.
