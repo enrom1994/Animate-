@@ -27,7 +27,7 @@ const patrons = tag => [[0, 430, FLOOR - 20, 340, 1, false, 'laugh'], [1, 280, F
 const sips = (P, t0, t1) => P.forEach((a, i) => { for (let t = t0 + i * .23, k = 0; t < t1; t += 1.05, k++) a.pose(t, i === 4 ? 'sit' : 'stand', { hands: { L: [-.3, .7], R: k % 2 ? (i === 4 ? [.5, .05] : [.42, -.1]) : [.4, -.42] }, blend: .3 }); });
 function cafeRoom(ctx, t, o) {   // o: { people, hero, shade(ctx), table(ctx), year }
   setCoffeeHouse(ctx, t, { plain: true, oneLamp: true }); ctx.fillStyle = grad(ctx, 0, 100, 0, FLOOR - 150, [[0, '#c08450'], [1, '#d29a62']]); ctx.fillRect(500, 106, 1760, FLOOR - 257);
-  if (o.year) for (const [q, y] of [['ISTANBUL', 300], ['1633', 376]]) words(ctx, q, 1560, y, 66, '#6a2f1c', .92);
+  if (o.year) for (const [q, y] of [['ISTANBUL', 300], ['1633', 376]]) words(ctx, q, 1465, y, 58, '#6a2f1c', .92);
   if (o.shade) o.shade(ctx); const g = a => inked(ctx, c => a.draw(c, t), { at: [a.x(t), FLOOR - 220], from: [LAMP[0], 300], w: 16, edge: 4, box: [210, 330, 330] }); beam(ctx, t, LAMP[0], LAMP[1] + 40, { w0: 40, w1: 400, h: 640, a: .22 });
   bench(ctx, 1540, 2300); (o.people || []).forEach(g); if (o.hero) inked(ctx, c => o.hero.draw(c, t), { at: [o.hero.x(t), FLOOR - 250], from: [TX + 160, 200], w: 18, edge: 5, box: [300, 440, 330] });
   counter(ctx, TX, 250, TY); if (o.table) o.table(ctx);
