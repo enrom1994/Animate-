@@ -56,3 +56,8 @@ function homeSet(ctx, t, o = {}) {
   if (o.bread !== 0) breadBag(ctx, o.bread || 1215, KY - 18, .8); if (o.marg !== 0) margTub(ctx, 1840, KY - 18, .9);
 }
 const HOME = { dark: '#bdb2bc', hatch: .14, lights: [{ poly: [[618, 178], [932, 178], [1620, 1180], [1000, 1180]], col: '255,224,176', k: .5, soft: 60 }, { x: 780, y: 360, r: 620, k: .8, col: '255,224,176' }, { x: 1450, y: 480, r: 700, k: .55, col: '255,226,190' }] };
+const scarfOver = (a, t, y) => c => { c.save(); c.beginPath(); c.rect(-900, -600, 4000, y + 600); c.clip(); SCARF(a, t)(c); c.restore(); };
+// one lit picture: scene(ctx, t, camera, light, draw, over, top); fig = a character with pen lines
+function scene(ctx, t, cam, look, draw, over, top) { ctx.save(); cam.apply(ctx, t); lit(ctx, t, { ...look, draw, over }); if (top) top(ctx); ctx.restore(); }
+const fig = (c, a, t, from = [960, 150], sh = 1) => { const s = a.o.s; if (sh) drop(c, a.x(t), a.o.y + 6, s); inked(c, q => a.draw(q, t), { at: [a.x(t), a.o.y - s * .5], from, w: s * .036, edge: 4, edgeCol: '#fff0cc', box: [s * .95, s * 1.25, s * .8] }); };
+const homeShot = (ctx, t, cam, a, o = {}) => { ctx.save(); cam.apply(ctx, t); lit(ctx, t, { ...HOME, draw: c => { homeSet(c, t, o.set || {}); if (o.back) o.back(c); if (!o.noHero) drop(c, a.x(t), a.o.y + 6, a.o.s); if (!o.noHero) inked(c, q => a.draw(q, t), { at: [a.x(t), a.o.y - a.o.s * .5], from: [760, 200], w: 16, edge: 4, edgeCol: '#fff0cc', box: [a.o.s * .8, a.o.s * 1.1, a.o.s * .8] }); if (o.front) o.front(c); }, over: o.noHero ? undefined : SCARF(a, t) }); if (o.top) o.top(ctx); ctx.restore(); };

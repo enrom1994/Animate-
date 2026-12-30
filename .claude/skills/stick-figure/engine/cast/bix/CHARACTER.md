@@ -57,3 +57,5 @@ He is never mean and never the butt of the joke; the world surprises him, he doe
 - `expression_sheet.jpg`: nine expressions with their emotes.
 - `motion_sheet.jpg`: the think beat, the idea hop, the scarf dash.
 - `web/shots.js`: the sheet film; `bix_sheet.mp4` is rendered from it (not in git).
+
+Exception (owner, 2026-12-30): in the third act of history film 1 (v3) Bix wears the Stamp Man's hat. It sits on his head, across the forehead, with the curl through the top.

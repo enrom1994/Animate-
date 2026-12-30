@@ -5,7 +5,7 @@
 <script src="../../web/maps.js"></script><script src="../../web/sets.js"></script><script src="../../web/props.js"></script><script src="../../web/stampman.js"></script><script src="../../v2/web/cast.js"></script><script src="../../v2/web/coffeehouse.js"></script><script src="base.js"></script><script>
 // built in parts, each with its own clock: ?part=open, ?part=meal ... tools/part_audio.py makes <part>_timing.js
 const PART = new URLSearchParams(location.search).get('part') || 'open';
-for (const f of [PART + '_timing', PART]) document.write('<script src="' + f + '.js"><\/script>');
+for (const f of [PART + '_timing', ...(PART === 'meal' ? ['meal_props'] : []), PART]) document.write('<script src="' + f + '.js"><\/script>');
 </script>
 <script src="../../../../../.claude/skills/stick-figure/engine/core/main.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/probe2d.js"></script>
 </body></html>

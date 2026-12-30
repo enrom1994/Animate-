@@ -173,3 +173,6 @@ Spoken: the question only. Shown: SUBSCRIBE in the coffee ring. No "like". The s
 No bells or chimes. The touch has one sound of its own. Silence at 2, 39, 42, 60, 74b, 77, 83, 89. Music under half the film at most, and quiet.
 ## Test pictures before the build
 1 beside 74a; 36 in three frames; 26a; 58; 67 (does the ink read as ink?).
+
+## The shadow, trimmed (owner's question, 2026-12-30)
+The shadow of the Stamp Man stays in shots 1, 2 and 6 (the danger) and in shot 74 (it is Bix's own). It is cut from 46, 50, 51, 54, 65 and 73: those shots play without it.

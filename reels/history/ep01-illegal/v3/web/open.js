@@ -8,7 +8,6 @@ const shadeMan = actor(Object.assign({}, B, { name: 'shade', x: 1090, y: FLOOR +
 shadeMan.pose(-1, 'stand', { hands: { R: [.98, -1.12], L: [-.35, .55] } }).pose(2.6, 'stand', { hands: { R: [1.0, -1.3], L: [-.35, .55] }, blend: 1.6 }).face(-1, 'calm').prop(-9, 99, (ctx, h) => { ctx.save(); ctx.translate(h.R[0] - 24, h.R[1] + 90); stampCube(ctx, 185); ctx.restore(); });
 const shade1 = t => c => shadowOf(c, .74, '#2a1024', g => shadeMan.draw(g, t));
 const pot1 = t => c => { brassPot(c, TX + 170, TY - 12, .8); };
-const scarfOver = (a, t, y) => c => { c.save(); c.beginPath(); c.rect(-900, -600, 4000, y + 600); c.clip(); SCARF(a, t)(c); c.restore(); };
 const cm1 = camera([[0, { x: 960, y: 540, z: 1.16 }], [cGet, { x: 900, y: 510, z: 1.32 }, 'inout']]);
 shot(0, cGet, (ctx, l, t) => { ctx.save(); cm1.apply(ctx, t); lit(ctx, t, { dark: CAFE_DARK, hatch: .2, lights: cafeLights(), draw: c => cafeRoom(c, t, { people: crowd1, hero: hero1, shade: shade1(t), table: pot1(t), year: 1 }), over: scarfOver(hero1, t, TY - 14) }); hangLamp(ctx, t, LAMP[0], LAMP[1], 1.1); steam(ctx, t, TX + 70, TY - 190, .8); ctx.restore(); }, { meta: { stake: true } });
 // 2. "killed": everything stops
@@ -39,7 +38,6 @@ shot(c4, c5, (ctx, l, t) => { ctx.save(); cm5.apply(ctx, t); lit(ctx, t, { dark:
 // 5. his room at dawn, everything waiting
 const up = bix({ x: 640, y: FLOOR + 40, s: 440, flip: 1, autoTurn: false, turn: .3, shadow: false }); up.pose(c5 - 1, 'stand', { hands: { L: [-.35, -.95], R: [.35, -.95] }, lean: -.08 }).face(c5 - 1, 'sleep').face(c5 + 1.5, 'happy').pose(c5 + 1.6, 'stand', { hands: { L: [-.35, .7], R: [.35, .7] }, blend: .5 }).pose(c5 + 2.1, 'walk').move(c5 + 2.1, c6 + .3, 900, null, 'inout').look(c5 + 1.8, [.9, .1]);
 const cm6 = camera([[c5, { x: 965, y: 540, z: 1.0 }], [c6, { x: 1010, y: 545, z: 1.08 }, 'inout']]);
-const homeShot = (ctx, t, cam, a, o = {}) => { ctx.save(); cam.apply(ctx, t); lit(ctx, t, { ...HOME, draw: c => { homeSet(c, t, o.set || {}); if (o.back) o.back(c); if (!o.noHero) drop(c, a.x(t), a.o.y + 6, a.o.s); if (!o.noHero) inked(c, q => a.draw(q, t), { at: [a.x(t), a.o.y - a.o.s * .5], from: [760, 200], w: 16, edge: 4, edgeCol: '#fff0cc', box: [a.o.s * .8, a.o.s * 1.1, a.o.s * .8] }); if (o.front) o.front(c); }, over: o.noHero ? undefined : SCARF(a, t) }); if (o.top) o.top(ctx); ctx.restore(); };
 shot(c5, c6, (ctx, l, t) => homeShot(ctx, t, cm6, up, { back: c => { moka(c, 1405, KY - 24, .9); const k = ease(clamp((t - c5 - .3) / 1.2)); c.save(); c.globalAlpha = k; words(c, 'ONE NORMAL DAY', 1440, 146, 88, '#fffdf2', 1); c.restore(); } }), { meta: { kind: 'wide', change: true } });
 // 6. the catch: he touches the pot, and Istanbul comes for him; he gets his hand away just in time
 const POT = [1405, KY - 24], tT = w(5, 'touch') + .1, tS = w(5, 'banned') + .05, tEnd = tS + .4, home6 = bix({ x: 1135, y: FLOOR + 60, s: 520, flip: 1, autoTurn: false, turn: .5, shadow: false }), potHold = [POT[0] - 74, POT[1] - 62];
