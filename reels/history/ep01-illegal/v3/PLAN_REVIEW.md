@@ -25,3 +25,9 @@ A publisher, an editor and a designer, none of whom made the plan. All three: **
 - **Designer: tiny Stamp Man under giant mills (33).** The publisher's version (the mill lifts the stamp) shows "its own worst enemy" by itself.
 - **Editor: the child drops the stamp in Bix's pocket.** It rolls away; the script says somebody else has it.
 - **Editor: 89 sips after the cup is on the stamp.** The sip comes first.
+
+## Test pictures (30 December 2026): `tests_v3.jpg`, code in `tests/web/tests.js`
+- Mean brightness 72-160, under 27% dark in all of them (the first look picture had 46%). The light code now takes window, door and shaft shapes, wider hatching and an `over` layer, so the scarf and the ink are never dulled.
+- The hat sits behind the curl. The violet print on snow reads as ink. The touch reads in one frame.
+- For the build: the shadow's stamp must come fully over Bix's head in shot 1; vary the runners' heads in 26a; Sharpe's face less pink in 58; more life close to the lens in the daylight shots.
+- Waiting for: the owner's word on these pictures.

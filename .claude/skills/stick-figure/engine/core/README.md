@@ -111,6 +111,8 @@ Cold acting: `A.shiver(t0, t1, amt = 1, ramp = .5)` shakes the body and head in 
 - `outfit: 'dress', gown: .42` makes a floor-length gown; `pattern: (ctx, s, w, top, bot) => {}` prints cloth on any classic body or dress.
 
 ## ink.js: one light in a dark room (30 December 2026)
+A light can also be a shape, `{ poly: [[x, y], ...], col, k, soft }` (a window, a door, a shaft), and `over(ctx)` draws on top of the light what must stay bright (the scarf with `only: 'scarf'`, printed ink). In daylight use a pale `dark` and `hatch` .10-.15.
+
 Load after `fx.js`. `lit()` draws a scene and lets chosen lamps decide what is seen, with pen hatching in the dark parts; `inked()` shades one figure on the side away from the lamp and gives it a
 warm edge on the other; `beam()` is the dusty cone under a lamp. Give every `inked()` figure a `box`, or the render is slow. Three depths per wide shot: dark people close to the lens (`tint`), the action in the light, a dim crowd behind.
 Example: `reels/history/ep01-illegal/v3/web/look.js`.
