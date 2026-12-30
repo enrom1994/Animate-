@@ -1,0 +1,21 @@
+{"voice":"story","retell":"You try to live one normal day, and every bit of it is illegal.",
+"loops":[
+{"q":"Could you get through one normal day?","open":"So could you get through one normal day without breaking it","close":"Not even close","big":true},
+{"q":"Will you ever drink the coffee?","open":"The sultan has banned it","close":"So you pour him one","big":true},
+{"q":"Can you get your toast?","open":"Let's start with","close":"So you've got your toast"},
+{"q":"How do you get yellow margarine?","open":"You reach for the margarine","close":"So your margarine comes"},
+{"q":"Why are they staring at the shirt?","open":"Except outside","close":"It's Indian cotton"},
+{"q":"What did the hole in the law do?","open":"But somebody left a hole","close":"They banned cotton"},
+{"q":"Why ban a ball?","open":"Unfortunately, the mayor","close":"But when you look"},
+{"q":"What does the stamp do to you?","open":"The trouble is","close":"By now you've had enough"},
+{"q":"Can one man save pinball?","open":"So for more than thirty","close":"He lets go"},
+{"q":"Did anybody learn?","open":"You'd think everybody","close":"It takes Greece"},
+{"q":"How do the crowds answer?","open":"Unfortunately, it's 1647","close":"So the crowds go"},
+{"q":"What was he afraid of?","open":"But this time you've held","close":"That's what Murad"},
+{"q":"Did the sultan win?","open":"But he tried","close":"Then somebody lit"}],
+"peaks":["In 1633","It's Indian cotton","Now you're the king","Some people even play","He lets go","Nobody in here","So you pour him one"],
+"plants":[
+{"thing":"the cup you never drink","plant":"In 1633","back":"So you go back to that"},
+{"thing":"the stripes","plant":"If you rush it","back":"You make your toast"},
+{"thing":"the ball","plant":"You've made it to the afternoon","back":"So the crowds go"},
+{"thing":"the stamp","plant":"But behind every one","back":"The man with the stamp sits"}]}

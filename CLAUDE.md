@@ -47,6 +47,9 @@ Simple words and active voice hold for both. The long-film rules and their evide
 - **Super clear:** short, punchy and active. A sentence over 16 words fails. Passive voice fails ("it was thrown", "it can be fed"): say who does it ("kids throw it").
 A line that has to break Simple or Super clear (a foreign name, say) is kept only with a `# keep N: reason` line in `hooks.txt`.
 
+**The script review, before the owner sees a long script** (set by the owner 2026-12-30): a separate agent who did not write it judges the script against our playbook, our
+own results and every reference that worked, by the brief in `.claude/skills/yt-script/REVIEWER.md`. Notes and answers go in `<film>/SCRIPT_REVIEW.md`. No voice before its APPROVE and the owner's yes.
+
 **The plan review, before anything is drawn** (set 2026-12-26, long films): a publisher, an editor and a designer who did not make the plan read the script, the
 sources and `SHOTLIST.md`: is a shot bland, does the picture alone show what the line means, what makes this film unlike the others? Their notes and the answers go in
 `<film>/PLAN_REVIEW.md`, and the shot list is rewritten before the build starts.

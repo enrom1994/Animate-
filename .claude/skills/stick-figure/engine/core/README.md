@@ -109,3 +109,8 @@ Cold acting: `A.shiver(t0, t1, amt = 1, ramp = .5)` shakes the body and head in 
 - A long film can be built in parts, each with its own clock: `PART=<name>` makes `render.js` and `check2d.mjs` open `web/index.html?part=<name>`,
   and segments go to `seg/<name>/`. See `reels/history/ep02-winter/web/index.html`.
 - `outfit: 'dress', gown: .42` makes a floor-length gown; `pattern: (ctx, s, w, top, bot) => {}` prints cloth on any classic body or dress.
+
+## ink.js: one light in a dark room (30 December 2026)
+Load after `fx.js`. `lit()` draws a scene and lets chosen lamps decide what is seen, with pen hatching in the dark parts; `inked()` shades one figure on the side away from the lamp and gives it a
+warm edge on the other; `beam()` is the dusty cone under a lamp. Give every `inked()` figure a `box`, or the render is slow. Three depths per wide shot: dark people close to the lens (`tint`), the action in the light, a dim crowd behind.
+Example: `reels/history/ep01-illegal/v3/web/look.js`.
