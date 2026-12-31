@@ -141,3 +141,11 @@ At upload: a video on the NEXT STORY board, the subscribe button on the round cu
 - The hat-and-coat back view (5:43): it is meant to be taken for the Stamp Man until he turns.
 - The loaf saw keeps its soft sound: we have no recorded saw.
 - Small ones left: calendar over the window (4:54), cell door leaf (3:01), ladder rungs (3:30), small thought-bubble figures (5:59).
+
+## v3, second review, 31 December 2026: **Editor PUBLISH, Designer PUBLISH**
+All six must-fixes confirmed on frames of the new cut; no new must-fix; the reasons for what was left are accepted. The designer's brightness check of every frame found no flash.
+
+Small things left, for the next film or if this one is ever rendered again: 1:37 the bowl hides most of the stirring arm; 4:49 the chess moustaches are still dark brown (we had written grey; that was wrong); 5:05 the curl and a hat touch letters of ENGLAND;
+6:01 the spoon lands beside the cup; 6:11 the paper-crown man's hand is behind his cup; 6:40 the scarf covers the key ring; 7:22 "Homework?" is tight in its bubble.
+
+Still to do by a person: listen to the whole film once.
