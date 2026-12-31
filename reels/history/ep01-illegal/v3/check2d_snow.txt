@@ -1,0 +1,10 @@
+check2d _chk_snow: 0 errors, 9 warnings
+WARN  FACE-CUT           12.00-12.00 s  crowd_dn2's face is 65% off the frame
+WARN  FACE-CUT           14.33-15.00 s  purC's face is 62% off the frame
+WARN  HEADS-OVERLAP      18.00-18.00 s  crowd_st2's and crowd_st4's heads overlap
+WARN  LIMB-ON-BODY       18.33-18.33 s  crowd_st4's hand is on crowd_st0's body (fine if meant: a push, a hug)
+WARN  LIMB-ON-BODY       18.33-18.33 s  crowd_st5's hand is on crowd_st1's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      18.33-18.33 s  crowd_st0's and crowd_st4's heads overlap
+WARN  HEADS-OVERLAP      18.33-18.33 s  crowd_st1's and crowd_st5's heads overlap
+WARN  FACE-CUT           18.67-18.67 s  crowd_st4's face is 91% off the frame
+WARN  FACE-CUT           20.67-22.33 s  crowd_g1's face is 49% off the frame

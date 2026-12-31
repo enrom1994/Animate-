@@ -196,3 +196,6 @@ No shadow figures. The Stamp Man in person: 37 (stamps the ball, LONDON 1314), 3
 
 ## As built: pinball and video games (part `pin`, lines 42-50, shots 51-66)
 Changes from the plan: no shadow figures (51, 54, 65). 51 is the arcade, then Bix behind the MAYOR sign with the stamp on his desk. 54: he drags the hammer in the dark arcade (no hat: that waits for 74). 57: headlights wipe 1942, 1960, 1976. 63: he pulls four plugs, one per word. 64: he pulls the chess computer's cable. 66: a child tugs nine times (2003 to 2011) and grows; the stamp comes free. Bix wears a mayor's sash 51-62.
+
+## As built: Christmas (part `snow`, lines 51-56, shots 67-72)
+No shadow figures. The Puritan has the stamp and stamps the wreath himself (68b); the book turns upside down (69a); a mug takes his hat off (69b). Bix heads the ball and it takes the hat off again (70b). New shot 71a: the ban sails to Boston. 71d: a boy on a stool grows into an old man at the same open hand, 1659 to 1681. 72: the steam finds his hand and leads into the coffee house.
