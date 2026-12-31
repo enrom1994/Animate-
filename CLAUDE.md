@@ -70,6 +70,9 @@ working round the block), then run `tools_research.py analyze <film> <files>`. `
 script" before any script is written. The script takes their structure (hook, pacing, turns, ending), never their words.
 No AI image or video generators anywhere in the pipeline. One exception (2026-12-24): thumbnails the owner makes in ChatGPT; they may only show things that are in the film.
 
+**Thumbnails for Bix Back Then (`reels/history/`)** (set by the owner 2026-12-31): every one follows `reels/history/thumbnails/STYLE.md` and its model picture `reference_film1.jpg`:
+one violet stamp-like word, Bix with a big emotion on the left, a much bigger threat on the right, up to four objects in a row, a real place from the past behind them. The owner makes it in ChatGPT from our prompt and an example drawn from the film.
+
 ## "Now What, Sam?" films (`reels/howto/`)
 
 - **The gate.** Before any full render, run `GL=swiftshader node reels/howto/engine/check.mjs <film>` from the repo root. It
