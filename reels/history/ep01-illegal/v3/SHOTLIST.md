@@ -193,3 +193,6 @@ The Stamp Man in person in 28a (steps out of the door marked 1721), 28b (stamps 
 
 ## The ball and the stamp, as built (2026-12-31)
 No shadow figures. The Stamp Man in person: 37 (stamps the ball, LONDON 1314), 38a (at the window, fingers in his ears), 40 (stamping by candlelight), 41 (gives Bix the stamp), 42 (asleep on the bench, hat off). From 43 the stamp is in King Bix's hand (46, 47b, 48, 49, 50). Shot 50 is a child hugging its kite, not a shadow reaching for the string. Bix wears the cream wool jumper from 35, made from the shorn sheep.
+
+## As built: pinball and video games (part `pin`, lines 42-50, shots 51-66)
+Changes from the plan: no shadow figures (51, 54, 65). 51 is the arcade, then Bix behind the MAYOR sign with the stamp on his desk. 54: he drags the hammer in the dark arcade (no hat: that waits for 74). 57: headlights wipe 1942, 1960, 1976. 63: he pulls four plugs, one per word. 64: he pulls the chess computer's cable. 66: a child tugs nine times (2003 to 2011) and grows; the stamp comes free. Bix wears a mayor's sash 51-62.

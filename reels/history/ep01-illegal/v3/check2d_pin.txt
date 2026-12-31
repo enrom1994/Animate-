@@ -1,0 +1,10 @@
+check2d _chk_pin: 0 errors, 9 warnings
+WARN  FACE-CUT           17.67-19.00 s  bix's face is 93% off the frame
+WARN  FACE-CUT           29.00-29.33 s  sharpe's face is 81% off the frame
+WARN  FACE-CUT           36.67-44.00 s  bix's face is 30% off the frame
+WARN  FACE-CUT           50.67-51.00 s  shc's face is 30% off the frame
+WARN  HEADS-OVERLAP      56.67-57.33 s  bix's and crowd_k0's heads overlap
+WARN  HEADS-OVERLAP      58.00-58.00 s  bix's and crowd_k1's heads overlap
+WARN  FACE-CUT           58.33-58.33 s  crowd_k3's face is 80% off the frame
+WARN  FACE-CUT           61.33-61.33 s  bix's face is 50% off the frame
+WARN  FACE-CUT           64.00-65.00 s  crowd_tb1's face is 31% off the frame
