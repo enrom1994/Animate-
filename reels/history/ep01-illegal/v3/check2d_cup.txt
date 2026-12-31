@@ -1,4 +1,4 @@
-check2d _chk_cup: 1 errors, 20 warnings
+check2d _chk_cup: 0 errors, 20 warnings
 WARN  FACE-CUT           4.33-5.00 s  v2's face is 32% off the frame
 WARN  FACE-CUT           13.33-13.33 s  crowd_p11's face is 77% off the frame
 WARN  FACE-CUT           14.33-14.33 s  crowd_p01's face is 59% off the frame
@@ -15,8 +15,7 @@ WARN  FACE-CUT           18.00-18.00 s  crowd_q11's face is 45% off the frame
 WARN  HEADS-OVERLAP      18.33-18.33 s  crowd_q10's and h77's heads overlap
 WARN  HEADS-OVERLAP      18.67-19.67 s  crowd_q01's and h77's heads overlap
 WARN  FACE-CUT           30.00-30.33 s  crowd_lm0's face is 55% off the frame
-ERROR LIMB-IN-HEAD       32.67-35.33 s  kw's arm goes through crowd_i1's head
-WARN  FACE-CUT           32.67-33.33 s  crowd_i2's face is 32% off the frame
+WARN  FACE-CUT           32.67-35.33 s  crowd_i2's face is 61% off the frame
 WARN  FACE-CUT           38.00-38.33 s  crowd_r0's face is 93% off the frame
 WARN  FACE-CUT           39.33-40.00 s  crowd_r1's face is 84% off the frame
 WARN  FACE-CUT           46.00-46.67 s  crowd_y3's face is 70% off the frame
