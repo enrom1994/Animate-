@@ -202,3 +202,6 @@ No shadow figures. The Puritan has the stamp and stamps the wreath himself (68b)
 
 ## As built: the cup again (part `cup`, lines 57-65, shots 73-83)
 No shadow figures. 74b: a figure in the Stamp Man's hat and coat, back to us, turns round: Bix. 74c: Bix and the sultan squint side by side. 78a: the sultan imagines two men running off with his turban. 78b: a hand goes slowly into a coat, for a spoon. 79b: a customer does the king in a paper crown while he watches. 80: the stamp passes the cup and stops at two talkers. 81b: the sultan sits on the lid and the coffee lifts him. 81c: the hat goes on the stamp. 82a: the sultan stamps the shutters. 82b: 1640 to 1651, one keeper goes grey. 83: a match, the fire.
+
+## As built: the ending (part `end`, lines 66-72, shots 84-90)
+84a/b: home at night, then thread, cell key and pawn go down on the counter. 85: the bed answers. 86: one ball rolls past bread, children and coffee. 87: curtains, toast, yellow margarine, the shirt nobody wants, and the coffee pot that no longer takes him anywhere. 88-89: the stamp turned upside down is a coaster for his cup. 90: the end card, 9 s: NEXT STORY board (video) and SUBSCRIBE in the coffee ring (button). `parts.json` "tail" holds the end card's silence.

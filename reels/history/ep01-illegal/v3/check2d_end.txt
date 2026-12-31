@@ -1,0 +1,6 @@
+check2d _chk_end: 0 errors, 5 warnings
+WARN  FACE-CUT           13.33-14.33 s  kr2's face is 94% off the frame
+WARN  FACE-CUT           15.67-15.67 s  sc's face is 65% off the frame
+WARN  FACE-CUT           16.33-16.33 s  sa's face is 43% off the frame
+WARN  FACE-CUT           16.67-16.67 s  sd's face is 40% off the frame
+WARN  FACE-CUT           18.00-19.00 s  sb's face is 47% off the frame
