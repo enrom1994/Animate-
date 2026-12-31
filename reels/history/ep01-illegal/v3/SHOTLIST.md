@@ -187,3 +187,6 @@ The shadow of the Stamp Man stays in shots 1, 2 and 6 (the danger) and in shot 7
 ## No shadow at all (owner, 2026-12-31: "why is that shadow there?")
 Overrules every shadow note above. Asked three times, so it does not read. The Stamp Man himself stands behind Bix in shots 1 and 2 with the stamp up, and turns on him in shot 6.
 Shot 74 (the twist) is now: the same room, his chair empty, someone in the Stamp Man's hat and coat stands with their back to us; they turn round, and it is Bix. Shot 73 has no shadow; he reaches the door himself.
+
+## Getting dressed, as built (2026-12-31)
+The Stamp Man in person in 28a (steps out of the door marked 1721), 28b (stamps the bale), 29 (holds up the law; Bix looks through the hole), 30 (stops the cloth while raw cotton rolls past behind him), 32 (tries to hold Parliament up) and 33 (stamps, and a mill lifts him off the ground). One flowered cloth everywhere (`CLOTH`), so the viewer always knows it is the banned thing.
