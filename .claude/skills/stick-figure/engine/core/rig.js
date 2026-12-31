@@ -470,11 +470,17 @@ function drawFrost(ctx, x, y, r, fc, fl, f) {
   const q = rng(3); ctx.fillStyle = '#ffffff'; for (let i = 0; i < 26; i++) { const a = -1.2 + q() * 2.3, d = r * (.72 + q() * .22); ctx.globalAlpha = k * (.35 + .5 * q()); circle(ctx, x + dirF * Math.cos(a) * d, y + Math.sin(a) * d, r * (.012 + q() * .026)); ctx.fill(); }
   ctx.restore();
 }
+// a moustache (f.stache = its colour): part of the face, always centred between the eyes and the mouth, so it turns and looks with them
+function stache(ctx, x, y, r, col) {
+  ctx.beginPath(); ctx.moveTo(x, y - r * .07); ctx.quadraticCurveTo(x - r * .3, y - r * .19, x - r * .5, y + r * .1); ctx.quadraticCurveTo(x - r * .24, y + r * .16, x, y + r * .05);
+  ctx.quadraticCurveTo(x + r * .24, y + r * .16, x + r * .5, y + r * .1); ctx.quadraticCurveTo(x + r * .3, y - r * .19, x, y - r * .07); ctx.closePath();
+  ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = r * .05; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(); window.__stache = 1;
+}
 function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
   if (!fc) fc = MOODS.calm;
   const turn = f.turn != null ? f.turn : .35, lk = f.look || [0, 0];
   const prof = clamp((Math.abs(turn) - .55) / .35), dirF = fl * (turn < 0 ? -1 : 1);
-  const cx = x + lerp(fl * turn * r * .32, dirF * r * .3, prof) + lk[0] * r * .12, cy = y - r * .06 + lk[1] * r * .1;
+  const cx = x + lerp(fl * turn * r * .32, dirF * r * .3, prof) + lk[0] * r * .12, cy = y - r * .06 + lk[1] * r * .1 + (f.faceDy || 0) * r;   // faceDy: the face sits lower under a hat's brim
   const sp = r * .33 * (1 - Math.abs(turn) * .18), er = r * .13;
   // the nose shows once the head is turned past three-quarter: a bump on the head's front edge
   if (prof > .05) {
@@ -505,7 +511,7 @@ function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
   // blush on warm faces
   if ((fc.curve || 0) > .45 && (fc.brow || 0) < .3 && !fc.crazy) { ctx.fillStyle = `rgba(240,110,120,${Math.min(.35, (fc.curve - .45) * .9).toFixed(3)})`; for (const sd of [-1, 1]) { if (prof > .5 && sd !== dirF) continue; ellipse(ctx, cx + sd * sp * 1.25 * (1 - prof * .3), cy + er * 1.9, er * 1.1, er * .6); ctx.fill(); } ctx.fillStyle = INK; }
   // mouth
-  const mx = lerp(cx, x + dirF * r * .58, prof) + (fc.asym ? fl * r * .06 : 0), my = y + r * .4, mw = r * .3 * (1 - prof * .45), open = clamp((fc.open || 0) + (f.talk || 0) * .55, 0, 1.2), cv = fc.curve || 0;
+  const mx = lerp(cx, x + dirF * r * .58, prof) + (fc.asym ? fl * r * .06 : 0), my = y + r * (f.stache ? .56 : .4) + (f.stache ? lk[1] * r * .1 : 0), mw = r * (f.stache ? .24 : .3) * (1 - prof * .45), open = clamp((fc.open || 0) + (f.talk || 0) * .55, 0, 1.2), cv = fc.curve || 0;
   ctx.lineWidth = r * .11;
   if (f.chatter > .15) {   // teeth knocking together: a wide mouth, two rows that open and shut
     const cw = mw * 1.12, gap = r * .1 * f.chatter * (.5 + .5 * Math.sin(t * TAU * 8.7)), ch = r * .13 + gap / 2, wob = i => Math.sin(i * 2.4 + t * 40) * r * .016;
@@ -526,6 +532,7 @@ function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
   } else {
     ctx.beginPath(); ctx.moveTo(mx - mw * .85, my - cv * r * .12); ctx.quadraticCurveTo(mx, my + cv * r * .26, mx + mw * .85, my - cv * r * .12 - (fc.asym ? r * .1 : 0)); ctx.stroke();
   }
+  if (f.stache) stache(ctx, lerp(cx, x + dirF * r * .58, prof), y + r * .36 + lk[1] * r * .1, r * (1 - prof * .3), f.stache);
   ctx.restore();
   if (f.sweat) sweat(ctx, x + fl * r * 1.05, y - r * .55, r * 1.3, f.sweat);
 }
