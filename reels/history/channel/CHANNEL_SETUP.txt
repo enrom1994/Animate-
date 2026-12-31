@@ -5,7 +5,7 @@ Bix Back Then
 
 HANDLE
 @BixBackThen
-(if it is taken: @BixBackThenHistory)
+(free when we looked on 31 December 2026; if it is gone: @BixBackThenHistory)
 
 DESCRIPTION
 How did ordinary people really live? Bix, a curious little guy in a yellow scarf, goes back in time to find out.
@@ -14,7 +14,7 @@ No long list of kings and battles. Here you see what life felt like for everyone
 
 Every video is a hand-coded cartoon about one real story. The laws, dates and numbers come from real sources, listed under each video. Bix is made up, and if a story might be a legend, we say so.
 
-New here? Start with "8 Everyday Things That Were Once Illegal".
+New here? Start with "Could You Get Through One Day Without Breaking the Law?"
 
 What should Bix look into next? Tell us in the comments.
 

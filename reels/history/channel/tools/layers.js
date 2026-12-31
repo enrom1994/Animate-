@@ -7,8 +7,10 @@ const JOBS = [
     cow: [1100, 1900, `rrect(x, 40, 760, 560, 1300, 170); fillStroke(x, C.cow, 14); cowHead(x, 560, 680, 640, { look: [1, 0], rot: .04, chew: 0 });`],
   }],
   ['ep01-illegal/v2/web/index.html?part=xmas', {
-    stamp: [1200, 1700, `stampMan(x, 1, { x: 600, y: 1660, s: 1400, hat: 'plain', fl: -1, cup: false });`],
     lady: [900, 1760, `folk17(1, { name: 'l', x: 450, y: 1700, s: 1300, flip: 1, shadow: false }).pose(-1, 'stand').face(-1, 'laugh').draw(x, 1);`],
+  }],
+  ['ep01-illegal/v3/web/index.html?part=dress', {
+    stamp: [1500, 2000, `const a = official('chan', 800, 1950, 1400, -1); a.pose(-1, 'stand', { hands: { L: [-.35, .55], R: [.3, .45] } }).face(-1, 'angry').look(-1, [.7, .1]); holdStamp(a, 330); a.draw(x, 1);`],
   }]];
 (async () => { const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--allow-file-access-from-files'] });
   await Promise.all(JOBS.map(async ([page, L]) => { const p = await b.newPage(); p.on('pageerror', e => console.log('page', e.message)); await p.goto('file://' + H + '/' + page); await p.waitForTimeout(1500);
