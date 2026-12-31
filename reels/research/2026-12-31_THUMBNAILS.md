@@ -13,3 +13,5 @@ Measured at 160x90: ours has the second strongest colour of the 20 (182; the oth
 **Weak points of ours:** it doesn't show that this is history, and it can look like a children's cartoon.
 **Lesson for the next thumbnails:** show the place or the period, and a consequence, not only the objects.
 Closest matches: EsX3aJU-5hg (5.8M), iLSY4z-f-6w (3.3M), aY9gD8_wQs4 (2.8M), myAGmeMR_vQ (2.2M).
+
+**Result (same day):** the owner had the background changed to a prison cell and Bix's face to real fear. That version is the main thumbnail; the orange one is kept as version B for YouTube's thumbnail test.
