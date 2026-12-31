@@ -38,6 +38,7 @@ Quotes are copied from the Wikipedia pages as fetched on 2026-12-19 (`src/*.json
 | 32 | The acts were repealed in 1774 and cotton mills took off | Calico Acts | "The acts were repealed in 1774, triggering a wave of investment in mill based cotton spinning" |
 | 33 | Mecca banned coffee houses between 1512 and 1524 | Coffeehouse | "leading to bans between 1512 and 1524." |
 | 34 | Charles II tried to suppress coffee houses as meeting places of "idle and disaffected persons" spreading false reports; they stayed busy | Coffeehouse | "Charles II tried to suppress coffeehouses as places where the \"Idle and disaffected persons\" met" ... "the public still" |
+| 34b | "LONDON 1675" on screen: the year of Charles II's order against coffee houses | Charles II (1675), "By the King. A proclamation for the suppression of coffee-houses", Early English Books Online 2, University of Michigan Library; cited in English coffeehouses in the 17th and 18th centuries (Wikipedia) | the title and year of the proclamation itself |
 | 35 | Murad IV ordered execution for breaking his ban | Murad IV | "He ordered execution for breaking this ban" |
 
 Left out (no source read): coffee banned in Mecca in 1511; Murad IV patrolling in disguise; any "you could be executed for eating a mince pie" claim.

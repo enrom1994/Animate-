@@ -108,3 +108,36 @@ Changed after their verdicts, from their nice-to-have notes (checked by us, not 
 Left as they are: holly without a string, the cup near the woman's eye (4:35), the BANNED plate cut by the frame for 0.2 s (6:50-6:53), page-turn sounds under the broom (no broom recording).
 
 At upload: a video on the NEXT STORY board, the subscribe button on the round cup badge. Someone must listen to the whole film once.
+
+
+# v3 (the rebuilt film, 7:26), first review, 31 December 2026
+
+**Editor: DON'T PUBLISH YET (2 must-fixes). Designer: DON'T PUBLISH YET (4 must-fixes).** Neither had seen the film before.
+
+## Must-fixes, all done
+| Time | Fault | Answer |
+|---|---|---|
+| 7:02 | The coffee pours itself | Bix lifts the pot, a stream fills the mug, he sets the pot down; the pouring sound sits under the stream |
+| 6:57 | The toast pops up already spread | Plain toast |
+| 1:18 | A loose hand and ghost arms at the margarine and match | One solid arm in front of the table, no motion smear, the match is in that hand |
+| 4:43 | A monitor hangs in the air; a table with one leg | A desk under it; a second leg |
+| 5:00 | BANNED printed back to front in the snow | He wipes the ink off his hand instead |
+| 2:21 | Porters walk on water; a loose hand on the case | The dock runs under their feet; his arms hold the case |
+
+## Should-fixes, done
+- The stamp comes home with Bix (6:36) and stands on the same small table through the night, the morning, the last question and the end card, with the mug on top. His hands are empty when he asks.
+- Pockets (6:39): a torn scrap of the flowered shirt, in his hand and clear of the scarf. The wall shirt has the same flowers in every home shot.
+- ISTANBUL 1633 and ONE NORMAL DAY have a plate and an outline. ENGLAND 1647 names the country.
+- The 1943 crowd wears 1943 clothes. Beards are grey. The chess players have grey moustaches.
+- The arcade is lit evenly and goes dark on the hammer blow; the pinball backdrop is mid-purple, so the arms show.
+- The curl comes up out of the crown, behind its points (fixed in the engine, for every film).
+- The fire burns inside a ring of stones under an iron stand. The match lights the room faster. The big coffee pot has a spout and a handle.
+- The mug is carried at chest height. The "?" bubble is inside the frame. Cobwebs hang on the targets; the archer's own target has none. The board thrown in the river has the star. "Butter color" is spelled the American way.
+- Steps on stone no longer use the grass sound. 1675 has a source (34b).
+
+## Not changed, with the reason
+- The suggested trims (shots 7-8, the letter, the ship, shot 90): each is under a second and would move every later sound and caption; the pace check finds no slow stretch.
+- The bread knife grip (0:48) and the moustache mouth: the owner approved the bread scenes; the mouth sits under the moustache by design.
+- The hat-and-coat back view (5:43): it is meant to be taken for the Stamp Man until he turns.
+- The loaf saw keeps its soft sound: we have no recorded saw.
+- Small ones left: calendar over the window (4:54), cell door leaf (3:01), ladder rungs (3:30), small thought-bubble figures (5:59).
