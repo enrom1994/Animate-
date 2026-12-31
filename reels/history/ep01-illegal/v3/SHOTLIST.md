@@ -190,3 +190,6 @@ Shot 74 (the twist) is now: the same room, his chair empty, someone in the Stamp
 
 ## Getting dressed, as built (2026-12-31)
 The Stamp Man in person in 28a (steps out of the door marked 1721), 28b (stamps the bale), 29 (holds up the law; Bix looks through the hole), 30 (stops the cloth while raw cotton rolls past behind him), 32 (tries to hold Parliament up) and 33 (stamps, and a mill lifts him off the ground). One flowered cloth everywhere (`CLOTH`), so the viewer always knows it is the banned thing.
+
+## The ball and the stamp, as built (2026-12-31)
+No shadow figures. The Stamp Man in person: 37 (stamps the ball, LONDON 1314), 38a (at the window, fingers in his ears), 40 (stamping by candlelight), 41 (gives Bix the stamp), 42 (asleep on the bench, hat off). From 43 the stamp is in King Bix's hand (46, 47b, 48, 49, 50). Shot 50 is a child hugging its kite, not a shadow reaching for the string. Bix wears the cream wool jumper from 35, made from the shorn sheep.

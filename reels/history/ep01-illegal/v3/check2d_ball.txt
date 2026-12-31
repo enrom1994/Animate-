@@ -1,0 +1,54 @@
+check2d _chk_ball: 0 errors, 53 warnings
+WARN  FACE-CUT           4.67-4.67 s  friend2's face is 80% off the frame
+WARN  HEADS-OVERLAP      6.00-6.00 s  bix's and crowd_h1's heads overlap
+WARN  FACE-CUT           6.00-6.00 s  crowd_h7's face is 68% off the frame
+WARN  HEADS-OVERLAP      6.33-7.00 s  crowd_h3's and crowd_h4's heads overlap
+WARN  HEADS-OVERLAP      6.33-6.33 s  bix's and crowd_h0's heads overlap
+WARN  HEADS-OVERLAP      6.67-6.67 s  crowd_h6's and crowd_h7's heads overlap
+WARN  HEADS-OVERLAP      6.67-6.67 s  crowd_h1's and crowd_h2's heads overlap
+WARN  FACE-CUT           7.00-7.00 s  crowd_h8's face is 43% off the frame
+WARN  FACE-CUT           7.33-8.33 s  crowd_k3's face is 75% off the frame
+WARN  FACE-CUT           10.67-11.33 s  crowd_n0's face is 31% off the frame
+WARN  FACE-CUT           10.67-11.00 s  crowd_n1's face is 37% off the frame
+WARN  FACE-CUT           10.67-11.00 s  crowd_n4's face is 35% off the frame
+WARN  FACE-CUT           11.00-11.33 s  crowd_n2's face is 35% off the frame
+WARN  FACE-CUT           11.33-11.33 s  crowd_n3's face is 34% off the frame
+WARN  FACE-CUT           27.00-27.67 s  crowd_z2's face is 41% off the frame
+WARN  FACE-CUT           29.33-29.67 s  crowd_z3's face is 85% off the frame
+WARN  HEADS-OVERLAP      38.00-38.00 s  crowd_a0's and crowd_a1's heads overlap
+WARN  HEADS-OVERLAP      38.00-38.00 s  crowd_a4's and crowd_a5's heads overlap
+WARN  HEADS-OVERLAP      38.00-38.00 s  crowd_a2's and crowd_a3's heads overlap
+WARN  HEADS-OVERLAP      38.00-38.00 s  crowd_a6's and crowd_a7's heads overlap
+WARN  FACE-CUT           38.67-38.67 s  crowd_a5's face is 57% off the frame
+WARN  HEADS-OVERLAP      39.00-40.00 s  crowd_a0's and crowd_a1's heads overlap
+WARN  HEADS-OVERLAP      39.00-40.00 s  crowd_a4's and crowd_a5's heads overlap
+WARN  HEADS-OVERLAP      39.00-40.00 s  crowd_a2's and crowd_a3's heads overlap
+WARN  HEADS-OVERLAP      39.00-40.00 s  crowd_a6's and crowd_a7's heads overlap
+WARN  FACE-CUT           39.33-39.33 s  crowd_a6's face is 54% off the frame
+WARN  FACE-CUT           39.67-39.67 s  crowd_a7's face is 51% off the frame
+WARN  LIMB-ON-BODY       40.33-40.33 s  crowd_a1's hand is on crowd_a0's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           40.33-41.00 s  crowd_a6's face is 47% off the frame
+WARN  LIMB-ON-BODY       41.00-41.00 s  crowd_a1's hand is on crowd_a0's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      41.33-41.33 s  crowd_a0's and crowd_a1's heads overlap
+WARN  HEADS-OVERLAP      41.33-41.33 s  crowd_a4's and crowd_a5's heads overlap
+WARN  HEADS-OVERLAP      41.33-41.33 s  crowd_a2's and crowd_a3's heads overlap
+WARN  HEADS-OVERLAP      41.33-41.33 s  crowd_a6's and crowd_a7's heads overlap
+WARN  LIMB-ON-BODY       47.00-47.00 s  crowd_b5's hand is on crowd_b4's body (fine if meant: a push, a hug)
+WARN  HEADS-OVERLAP      47.00-47.00 s  crowd_b0's and crowd_b1's heads overlap
+WARN  HEADS-OVERLAP      47.00-47.00 s  crowd_b4's and crowd_b5's heads overlap
+WARN  HEADS-OVERLAP      47.00-47.00 s  crowd_b2's and crowd_b3's heads overlap
+WARN  FACE-CUT           47.00-47.33 s  crowd_b0's face is 73% off the frame
+WARN  HEADS-OVERLAP      48.00-49.00 s  crowd_b0's and crowd_b1's heads overlap
+WARN  HEADS-OVERLAP      48.00-49.00 s  crowd_b4's and crowd_b5's heads overlap
+WARN  HEADS-OVERLAP      48.00-49.00 s  crowd_b2's and crowd_b3's heads overlap
+WARN  FACE-CUT           48.00-48.00 s  crowd_b1's face is 53% off the frame
+WARN  LIMB-ON-BODY       49.33-49.33 s  crowd_b1's hand is on crowd_b0's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           56.33-57.00 s  crowd_d0's face is 50% off the frame
+WARN  HEADS-OVERLAP      57.33-58.33 s  crowd_c0's and crowd_c1's heads overlap
+WARN  HEADS-OVERLAP      57.33-58.33 s  crowd_d0's and crowd_d1's heads overlap
+WARN  HEADS-OVERLAP      57.33-58.33 s  crowd_d2's and crowd_d3's heads overlap
+WARN  FACE-CUT           57.67-58.33 s  crowd_d2's face is 88% off the frame
+WARN  HEADS-OVERLAP      64.00-65.33 s  bix's and crowd_y0's heads overlap
+WARN  FACE-CUT           64.00-64.33 s  crowd_y2's face is 35% off the frame
+WARN  HEADS-OVERLAP      65.33-66.67 s  bix's and crowd_y1's heads overlap
+WARN  FACE-CUT           66.00-67.00 s  crowd_y3's face is 67% off the frame
