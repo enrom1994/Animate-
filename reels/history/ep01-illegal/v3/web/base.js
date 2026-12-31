@@ -27,7 +27,7 @@ const patrons = tag => [[0, 430, FLOOR - 20, 340, 1, false, 'laugh'], [1, 280, F
 const sips = (P, t0, t1) => P.forEach((a, i) => { for (let t = t0 + i * .23, k = 0; t < t1; t += 1.05, k++) a.pose(t, i === 4 ? 'sit' : 'stand', { hands: { L: [-.3, .7], R: k % 2 ? (i === 4 ? [.5, .05] : [.42, -.1]) : [.4, -.42] }, blend: .3 }); });
 function cafeRoom(ctx, t, o) {   // o: { people, hero, shade(ctx), table(ctx), year }
   setCoffeeHouse(ctx, t, { plain: true, oneLamp: true }); ctx.fillStyle = grad(ctx, 0, 100, 0, FLOOR - 150, [[0, '#c08450'], [1, '#d29a62']]); ctx.fillRect(500, 106, 1760, FLOOR - 257);
-  if (o.year) for (const [q, y] of [['ISTANBUL', 300], ['1633', 376]]) words(ctx, q, 1465, y, 58, '#6a2f1c', .92);
+  if (o.year) for (const [q, y] of [['ISTANBUL', 300], ['1633', 376]]) words(ctx, q, 1470, y, 48, '#6a2f1c', .92);
   if (o.shade) o.shade(ctx); const g = a => inked(ctx, c => a.draw(c, t), { at: [a.x(t), FLOOR - 220], from: [LAMP[0], 300], w: 16, edge: 4, box: [210, 330, 330] }); beam(ctx, t, LAMP[0], LAMP[1] + 40, { w0: 40, w1: 400, h: 640, a: .22 });
   bench(ctx, 1540, 2300); (o.people || []).forEach(g); if (o.hero) inked(ctx, c => o.hero.draw(c, t), { at: [o.hero.x(t), FLOOR - 250], from: [TX + 160, 200], w: 18, edge: 5, box: [300, 440, 330] });
   counter(ctx, TX, 250, TY); if (o.table) o.table(ctx);
@@ -62,7 +62,7 @@ function scene(ctx, t, cam, look, draw, over, top) { ctx.save(); cam.apply(ctx, 
 const fig = (c, a, t, from = [960, 150], sh = 1) => { const s = a.o.s; if (sh) drop(c, a.x(t), a.o.y + 6, s); inked(c, q => a.draw(q, t), { at: [a.x(t), a.o.y - s * .5], from, w: s * .036, edge: 4, edgeCol: '#fff0cc', box: [s * .95, s * 1.25, s * .8] }); };
 const homeShot = (ctx, t, cam, a, o = {}) => { ctx.save(); cam.apply(ctx, t); lit(ctx, t, { ...HOME, draw: c => { homeSet(c, t, o.set || {}); if (o.back) o.back(c); if (!o.noHero) drop(c, a.x(t), a.o.y + 6, a.o.s); if (!o.noHero) inked(c, q => a.draw(q, t), { at: [a.x(t), a.o.y - a.o.s * .5], from: [760, 200], w: 16, edge: 4, edgeCol: '#fff0cc', box: [a.o.s * .8, a.o.s * 1.1, a.o.s * .8] }); if (o.front) o.front(c); }, over: o.noHero ? undefined : SCARF(a, t) }); if (o.top) o.top(ctx); ctx.restore(); };
 
-// ---- the Stamp Man in person (owner, 2026-12-30: "why is it only a shadow"): a long coat, a tie, a moustache, the hat. The shadow only comes before him.
+// ---- the Stamp Man in person (owner, 2026-12-30: "why is it only a shadow"): a long coat, a tie, a moustache, the hat. There is no shadow version of him anywhere.
 const officeCoat = (ctx, x, y, r, fl = 1) => { ctx.beginPath(); ctx.moveTo(x - r * .5, y + r * .95); ctx.quadraticCurveTo(x - r * .78, y + r * 2, x - r * 1.02, y + r * 3.35); ctx.quadraticCurveTo(x, y + r * 3.55, x + r * 1.02, y + r * 3.35); ctx.quadraticCurveTo(x + r * .78, y + r * 2, x + r * .5, y + r * .95); ctx.closePath(); fillStroke(ctx, '#5a4a6a', r * .1);
   path(ctx, [[x - r * .34, y + r * .95], [x + r * .34, y + r * .95], [x + fl * r * .06, y + r * 1.75]], true); fillStroke(ctx, '#fffaf0', r * .06); path(ctx, [[x - r * .09, y + r * 1.0], [x + r * .09, y + r * 1.0], [x + r * .12, y + r * 1.5], [x + fl * r * .04, y + r * 1.68], [x - r * .1, y + r * 1.5]], true); fillStroke(ctx, '#c2392f', r * .05);
   line(ctx, x + fl * r * .06, y + r * 1.75, x + fl * r * .04, y + r * 3.45, r * .07); for (const d of [2.1, 2.55, 3.0]) { circle(ctx, x + fl * r * .22, y + r * d, r * .07); ctx.fillStyle = '#e2c27a'; ctx.fill(); } };
