@@ -149,3 +149,9 @@ Small things left, for the next film or if this one is ever rendered again: 1:37
 6:01 the spoon lands beside the cup; 6:11 the paper-crown man's hand is behind his cup; 6:40 the scarf covers the key ring; 7:22 "Homework?" is tight in its bubble.
 
 Still to do by a person: listen to the whole film once.
+
+## After the verdicts: the owner's note, 31 December 2026
+**"His mustache is off, it's off center."** Right, in every Stamp Man shot. It was drawn at a fixed spot on the head while the eyes and mouth followed the look. The designer had flagged the mouth sticking out from under it and we had answered "by design"; that answer was wrong.
+Fixed in the engine (`stache`, part of the face), for the Stamp Man, the pinball player, the old man at the arcade and the chess players (now grey). His face sits lower, so the brows are under the brim. Also done: the stirring arm in front of the bowl (1:37).
+32 shots rendered again, 3 frames of each looked at by us; the two reviewers have not seen this change. Same sound, same timing.
+**Lesson:** anything on a face (moustache, glasses, beard) is drawn by the face code, never in `wear`.
