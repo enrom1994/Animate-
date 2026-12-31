@@ -95,7 +95,8 @@ function actor(o) {
   };
   A.faceAt = t => {
     let i = 0; while (i + 1 < faces.length && faces[i + 1].t <= t) i++;
-    const k = faces[i], m = Object.assign({}, MOODS[k.mood] || MOODS.calm, k.set || {});
+    const k = faces[i]; if (!MOODS[k.mood] && !MOODS['_' + k.mood]) { MOODS['_' + k.mood] = 1; console.error('unknown face "' + k.mood + '": it would draw as calm'); }
+    const m = Object.assign({}, MOODS[k.mood] || MOODS.calm, k.set || {});
     if (i === 0) return m;
     const pk = faces[i - 1], pm = Object.assign({}, MOODS[pk.mood] || MOODS.calm, pk.set || {});
     return blendFace(pm, m, EASES.inout(clamp((t - k.t) / Math.max(k.blend, 1e-3))));

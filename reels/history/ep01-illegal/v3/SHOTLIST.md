@@ -199,3 +199,6 @@ Changes from the plan: no shadow figures (51, 54, 65). 51 is the arcade, then Bi
 
 ## As built: Christmas (part `snow`, lines 51-56, shots 67-72)
 No shadow figures. The Puritan has the stamp and stamps the wreath himself (68b); the book turns upside down (69a); a mug takes his hat off (69b). Bix heads the ball and it takes the hat off again (70b). New shot 71a: the ban sails to Boston. 71d: a boy on a stool grows into an old man at the same open hand, 1659 to 1681. 72: the steam finds his hand and leads into the coffee house.
+
+## As built: the cup again (part `cup`, lines 57-65, shots 73-83)
+No shadow figures. 74b: a figure in the Stamp Man's hat and coat, back to us, turns round: Bix. 74c: Bix and the sultan squint side by side. 78a: the sultan imagines two men running off with his turban. 78b: a hand goes slowly into a coat, for a spoon. 79b: a customer does the king in a paper crown while he watches. 80: the stamp passes the cup and stops at two talkers. 81b: the sultan sits on the lid and the coffee lifts him. 81c: the hat goes on the stamp. 82a: the sultan stamps the shutters. 82b: 1640 to 1651, one keeper goes grey. 83: a match, the fire.

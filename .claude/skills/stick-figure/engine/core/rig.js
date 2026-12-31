@@ -113,6 +113,9 @@ const MOODS = {
   crazy: { eye: 1.45, brow: .7, browUp: .4, curve: .7, open: .55, crazy: 1 },
   disgust: { eye: .6, brow: .4, browUp: .1, curve: -.5, open: .05, asym: 1 },
   bored: { eye: .5, brow: 0, browUp: -.05, curve: -.1, open: 0 },
+  worried: { eye: 1.05, brow: -.6, browUp: .35, curve: -.4, open: 0 },
+  suspicious: { eye: .5, brow: .5, browUp: .05, curve: -.2, open: 0, asym: 1 },
+  confused: { eye: 1.05, brow: -.15, browUp: .5, curve: -.25, open: .06, asym: 1 },
 };
 
 function ik2(ax, ay, tx, ty, l1, l2, bend) {
