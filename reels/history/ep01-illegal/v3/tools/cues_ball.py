@@ -19,6 +19,6 @@ put(PAP, w(38, 'playing') + .3, .5, .7, .1); STAMP(w(38, 'ban') + .15, 1)
 for i in range(0, 33, 2): put(WD, e16 + .2 + i * (e16b - e16 + .5) / 33, .1, .2, .03)
 BALL(w(39, 'worked') + .1, 2)
 STAMP(w(40, 'banned') + .1, .8); put(WD, e17b + .77, .12, .2, .03); STAMP(w(40, 'case') + .05, .7)
-for k in range(5): put(STEP, e18 + .3 + k * .6, .14, .4, .05)
+for k in range(5): put(TH, e18 + .3 + k * .6, .13, .22, .03)
 put(PAP, w(41, 'little') + .7, .2, .5, .1)
 SILENCE = []

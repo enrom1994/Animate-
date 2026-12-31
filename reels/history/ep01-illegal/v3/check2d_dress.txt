@@ -1,4 +1,4 @@
-check2d _chk_dress: 0 errors, 28 warnings
+check2d _chk_dress: 2 errors, 28 warnings
 WARN  HEADS-OVERLAP      3.00-4.00 s  bix's and crowd_r1's heads overlap
 WARN  LIMB-ON-BODY       9.00-12.33 s  crowd_m4's hand is on crowd_m3's body (fine if meant: a push, a hug)
 WARN  LIMB-ON-BODY       9.00-12.33 s  crowd_m2's hand is on crowd_m1's body (fine if meant: a push, a hug)
@@ -15,7 +15,9 @@ WARN  FACE-CUT           32.67-32.67 s  crowd_cart1's face is 74% off the frame
 WARN  LIMB-ON-BODY       33.00-33.00 s  merchant's hand is on crowd_cart0's body (fine if meant: a push, a hug)
 WARN  HEADS-OVERLAP      33.33-33.67 s  crowd_cart1's and merchant's heads overlap
 WARN  LIMB-ON-BODY       33.67-33.67 s  merchant's hand is on crowd_cart1's body (fine if meant: a push, a hug)
+ERROR LIMB-IN-HEAD       33.67-33.67 s  off30's arm goes through crowd_cart0's head
 WARN  HEADS-OVERLAP      33.67-33.67 s  crowd_cart0's and off30's heads overlap
+ERROR LIMB-IN-HEAD       34.33-34.33 s  off30's arm goes through crowd_cart1's head
 WARN  LIMB-ON-BODY       34.33-34.33 s  off30's hand is on crowd_cart1's body (fine if meant: a push, a hug)
 WARN  HEADS-OVERLAP      34.33-34.33 s  crowd_cart1's and off30's heads overlap
 WARN  HEADS-OVERLAP      34.33-34.33 s  crowd_cart2's and merchant's heads overlap

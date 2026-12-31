@@ -300,16 +300,18 @@ function drawFigure(ctx, f) {
     ctx.quadraticCurveTo(headX + hr * .74, headY + hr * .36, headX + fl * hr * .16, headY + hr * .3); ctx.quadraticCurveTo(headX - hr * .74, headY + hr * .36, headX - hr * .98, headY - hr * .22); ctx.closePath();
     ctx.fillStyle = f.beard; ctx.fill(); ctx.lineWidth = st.outline * s * .8; ctx.strokeStyle = INK; ctx.stroke();
   }
-  if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
-  if (f.wear) f.wear(ctx, headX, headY, hr, fl);   // and the part in front (beards, caps), under the face
   // a single curl of hair on top that lags behind the head's movement and springs back (f.curl = colour)
-  if (f.curl) {
+  const curl = () => { if (f.curl) {
     const sway = clamp(-vx / s * .35, -.7, .7) + Math.sin(T * 11) * .12 * clamp(spd) + clamp(vy / s * .2, -.3, .3) * fl, bx = headX - fl * hr * .1, by = headY - hr * .96;
     ctx.save(); ctx.translate(bx, by); ctx.rotate(sway);
     const cv = () => { ctx.beginPath(); ctx.moveTo(0, hr * .12); ctx.bezierCurveTo(-fl * hr * .1, -hr * .8, fl * hr * .8, -hr * 1.0, fl * hr * .62, -hr * .48); ctx.quadraticCurveTo(fl * hr * .45, -hr * .22, fl * hr * .22, -hr * .42); };
     ctx.lineCap = 'round'; cv(); ctx.strokeStyle = INK; ctx.lineWidth = hr * .17 + st.outline * s * 1.6; ctx.stroke(); cv(); ctx.strokeStyle = f.curl; ctx.lineWidth = hr * .17; ctx.stroke();
     ctx.restore();
-  }
+  } };
+  if (f.hat === 'crown') curl();   // it comes up out of an open crown, behind the points
+  if (f.hat) drawHat(ctx, f.hat, headX, headY, hr, f.hatCol || '#d8312b', fl, st.outline * s);   // over the outline: a hat hides the head's edge
+  if (f.wear) f.wear(ctx, headX, headY, hr, fl);   // and the part in front (beards, caps), under the face
+  if (f.hat !== 'crown') curl();
   drawFace(ctx, headX, headY, hr, f.face, fl, f, st.outline * s, f.style === 'trait' ? ink : INK);
   ctx.restore();
   }

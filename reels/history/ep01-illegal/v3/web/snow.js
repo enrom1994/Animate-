@@ -11,22 +11,24 @@ const flakes = (t, s = 9) => c => snowFall(c, t, 34, -300, 2300, s);
 const b67 = wbix({ x: 380, y: FLOOR + 90, s: 480, flip: 1, autoTurn: true }); b67.pose(-1, 'walk', { hands: { L: [-.2, .8], R: [.2, .8] } }).face(-1, 'tired').look(-1, [.8, .3]).move(-.2, j2 + .2, 640, null, 'linear');
 const cm67 = pan(0, { x: 760, y: 560, z: 1.12 }, j2, { x: 800, y: 560, z: 1.2 });
 shot(0, j2, (ctx, l, t) => scene(ctx, t, cm67, DUSK, c => { winter(c, t); snowFall(c, t, 60); fig(c, b67, t); }, SCARF(b67, t), flakes(t)), { meta: { stake: true, kind: 'wide', change: true } });
+// the ink he wipes off in the snow
+const inkSmear = (c, t) => { const k = ease(clamp((t - tP) / .45)); for (const [dy, x0, x1, wd] of [[-14, 0, 150, 20], [6, -12, 200, 26], [26, 6, 128, 16]]) { c.beginPath(); c.moveTo(985 + x0, FLOOR + 66 + dy); c.quadraticCurveTo(985 + x0 + (x1 - x0) * k * .5, FLOOR + 58 + dy, 985 + x0 + (x1 - x0) * k, FLOOR + 68 + dy); c.lineCap = 'round'; c.lineWidth = wd * (1 - .25 * k); c.strokeStyle = VIO; c.globalAlpha = .75; c.stroke(); c.globalAlpha = 1; } };
 // 67b. he presses the last of the ink into the snow
-const tP = j2 + .62, tU = tP + .5, b67b = wbix({ x: 760, y: FLOOR + 110, s: 780, flip: 1, turn: .5 }), hP = t => lerp2([1010, 760], [1000, 950], t < tU ? ease(clamp((t - tP + .22) / .22)) : 1 - ease(clamp((t - tU) / .35)));
+const tP = j2 + .62, tU = tP + .5, b67b = wbix({ x: 760, y: FLOOR + 110, s: 780, flip: 1, turn: .5 }), hP = t => lerp2([1010, 760], [1000 + 85 * ease(clamp((t - tP) / .45)), 950], t < tU ? ease(clamp((t - tP + .22) / .22)) : 1 - ease(clamp((t - tU) / .35)));
 b67b.pose(-1, 'crouch').face(-1, 'tired').look(-1, [.8, .7]).grip(-1, j3 + 1, 'R', hP).face(tU + .1, 'happy');
 const cm67b = pan(j2, { x: 900, y: 660, z: 1.16 }, j3, { x: 960, y: 700, z: 1.32 });
-shot(j2, j3, (ctx, l, t) => scene(ctx, t, cm67b, DUSK, c => { winter(c, t); if (t > tP) inkPrint(c, 1030, FLOOR + 70, 330, -.04, true, VIO, .5); fig(c, b67b, t); }, SCARF(b67b, t), flakes(t)), { meta: { change: true } });
+shot(j2, j3, (ctx, l, t) => scene(ctx, t, cm67b, DUSK, c => { winter(c, t); if (t > tP) inkSmear(c, t); fig(c, b67b, t); if (t < tP + .05) { const h = hP(t); circle(c, h[0], h[1], 29); fillStroke(c, VIO, 7); } }, SCARF(b67b, t), flakes(t)), { meta: { change: true } });
 // 67c-68a. the warm house; he reaches for the wreath, and the past opens
 const WR = [960, FLOOR - 330], tW = j4 + .15, b68 = wbix({ x: 560, y: FLOOR + 60, s: 520, flip: 1, autoTurn: true });
 b68.pose(j3 - 1, 'walk').face(j3 - 1, 'happy').look(j3 - 1, [.8, -.4]).move(j3 - .1, j3 + 1.2, 800, null, 'out').pose(j3 + 1.2, 'stand', { hands: { L: [-.35, .6], R: [.4, .5] }, blend: .2 }).grip(tW - .35, 99, 'R', () => [902, FLOOR - 322], .3).face(tW + .25, 'shock').look(tW + .3, [.7, -.7]);
 const cm68 = pan(j3, { x: 860, y: 590, z: 1.18 }, j5, { x: 920, y: 580, z: 1.36 });
-shot(j3, j5, (ctx, l, t) => { const k = clamp((t - tW - .1) / 1.5); ctx.save(); cm68.apply(ctx, t); lit(ctx, t, { ...DUSK, draw: c => { winter(c, t); snowFall(c, t, 60); if (k <= 0) fig(c, b68, t); }, over: k > 0 ? undefined : SCARF(b68, t) }); if (k > 0) { touchRing(ctx, ...WR, k, q => lit(q, t, { ...GREY, draw: g => street47(g, t, { year: '1647' }) }), 1500); drop(ctx, b68.x(t), b68.o.y + 6, 520); b68.draw(ctx, t); } flakes(t)(ctx); ctx.restore(); }, { meta: { stake: true, change: true } });
+shot(j3, j5, (ctx, l, t) => { const k = clamp((t - tW - .1) / 1.5); ctx.save(); cm68.apply(ctx, t); lit(ctx, t, { ...DUSK, draw: c => { winter(c, t); snowFall(c, t, 60); if (k <= 0) fig(c, b68, t); }, over: k > 0 ? undefined : SCARF(b68, t) }); if (k > 0) { touchRing(ctx, ...WR, k, q => lit(q, t, { ...GREY, draw: g => street47(g, t, { year: 'ENGLAND 1647' }) }), 1500); drop(ctx, b68.x(t), b68.o.y + 6, 520); b68.draw(ctx, t); } flakes(t)(ctx); ctx.restore(); }, { meta: { stake: true, change: true } });
 // 68b. somebody else has the stamp
 const tS = w(52, 'stamp') + .06, p68 = purit('purA', 630, FLOOR + 60, 620, 1), b68b = wbix({ x: 1270, y: FLOOR + 80, s: 500, flip: -1 });
 p68.pose(j5 - 1, 'stand', { hands: { L: [-.35, .55] } }).face(j5 - 1, 'angry').look(j5 - 1, [.9, -.2]).grip(j5 - 1, 99, 'R', t => lerp2([730, 690], [826, FLOOR - 330], press(t, tS, .6))); holdStamp(p68, 132, -Math.PI / 2);
 b68b.pose(j5 - 1, 'stand', { hands: { L: [-.45, .4], R: [.45, .4] } }).face(j5 - 1, 'worried').look(j5 - 1, [.9, -.1]).face(tS + .05, 'shock');
 const cm68b = pan(j5, { x: 930, y: 570, z: 1.16 }, j6, { x: 950, y: 565, z: 1.28 }).hit(tS, 16, .3);
-shot(j5, j6, (ctx, l, t) => scene(ctx, t, cm68b, GREY, c => { street47(c, t, { year: '1647' }); if (t > tS + .03) inkPrint(c, ...WR, 236, -.08, false, '#5a30cc', 1, .88); fig(c, b68b, t); fig(c, p68, t); }, SCARF(b68b, t), flakes(t)), { meta: { stake: true, change: true } });
+shot(j5, j6, (ctx, l, t) => scene(ctx, t, cm68b, GREY, c => { street47(c, t, { year: 'ENGLAND 1647' }); if (t > tS + .03) inkPrint(c, ...WR, 236, -.08, false, '#5a30cc', 1, .88); fig(c, b68b, t); fig(c, p68, t); }, SCARF(b68b, t), flakes(t)), { meta: { stake: true, change: true } });
 // 69a. he looks for Christmas in the book, then turns it upside down
 const tF = w(53, 'never') - .05, rotB = t => Math.PI * ease(clamp((t - tF) / .4)) + (t > tF + .5 && t < tF + 1.3 ? .07 * Math.sin((t - tF) * 34) : 0), p69 = purit('purB', 760, FLOOR + 300, 860, 1, { turn: .15 });
 p69.pose(j6 - 1, 'stand').face(j6 - 1, 'determined').look(j6 - 1, [0, .8]).face(tF + .5, 'bored').look(w(53, 'christmas') + .1, [0, 0]).grip(j6 - 1, 99, 'L', t => [548, 838 + 14 * Math.sin(rotB(t))]).grip(j6 - 1, 99, 'R', t => [972, 838 - 14 * Math.sin(rotB(t))]);
