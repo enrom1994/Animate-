@@ -10,7 +10,7 @@ PAUSE = {1: .5, 3: .8, 4: .9, 5: .9, 7: .8, 8: 1.3, 9: .8, 10: .8, 13: .9, 14: .
  66: .7, 67: 1.2, 68: 2.0, 69: 1.0, 70: .8, 71: .9, 72: 1.5, 73: .6, 74: .9, 75: 1.0, 76: 1.3, 77: .9, 78: .8, 79: .9, 80: 1.2, 81: 2.0, 82: 1.6, 83: 3.0}
 INNER = {3: .5, 4: .6, 6: .6, 8: .7, 10: .6, 26: .6, 27: .6, 43: .7, 52: .7, 60: .6, 61: .6, 66: .5, 69: 1.4, 76: .6}
 # One line was added after line 1 (draft 5): every key from 2 up moves by one.
-SPLIT, PAUSE, INNER = [{(k + 1 if k >= 2 else k): v for k, v in d.items()} for d in (SPLIT, PAUSE, INNER)]; PAUSE[2] = .9
+SPLIT, PAUSE, INNER = [{(k + 1 if k >= 2 else k): v for k, v in d.items()} for d in (SPLIT, PAUSE, INNER)]; PAUSE[2] = .9; SPLIT[2] = ['You hunt']; INNER[2] = .7; SPLIT[15] = ['You ask'] and SPLIT.get(15, [])
 OUT = []
 for n, t in enumerate(S, 1):
     parts = [t]

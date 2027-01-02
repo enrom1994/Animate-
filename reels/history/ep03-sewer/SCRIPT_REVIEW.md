@@ -22,3 +22,6 @@ Also taken: the river turns while he taps, whose water it is, rats felt in the d
 ## Round 3 (draft 4): APPROVE, cleared for voice
 Delivery notes taken: real silence after line 65, full pauses after 68 and after "You stop breathing", the clink sounds before the last line.
 **Owner:** script approved (2 January 2027), on the reviewer's approval. The owner chose no opinion line for this film, so rule 23 is waived here.
+
+## Round 4 (draft 5: new title, job named early): three small changes, then APPROVE
+Taken word for word: line 2 names the job ("You hunt for lost money in the sewers"), line 5 "It may be the worst job in London, but...", line 14 loses the clerks (they repeat line 5), line 77 asks the new title's question. **Cleared for voice.** Owner chose the title and the new opening on 2 January 2027.

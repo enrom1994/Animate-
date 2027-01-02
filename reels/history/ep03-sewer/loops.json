@@ -10,8 +10,8 @@
   },
   {
    "q": "Can anybody get rich from the worst job in history?",
-   "open": "It's one of the worst jobs",
-   "close": "So can you get rich",
+   "open": "It may be the worst job",
+   "close": "So can you get rich down there?",
    "big": true
   },
   {
@@ -27,7 +27,7 @@
   },
   {
    "q": "What is the catch?",
-   "open": "That's more than many",
+   "open": "You ask what the catch",
    "close": "Under every grating"
   },
   {
@@ -104,7 +104,7 @@
   {
    "q": "What kind of job is this?",
    "open": "This is your job.",
-   "close": "It's one of the worst jobs"
+   "close": "It may be the worst job"
   }
  ],
  "peaks": [

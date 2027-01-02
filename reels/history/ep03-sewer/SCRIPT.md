@@ -6,10 +6,10 @@ Title: "Could You Get Rich in Victorian London?"
 ## OPENING: THE LUMP
 
 1. Your arms are full of more money than you've ever held, and it's about to drown you.
-2. This is your job.
+2. This is your job. You hunt for lost money in the sewers.
 3. You're in a tunnel under London in 1850, in the dark, and the water that was at your ankles is already at your knees.
 4. The money is a lump of lost coins, all rusted together, about as heavy as a sack of potatoes. You can carry it. But you can't carry it and get out.
-5. It's one of the worst jobs in history, and it pays better than many office jobs. So can anybody really get rich down here?
+5. It may be the worst job in London, but it pays better than many office jobs. So can anybody really get rich down here?
 6. One coin comes loose, and it falls.
 
 ## THE SIXPENCE
@@ -21,7 +21,7 @@ Title: "Could You Get Rich in Victorian London?"
 11. Most people would go home. But you haven't got one.
 12. Tom looks you over, and he's pleased, because you're small, and there are tunnels down there that he doesn't fit into anymore.
 13. He searches the sewers for whatever London has dropped, and it pays about six shillings a day. Some farm workers made eight in a week.
-14. That's more than many office clerks got. You ask what the catch is, and he hands you a pole.
+14. You ask what the catch is, and he hands you a pole.
 
 ## UNDER THE CITY
 
@@ -102,7 +102,7 @@ Title: "Could You Get Rich in Victorian London?"
 74. You've lost the gold and you've lost the hammer. But Tom puts a hand in his pocket, and he says that a deal is a deal.
 75. It's your sixpence. You did come down and get it.
 76. And you've still got the sock.
-77. So can you get rich from the worst job in history? Rich, probably not. But Mayhew thought that with a little care, any of these men could have lived well. It was never the sewer that kept them poor.
+77. So can you get rich down there? Rich, probably not. But Mayhew thought that with a little care, any of these men could have lived well. It was never the sewer that kept them poor.
 78. You get a job flushing the tunnels, with permission this time, and they only take you because you don't drink. It's the same smell for half the money, but every week a little of it goes in the sock.
 79. Eight years later the river stinks so badly that Parliament soaks its curtains in chemicals, just to get through the day.
 80. By then you've got a warm room and new boots, and you're walking home to supper, past the old grating, with that sixpence in your hand.
