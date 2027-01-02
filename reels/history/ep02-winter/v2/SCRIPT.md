@@ -90,7 +90,7 @@ Title and thumbnail stay: "How People Survived the Coldest Winter in 500 Years",
 62. After the thaw, the frost came back, and it killed the wheat in the ground. That wheat was next summer's bread, and bread is most of what you eat.
 63. The cold couldn't get into your house, so it went for your food.
 64. Now the price of wheat climbs to six times what it was, and hungry crowds stop the grain carts.
-65. Not far from here, a priest wrote that people were baking bread out of ferns and acorns. You try the fern one, and you try not to make a face, because Jeanne is watching.
+65. Not far from here, a priest wrote that people were baking bread out of ferns and acorns. You try the fern one, but you try not to make a face, because Jeanne is watching.
 66. The same priest wrote that one in five of his people died.
 67. At your table the slices get thinner, and Grandfather keeps sliding his over to Jeanne. He says he isn't hungry.
 68. And you believe him.
