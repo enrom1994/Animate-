@@ -120,3 +120,7 @@ Example: `reels/history/ep01-illegal/v3/web/look.js`.
 ## Body shapes (2 January 2027)
 `build: { hip, torso, leg: [a, b], arm: [a, b], headR, headOff, w, sh: [near, far] }` on a classic actor changes its proportions (units = `s`), so one rig makes a giant or a barrel of a man
 at the same line weight. `w` is the body's width. `whiskers: '#eee'` draws bushy side whiskers, `patch: '#221c22'` an eye patch; both belong to the face code. Example: Long Tom and One-Eyed George in `reels/history/ep03-sewer/web/base.js`.
+
+`mask: (ctx, x, y, r, flip) => {}` on an actor draws over the face (a scarf pulled up over the nose); `wear` draws under it (hats, beards).
+
+`FX.splash`, `FX.dust` and the others are functions: call `FX.splash(ctx, t, x, y, t0, size, colour)`. Spreading one into `particles({...FX.splash})` draws nothing and gives no error.

@@ -2,6 +2,8 @@
 const WORDS = [], SHOTS = [];
 const w = (n, word, k = 0) => WT[n].w.filter(x => x[0] === word)[k][1];
 const add = (start, end, draw, meta = {}, tr = 'cut', dir) => SHOTS.push({ start, end, tr, dir, meta, draw });
+// a splash or a puff of dust. o = { t0, x, y, s, fx: 'splash' | 'dust' | 'mud' }
+const hit2 = (ctx, t, o) => o.fx === 'mud' ? FX.splash(ctx, t, o.x, o.y, o.t0, o.s || 1, '#6f604c') : FX[o.fx](ctx, t, o.x, o.y, o.t0, o.s || 1, o.fx === 'splash' ? '#a9c9bd' : undefined);
 const GOLD = '#ffb84a', DARK = '#10151a', SOUND = '#cfdde0', GLOW = '255,196,104';
 function brush(g, x, y, ww, h, n, seed, col, a = .25, lw = 5) { const r = rng(seed); g.save(); g.globalAlpha *= a; g.strokeStyle = col; g.lineCap = 'round'; for (let i = 0; i < n; i++) { const X = x + r() * ww, Y = y + r() * h, L = 40 + r() * 130; g.lineWidth = lw * (.4 + r()); g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + L / 2, Y + (r() - .5) * 8, Math.min(X + L, x + ww), Y + (r() - .5) * 8); g.stroke(); } g.restore(); }
 const mixHex = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };

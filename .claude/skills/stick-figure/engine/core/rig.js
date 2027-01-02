@@ -314,6 +314,7 @@ function drawFigure(ctx, f) {
   if (f.wear) f.wear(ctx, headX, headY, hr, fl);   // and the part in front (beards, caps), under the face
   if (f.hat !== 'crown') curl();
   drawFace(ctx, headX, headY, hr, f.face, fl, f, st.outline * s, f.style === 'trait' ? ink : INK);
+  if (f.mask) f.mask(ctx, headX, headY, hr, fl);   // worn over the face (a scarf pulled up)
   ctx.restore();
   }
   const qb = arm('R', ink); hand(qb, ink, 'R');

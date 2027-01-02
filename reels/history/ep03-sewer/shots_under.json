@@ -1,0 +1,238 @@
+{
+ "shots": [
+  [
+   0,
+   5.09
+  ],
+  [
+   5.09,
+   10.04
+  ],
+  [
+   10.04,
+   13.95
+  ],
+  [
+   13.95,
+   15.5
+  ],
+  [
+   15.5,
+   19.82
+  ],
+  [
+   19.82,
+   24.23
+  ],
+  [
+   24.23,
+   28.6
+  ],
+  [
+   28.6,
+   31.110000000000003
+  ],
+  [
+   31.110000000000003,
+   36.64
+  ],
+  [
+   36.64,
+   40.650000000000006
+  ],
+  [
+   40.650000000000006,
+   42.27
+  ],
+  [
+   42.27,
+   44.830000000000005
+  ],
+  [
+   44.830000000000005,
+   48.19
+  ],
+  [
+   48.19,
+   52.72
+  ],
+  [
+   52.72,
+   57.51
+  ],
+  [
+   57.51,
+   59.940000000000005
+  ],
+  [
+   59.940000000000005,
+   64.55
+  ],
+  [
+   64.55,
+   67.77000000000001
+  ],
+  [
+   67.77000000000001,
+   70.97
+  ],
+  [
+   70.97,
+   75.96
+  ],
+  [
+   75.96,
+   78.11999999999999
+  ],
+  [
+   78.11999999999999,
+   81.63
+  ],
+  [
+   81.63,
+   85.16999999999999
+  ],
+  [
+   85.16999999999999,
+   90.56
+  ],
+  [
+   90.56,
+   93.61
+  ],
+  [
+   93.61,
+   100.13
+  ],
+  [
+   100.13,
+   102.73
+  ]
+ ],
+ "meta": [
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true,
+   "kind": "wide"
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  }
+ ]
+}
