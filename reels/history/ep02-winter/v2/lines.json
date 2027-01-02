@@ -267,7 +267,8 @@
   "line": 38,
   "text": "At the palace dinners, ice falls into the glasses.",
   "voice": "At the palace dinners, ice falls into the glasses.",
-  "pause": 0.35
+  "pause": 0.35,
+  "seed": 11
  },
  {
   "line": 39,
@@ -525,7 +526,8 @@
   "line": 71,
   "text": "You've seen the wheat.",
   "voice": "You've seen the wheat.",
-  "pause": 0.5
+  "pause": 0.5,
+  "seed": 11
  },
  {
   "line": 71,
