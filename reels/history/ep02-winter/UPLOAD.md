@@ -1,7 +1,7 @@
 # Everyday Life in History, ep. 2: the winter of 1709: upload sheet
 
 **File:** `ep02_winter_upload.mp4` (1920×1080, 30 fps, 9:25). Not in git. Rebuild: `bash tools/renderall.sh`, then the encode line at the bottom.
-**Subtitles:** `subtitles.srt`, English. **Thumbnail:** made by the owner in ChatGPT from `thumb/PROMPT.md`. It may only show things that are in the film.
+**Subtitles:** `subtitles.srt`, English. **Thumbnail:** `thumb/thumbnail_final.jpg` (2 January 2027), made by the owner in ChatGPT from `thumb/PROMPT.md`. It may only show things that are in the film.
 
 ## Before you press publish
 1. **Listen once, start to finish.** Voice, music and effects were checked by measurement and speech recognition, not by ear. Listen for the French names: Mâcon, Jeanne, Luc, couvre-feu.
@@ -15,6 +15,8 @@ How People Survived the Coldest Winter in 500 Years
 ## Description
 ```
 France, January 1709. The last log is burning, the bucket by the fire has frozen solid, and six people share one bed with a cow standing beside it. This is one night on one small farm, and the year that came after it.
+
+Watch next: Could You Get Through One Day Without Breaking the Law? https://youtu.be/A6GD0PjhFpA
 
 The family is invented. The cold, the prices, the banned seed and the numbers come from the sources below.
 
