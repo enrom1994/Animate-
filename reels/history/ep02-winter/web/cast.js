@@ -87,5 +87,5 @@ function cow(ctx, x, y, s, o = {}) {
   body(); ctx.fillStyle = C.cow; ctx.fill(); ctx.save(); body(); ctx.clip(); ellipse(ctx, s * .16, top + s * .1, s * .17, s * .15, .3); ctx.fillStyle = C.patch; ctx.fill(); ellipse(ctx, s * .47, top + s * .3, s * .12, s * .12); ctx.fill(); ellipse(ctx, -s * .12, top + s * .4, s * .1, s * .07); ctx.fill(); ctx.fillStyle = 'rgba(40,20,50,.13)'; ctx.fillRect(-s, y - s * .19, s * 2, s * .2); ctx.restore(); body(); ctx.lineWidth = l; ctx.strokeStyle = INK; ctx.stroke();
   ellipse(ctx, s * .27, y - s * .1, s * .055, s * .035); st_(ctx, C.muzzle, l * .8);
   ctx.restore();
-  const hx = x + dir * s * .47, hy = top + s * .1; cowBell(ctx, x + dir * s * .425, top + s * .3, s * .13, Math.sin(t * 1.7) * .06); cowHead(ctx, hx, hy, s * .36, o);
+  const hx = x + dir * s * .47, hy = top + s * .1; cowBell(ctx, x + dir * s * .425, top + s * .3, s * .13, o.bell ?? Math.sin(t * 1.7) * .06); cowHead(ctx, hx, hy, s * .36, o);
 }

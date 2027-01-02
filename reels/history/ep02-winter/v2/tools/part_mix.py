@@ -17,6 +17,8 @@ wind, fire = LB + 'ambience/wind_blowing_ambience_mixkit2658.mp3', LB + 'fire/ca
 def s0(n): return W[str(n)]['s']
 def s1(n): return W[str(n)]['e']
 SILENCE = []
+# the cow bell: made here, two strikes, dull bronze
+tt = np.arange(int(1.6 * SR)) / SR; bell = sum(g * np.exp(-tt * d) * np.sin(2 * np.pi * f * tt) for f, g, d in [(540, 1, 6), (815, .7, 8), (1370, .5, 11), (2210, .3, 16), (3120, .2, 22)]); b2 = bell.copy(); q = int(.21 * SR); b2[q:] += .8 * bell[:-q]
 exec(open(f'tools/cues_{PART}.py').read())
 env = np.convolve(np.abs(vo), np.ones(4800) / 4800, 'same'); duck = 1 - .35 * np.clip(env / .05, 0, 1)
 mix = vo + fx * duck + amb * (1 - .3 * np.clip(env / .05, 0, 1)); 
