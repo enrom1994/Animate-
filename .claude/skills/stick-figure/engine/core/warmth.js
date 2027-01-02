@@ -15,16 +15,30 @@ function poolPath(ctx, t, p, k) {
 }
 function warmth(ctx, t, o) {
   const T = ctx.getTransform(), a = wbuf('warm'), b = wbuf('cold'), keep = o.keep ?? .4;
-  a.setTransform(T); a.save(); o.draw(a); a.restore(); a.setTransform(1, 0, 0, 1, 0, 0);
+  const faces = [], mark = window.markFace;   // remember where the faces are, so no pen stroke crosses one
+  if (o.ink) window.markFace = (g, x, y, r, n) => { if (mark) mark(g, x, y, r, n); const q = g.getTransform(), p = q.transformPoint(new DOMPoint(x, y)); faces.push([p.x, p.y, r * Math.hypot(q.a, q.b)]); };
+  a.setTransform(T); a.save(); o.draw(a); a.restore(); a.setTransform(1, 0, 0, 1, 0, 0); window.markFace = mark;
   b.filter = `saturate(${keep}) brightness(${o.dim ?? .82})`; b.drawImage(a.canvas, 0, 0); b.filter = 'none';
   flat(b, 'multiply', o.mul || '#6f93d2'); flat(b, 'lighten', o.floor || '#101B33');
   if (o.warm !== false) { flat(a, 'multiply', '#ffe6bf'); flat(a, 'soft-light', '#ff9a3c', o.warmAmt ?? .4); }
+  if (o.ink) return inkWarmth(ctx, t, o, T, a, b, faces);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(b.canvas, 0, 0); ctx.restore();
   for (const [k, al] of o.bands || [[1, .3], [.8, .5], [.6, 1]]) {
     const P = (o.pools || []).filter(p => p.r > 1); if (!P.length) break;
     ctx.save(); ctx.beginPath(); for (const p of P) poolPath(ctx, t, p, k); ctx.clip();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = al; ctx.drawImage(a.canvas, 0, 0); ctx.restore();
   }
+}
+// ink: .1-.35 = the second look (2 January 2027): soft firelight with a flicker, pen hatching where the cold is, darker corners. Needs core/ink.js for the hatching.
+function inkWarmth(ctx, t, o, T, a, b, faces) {
+  const P = (o.pools || []).filter(p => p.r > 1), fl = 1 + .025 * Math.sin(t * 8.3) + .02 * Math.sin(t * 13.7 + 1), spot = (g, grow, stops) => { g.setTransform(T); for (const p of P) { g.save(); g.translate(p.x, p.y); g.scale(1, (p.ry || p.r) / p.r); const r = p.r * grow * fl, q = g.createRadialGradient(0, 0, 0, 0, 0, r); for (const [u, al] of stops) q.addColorStop(u, `rgba(0,0,0,${al})`); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); g.restore(); } g.setTransform(1, 0, 0, 1, 0, 0); };
+  for (const [cross, grow, al] of [[false, 1.05, o.ink], [true, 1.75, o.ink * .8]]) { const h = wbuf('pen'); hatchFill(h, T, cross, 1); h.globalCompositeOperation = 'destination-out'; spot(h, grow, [[0, 1], [.7, .9], [1, 0]]); h.fillStyle = '#000'; for (const [x, y, r] of faces) { h.beginPath(); h.arc(x, y, r * .97, 0, TAU); h.fill(); } b.globalAlpha = al; b.drawImage(h.canvas, 0, 0); b.globalAlpha = 1; }
+  // the corners furthest from the fire sink
+  const m = wbuf('far'); m.fillStyle = o.corner || 'rgba(8,14,34,.5)'; m.fillRect(0, 0, W, H); m.globalCompositeOperation = 'destination-out'; spot(m, 2.1, [[0, 1], [.55, .9], [1, 0]]); b.drawImage(m.canvas, 0, 0);
+  const c = wbuf('glow'); spot(c, 1.12, [[0, 1], [.5, 1], [.74, .8], [.9, .32], [1, 0]]); c.globalCompositeOperation = 'source-in'; c.drawImage(a.canvas, 0, 0);
+  // light pools on things: the middle of the fire's reach glows
+  const q = wbuf('core'); spot(q, .7, [[0, .55], [1, 0]]); q.globalCompositeOperation = 'source-in'; flat(q, 'source-in', o.key || '#ffb45e'); 
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(b.canvas, 0, 0); ctx.drawImage(c.canvas, 0, 0); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = o.glow ?? .5; ctx.drawImage(q.canvas, 0, 0); ctx.restore();
 }
 // a thin light edge round something dark, so black limbs never vanish outside the pool
 function rimmed(ctx, draw, col = '#8FB3D9', w = 3) {
