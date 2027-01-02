@@ -10,7 +10,7 @@ const WEAR = {
   grandpa: { back() {}, front(ctx, x, y, r, fl) {
     const l = ln(r), d = -fl, sw = Math.sin((window.__T || 0) * 1.4) * r * .04;
     ctx.beginPath(); ctx.moveTo(x - r * .97, y + r * .12); ctx.bezierCurveTo(x - r * .8, y + r * .9, x - r * .3, y + r * 1.5, x - d * r * .1, y + r * 1.9); ctx.bezierCurveTo(x + r * .3, y + r * 1.5, x + r * .8, y + r * .9, x + r * .97, y + r * .12); ctx.quadraticCurveTo(x + r * .7, y + r * .68, x, y + r * .64); ctx.quadraticCurveTo(x - r * .7, y + r * .68, x - r * .97, y + r * .12); ctx.closePath(); st_(ctx, C.gbeard, l);
-    ctx.beginPath(); ctx.moveTo(x - d * r * 1.02, y - r * .3); ctx.bezierCurveTo(x - d * r * .95, y - r * 1.5, x + d * r * .5, y - r * 1.75, x + d * r * 1.35, y - r * 1.05); ctx.bezierCurveTo(x + d * r * 1.75, y - r * .72, x + d * r * 1.8, y - r * .2, x + d * r * 1.62 + sw, y + r * .28); ctx.bezierCurveTo(x + d * r * 1.5, y - r * .2, x + d * r * 1.3, y - r * .45, x + d * r * 1.02, y - r * .3); ctx.closePath(); st_(ctx, C.gcap, l);
+    ctx.beginPath(); ctx.moveTo(x - d * r * 1.02, y - r * .36); ctx.bezierCurveTo(x - d * r * .95, y - r * 1.5, x + d * r * .5, y - r * 1.75, x + d * r * 1.35, y - r * 1.05); ctx.bezierCurveTo(x + d * r * 1.75, y - r * .72, x + d * r * 1.8, y - r * .2, x + d * r * 1.62 + sw, y + r * .28); ctx.bezierCurveTo(x + d * r * 1.5, y - r * .2, x + d * r * 1.3, y - r * .45, x + d * r * 1.02, y - r * .36); ctx.quadraticCurveTo(x, y - r * .72, x - d * r * 1.02, y - r * .36); ctx.closePath(); st_(ctx, C.gcap, l);
     circle(ctx, x + d * r * 1.62 + sw, y + r * .38, r * .19); st_(ctx, '#dfe6ee', l * .8);
     band(ctx, x, y, r, '#dfe6ee', l * .8, -.3);
   } },
@@ -45,7 +45,7 @@ function bust(ctx, who, x, y, d, o = {}) {
   circle(ctx, x, y, r); ctx.lineWidth = ln(r); ctx.strokeStyle = INK; ctx.stroke();
   WEAR[who].front(ctx, x, y, r, o.capDir || fl);
   if (who === 'bix') { ctx.save(); ctx.translate(x - r * .1, y - r * .95); ctx.rotate(Math.sin(t * 2) * .05); for (const [w, c] of [[r * .3, INK], [r * .17, '#3a2618']]) { ctx.beginPath(); ctx.moveTo(0, r * .12); ctx.bezierCurveTo(-r * .1, -r * .8, r * .8, -r, r * .62, -r * .48); ctx.quadraticCurveTo(r * .45, -r * .22, r * .22, -r * .42); ctx.lineCap = 'round'; ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(); } ctx.restore(); }
-  drawFace(ctx, x, y + (who === 'father' ? r * .02 : r * .08), r, m, 1, { turn: o.turn ?? .3, look: o.look || [0, 0], blink: o.blink || 0, talk: o.talk || 0, chatter: o.chatter || 0 }, ln(r), INK);
+  drawFace(ctx, x, y + (who === 'father' ? r * .02 : who === 'grandpa' ? r * .17 : r * .08), r, m, 1, { turn: o.turn ?? .3, look: o.look || [0, 0], blink: o.blink || 0, talk: o.talk || 0, chatter: o.chatter || 0 }, ln(r), INK);
   if (who === 'father') { ctx.lineWidth = r * .17; ctx.strokeStyle = C.fbeard; ctx.lineCap = 'round'; for (const q of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + r * .1 + q * r * .13, y - r * .3); ctx.lineTo(x + r * .1 + q * r * .55, y - r * .38); ctx.stroke(); } }
   ctx.restore();
   if (window.markFace) window.markFace(ctx, x, y, r, who);

@@ -17,4 +17,5 @@ put(F + 'crack_443293.mp3', BG, .9); put(F + 'snap_546121.mp3', BG + .02, .55); 
 put(WD, w(33, "isn't") + .1, .35)
 put(F + 'crack_403645.mp3', w(33, 'split'), .6); put(F + 'crack_443293.mp3', w(33, 'bottom') + .1, .6)
 put(AIR, w(34, 'disappears'), .22)
+put(LB + 'animal/sleep_soft_snore_mixkit1911.mp3', 42.6, .05, 1.6)
 SILENCE = []

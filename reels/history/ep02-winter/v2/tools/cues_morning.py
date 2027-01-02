@@ -10,4 +10,5 @@ for i in range(6): put(WD, T83 + 1.3 + i * .36, .07, .25)
 for i in range(10): put(F + 'snap_322411.mp3', w(57, 'kills') + .1 + i * .13, .08)
 put(F + 'crack_443293.mp3', BR + .02, .75); put(F + 'glass_566446.mp3', BR + .2, .2, 1.2)
 for i in range(6): put(TH, T87 + .1 + i * .27, .12, .3)
+FA = LB + 'ambience/people_in_fair_ambience_and_laughter_mixkit368.mp3'; put(FA, T80 + .35, .07, min(1.6, TDR - T80)); put(FA, T88 + .4, .07, 1.8)
 SILENCE = []

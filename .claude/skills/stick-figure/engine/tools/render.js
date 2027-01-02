@@ -21,10 +21,10 @@ const fs = require('fs');
   if (mode === 'count') { console.log('SHOTS', await page.evaluate(() => (window.SHOT_SPANS || SHOTS).length)); await browser.close(); return; }
   if (mode === 'stills') {
     const times = process.argv[3].split(',').map(Number);
-    fs.mkdirSync('stills', { recursive: true });
+    const SD = process.env.STILLS || 'stills'; fs.mkdirSync(SD, { recursive: true });
     for (const t of times) {
       const d = await page.evaluate(f => { renderFrame(f); return grab(.9); }, Math.round(t * 30));
-      fs.writeFileSync(`stills/s_${t.toFixed(2)}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
+      fs.writeFileSync(`${SD}/s_${t.toFixed(2)}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
     }
   } else if (mode === 'segments') {
     // node render.js segments i,j,k  -> renders those shot indices to seg/shot_XX.mp4

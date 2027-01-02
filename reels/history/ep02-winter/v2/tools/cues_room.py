@@ -13,4 +13,5 @@ put(TH, HE + .2, .32, .6); put(LB + 'foley/on_or_off_light_switch_tap_mixkit2585
 put(TH, w(22, 'hands') + .25, .2, .5)
 put(AN + 'chickens_clucking_short_mixkit1772.mp3', w(23, 'hens') + .15, .16, 1.6)
 put(TH, w(23, 'pig') + .35, .2, .6)
+put(AN + 'man_strong_snore_mixkit2478.mp3', w(23, 'snoring') + .25, .13, 1.1)
 SILENCE = []
