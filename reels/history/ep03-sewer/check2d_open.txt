@@ -1,0 +1,3 @@
+check2d ep03-sewer: 0 errors, 2 warnings
+WARN  FACE-CUT           43.00-43.33 s  p1760's face is 80% off the frame
+WARN  FACE-CUT           43.17-43.33 s  p260's face is 89% off the frame
