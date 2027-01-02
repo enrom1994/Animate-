@@ -3,6 +3,11 @@
 <canvas id="c"></canvas>
 <script src="format.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/lib.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/rig.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/tl.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/fx.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/warmth.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/ink.js"></script>
 <script src="../../web/words.js"></script><script src="../../web/cast.js"></script><script src="../../web/sets.js"></script><script src="../../web/shots.js"></script>
-<script>const WT = {};</script><script src="../../web/night.js"></script><script src="pov.js"></script><script src="look.js"></script>
+<script src="../../web/geo.js"></script><script src="pov.js"></script>
+<script>
+// the film is built in parts, each with its own clock: ?part=open. tools/part_audio.py makes <part>_timing.js. look.js is the look test (?part=look)
+const PART = new URLSearchParams(location.search).get('part') || 'open';
+for (const f of [...(PART === 'look' ? [] : [PART + '_timing']), '../../web/night', 'base', PART]) document.write('<script src="' + f + '.js"><\/script>');
+</script>
 <script src="../../../../../.claude/skills/stick-figure/engine/core/main.js"></script><script src="../../../../../.claude/skills/stick-figure/engine/core/probe2d.js"></script>
 </body></html>

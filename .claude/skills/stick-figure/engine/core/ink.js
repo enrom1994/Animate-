@@ -40,7 +40,8 @@ function inked(ctx, draw, o) {   // o.box = [half width, up, down] in world unit
   const x0 = Math.max(0, Math.floor(c.x + PADI - bx[0] * z)), y0 = Math.max(0, Math.floor(c.y + PADI - bx[1] * z)), x1 = Math.min(PW, Math.ceil(c.x + PADI + bx[0] * z)), y1 = Math.min(PH, Math.ceil(c.y + PADI + bx[2] * z)), rw = x1 - x0, rh = y1 - y0; if (rw < 2 || rh < 2) return;
   const B = k => { const key = 'p' + k; let cv = _ib[key]; if (!cv) { cv = _ib[key] = document.createElement('canvas'); cv.width = PW; cv.height = PH; cv.getContext('2d').save(); } const g = cv.getContext('2d'); g.restore(); g.save(); g.clearRect(0, 0, PW, PH); g.beginPath(); g.rect(x0, y0, rw, rh); g.clip(); return g; };
   const put = (g, cv, dx, dy) => g.drawImage(cv, x0, y0, rw, rh, x0 + dx, y0 + dy, rw, rh), full = (g, col) => { g.fillStyle = col; g.fillRect(x0, y0, rw, rh); };
-  const T2 = new DOMMatrix([T.a, T.b, T.c, T.d, T.e + PADI, T.f + PADI]), f = B('fig'); f.save(); f.setTransform(T2); draw(f); f.restore();
+  const T2 = new DOMMatrix([T.a, T.b, T.c, T.d, T.e + PADI, T.f + PADI]), f = B('fig'), mk = window.markFace; if (mk) window.markFace = (g, x, y, r, n) => mk({ getTransform: () => { const q = g.getTransform(); q.e -= PADI; q.f -= PADI; return q; } }, x, y, r, n);   // the bigger canvas must not shift where the checks think a face is
+  f.save(); f.setTransform(T2); draw(f); f.restore(); window.markFace = mk;
   if (o.tint) { f.globalCompositeOperation = 'source-atop'; full(f, o.tint); f.globalCompositeOperation = 'source-over'; }
   const dx = o.from[0] - at[0], dy = o.from[1] - at[1], n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, w = (o.w || 26) * z, ew = (o.edge ?? 5) * z;
   const far = (k, d) => { const s = B(k); put(s, f.canvas, 0, 0); s.globalCompositeOperation = 'destination-out'; put(s, f.canvas, ux * d, uy * d); return s; };
