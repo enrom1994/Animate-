@@ -42,3 +42,14 @@ Round 1, 2 January 2027. Two reviewers who did not make the film. Neither can he
 | 5:20 | The neighbour stops shivering | Fixed |
 | 5:17 | The driver holds no reins | Fixed |
 | 1:28 | Log in the air without a hand | Left: Father is tossing it, and it lasts under half a second |
+
+**Graphic designer: PUBLISH** (on the final 12:26 cut). All 7 must-fixes fixed, no new blocking fault. Thumbnail still approved.
+
+Left as they are, by the designer's own advice not worth delaying the upload (take them only if the film is rendered again):
+- 1:05.3 his right hand hangs beside the slice for half a second.
+- 4:22.3 the log looks smaller just after the cut (first choice if anything is redrawn).
+- 4:15.6 the ice comes down the pile with a straight edge for a quarter of a second.
+- 6:28.3 his slice of bread grows on the plate, then shrinks.
+- Small: ear tip near his cheek at 0:12.5, green stems on gold ground at 7:09.4, logs between lowered hands for a frame or two at 4:32.4.
+
+**Both reviewers say publish, 2 January 2027.**
