@@ -1,0 +1,122 @@
+{
+ "voice": "story",
+ "retell": "You find a fortune in the sewer, but it's too heavy to carry out.",
+ "loops": [
+  {
+   "q": "Can you get rich from this, and keep it?",
+   "open": "So how much would you risk",
+   "close": "And the treasure hunters",
+   "big": true
+  },
+  {
+   "q": "Can the rock be got out?",
+   "open": "You're touching more money",
+   "close": "So you let go.",
+   "big": true
+  },
+  {
+   "q": "How did you end up here, with the police waiting?",
+   "open": "The tide is coming in",
+   "close": "What you don't see"
+  },
+  {
+   "q": "Who is down there?",
+   "open": "But it slips out",
+   "close": "That's how you meet"
+  },
+  {
+   "q": "What's the catch?",
+   "open": "So the worst job in London",
+   "close": "Under every grating"
+  },
+  {
+   "q": "Is there really money down here?",
+   "open": "For an hour",
+   "close": "So you push your arm"
+  },
+  {
+   "q": "What did the hoe hit?",
+   "open": "And that's when George",
+   "close": "It's pennies"
+  },
+  {
+   "q": "Why has nobody got it out?",
+   "open": "\"That'll stay there",
+   "close": "And four is the water"
+  },
+  {
+   "q": "What is the fifth danger?",
+   "open": "There's a fifth",
+   "close": "You just can't"
+  },
+  {
+   "q": "How do you move it?",
+   "open": "Unless you get",
+   "close": "You can't carry a rock"
+  },
+  {
+   "q": "What will Mr. Pike do?",
+   "open": "So you stop drinking",
+   "close": "And down at the river"
+  },
+  {
+   "q": "Will the roof hold?",
+   "open": "The rock is right",
+   "close": "Then the roof"
+  },
+  {
+   "q": "How do you get out?",
+   "open": "When the dust",
+   "close": "It's a grating"
+  },
+  {
+   "q": "What happens to the sixpence?",
+   "open": "You've lost the rock",
+   "close": "And the rock gets"
+  },
+  {
+   "q": "What do the rats know?",
+   "open": "They come out",
+   "close": "It's at your ankles"
+  },
+  {
+   "q": "Will you get a hand out?",
+   "open": "And you do the only",
+   "close": "\"Thank you very much,\" you say"
+  }
+ ],
+ "peaks": [
+  "You're touching more money",
+  "It's pennies and nails",
+  "You just can't",
+  "Then the roof",
+  "So you let go."
+ ],
+ "plants": [
+  {
+   "thing": "the sixpence down the grating",
+   "plant": "But it slips out",
+   "back": "It rolls across"
+  },
+  {
+   "thing": "Thank you very much",
+   "plant": "You lie down and",
+   "back": "\"Thank you very much,\" you say"
+  },
+  {
+   "thing": "the four dangers",
+   "plant": "Three is the roof",
+   "back": "One little tap."
+  },
+  {
+   "thing": "the rats",
+   "plant": "One is the rats",
+   "back": "And you do the only"
+  },
+  {
+   "thing": "Mr. Pike",
+   "plant": "And you look up",
+   "back": "And down at the river"
+  }
+ ]
+}
