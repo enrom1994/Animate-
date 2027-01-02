@@ -1,0 +1,5 @@
+check2d ep03-sewer: 0 errors, 4 warnings
+WARN  FACE-CUT           0.33-0.33 s  tom's face is 60% off the frame
+WARN  FACE-CUT           10.00-10.67 s  tom's face is 30% off the frame
+WARN  FACE-CUT           11.83-12.83 s  tom's face is 39% off the frame
+WARN  FACE-CUT           34.17-34.67 s  bix's face is 93% off the frame
