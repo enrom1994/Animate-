@@ -1,4 +1,4 @@
-check2d v2: 1 errors, 9 warnings
+check2d v2: 0 errors, 9 warnings
 WARN  FACE-CUT           13.67-13.67 s  bix's face is 48% off the frame
 WARN  HEADS-OVERLAP      13.83-14.17 s  bix's and grandpa's heads overlap
 WARN  FACE-CUT           17.50-17.83 s  mother's face is 49% off the frame
@@ -8,4 +8,3 @@ WARN  FACE-CUT           19.50-19.83 s  jeanne's face is 30% off the frame
 WARN  FACE-CUT           36.33-36.67 s  mother's face is 38% off the frame
 WARN  FACE-CUT           36.33-36.67 s  luc's face is 40% off the frame
 WARN  LIMB-ON-BODY       36.83-37.50 s  grandpa's hand is on jeanne's body (fine if meant: a push, a hug)
-ERROR LIMB-IN-HEAD       37.67-39.50 s  jeanne's arm goes through luc's head
