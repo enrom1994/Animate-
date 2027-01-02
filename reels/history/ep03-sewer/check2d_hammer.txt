@@ -1,0 +1,4 @@
+check2d ep03-sewer: 0 errors, 3 warnings
+WARN  FACE-CUT           34.17-35.50 s  drinker0's face is 30% off the frame
+WARN  FACE-CUT           35.67-36.83 s  pike's face is 66% off the frame
+WARN  FACE-CUT           41.00-41.83 s  pike's face is 63% off the frame
