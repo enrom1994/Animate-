@@ -30,3 +30,15 @@ Round 1, 2 January 2027. Two reviewers who did not make the film. Neither can he
 | 23 | various | designer | Grandfather's cap sliver and brows; sweat on hats 7:15; "5" badge 4:57; small text 2:48 and end card | Fixed. The cap's band meets the forehead with the brows below it; sweat and red cheeks are on the faces; the 5 has the same badge; bigger text |
 | 24 | 6:07 | designer | Fern and acorn bread appear from nowhere | Fixed. Mother kneads, the ferns and the acorns land, then one small green loaf appears and comes back in the next shot |
 | 25 | sound | designer | The fire crackles outdoors; wind before the wind turns; no cheers | Fixed where it was so: wind is almost silent until it turns, and rain is heard instead; soft laughter under both cheers. The fire was already off outdoors (its level is 0 there) |
+
+## Round 2, 2 January 2027
+
+**Video editor: PUBLISH.** 15 of 17 notes fixed; the other two are optional (a log in the air for under half a second at 1:28; the seating order of the others differs between the oval and the side view).
+
+| Film time | Note | Answer |
+|---|---|---|
+| 7:52-7:57 | New fault: Jeanne's forearm floats while she holds the bean | Fixed. Shoulder, elbow and raised hand all show |
+| 7:09 | Grandfather pops into the grey field before the gold reaches him | Fixed. The gold reveals him |
+| 5:20 | The neighbour stops shivering | Fixed |
+| 5:17 | The driver holds no reins | Fixed |
+| 1:28 | Log in the air without a hand | Left: Father is tossing it, and it lasts under half a second |
