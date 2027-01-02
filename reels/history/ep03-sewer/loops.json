@@ -79,7 +79,7 @@
   {
    "q": "Is the air good?",
    "open": "You crawl, in the dark",
-   "close": "Then they're gone"
+   "close": "You stop breathing."
   },
   {
    "q": "What is left for you?",
@@ -93,7 +93,7 @@
   },
   {
    "q": "Why is it dropping you back there?",
-   "open": "One coin comes",
+   "open": "One coin comes loose, and it falls.",
    "close": "It was going to be supper"
   },
   {

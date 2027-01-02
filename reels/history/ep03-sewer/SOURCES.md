@@ -22,6 +22,7 @@ S1 = Henry Mayhew, *London Labour and the London Poor*, vol. 2 (1851), "Of the s
 | Iron door pushed shut by the rising tide | S1. That the sewer then backs up behind it is **our inference** |
 | The lowest and highest tides come in the same days (spring tides) | general knowledge; S1 mentions floods "at the spring tides" |
 | Flushermen (paid by a contractor, not the city) 21s a week, against about 2 pounds a week for hunters | Mayhew vol. 2; S1. About half |
-| 1858: curtains soaked in chloride of lime; law in 18 days | [London Museum](https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/), read through search results only (page refuses automated visits) |
+| Flushermen had to be "known or believed to be temperate" to be employed | Mayhew vol. 2 |
+| 1858: curtains soaked in chloride of lime; (the 18-day law is no longer in the script) | [London Museum](https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/), read through search results only (page refuses automated visits) |
 
-**Invented:** you, the gang as people, Mr. Pike, the hammer trip, the roof fall, the rats showing the way, the sixpence, the sock, the later job. Said in line 27 or so ("Tom is made up, and so are you") and in the description.
+**Invented:** you, the gang as people, Mr. Pike, the hammer trip, the roof fall, the rats showing the way, the sixpence, the sock, the later job. Said in line 26 ("You and Tom, I'm afraid, are made up") and in the description.
