@@ -1,25 +1,19 @@
 # ChatGPT thumbnail prompt, ep. 2 (winter of 1709)
+In the channel style (`../thumbnails/STYLE.md`), 2 January 2027. It replaces "THEIR HEATER" and "6 PEOPLE. 1 BED." (examples A and B, kept as ideas for the thumbnail test).
+Attach two pictures, in this order: `../thumbnails/reference_film1.jpg`, then `example_C_heater.jpg`. Example drawn by `node thumb/heater.js <out.jpg>`.
 
-Attach `example_A_their_heater.jpg`, then paste:
+```
+Make a YouTube thumbnail, 16:9, 1920x1080. The FIRST attached image is the style to match exactly: same drawing style, same thick black outlines, same lettering, same lighting and same layout. The SECOND attached image shows the new characters, objects and positions. Draw the second image in the style of the first. Do not use the man with the hat, the stamp, the coffee, the ball, the wreath or the prison.
 
-> Redraw the attached image as a polished YouTube thumbnail. 16:9, 1920x1080. Keep the same layout, the same two characters and the same words.
->
-> **Scene:** a freezing farmhouse at night. A huge, bored-looking cow's face fills the right side of the picture. She breathes a warm white cloud onto the cheek of a small shivering stick-figure man on the left.
->
-> **The man:** round cream-white head, thick black outline, one curly dark-brown hair sprout on top, simple black oval eyes, worried eyebrows, chattering square teeth, thick yellow scarf with one coral stripe. Frost on his eyebrows and on the side of his head away from the cow. No nose, no ears, no other hair.
->
-> **The cow:** cream-coloured with one brown patch over her eye, brown fringe, two curved horns, big pink muzzle, sleepy half-closed eyes looking sideways at the man.
->
-> **Light and colour:** the left side is icy dark blue with frost creeping in from the edge. The right side is warm glowing orange, as if the cow is the fire. The two meet between their faces.
->
-> **Style:** bold 2D cartoon, thick dark outlines, clean shading, bright colours, very easy to read at small size. Not realistic, not 3D.
->
-> **Text:** exactly two lines at the top left: "THEIR" in white, and below it "HEATER" in bright yellow and larger. Heavy rounded capital letters with a thick dark outline. No other text anywhere.
->
-> **Leave empty:** the bottom right corner, with nothing important there, because YouTube puts the video length on it. The words must not touch the man's hair or the cow's face.
->
-> Do not add a fireplace, other people, logos, a watermark or modern objects.
+Left: Bix, the stick-figure man with a round cream-white head, one curly dark-brown hair sprout, thick yellow scarf and teal shirt. No nose, no ears, no other hair. He is freezing: eyes wide open, worried eyebrows, big chattering square teeth, ice crystals on his eyebrows, small white shiver lines around his head. He looks sideways at the cow.
 
-Second version (attach `example_B_six_people.jpg`): use the same style and text rules, with this scene:
+Right, much bigger than Bix: the huge head of a bored cow. Cream-coloured with one brown patch over one eye, brown fringe, two curved horns, big pink muzzle, sleepy half-closed eyes looking at Bix. She breathes a warm white cloud towards his face.
 
-> Six stick-figure people squeezed side by side in one wide wooden bed under a single patchwork blanket with one straight top edge, all shivering with chattering teeth. From left to right: a grandfather in a blue nightcap, a mother with curly white hair and a red headband, a small girl in a pink bobble hat with two brown plaits, a boy in a green hat, a father in a flat brown cap, and at the edge the man with the brown curl. He stares at a big bored cow whose face leans over the edge of the bed. Text: "6 PEOPLE." in white, "1 BED." below it in yellow.
+Along the bottom, on a table with a deep red cloth, four big objects in one row with clear gaps, from left to right: a wooden bucket of water frozen solid with icicles on the rim, a green wine bottle cracked by the ice with frozen wine pushing out of the top, a small stack of three firewood logs, and a round brown loaf of bread. Each one must be easy to recognise at a tiny size.
+
+Background: the inside of an old stone farmhouse at night in the year 1709, simple and slightly blurred. Cold dark blue on the left with a small frosted window and frost creeping in from the edge. Warm orange firelight on the right, behind the cow.
+
+Text: only "HEATER?" at the top left, tilted slightly upwards, heavy violet capital letters with a thick white outline and a black edge. No other text anywhere.
+
+The word must not touch Bix's hair or the cow's ears. Keep the bottom right corner free of anything important. No logos, flags, religious symbols, weapons, blood, watermark or extra people.
+```

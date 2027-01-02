@@ -4,10 +4,10 @@
 **Always**
 1. **One word, two at most,** at the top left, tilted up like a stamp: heavy violet capitals, thick white outline, black edge. It doesn't repeat the title.
 2. **Bix on the left with one big emotion** (shock, fear, freezing): eyes wide, mouth open. Head cream-white, one curl, yellow scarf, teal shirt, no nose or ears.
-3. **The threat on the right, much bigger than Bix,** facing or looming over him. In film 1 it is the Stamp Man; in another film it is whatever Bix is up against.
+3. **The threat, or the big surprise (the cow in the winter film), on the right, much bigger than Bix,** facing or looming over him. In film 1 it is the Stamp Man; in another film it is whatever Bix is up against.
 4. **The things the film is about in one clear row along the bottom,** four at most, big and easy to tell apart, in bright colours.
 5. **A real place from the past behind them,** simple and slightly blurred: cold dark blue on Bix's side, warm firelight on the other. Never a plain colour.
-6. **Bold 2D cartoon:** thick black outlines, clean shading, strong colours on a dark background.
+6. **Bold 2D cartoon:** thick black outlines, clean shading, strong colours on a dark background. The table cloth gets a new colour per film, one that the objects stand out from.
 7. **Only things that are in the film.** No logos, flags, religious symbols, blood or real people's faces.
 8. **Bottom right corner:** nothing important, YouTube puts the video length there.
 
