@@ -1,15 +1,4 @@
-check2d v2: 0 errors, 14 warnings
-WARN  FACE-CUT           18.83-18.83 s  bix's face is 30% off the frame
-WARN  FACE-CUT           19.17-19.17 s  bix's face is 30% off the frame
-WARN  LIMB-ON-BODY       21.00-21.00 s  mother's hand is on grandpa's body (fine if meant: a push, a hug)
-WARN  FACE-CUT           21.50-22.17 s  bix's face is 38% off the frame
-WARN  LIMB-ON-BODY       22.17-22.17 s  father's hand is on luc's body (fine if meant: a push, a hug)
-WARN  FACE-CUT           42.17-42.33 s  mother's face is 30% off the frame
-WARN  FACE-CUT           54.00-54.00 s  bix's face is 63% off the frame
-WARN  FACE-CUT           56.33-56.67 s  father's face is 34% off the frame
-WARN  FACE-CUT           57.33-57.83 s  luc's face is 37% off the frame
-WARN  FACE-CUT           65.00-65.67 s  bix's face is 39% off the frame
-WARN  FACE-CUT           67.33-68.83 s  father's face is 35% off the frame
-WARN  FACE-CUT           69.17-69.33 s  luc's face is 42% off the frame
-WARN  FACE-CUT           69.67-70.17 s  grandpa's face is 34% off the frame
-WARN  FACE-CUT           69.83-70.17 s  jeanne's face is 36% off the frame
+check2d v2: 0 errors, 3 warnings
+WARN  FACE-CUT           17.60-17.70 s  father's face is 89% off the frame
+WARN  FACE-CUT           17.80-17.90 s  luc's face is 82% off the frame
+WARN  FACE-CUT           18.60-19.20 s  luc's face is 30% off the frame

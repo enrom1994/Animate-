@@ -1,0 +1,54 @@
+{
+ "shots": [
+  [
+   0,
+   4.66
+  ],
+  [
+   4.66,
+   9.280000000000001
+  ],
+  [
+   9.280000000000001,
+   11.94
+  ],
+  [
+   11.94,
+   15.25
+  ],
+  [
+   15.25,
+   16.86
+  ],
+  [
+   16.86,
+   19.27
+  ]
+ ],
+ "meta": [
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  }
+ ]
+}

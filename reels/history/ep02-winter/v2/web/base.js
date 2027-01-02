@@ -30,3 +30,7 @@ function feastTop(ctx, t, o = {}) {
 }
 // any night room: walls, floor, one pool of warmth, pen lines in the cold
 const roomV = (ctx, t, x, y, r, draw, o = {}) => warmth(ctx, t, { ink: INKK, pools: [{ x, y, r: r * 1.12, ry: r * .86 }, ...(o.pools || []).filter(p => p.r > 1)], draw(g) { wallNight(g); floorNight(g); draw(g); } });
+// the bed by the fire, with whoever lies in it
+WEAR.guest = { back(ctx, x, y, r) { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { circle(ctx, x + s * r * .98, y - r * .1 + i * r * .34, r * .24); fillStroke(ctx, '#a5593f', r * .08); } }, front(ctx, x, y, r) { ellipse(ctx, x, y - r * .62, r * 1.5, r * .26); fillStroke(ctx, '#40342c', r * .1); rrect(ctx, x - r * .72, y - r * 1.35, r * 1.44, r * .72, r * .2); fillStroke(ctx, '#40342c', r * .1); } };
+const sleeper = ([who, x, d], i, t, o = {}) => ({ who, x, d, jx: Math.sin(t * TAU * 9 + i * 2) * 1.3, turn: .2, mood: 'sleep', ...o });
+const bedRoomV = (ctx, t, P, o = {}) => roomV(ctx, t, o.x || 1500, 870, o.r || 1200, g => { bedNight(g, t, P); if (!o.noScarf) scarfOver(g); if (o.cow !== false) { straw(g, 1590, 968, 420, 46, 90, 14); cow(g, 1664, 944, 720, { look: [-.6, .3], light: 1, ear: o.ear || 0 }); } if (o.fire !== false) lastLog(g, t, 1330, 1000, .62); if (o.over) o.over(g); }, o);
