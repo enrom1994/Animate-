@@ -1,0 +1,214 @@
+{
+ "shots": [
+  [
+   0,
+   2.38
+  ],
+  [
+   2.38,
+   4.5
+  ],
+  [
+   4.5,
+   6.92
+  ],
+  [
+   6.92,
+   10.02
+  ],
+  [
+   10.02,
+   12.02
+  ],
+  [
+   12.02,
+   15.42
+  ],
+  [
+   15.42,
+   17.35
+  ],
+  [
+   17.35,
+   20.75
+  ],
+  [
+   20.75,
+   23.55
+  ],
+  [
+   23.55,
+   26.57
+  ],
+  [
+   26.57,
+   29.25
+  ],
+  [
+   29.25,
+   30.74
+  ],
+  [
+   30.74,
+   32.05
+  ],
+  [
+   32.05,
+   33.96
+  ],
+  [
+   33.96,
+   35.3
+  ],
+  [
+   35.3,
+   38.35
+  ],
+  [
+   38.35,
+   41.95
+  ],
+  [
+   41.95,
+   44.1
+  ],
+  [
+   44.1,
+   46.95
+  ],
+  [
+   46.95,
+   48.66
+  ],
+  [
+   48.66,
+   49.85
+  ],
+  [
+   49.85,
+   52.43
+  ],
+  [
+   52.43,
+   54.8
+  ],
+  [
+   54.8,
+   55.82
+  ],
+  [
+   55.82,
+   57.32
+  ],
+  [
+   57.32,
+   60.75
+  ]
+ ],
+ "meta": [
+  {
+   "stake": true,
+   "kind": "wide"
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "establish",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "change": true,
+   "stake": true
+  },
+  {
+   "stake": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true
+  },
+  {
+   "stake": true,
+   "change": true
+  }
+ ]
+}

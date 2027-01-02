@@ -6,7 +6,7 @@ const add = (start, end, draw, meta = {}, tr = 'cut', dir) => SHOTS.push({ start
 // a figure out in the cold: recoloured by the pool, with his scarf and the frost laid back on top. k = how frozen (0..1), r = reach of his warmth
 function outside(ctx, t, c, a, { r = 0, k = 1, vx = 1250, bg, rim = 4, marks = true, extra = {} }) {
   const ex = { vx, frost: k, smear: false, ...extra }, h = drawFigure(ctx, Object.assign({}, a.state(t), { dry: true })).head;
-  warmth(ctx, t, { keep: .22, dim: 1.12, mul: '#8fb2ea', pools: [{ x: h[0], y: h[1] + h[2] * .8, r, seed: 3 }], bands: [[1, .3], [.86, .5], [.72, 1]], draw(g) { nightField(g, t, c.x - 960); bg && bg(g); rimmed(g, q => a.draw(q, t, ex), '#8FB3D9', rim); } });
+  warmth(ctx, t, { ink: window.OUT_INK || 0, keep: .22, dim: window.OUT_DIM || 1.12, mul: '#8fb2ea', pools: [{ x: h[0], y: h[1] + h[2] * .8, r, seed: 3 }], bands: [[1, .3], [.86, .5], [.72, 1]], draw(g) { nightField(g, t, c.x - 960); bg && bg(g); rimmed(g, q => a.draw(q, t, ex), '#8FB3D9', rim); } });
   a.draw(ctx, t, { ...ex, only: 'scarf' });
   if (marks) { const n = Math.floor(t * 15), q = clamp(a.shiverAt(t)), [hx, hy, R] = h; ctx.save(); ctx.strokeStyle = '#E8F4FF'; ctx.lineCap = 'round'; ctx.lineWidth = R * .035 + 1; ctx.globalAlpha = .85 * q; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const x0 = hx + sd * R * (1.24 + .16 * (i % 2)) + ((n + i) % 2 ? 1 : -1) * R * .03, y0 = hy - R * .55 + i * R * .42; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + sd * R * .09, y0 + R * .07); ctx.lineTo(x0 - sd * R * .02, y0 + R * .15); ctx.lineTo(x0 + sd * R * .08, y0 + R * .23); ctx.stroke(); } ctx.restore(); }
   return h;
