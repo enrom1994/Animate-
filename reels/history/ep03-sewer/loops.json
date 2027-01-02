@@ -10,7 +10,7 @@
   },
   {
    "q": "Can anybody get rich from the worst job in history?",
-   "open": "This is your job.",
+   "open": "It's one of the worst jobs",
    "close": "So can you get rich",
    "big": true
   },
@@ -100,6 +100,11 @@
    "q": "Where does all that money go?",
    "open": "It's been a good night",
    "close": "And you look up"
+  },
+  {
+   "q": "What kind of job is this?",
+   "open": "This is your job.",
+   "close": "It's one of the worst jobs"
   }
  ],
  "peaks": [
