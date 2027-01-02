@@ -1,12 +1,15 @@
-check2d v2: 0 errors, 11 warnings
-WARN  FACE-CUT           10.33-10.33 s  grandpa's face is 30% off the frame
-WARN  FACE-CUT           10.33-10.33 s  bix's face is 30% off the frame
-WARN  LIMB-ON-BODY       11.33-12.00 s  father's hand is on luc's body (fine if meant: a push, a hug)
-WARN  HEADS-OVERLAP      11.33-11.33 s  bix's and father's heads overlap
-WARN  LIMB-ON-BODY       11.67-11.67 s  mother's hand is on jeanne's body (fine if meant: a push, a hug)
-WARN  HEADS-OVERLAP      17.00-17.00 s  grandpa's and mother's heads overlap
-WARN  HEADS-OVERLAP      38.17-38.83 s  bix's and grandpa's heads overlap
-WARN  FACE-CUT           38.50-38.83 s  father's face is 50% off the frame
-WARN  LIMB-ON-BODY       40.33-40.33 s  father's hand is on mother's body (fine if meant: a push, a hug)
-WARN  FACE-CUT           43.33-43.83 s  father's face is 41% off the frame
-WARN  FACE-CUT           49.67-50.33 s  mother's face is 30% off the frame
+check2d v2: 0 errors, 14 warnings
+WARN  FACE-CUT           18.83-18.83 s  bix's face is 30% off the frame
+WARN  FACE-CUT           19.17-19.17 s  bix's face is 30% off the frame
+WARN  LIMB-ON-BODY       21.00-21.00 s  mother's hand is on grandpa's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           21.50-22.17 s  bix's face is 38% off the frame
+WARN  LIMB-ON-BODY       22.17-22.17 s  father's hand is on luc's body (fine if meant: a push, a hug)
+WARN  FACE-CUT           42.17-42.33 s  mother's face is 30% off the frame
+WARN  FACE-CUT           54.00-54.00 s  bix's face is 63% off the frame
+WARN  FACE-CUT           56.33-56.67 s  father's face is 34% off the frame
+WARN  FACE-CUT           57.33-57.83 s  luc's face is 37% off the frame
+WARN  FACE-CUT           65.00-65.67 s  bix's face is 39% off the frame
+WARN  FACE-CUT           67.33-68.83 s  father's face is 35% off the frame
+WARN  FACE-CUT           69.17-69.33 s  luc's face is 42% off the frame
+WARN  FACE-CUT           69.67-70.17 s  grandpa's face is 34% off the frame
+WARN  FACE-CUT           69.83-70.17 s  jeanne's face is 36% off the frame

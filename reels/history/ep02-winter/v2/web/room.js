@@ -1,5 +1,4 @@
 // ---------- v2, "One room": shots 22-35, lines 16-24. The old drawings of the walls, the straw, the village and the animals, in the new light ----------
-const roomV = (ctx, t, x, y, r, draw, o = {}) => warmth(ctx, t, { ink: INKK, pools: [{ x, y, r: r * 1.12, ry: r * .86 }, ...(o.pools || []).filter(p => p.r > 1)], draw(g) { wallNight(g); floorNight(g); draw(g); } });
 // 22 -- you come in with a tower of logs; Father takes them off again
 { const T1 = w(16, 'because') - .1, TK = [w(16, 'stops') - .22, w(16, 'you') - .12, w(16, 'because') - .32], AR = w(16, 'fire') - .1, HX = t => lerp(330, 905, ease(clamp(t / AR))), LX = t => HX(t) + 168, LY = 742, N = 5;
   // log k: in your arms, or on its way to Father's pile

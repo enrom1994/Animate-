@@ -28,3 +28,5 @@ function feastTop(ctx, t, o = {}) {
     // the blue cup, alone at his place
     circle(ctx, 960, 318, 46); fillStroke(ctx, '#3f9cc4', 10); circle(ctx, 960, 318, 31); fillStroke(ctx, '#1b3c52', 6); ctx.lineWidth = 15; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(1014, 318, 20, -1.5, 1.5); ctx.stroke();
 }
+// any night room: walls, floor, one pool of warmth, pen lines in the cold
+const roomV = (ctx, t, x, y, r, draw, o = {}) => warmth(ctx, t, { ink: INKK, pools: [{ x, y, r: r * 1.12, ry: r * .86 }, ...(o.pools || []).filter(p => p.r > 1)], draw(g) { wallNight(g); floorNight(g); draw(g); } });
