@@ -16,7 +16,7 @@ Reviewer: a separate agent who did not write it, by `.claude/skills/yt-script/RE
 | Claims beyond the source (1694 harvest, a third of everything, everybody cold, four men) | Reworded or cut |
 
 ## Round 2: APPROVE once two lines changed
-Applied: Versailles sentence split, "That's how people lived through it". Also applied: three smaller notes. One difference: "But she writes" keeps its "But".
+Applied: Versailles sentence split, the title's answer reworded (now "But most people did live through it", changed by the writer after the review). Also applied: three smaller notes. One difference: "But she writes" keeps its "But".
 Added by the writer after the review: a cow gives off "about as much heat as a small electric heater" (S15).
 
 ## For the build

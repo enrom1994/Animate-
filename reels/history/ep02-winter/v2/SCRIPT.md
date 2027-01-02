@@ -81,7 +81,7 @@ Title and thumbnail stay: "How People Survived the Coldest Winter in 500 Years",
 56. Paris drops to minus eighteen degrees, which is about as cold as your freezer. Rivers freeze so hard that people drive carts across them.
 57. People find whole families frozen in their homes, and before it's over, the cold kills about a hundred thousand people in France.
 58. But it doesn't get yours. Late in January the rain comes back, the ice breaks, and six of you walk out of that door.
-59. Everybody cheers except Grandfather, who walks straight past you into the field.
+59. Everybody cheers. But Grandfather walks straight past you, into the field.
 
 ## THE BLACK WHEAT (the turn)
 
@@ -110,7 +110,7 @@ Title and thumbnail stay: "How People Survived the Coldest Winter in 500 Years",
 
 77. But the hunger had left people weak, and when the fevers came, they had nothing left to fight with.
 78. Cold, hunger and sickness. Together, they took about six hundred thousand people.
-79. That's how people lived through it. They shared a room, a bed and a cow, and when the wheat died, they broke the law.
+79. But most people did live through it. They shared a room, a bed and a cow, and when the wheat died, they broke the law.
 80. It's the feast of the Three Kings again, and there's a cake on the table, made of barley this time.
 81. Last year there were six of you around it. Tonight there are five.
 82. You look at the empty place, and you think about all that bread he wasn't hungry for.
