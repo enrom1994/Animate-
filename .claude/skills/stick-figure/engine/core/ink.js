@@ -24,7 +24,7 @@ function lightSpot(g, l, col, k) {
 }
 function lit(ctx, t, o) {
   const T = ctx.getTransform(), a = ibuf('scene'); a.setTransform(T); a.save(); o.draw(a); a.restore();
-  const flick = l => (l.k ?? 1) * (1 + (l.flick || 0) * (.6 * Math.sin(t * 9 + l.x) + .4 * Math.sin(t * 17 + l.y)));
+  const flick = l => (l.k ?? 1) * (1 + (l.flick || 0) * (.6 * Math.sin(t * 9 + (l.x || 0)) + .4 * Math.sin(t * 17 + (l.y || 0))));
   const m = ibuf('map'); m.fillStyle = o.dark || '#3a2f58'; m.fillRect(0, 0, W, H); m.globalCompositeOperation = 'lighter'; m.setTransform(T); for (const l of o.lights) lightSpot(m, l, l.col || '255,214,150', flick(l));
   // ink first, so the light map darkens it with the rest
   const h = ibuf('hatch'); hatchFill(h, T, false, .9); h.globalCompositeOperation = 'destination-out'; h.setTransform(T); for (const l of o.lights) lightSpot(h, Object.assign({}, l, { r: l.r * 1.05, ry: (l.ry || l.r) * 1.05 }), '0,0,0', Math.min(1, flick(l) * 1.5));

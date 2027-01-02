@@ -154,7 +154,7 @@ function actor(o) {
 }
 // where the hands would be without grips (world space), for blending a grip in
 function drawFigureTargets(f) {
-  const st = STYLES[f.style || 'classic'], s = f.s, fl = f.flip || 1, p = f.pose;
+  const st = f.build ? Object.assign({}, STYLES[f.style || 'classic'], f.build) : STYLES[f.style || 'classic'], s = f.s, fl = f.flip || 1, p = f.pose;
   const legL = st.leg[0] + st.leg[1], armL = st.arm[0] + st.arm[1];
   const hipX = f.x + p.root[0] * legL * s * fl, hipY = f.y - (st.hip - p.root[1] * legL) * s;
   const nx = hipX + Math.sin(p.lean) * fl * st.torso * s, ny = hipY - Math.cos(p.lean) * st.torso * s;

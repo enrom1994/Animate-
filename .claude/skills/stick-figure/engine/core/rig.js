@@ -136,7 +136,7 @@ function blendFace(a, b, w) { const o = {}; for (const k of new Set([...Object.k
 
 // ---- draw one figure. f = { x, y (ground point under the hip), s (px per body unit), style, flip, pose, face, cols, col, hat, hatCol, alpha, squash, look, turn, blink, talk, grip:{L:[wx,wy],R:..}, name }
 function drawFigure(ctx, f) {
-  const st = STYLES[f.style || 'classic'], s = f.s, fl = f.flip || 1, p = f.pose;
+  const st = f.build ? Object.assign({}, STYLES[f.style || 'classic'], f.build) : STYLES[f.style || 'classic'], s = f.s, fl = f.flip || 1, p = f.pose;
   const legL = st.leg[0] + st.leg[1], armL = st.arm[0] + st.arm[1];
   ctx.save();
   if (f.alpha != null) ctx.globalAlpha *= f.alpha;
@@ -300,6 +300,7 @@ function drawFigure(ctx, f) {
     ctx.quadraticCurveTo(headX + hr * .74, headY + hr * .36, headX + fl * hr * .16, headY + hr * .3); ctx.quadraticCurveTo(headX - hr * .74, headY + hr * .36, headX - hr * .98, headY - hr * .22); ctx.closePath();
     ctx.fillStyle = f.beard; ctx.fill(); ctx.lineWidth = st.outline * s * .8; ctx.strokeStyle = INK; ctx.stroke();
   }
+  if (f.whiskers) whiskers(ctx, headX, headY, hr, f.whiskers);
   // a single curl of hair on top that lags behind the head's movement and springs back (f.curl = colour)
   const curl = () => { if (f.curl) {
     const sway = clamp(-vx / s * .35, -.7, .7) + Math.sin(T * 11) * .12 * clamp(spd) + clamp(vy / s * .2, -.3, .3) * fl, bx = headX - fl * hr * .1, by = headY - hr * .96;
@@ -400,7 +401,7 @@ const EASES_BACK = u => { const c = 1.9; u = clamp(u); return 1 + (c + 1) * Math
 function drawBean(ctx, hx, hy, nx, ny, s, f, fl) {
   const ang = Math.atan2(nx - hx, -(ny - hy)), len = Math.hypot(nx - hx, ny - hy);
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(ang);
-  const w = .25 * s, top = -len - .08 * s, bot = .04 * s;
+  const w = ((f.build && f.build.w) || .25) * s, top = -len - .08 * s, bot = .04 * s;
   const dress = f.outfit === 'dress', skirt = f.outfit === 'skirt';
   const shape = () => { ctx.beginPath(); if (dress) { const r0 = .1 * s, b2 = bot + (f.gown || .1) * s; ctx.moveTo(-w / 2, top + r0); ctx.quadraticCurveTo(-w / 2, top, -w / 2 + r0, top); ctx.lineTo(w / 2 - r0, top); ctx.quadraticCurveTo(w / 2, top, w / 2, top + r0); ctx.lineTo(w / 2, top + (bot - top) * .45); ctx.lineTo(w * .95, b2); ctx.quadraticCurveTo(0, b2 + .03 * s, -w * .95, b2); ctx.lineTo(-w / 2, top + (bot - top) * .45); ctx.closePath(); } else ctx.roundRect(-w / 2, top, w, bot - top, [.1 * s, .1 * s, .12 * s, .12 * s]); };
   const cols = f.cols || ['#e0392f', '#e0392f'];
@@ -471,6 +472,10 @@ function drawFrost(ctx, x, y, r, fc, fl, f) {
   ctx.restore();
 }
 // a moustache (f.stache = its colour): part of the face, always centred between the eyes and the mouth, so it turns and looks with them
+// bushy side whiskers: from the ear down the cheek, the chin left bare (f.whiskers = colour)
+function whiskers(ctx, x, y, r, col) {
+  for (const q of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + q * r * .96, y - r * .3); ctx.quadraticCurveTo(x + q * r * 1.3, y - r * .1, x + q * r * 1.18, y + r * .22); ctx.quadraticCurveTo(x + q * r * 1.28, y + r * .52, x + q * r * 1.0, y + r * .72); ctx.quadraticCurveTo(x + q * r * .9, y + r * 1.0, x + q * r * .58, y + r * .9); ctx.quadraticCurveTo(x + q * r * .66, y + r * .62, x + q * r * .8, y + r * .42); ctx.quadraticCurveTo(x + q * r * .8, y + r * .05, x + q * r * .96, y - r * .3); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = r * .08; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke(); }
+}
 function stache(ctx, x, y, r, col) {
   ctx.beginPath(); ctx.moveTo(x, y - r * .07); ctx.quadraticCurveTo(x - r * .3, y - r * .19, x - r * .5, y + r * .1); ctx.quadraticCurveTo(x - r * .24, y + r * .16, x, y + r * .05);
   ctx.quadraticCurveTo(x + r * .24, y + r * .16, x + r * .5, y + r * .1); ctx.quadraticCurveTo(x + r * .3, y - r * .19, x, y - r * .07); ctx.closePath();
@@ -506,6 +511,9 @@ function drawFace(ctx, x, y, r, fc, fl, f, olw = r * .09, olc = INK) {
     const tilt = (fc.brow || 0) * er * 1.1;
     ctx.lineWidth = r * .1; ctx.beginPath(); ctx.moveTo(ex - sd * er * 1.4, by + tilt); ctx.lineTo(ex + sd * er * 1.35, by - tilt * .55); ctx.stroke();   // inner end, outer end
     ctx.restore();
+  }
+  if (f.patch) {   // an eye patch on the far eye, its strap round the head (f.patch = colour)
+    const sd = -fl, ex = cx + sd * sp * (1 - prof * .55); ctx.strokeStyle = f.patch; ctx.lineWidth = r * .08; ctx.beginPath(); ctx.moveTo(x + sd * r * .96, y - r * .1); ctx.lineTo(ex, cy - er * .6); ctx.lineTo(x - sd * r * .7, y - r * .72); ctx.stroke(); ellipse(ctx, ex, cy, er * 1.75, er * 1.95); ctx.fillStyle = f.patch; ctx.fill(); ctx.fillStyle = INK; ctx.strokeStyle = INK;
   }
   if (fc.tear) { ctx.fillStyle = '#6ec3ff'; for (const sd of [-1, 1]) { const ty = cy + er * 1.5 + ((t * 1.6 + (sd + 1) * .3) % 1) * r * .5; ellipse(ctx, cx + sd * sp, ty, er * .45, er * .65); ctx.fill(); } ctx.fillStyle = INK; }
   // blush on warm faces

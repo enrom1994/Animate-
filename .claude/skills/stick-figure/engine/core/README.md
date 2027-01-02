@@ -116,3 +116,7 @@ A light can also be a shape, `{ poly: [[x, y], ...], col, k, soft }` (a window, 
 Load after `fx.js`. `lit()` draws a scene and lets chosen lamps decide what is seen, with pen hatching in the dark parts; `inked()` shades one figure on the side away from the lamp and gives it a
 warm edge on the other; `beam()` is the dusty cone under a lamp. Give every `inked()` figure a `box`, or the render is slow. Three depths per wide shot: dark people close to the lens (`tint`), the action in the light, a dim crowd behind.
 Example: `reels/history/ep01-illegal/v3/web/look.js`.
+
+## Body shapes (2 January 2027)
+`build: { hip, torso, leg: [a, b], arm: [a, b], headR, headOff, w, sh: [near, far] }` on a classic actor changes its proportions (units = `s`), so one rig makes a giant or a barrel of a man
+at the same line weight. `w` is the body's width. `whiskers: '#eee'` draws bushy side whiskers, `patch: '#221c22'` an eye patch; both belong to the face code. Example: Long Tom and One-Eyed George in `reels/history/ep03-sewer/web/base.js`.

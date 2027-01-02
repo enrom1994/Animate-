@@ -1,0 +1,7 @@
+check2d ep03-sewer: 0 errors, 6 warnings
+WARN  FACE-CUT           0.67-0.83 s  gent's face is 78% off the frame
+WARN  HEADS-OVERLAP      1.83-1.83 s  bix's and gent's heads overlap
+WARN  FACE-CUT           38.50-38.50 s  farm's face is 87% off the frame
+WARN  FACE-CUT           38.83-38.83 s  tom's face is 94% off the frame
+WARN  FACE-CUT           40.17-40.17 s  tom's face is 55% off the frame
+WARN  FACE-CUT           41.00-41.17 s  george's face is 71% off the frame
