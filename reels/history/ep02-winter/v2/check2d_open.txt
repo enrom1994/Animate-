@@ -1,0 +1,7 @@
+check2d v2: 1 errors, 5 warnings
+ERROR HAND-OFF           8.67-8.67 s  bix's near hand stops short of what it holds
+WARN  FACE-CUT           29.00-29.17 s  luc's face is 38% off the frame
+WARN  FACE-CUT           29.50-29.67 s  father's face is 90% off the frame
+WARN  FACE-CUT           29.83-29.83 s  grandpa's face is 49% off the frame
+WARN  FACE-CUT           29.83-29.83 s  bix's face is 80% off the frame
+WARN  FACE-CUT           30.00-30.00 s  mother's face is 49% off the frame

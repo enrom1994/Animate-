@@ -1,0 +1,5 @@
+check2d v2: 0 errors, 4 warnings
+WARN  HEADS-OVERLAP      22.50-22.50 s  father's and mother's heads overlap
+WARN  FACE-CUT           22.50-22.50 s  mother's face is 48% off the frame
+WARN  FACE-CUT           22.67-23.00 s  father's face is 76% off the frame
+WARN  FACE-CUT           24.17-24.83 s  father's face is 31% off the frame

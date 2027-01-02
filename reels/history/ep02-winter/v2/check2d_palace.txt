@@ -1,0 +1,9 @@
+check2d v2: 4 errors, 4 warnings
+WARN  FACE-CUT           1.17-1.17 s  mother's face is 69% off the frame
+ERROR HAND-OFF           11.00-11.00 s  mother's near hand stops short of what it holds
+ERROR HAND-OFF           12.00-12.33 s  servant's near hand stops short of what it holds
+ERROR HAND-OFF           12.67-14.33 s  servant's near hand stops short of what it holds
+ERROR HAND-OFF           15.00-15.17 s  servant's near hand stops short of what it holds
+WARN  FACE-CUT           17.67-17.67 s  father's face is 60% off the frame
+WARN  FACE-CUT           17.83-17.83 s  luc's face is 61% off the frame
+WARN  FACE-CUT           18.67-19.17 s  luc's face is 33% off the frame
