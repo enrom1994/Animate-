@@ -1,0 +1,12 @@
+check2d ep03-sewer: 0 errors, 11 warnings
+WARN  FACE-CUT           5.83-6.83 s  gent's face is 48% off the frame
+WARN  FACE-CUT           7.17-7.33 s  gent's face is 82% off the frame
+WARN  FACE-CUT           7.50-9.00 s  lady's face is 35% off the frame
+WARN  FACE-CUT           9.17-9.17 s  drinker0's face is 38% off the frame
+WARN  FACE-CUT           10.67-11.17 s  drinker0's face is 30% off the frame
+WARN  FACE-CUT           12.83-13.33 s  bix's face is 86% off the frame
+WARN  FACE-CUT           32.83-33.00 s  pike's face is 88% off the frame
+WARN  FACE-CUT           40.67-40.67 s  pike's face is 34% off the frame
+WARN  FACE-CUT           43.33-43.33 s  tom's face is 57% off the frame
+WARN  FACE-CUT           44.00-44.83 s  drinker3's face is 66% off the frame
+WARN  FACE-CUT           45.17-47.67 s  drinker1's face is 35% off the frame
