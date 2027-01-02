@@ -1,19 +1,17 @@
 # ChatGPT thumbnail prompt, ep. 2 (winter of 1709)
-In the channel style (`../thumbnails/STYLE.md`), 2 January 2027. It replaces "THEIR HEATER" and "6 PEOPLE. 1 BED." (examples A and B, kept as ideas for the thumbnail test).
-Attach two pictures, in this order: `../thumbnails/reference_film1.jpg`, then `example_C_heater.jpg`. Example drawn by `node thumb/heater.js <out.jpg>`.
+Version D, 2 January 2027: the farmhouse cut open in the storm. The main one. Attach only `example_D_cutaway.jpg` (not film 1's thumbnail: it must not look like that one).
+Example drawn by `node thumb/cutaway.js <out.jpg>`. Older ideas: A "THEIR HEATER", B "6 PEOPLE. 1 BED.", C the row of objects (dropped by the owner: too much like film 1).
 
 ```
-Make a YouTube thumbnail, 16:9, 1920x1080. The FIRST attached image is the style to match exactly: same drawing style, same thick black outlines, same lettering, same lighting and same layout. The SECOND attached image shows the new characters, objects and positions. Draw the second image in the style of the first. Do not use the man with the hat, the stamp, the coffee, the ball, the wreath or the prison.
+Make a YouTube thumbnail, 16:9, 1920x1080. The attached image shows the exact scene, positions and characters. Redraw it as a polished, bold 2D cartoon: thick black outlines, clean shading, strong colours, very easy to read at a tiny size.
 
-Left: Bix, the stick-figure man with a round cream-white head, one curly dark-brown hair sprout, thick yellow scarf and teal shirt. No nose, no ears, no other hair. He is freezing: eyes wide open, worried eyebrows, big chattering square teeth, ice crystals on his eyebrows, small white shiver lines around his head. He looks sideways at the cow.
+Scene: a small old French farmhouse at night in the year 1709, in a raging snowstorm. The front wall is cut away, so we look straight inside like a doll's house. Outside: dark icy blue, snow blowing sideways, thick snow on the roof, big icicles along the edge. Inside: glowing warm orange. The contrast between freezing blue and warm orange must be very strong.
 
-Right, much bigger than Bix: the huge head of a bored cow. Cream-coloured with one brown patch over one eye, brown fringe, two curved horns, big pink muzzle, sleepy half-closed eyes looking at Bix. She breathes a warm white cloud towards his face.
+Inside on the left: six stick-figure people squeezed side by side in one wooden bed, under one colourful patchwork blanket with a single straight top edge. All have round cream-white heads and simple black oval eyes. From left to right: a grandfather with a blue nightcap and grey beard, a mother with curly white hair and a red headband, a small girl with a pink bobble hat, a boy with a green hat, a father with a flat brown cap and brown beard, and at the edge Bix, a little bigger than the others, with one curly dark-brown hair sprout, a thick yellow scarf and no hat. The first five shiver with chattering square teeth. Bix stares at the cow with wide eyes and an open mouth. No noses, no ears.
 
-Along the bottom, on a table with a deep red cloth, four big objects in one row with clear gaps, from left to right: a wooden bucket of water frozen solid with icicles on the rim, a green wine bottle cracked by the ice with frozen wine pushing out of the top, a small stack of three firewood logs, and a round brown loaf of bread. Each one must be easy to recognise at a tiny size.
+Inside on the right, much bigger than the people: the head of a bored cow leaning over the bed. Cream-coloured with one brown patch over one eye, brown fringe, two curved horns, big pink muzzle, sleepy half-closed eyes looking at Bix. She breathes a small warm white cloud towards him.
 
-Background: the inside of an old stone farmhouse at night in the year 1709, simple and slightly blurred. Cold dark blue on the left with a small frosted window and frost creeping in from the edge. Warm orange firelight on the right, behind the cow.
+Text: only "HEATER?" in the snow at the bottom left, tilted slightly upwards, heavy bright yellow capital letters with a thick black outline. A thick curved red arrow with a black outline goes from the word up to the cow. No other text anywhere.
 
-Text: only "HEATER?" at the top left, tilted slightly upwards, heavy violet capital letters with a thick white outline and a black edge. No other text anywhere.
-
-The word must not touch Bix's hair or the cow's ears. Keep the bottom right corner free of anything important. No logos, flags, religious symbols, weapons, blood, watermark or extra people.
+Keep the bottom right corner plain snow. No fireplace, logos, flags, religious symbols, weapons, blood, watermark or other people.
 ```
