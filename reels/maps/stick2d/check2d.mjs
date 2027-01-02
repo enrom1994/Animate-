@@ -13,7 +13,7 @@ const pg = await br.newPage({ viewport: { width: W, height: H } });
 const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_FILE_NOT_FOUND/.test(m.text())) errs.push(m.text()); });
 await pg.goto('file://' + path.join(film, 'web/index.html') + (process.env.PART ? '?part=' + process.env.PART : '')); await pg.waitForFunction(() => window.TOTAL_FRAMES > 0 && window.SHOTMETA, null, { timeout: 30000 });
 const info = await pg.evaluate(() => ({ spans: window.SHOT_SPANS, meta: window.SHOTMETA, tr: window.SHOTTR, dur: window.DUR, fps: window.FPS || 30 }));
-if (!SPOT) fs.writeFileSync(path.join(film, 'shots.json'), JSON.stringify({ shots: info.spans, meta: info.meta }, null, 1));
+if (!SPOT) fs.writeFileSync(path.join(film, process.env.TAG ? `shots_${process.env.TAG}.json` : 'shots.json'), JSON.stringify({ shots: info.spans, meta: info.meta }, null, 1));
 const out = []; const add = (lvl, code, t, msg) => out.push({ lvl, code, t: +t.toFixed(2), msg });
 const inWhip = t => info.spans.some(([a], i) => i > 0 && info.tr[i - 1] === 'whip' && Math.abs(t - a) < .2);   // tr is the transition out of a shot
 const ov = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
@@ -57,5 +57,5 @@ for (const e of errs) add('error', 'PAGE-ERROR', 0, e);
 const runs = []; for (const o of out) { const r = runs.find(r => r.code === o.code && r.msg.replace(/\d+%/, '') === o.msg.replace(/\d+%/, '') && o.t - r.t1 <= 2 / FPS); if (r) r.t1 = o.t; else runs.push({ ...o, t0: o.t, t1: o.t }); }
 const E = runs.filter(r => r.lvl === 'error'), Wn = runs.filter(r => r.lvl === 'warn');
 const rep = [`check2d ${path.basename(film)}: ${E.length} errors, ${Wn.length} warnings`, ...runs.map(r => `${r.lvl.toUpperCase().padEnd(5)} ${r.code.padEnd(18)} ${r.t0.toFixed(2)}-${r.t1.toFixed(2)} s  ${r.msg}`)].join('\n');
-if (!SPOT) fs.writeFileSync(path.join(film, 'check2d_report.txt'), rep + '\n'); console.log(SPOT ? '(spot check ' + T0 + '-' + T1 + ' s, no files written)\n' + rep : rep);
+if (!SPOT) fs.writeFileSync(path.join(film, process.env.TAG ? `check2d_${process.env.TAG}.txt` : 'check2d_report.txt'), rep + '\n'); console.log(SPOT ? '(spot check ' + T0 + '-' + T1 + ' s, no files written)\n' + rep : rep);
 await br.close(); process.exit(E.length ? 1 : 0);
