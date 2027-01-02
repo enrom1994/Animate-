@@ -1,5 +1,5 @@
 # Opening (long film: opens inside the moment)
-**First 30 seconds:** underground, in rising water, both hands on a fortune that won't move; the police at the door.
-**The question it leaves:** will you let go of the money, and can anyone get rich from this job?
-**Where it is answered:** he lets go at about 85%; "If any of them stayed rich, Mayhew never says so" in the last minute. The rock itself closes the film.
-**Not like the last two:** a treasure hunt with one prize. No list of laws, no family, no winter. It ends on a small sound, not a joke or an empty chair.
+**First 30 seconds:** in a dark tunnel with rising water, arms full of money you can carry but can't climb out with.
+**The question it leaves:** let go or not, and can anybody get rich from this job?
+**Where it is answered:** he lets go at about 80%; the title is answered near the end (yes, slowly, if you keep it; the pub kept them poor). The rock closes the film.
+**Not like the last two:** a treasure hunt with one prize. It goes back in time on a falling coin, not on a time card. It ends on a small sound in the dark.

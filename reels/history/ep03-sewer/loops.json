@@ -3,61 +3,68 @@
  "retell": "You find a fortune in the sewer, but it's too heavy to carry out.",
  "loops": [
   {
-   "q": "Can you get rich from this, and keep it?",
-   "open": "So how much would you risk",
-   "close": "And the treasure hunters",
-   "big": true
-  },
-  {
-   "q": "Can the rock be got out?",
-   "open": "You're touching more money",
+   "q": "Will you drown, or let go of the money?",
+   "open": "Your arms are full",
    "close": "So you let go.",
    "big": true
   },
   {
-   "q": "How did you end up here, with the police waiting?",
-   "open": "The tide is coming in",
-   "close": "What you don't see"
+   "q": "Can anybody get rich from the worst job in history?",
+   "open": "This is your job.",
+   "close": "So can you get rich",
+   "big": true
   },
   {
    "q": "Who is down there?",
-   "open": "But it slips out",
-   "close": "That's how you meet"
+   "open": "It was going to be supper",
+   "close": "His name is Long Tom"
   },
   {
-   "q": "What's the catch?",
-   "open": "So the worst job in London",
+   "q": "Will you get the sixpence back?",
+   "open": "His name is Long Tom",
+   "close": "It's your sixpence",
+   "big": true
+  },
+  {
+   "q": "What is the catch?",
+   "open": "That's more than many",
    "close": "Under every grating"
   },
   {
    "q": "Is there really money down here?",
    "open": "For an hour",
-   "close": "So you push your arm"
+   "close": "You push your arm"
   },
   {
-   "q": "What did the hoe hit?",
-   "open": "And that's when George",
+   "q": "What does Tom want to show you?",
+   "open": "But then Tom takes",
    "close": "It's pennies"
   },
   {
-   "q": "Why has nobody got it out?",
-   "open": "\"That'll stay there",
-   "close": "And four is the water"
+   "q": "Can the rock be got out?",
+   "open": "It weighs more",
+   "close": "And it works. A whole",
+   "big": true
+  },
+  {
+   "q": "What is waiting for anyone who goes alone?",
+   "open": "You can see your whole",
+   "close": "And four is the door"
   },
   {
    "q": "What is the fifth danger?",
-   "open": "There's a fifth",
-   "close": "You just can't"
+   "open": "There should be",
+   "close": "It just isn't"
   },
   {
-   "q": "How do you move it?",
-   "open": "Unless you get",
-   "close": "You can't carry a rock"
+   "q": "How do you move a rock that heavy?",
+   "open": "It works, too.",
+   "close": "\"Why don't we"
   },
   {
    "q": "What will Mr. Pike do?",
-   "open": "So you stop drinking",
-   "close": "And down at the river"
+   "open": "Mr. Pike stops",
+   "close": "And at the river"
   },
   {
    "q": "Will the roof hold?",
@@ -65,37 +72,47 @@
    "close": "Then the roof"
   },
   {
-   "q": "How do you get out?",
+   "q": "Is there another way out?",
    "open": "When the dust",
-   "close": "It's a grating"
+   "close": "It's a small tunnel"
   },
   {
-   "q": "What happens to the sixpence?",
-   "open": "You've lost the rock",
+   "q": "Is the air good?",
+   "open": "You crawl, in the dark",
+   "close": "Then they're gone"
+  },
+  {
+   "q": "What is left for you?",
+   "open": "You've lost the gold",
+   "close": "By then you've"
+  },
+  {
+   "q": "Where does the coin go?",
+   "open": "It slips.",
    "close": "And the rock gets"
   },
   {
-   "q": "What do the rats know?",
-   "open": "They come out",
-   "close": "It's at your ankles"
+   "q": "Why is it dropping you back there?",
+   "open": "One coin comes",
+   "close": "It was going to be supper"
   },
   {
-   "q": "Will you get a hand out?",
-   "open": "And you do the only",
-   "close": "\"Thank you very much,\" you say"
+   "q": "Where does all that money go?",
+   "open": "It's been a good night",
+   "close": "And you look up"
   }
  ],
  "peaks": [
-  "You're touching more money",
+  "Your arms are full",
   "It's pennies and nails",
-  "You just can't",
+  "It just isn't",
   "Then the roof",
   "So you let go."
  ],
  "plants": [
   {
-   "thing": "the sixpence down the grating",
-   "plant": "But it slips out",
+   "thing": "the sixpence and the grating",
+   "plant": "It was going to be supper",
    "back": "It rolls across"
   },
   {
@@ -104,19 +121,24 @@
    "back": "\"Thank you very much,\" you say"
   },
   {
-   "thing": "the four dangers",
-   "plant": "Three is the roof",
-   "back": "One little tap."
+   "thing": "you are small",
+   "plant": "Tom looks you over",
+   "back": "It's a small tunnel"
   },
   {
-   "thing": "the rats",
-   "plant": "One is the rats",
-   "back": "And you do the only"
+   "thing": "bad air, no candle",
+   "plant": "Two is the air",
+   "back": "You crawl, in the dark"
   },
   {
-   "thing": "Mr. Pike",
-   "plant": "And you look up",
-   "back": "And down at the river"
+   "thing": "warm room, new boots, supper",
+   "plant": "You can see your whole",
+   "back": "By then you've"
+  },
+  {
+   "thing": "the sock",
+   "plant": "That night you stop",
+   "back": "And you've still got"
   }
  ]
 }
