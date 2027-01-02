@@ -1,6 +1,6 @@
 # Compare every recording with its script line. From v3/: python3 tools/asr_check.py
 import json, sys, os, re, difflib, subprocess, wave
-sys.path.insert(0, os.path.abspath('../../../maps')); import tools_research as R
+sys.path.insert(0, os.path.abspath('../../maps')); import tools_research as R
 rec = R.recognizer(); L = json.load(open('lines.json')); os.makedirs('audio/tmp', exist_ok=True)
 n = lambda s: re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ')).split()
 for i, x in enumerate(L):

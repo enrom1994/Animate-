@@ -1,7 +1,7 @@
 # One part's voice track with its silences. From v3/: python3 tools/part_audio.py <part>   (parts: tools/parts.json, lines from..to)
 # Writes audio/<part>.wav and web/<part>_timing.js (WT = lines with word times, PART_END). Prints what was heard, to compare with the script.
 import json, subprocess, sys, wave, os, numpy as np
-sys.path.insert(0, os.path.abspath('../../../maps')); import tools_research as R
+sys.path.insert(0, os.path.abspath('../../maps')); import tools_research as R
 SR, T = 24000, 1.05; PART = sys.argv[1]; P = json.load(open('tools/parts.json'))[PART]; L = json.load(open('lines.json')); rec = R.recognizer(); os.makedirs('audio/tmp', exist_ok=True)
 AL = {}
 def line(i):
