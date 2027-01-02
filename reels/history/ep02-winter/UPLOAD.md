@@ -1,3 +1,5 @@
+> **REPLACED, do not upload.** This sheet belongs to the old 9:25 cut. The film to upload is in `v2/`, with its files in `v2/upload_pack/`.
+
 # Everyday Life in History, ep. 2: the winter of 1709: upload sheet
 
 **File:** `ep02_winter_upload.mp4` (1920×1080, 30 fps, 9:25). Not in git. Rebuild: `bash tools/renderall.sh`, then the encode line at the bottom.
