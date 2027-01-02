@@ -1,0 +1,4 @@
+check2d ep03-sewer: 0 errors, 3 warnings
+WARN  FACE-CUT           26.00-26.00 s  wash's face is 72% off the frame
+WARN  FACE-CUT           26.00-26.00 s  cook's face is 74% off the frame
+WARN  FACE-CUT           26.50-27.00 s  wash's face is 75% off the frame

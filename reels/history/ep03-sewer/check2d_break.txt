@@ -1,0 +1,5 @@
+check2d ep03-sewer: 0 errors, 4 warnings
+WARN  FACE-CUT           0.33-0.33 s  tom's face is 87% off the frame
+WARN  FACE-CUT           0.67-0.67 s  george's face is 33% off the frame
+WARN  FACE-CUT           42.17-42.17 s  george's face is 82% off the frame
+WARN  FACE-CUT           42.50-42.50 s  tom's face is 36% off the frame
