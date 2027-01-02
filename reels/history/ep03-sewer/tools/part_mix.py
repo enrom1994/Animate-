@@ -1,7 +1,7 @@
 # Sound for one part: voice + beds + placed hits (tools/cues_<part>.py). Usage, from the film folder: python3 tools/part_mix.py <part>. Writes audio/<part>_mix.wav
 import json, subprocess, sys, numpy as np, re
 PART = sys.argv[1]
-SR = 48000; K = '../../../../.claude/kit/sfx/'; LB = K + 'library/'
+SR = 48000; K = '../../../.claude/kit/sfx/'; LB = K + 'library/'
 W = json.loads(re.search(r'const WT = (.*), PART_END = ([\d.]+);', open(f'web/{PART}_timing.js').read()).group(1)); END = float(re.search(r'PART_END = ([\d.]+)', open(f'web/{PART}_timing.js').read()).group(1))
 def w(n, x, k=0): return [t for y, t in W[str(n)]['w'] if y == x][k]
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)

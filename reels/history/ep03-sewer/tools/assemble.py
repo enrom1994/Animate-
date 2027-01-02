@@ -2,7 +2,7 @@
 # sound: audio/film.wav, subtitles.srt, parts_at.json. video: also joins every segment into winter_v2.mp4
 import json, re, subprocess, sys, glob, os, numpy as np
 ORDER = ['open', 'day', 'room', 'bed', 'palace', 'wood', 'morning', 'wheat', 'seed', 'table']; SR = 48000; FPS = 30
-M = '../../../../.claude/kit/music/library/'
+M = '../../../.claude/kit/music/library/'
 def tm(p):
     s = open(f'web/{p}_timing.js').read(); return json.loads(re.search(r'const WT = (.*), PART_END = ([\d.]+);', s).group(1)), float(re.search(r'PART_END = ([\d.]+)', s).group(1))
 def frames(f): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip())
