@@ -1,0 +1,172 @@
+{
+ "shots": [
+  [
+   0,
+   2.96
+  ],
+  [
+   2.96,
+   7.7
+  ],
+  [
+   7.7,
+   9.18
+  ],
+  [
+   9.18,
+   11.959999999999999
+  ],
+  [
+   11.959999999999999,
+   14.190000000000001
+  ],
+  [
+   14.190000000000001,
+   22.28
+  ],
+  [
+   22.28,
+   25.79
+  ],
+  [
+   25.79,
+   30.93
+  ],
+  [
+   30.93,
+   33.43
+  ],
+  [
+   33.43,
+   36.82
+  ],
+  [
+   36.82,
+   39.839999999999996
+  ],
+  [
+   39.839999999999996,
+   44.22
+  ],
+  [
+   44.22,
+   46.4
+  ],
+  [
+   46.4,
+   51.69
+  ],
+  [
+   51.69,
+   53.66
+  ],
+  [
+   53.66,
+   55.3
+  ],
+  [
+   55.3,
+   56.96
+  ],
+  [
+   56.96,
+   60.1
+  ],
+  [
+   60.1,
+   64.18
+  ],
+  [
+   64.18,
+   68.74
+  ],
+  [
+   68.74,
+   77.59
+  ]
+ ],
+ "meta": [
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "insert",
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "kind": "wide",
+   "change": true
+  }
+ ]
+}

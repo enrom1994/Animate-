@@ -9,4 +9,4 @@ Lit lantern in the opening (now the gold glows, and letting go costs the light);
 |---|---|
 | Film is about 10:45 | The recordings decide; timings are set from them |
 | Merge 10 and 11 | The roll starts in 10; 11 stays as one short low shot because 122 repeats it |
-| Hoop skirts from about 1856 | From memory, to be confirmed before 11 and 122 are drawn |
+| Hoop skirts from about 1856 | Confirmed: steel cage patented 1856, worn from 1857 (V&A, [cage crinoline](https://collections.vam.ac.uk/item/O135339)) |

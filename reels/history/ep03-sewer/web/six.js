@@ -1,6 +1,5 @@
 // ---------- THE SIXPENCE: lines 8-14 (shots 10-22) ----------
 const shilling = (g, x, y, r, f = 1, rot = 0) => coin(g, x, y, r, f, rot, 'silver');
-const pie = (g, x, y, k = 1) => { g.save(); g.translate(x, y); g.scale(k, k); path(g, [[-62, 0], [62, 0], [46, 44], [-46, 44]]); fillStroke(g, '#c08a45', 8); g.beginPath(); g.moveTo(-70, 2); g.quadraticCurveTo(0, -58, 70, 2); g.closePath(); fillStroke(g, '#e6b868', 8); for (const q of [-20, 0, 20]) line(g, q - 5, -14, q + 5, -24, 5, '#9a6628'); g.restore(); };
 // 10 -- supper, one coin away: the pie cart, and an elbow
 { const T1 = w(8, 'rolls') - .1, EL = w(8, 'until') + .05, S = 800, CX = t => lerp(905, 940, ease(clamp(t / .8)));
   const me = bixPlain(700, 1010, S).pose(-1, 'stand', { lean: .08, feet: { L: [-.3, .96], R: [.28, .96] } }).grip(-1, EL, 'R', t => [CX(t), 690], .06).pose(EL, 'stand', { lean: -.12, hands: { L: [-.6, .2], R: [.75, -.1] }, feet: { L: [-.34, .95], R: [.3, .96] }, blend: .1 }).face(-1, 'happy').face(.6, 'grin').face(EL, 'shock', { blend: .05 }).turn(-1, .4).look(-1, [1, .1]).look(EL + .05, [.9, -.9]).prop(-1, EL, (g, h) => { sixpence(g, h.R[0] + 20, h.R[1] - 38, 34, .95, .1); fingers(g, [h.R[0] + 4, h.R[1] - 4], 26, -.2); });
