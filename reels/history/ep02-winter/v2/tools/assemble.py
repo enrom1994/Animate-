@@ -1,7 +1,7 @@
-# The whole film: parts in order, one continuous music track under the part mixes, captions. Run from v3/: python3 tools/assemble.py [sound|video]
-# sound: audio/film.wav, subtitles.srt, parts_at.json. video: also joins every segment into illegal_v3.mp4
+# The whole film: parts in order, one continuous music track under the part mixes, captions. Run from v2/: python3 tools/assemble.py [sound|video]
+# sound: audio/film.wav, subtitles.srt, parts_at.json. video: also joins every segment into winter_v2.mp4
 import json, re, subprocess, sys, glob, os, numpy as np
-ORDER = ['open', 'meal', 'dress', 'ball', 'pin', 'snow', 'cup', 'end']; SR = 48000; FPS = 30
+ORDER = ['open', 'day', 'room', 'bed', 'palace', 'wood', 'morning', 'wheat', 'seed', 'table']; SR = 48000; FPS = 30
 M = '../../../../.claude/kit/music/library/'
 def tm(p):
     s = open(f'web/{p}_timing.js').read(); return json.loads(re.search(r'const WT = (.*), PART_END = ([\d.]+);', s).group(1)), float(re.search(r'PART_END = ([\d.]+)', s).group(1))
@@ -25,13 +25,14 @@ def W(line, word, k=0):
 E = lambda p: AT[p] + tm(p)[1]
 L1 = lambda k: next(AT[p] + tm(p)[0][str(k)]['e'] for p in ORDER if str(k) in tm(p)[0])
 L0 = lambda k: next(AT[p] + tm(p)[0][str(k)]['s'] for p in ORDER if str(k) in tm(p)[0])
-CUES = [('sb_awakening', L0(5) - .1, L1(6) + .5, 0, .8, 1.2),
-        ('sb_eidolon', L0(10), L1(12) + .4, 0, 2, 1.5), ('goldberg_aria', L0(17), L1(19) + .5, 0, 2, 1.5),
-        ('sb_eidolon', L0(21), L1(22) + .3, 60, 1, 1), ('goldberg_aria', L0(25), L1(27) + .3, 40, 1.5, 1.2),
-        ('sb_awakening', L0(35), L1(40) + .3, 40, 2.5, 2), ('sb_eidolon', L0(44), L1(46) - .2, 90, 1.5, .4),
-        ('sb_eidolon', L0(49), L1(50) + .3, 20, 2, 1.2), ('goldberg_aria_dacapo', L0(53), L1(54) + .3, 0, 1.5, 1.2),
-        ('sb_eidolon', L0(60), L1(61) + .2, 70, 2, 1.2), ('goldberg_aria', L0(64), L1(65) + .5, 60, 2, 1),
-        ('goldberg_aria', L0(67), L1(69) + .3, 0, 1.5, 1.5), ('goldberg_aria_dacapo', L1(72) - .2, TOTAL, 22, 1.5, 2.5)]
+CUES = [('sb_awakening', L0(4) - .1, L1(6) + .5, 0, .8, 1.2),
+        ('sb_eidolon', L0(10), L1(13) + .3, 0, 2, 1), ('goldberg_aria', L0(17), L1(19) + .4, 0, 2, 1.5),
+        ('sb_eidolon', L0(21), L1(23) + .3, 60, 1.5, 1.5), ('goldberg_aria', L0(28), L1(31) + .3, 40, 1.5, 1.2),
+        ('goldberg_aria_dacapo', L0(37), L1(39) + .4, 0, 1.5, 1.2), ('sb_eidolon', L0(44), L1(46) + .2, 90, 1.5, .4),
+        ('goldberg_aria', L0(54), W(55, 'but') - .1, 0, 1.5, .8), ('sb_awakening', L0(57), L1(57) + .4, 60, 1.5, 1.2), ('goldberg_aria', L0(58), W(59, 'but') - .1, 60, 1.5, .6),
+        ('sb_awakening', L0(63), L1(66) + .3, 20, 2, 1.5), ('sb_eidolon', L0(69), L1(69) + .2, 20, 1.2, .5), ('sb_eidolon', L0(73), W(74, 'stops') - .1, 70, 1.5, .4),
+        ('goldberg_aria', L0(76), L1(76) + .5, 0, 1, 1), ('sb_awakening', L0(79), L1(80) + .2, 75, 2, 1.5),
+        ('goldberg_aria_dacapo', L0(84), L1(85) + .3, 0, 1.5, 1.2), ('goldberg_aria_dacapo', AT['table'] + 58.4, TOTAL, 22, 1, 2.5)]
 print('music under', round(100 * sum(b - a for _, a, b, *_ in CUES) / TOTAL), '% of the film')
 GAIN = .034; mus = np.zeros(N)
 for f, a, b, o, fi, fo in CUES:
@@ -62,4 +63,4 @@ out = [[a, b, x] for a, b, x in out]
 open('subtitles.srt', 'w').write('\n'.join(f'{i + 1}\n{S(a)} --> {S(b)}\n{x}\n' for i, (a, b, x) in enumerate(out))); print(len(out), 'captions, film', round(TOTAL, 2), 's')
 if 'video' in sys.argv:
     open('audio/tmp/list.txt', 'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for p in ORDER for f in sorted(glob.glob(f'seg/{p}/shot_??.mp4'))))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'audio/tmp/list.txt', '-i', 'audio/film.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'illegal_v3.mp4'], check=True); print('illegal_v3.mp4', frames('illegal_v3.mp4'), 'frames', os.path.getsize('illegal_v3.mp4') // 1000000, 'MB')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'audio/tmp/list.txt', '-i', 'audio/film.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'winter_v2.mp4'], check=True); print('winter_v2.mp4', frames('winter_v2.mp4'), 'frames', os.path.getsize('winter_v2.mp4') // 1000000, 'MB')

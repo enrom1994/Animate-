@@ -1,4 +1,4 @@
-# Lists every shot and sound of the whole film in film time, for the reviewers. Run from v3/: python3 tools/cues_json.py  -> cues.json
+# Lists every shot and sound of the whole film in film time, for the reviewers. Run from v2/: python3 tools/cues_json.py  -> cues.json
 import json, os, re, numpy as np
 src = open('tools/part_mix.py').read(); head = src[:src.index('exec(open(')]; AT = json.load(open('parts_at.json')); shots, cues = [], []
 for p in list(AT)[:-1]:
