@@ -1,4 +1,3 @@
-check2d ep03-sewer: 0 errors, 3 warnings
+check2d ep03-sewer: 0 errors, 2 warnings
 WARN  LIMB-ON-BODY       25.17-30.33 s  tom's hand is on bix's body (fine if meant: a push, a hug)
 WARN  FACE-CUT           29.33-29.50 s  george's face is 57% off the frame
-WARN  FACE-CUT           35.33-35.83 s  pc1's face is 62% off the frame
