@@ -1,0 +1,5 @@
+check2d v2: 0 errors, 4 warnings
+WARN  FACE-CUT           10.00-10.67 s  grandpa's face is 34% off the frame
+WARN  FACE-CUT           29.00-29.00 s  luc's face is 38% off the frame
+WARN  FACE-CUT           29.67-29.67 s  father's face is 32% off the frame
+WARN  FACE-CUT           30.00-30.00 s  mother's face is 49% off the frame

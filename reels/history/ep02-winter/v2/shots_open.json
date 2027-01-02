@@ -1,0 +1,77 @@
+{
+ "shots": [
+  [
+   0,
+   3.5
+  ],
+  [
+   3.5,
+   6.58
+  ],
+  [
+   6.58,
+   9.959999999999999
+  ],
+  [
+   9.959999999999999,
+   14.08
+  ],
+  [
+   14.08,
+   17.35
+  ],
+  [
+   17.35,
+   25.9
+  ],
+  [
+   25.9,
+   28.919999999999998
+  ],
+  [
+   28.919999999999998,
+   30.82
+  ],
+  [
+   30.82,
+   32.54
+  ]
+ ],
+ "meta": [
+  {
+   "stake": true
+  },
+  {
+   "stake": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "wide",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true,
+   "kind": "map",
+   "change": true
+  },
+  {
+   "stake": true,
+   "change": true
+  },
+  {
+   "stake": true
+  },
+  {
+   "stake": true,
+   "change": true
+  }
+ ]
+}
