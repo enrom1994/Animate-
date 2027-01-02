@@ -40,7 +40,7 @@ comment-for-a-link funnels, email capture, lead magnets, and "never chase views"
 | 17 | **Each video tests one thing**, written down before it is made | A row in `reels/RESULTS.md` | writer |
 | 18 | **Judge in batches of 10**, not the day after. Change one thing for the next batch | Compare the best and worst with the 11 parts | `reels/RESULTS.md` |
 | 19 | **When one wins big (10 times our usual), make 3 to 5 more like it at once** | Same format, hook and look; new seed or facts | `reels/RESULTS.md` |
-| 20 | **Publish steadily**: he says at least 3 short videos a week and that skill settles near video 50 | Long films cannot reach that pace. Shorts cut from each film could | owner |
+| 20 | **Publish steadily**: he says at least 3 short videos a week and that skill settles near video 50 | Long films cannot reach that pace, and that is accepted: **Bix Back Then is long films only, no Shorts** (owner, 2 January 2027: "its either long form or shorts only.. not a mix") | owner |
 
 **His timeline (Day 7; for short videos by business owners, his claims, not our forecast):** at 4-5 videos a week, months 1-3 (about 50 videos) are for learning,
 5,000-10,000 views each by video 50; months 4-6 (50 more) are for finding 2-3 formulas that win and repeating them, 10,000-20,000 each; months 7-12

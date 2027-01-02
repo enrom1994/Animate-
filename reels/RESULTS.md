@@ -10,10 +10,10 @@ Judge only in batches of 10 (`STORY_PLAYBOOK.md`, rules 17-19). A winner is 10 t
 
 ## Order of work (owner, 26 December 2026)
 1. Finish the winter film. 2. Then review "8 Everyday Things That Were Once Illegal" again against the playbook (rules 1-25), the hook findings and the reference videos,
-before it goes any further. 3. No Shorts from it until that review is done.
+before it goes any further. 3. No Shorts from it, ever: this channel is long films only (owner, 2 January 2027).
 
 ## Batch notes
-None yet.
+2 January 2027: film 1 is public, 1 view about 6 hours after upload (owner). Not in the first 20 results for its own title. Too early to judge; look at Impressions in Studio first.
 
 **Upload order:** "Could You Get Through One Day" (the rebuilt "8 Everyday Things", which is not uploaded) went up first; the winter film follows, because its last line points there.
 
