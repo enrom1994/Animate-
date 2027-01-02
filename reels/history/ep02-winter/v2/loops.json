@@ -1,0 +1,130 @@
+{
+ "voice": "story",
+ "retell": "You survive the coldest winter with a cow, then hunger comes for the table.",
+ "loops": [
+  {
+   "q": "How many of you will still be here at the end?",
+   "open": "So how many of you",
+   "close": "Last year there were six",
+   "big": true
+  },
+  {
+   "q": "Is Grandfather right about hunger?",
+   "open": "\"Cold takes a night",
+   "close": "You look at the empty place",
+   "big": true
+  },
+  {
+   "q": "Why is your best chance a cow?",
+   "open": "Your best chance",
+   "close": "A cow gives off"
+  },
+  {
+   "q": "Who gets the bean?",
+   "open": "Today is the feast",
+   "close": "But Jeanne bites"
+  },
+  {
+   "q": "How do you keep warm without burning the wood?",
+   "open": "Your first idea",
+   "close": "But it's warmer"
+  },
+  {
+   "q": "Cover the fire or leave it?",
+   "open": "You can't leave a big fire",
+   "close": "But tonight there's frost"
+  },
+  {
+   "q": "Where does everybody sleep?",
+   "open": "Then all six of you",
+   "close": "The children get the middle"
+  },
+  {
+   "q": "What was the bang?",
+   "open": "You're almost asleep",
+   "close": "It isn't a gun"
+  },
+  {
+   "q": "Is anybody in France warm?",
+   "open": "Even the rich",
+   "close": "She's a duchess too"
+  },
+  {
+   "q": "Will you get back with the wood?",
+   "open": "Now it's three",
+   "close": "The fire is down"
+  },
+  {
+   "q": "Did everybody wake up?",
+   "open": "When it gets light",
+   "close": "The sixth one"
+  },
+  {
+   "q": "Will the cold get your family?",
+   "open": "Everybody made it",
+   "close": "But it doesn't get yours"
+  },
+  {
+   "q": "What has Grandfather seen?",
+   "open": "Everybody cheers",
+   "close": "The cold couldn't get into"
+  },
+  {
+   "q": "What will you eat?",
+   "open": "Now the price of wheat",
+   "close": "In April the king's men"
+  },
+  {
+   "q": "Will you get caught?",
+   "open": "But the king's men ban",
+   "close": "It's your neighbour"
+  },
+  {
+   "q": "Who didn't make it?",
+   "open": "But the hunger had left",
+   "close": "Last year there were six"
+  },
+  {
+   "q": "What happens to the empty place?",
+   "open": "Last year there were six",
+   "close": "You take the edge anyway"
+  }
+ ],
+ "peaks": [
+  "Your best chance",
+  "Then the wind turns",
+  "You're almost asleep",
+  "But when you turn around",
+  "Five.",
+  "It's black.",
+  "Then a light comes",
+  "Last year there were six"
+ ],
+ "plants": [
+  {
+   "thing": "the edge of the bed",
+   "plant": "The children get the middle",
+   "back": "You take the edge anyway"
+  },
+  {
+   "thing": "the bean and the crunch",
+   "plant": "But Jeanne bites",
+   "back": "Something goes crunch"
+  },
+  {
+   "thing": "the bell",
+   "plant": "Her name is Duchess",
+   "back": "Until you hear a bell"
+  },
+  {
+   "thing": "the snoring",
+   "plant": "After her come",
+   "back": "That night nobody snores"
+  },
+  {
+   "thing": "the bread he wasn't hungry for",
+   "plant": "At your table the slices",
+   "back": "You look at the empty place"
+  }
+ ]
+}

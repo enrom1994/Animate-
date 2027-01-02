@@ -15,6 +15,9 @@
 - **S13** Parish register of Colombier-en-Brionnais, priest Gauteron: bread of fern and acorn; a fifth of the people and more died. https://clio-texte.clionautes.org/grand-hyver-1709.html
 - **S14** fr.wikipedia "Grande famine de 1709": the barley sown over the wheat gave so much that people called it "l'année des orges". https://fr.wikipedia.org/wiki/Grande_famine_de_1709
 
+- **S15** (2 January 2027) Cow as heater: Michigan State University, Electrical Tech Note 384, table 384.1: a 1,000 lb (454 kg) Holstein in milk gives 2,950 Btu an hour of dry heat at 30 F, about 865 W. A cow of 1709 was smaller and ate winter hay, so less: the line says "about as much as a small electric heater", never a number. https://www.maec.msu.edu/download_file/view/3e054f40-6458-4984-88cf-52e25f988667/303
+- **S16** People kept animals indoors partly for warmth: Ekirch, *At Day's Close*, "boarding with beasts allowed greater warmth" (also against thieves and predators), quoted in a teaching slide deck. Against: Wikipedia "Housebarn" cites experiments in which animals did not warm uninsulated prehistoric houses. Ours is one small sealed room, and the film still needs the fire.
+
 ## Notes
 - The family, the farm and the wood run are invented; line 11 says so on screen and in the voice.
 - "Salvation" translates "ce fut le salut".
